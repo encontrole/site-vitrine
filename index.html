@@ -341,10 +341,13 @@
   .intro + .intro { margin-top:-28px; }
 
   /* Même si */
-  .memesi { display:grid; grid-template-columns:repeat(4, 1fr); gap:2px; background:var(--trait); border:2px solid var(--trait); }
-  .memesi > div { background:var(--noir); padding:28px 26px 30px; }
-  .memesi .gros { font-size:clamp(22px, 2vw, 27px); margin:0 0 14px; }
-  .memesi p { font-size:16px; color:var(--gris); }
+  /* Tu attends quoi (2026-12-10) : ses excuses dans ses mots, en grand ; ta réponse à côté */
+  .excuses { border-top:1px solid var(--trait); }
+  .excuse { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:56px; align-items:center; padding:42px 0; border-bottom:1px solid var(--trait); }
+  .excuse .voix { margin:0; font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; text-transform:uppercase; font-size:clamp(34px, 4vw, 54px); line-height:.95; color:var(--blanc); }
+  .excuse .voix span { color:#555; }
+  .excuse .reponse { margin:0; max-width:470px; font-size:18px; line-height:1.6; color:var(--gris); }
+  .excuse .reponse strong { color:var(--blanc); font-weight:600; }
 
   /* Bouton qui reste en bas sur mobile */
   .collant { display:none; }
@@ -444,7 +447,9 @@
     .chiffres-bande .c { padding:24px 12px; }
     .chiffres-bande .c:nth-child(3) { border-left:0; }
     .chiffres-bande .c:nth-child(n+3) { border-top:1px solid var(--trait); }
-    .methodes, .memesi { grid-template-columns:1fr; }
+    .methodes { grid-template-columns:1fr; }
+    .excuse { grid-template-columns:1fr; gap:16px; padding:32px 0; }
+    .excuse .reponse { font-size:17px; }
     .collant { display:block; position:fixed; left:0; right:0; bottom:0; z-index:20; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:rgba(10,10,10,.94); border-top:1px solid var(--trait); transform:translateY(110%); transition:transform .4s ease-out; }
     .collant.visible { transform:none; }
     footer { padding-bottom:110px; }
@@ -715,11 +720,11 @@
 <section>
   <div class="wrap">
     <h2 class="apparait">Tu attends quoi, <span class="gris">exactement&nbsp;?</span></h2>
-    <div class="memesi apparait">
-      <div><div class="gros">Tu te dis que tu gères</div><p>Tu as tes règles et tes mécanismes depuis des années. Essaie une semaine sans porno, juste pour voir. Si c'est facile, tant mieux. Sinon, tu sais où me trouver.</p></div>
-      <div><div class="gros">Tu as rechuté hier</div><p>Tu ne repars pas de zéro. Tu postes ce qui s'est passé, je te réponds, et les autres aussi.</p></div>
-      <div><div class="gros">Tu comptes sur une femme pour que ça passe</div><p>Beaucoup d'hommes du Cercle sont en couple. Ils regardaient quand même, à côté d'une femme qu'ils aimaient.</p></div>
-      <div><div class="gros">Ta vie est trop chargée</div><p>Le temps que tu passes à regarder, tu l'as déjà. Tu avances depuis ton téléphone, quand tu as cinq minutes.</p></div>
+    <div class="excuses">
+      <div class="excuse apparait"><p class="voix"><span>«&nbsp;</span>Je gère.<span>&nbsp;»</span></p><p class="reponse">Tu as tes règles et tes mécanismes depuis des années. Essaie une semaine sans porno, juste pour voir. <strong>Si c'est facile, tant mieux. Sinon, tu sais où me trouver.</strong></p></div>
+      <div class="excuse apparait"><p class="voix"><span>«&nbsp;</span>J'ai rechuté hier, je recommence lundi.<span>&nbsp;»</span></p><p class="reponse"><strong>Tu ne repars pas de zéro.</strong> Tu postes ce qui s'est passé, je te réponds, et les autres aussi.</p></div>
+      <div class="excuse apparait"><p class="voix"><span>«&nbsp;</span>J'y arriverai tout seul.<span>&nbsp;»</span></p><p class="reponse">Seul, tu as déjà essayé. <strong>Dans le Cercle, tu avances avec des hommes qui vivent la même chose, et je te réponds moi-même.</strong></p></div>
+      <div class="excuse apparait"><p class="voix"><span>«&nbsp;</span>J'ai pas le temps en ce moment.<span>&nbsp;»</span></p><p class="reponse"><strong>Le temps que tu passes à regarder, tu l'as déjà.</strong> Tu avances depuis ton téléphone, quand tu as cinq minutes.</p></div>
     </div>
     <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
   </div>
