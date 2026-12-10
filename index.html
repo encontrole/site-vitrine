@@ -287,6 +287,60 @@
   /* Bouton qui reste en bas sur mobile */
   .collant { display:none; }
 
+
+  /* Schéma animé de la matrice */
+  .schema { margin:0 0 40px; padding:10px 0; background:radial-gradient(ellipse 60% 70% at 50% 50%, rgba(10,10,10,.9), rgba(10,10,10,.55) 70%, rgba(10,10,10,0)); }
+  .schema svg { width:100%; height:auto; display:block; overflow:visible; }
+  .schema .goutte { font-family:'Archivo', monospace; font-size:16px; fill:#3a3a3a; animation:tomber linear infinite; }
+  @keyframes tomber { from { transform:translateY(-60px); opacity:0; } 15% { opacity:1; } 85% { opacity:1; } to { transform:translateY(360px); opacity:0; } }
+  .schema .liens path { fill:none; stroke:#3c3c3c; stroke-width:1.5; stroke-dasharray:4 6; animation:defiler 1.2s linear infinite; }
+  @keyframes defiler { to { stroke-dashoffset:-20; } }
+  .schema .paquets circle { fill:var(--blanc); }
+  .schema .camera rect, .schema .camera path, .schema .camera circle { fill:var(--noir); stroke:var(--blanc); stroke-width:2.5; }
+  .schema .camera .iris { fill:#333; }
+  .schema .camera .rec { fill:var(--blanc); stroke:none; animation:clignote 1.2s steps(2) infinite; }
+  @keyframes clignote { 50% { opacity:0; } }
+  .schema .ecran rect, .schema .ecran line { fill:var(--noir); stroke:#cfcfcf; stroke-width:2; }
+  .schema .ecran .lum { stroke:none; fill:#2a2a2a; animation:allume 2.25s ease-in-out infinite; animation-delay:inherit; }
+  .schema .ecran { animation:none; }
+  @keyframes allume { 0%, 100% { fill:#222; } 40%, 60% { fill:#d9d9d9; } }
+  .schema .tete path { fill:#111; stroke:var(--blanc); stroke-width:2.5; }
+  .schema .tete .halo { fill:var(--blanc); opacity:.08; transform-origin:928px 150px; animation:pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.22; transform:scale(1.25); } }
+  .schema .code rect { fill:#444; animation:allume 2.7s ease-in-out infinite; }
+  .schema .legendes text { font-family:'Inter', sans-serif; font-size:13px; font-weight:600; letter-spacing:.22em; fill:var(--gris); text-anchor:middle; }
+
+  /* Icônes animées des méthodes */
+  .methode .ico { display:block; height:44px; width:auto; margin-bottom:4px; fill:none; stroke:#8a8a8a; stroke-width:2.5; }
+  .ico.pile .charge { fill:#8a8a8a; stroke:none; transform-origin:7px 20px; animation:vide 3.2s ease-in infinite; }
+  .ico.pile .borne { fill:#8a8a8a; stroke:none; }
+  @keyframes vide { 0% { transform:scaleX(1); } 70% { transform:scaleX(.08); fill:#8a8a8a; } 80%, 100% { transform:scaleX(.08); fill:var(--blanc); } }
+  .ico.cadenas .anse { animation:saute 3s ease-in-out infinite; }
+  @keyframes saute { 0%, 45% { transform:translateY(0); } 55%, 85% { transform:translateY(-7px) rotate(-12deg); transform-origin:44px 30px; } 100% { transform:translateY(0); } }
+  .ico.compteur-j text { font-family:'Archivo', sans-serif; font-stretch:80%; font-weight:700; font-size:24px; text-anchor:middle; stroke:none; fill:#8a8a8a; }
+  .ico.compteur-j .j-haut { animation:jour 3.4s steps(1) infinite; }
+  .ico.compteur-j .j-zero { fill:var(--blanc); animation:remise 3.4s steps(1) infinite; }
+  @keyframes jour { 0% { opacity:1; } 70% { opacity:0; } }
+  @keyframes remise { 0% { opacity:0; } 70% { opacity:1; } }
+  .ico.portable .play { fill:#8a8a8a; stroke:none; }
+  .ico.portable .rail { fill:#333; stroke:none; }
+  .ico.portable .avance { fill:var(--blanc); stroke:none; transform-origin:16px 37px; animation:bloque 4s ease-out infinite; }
+  @keyframes bloque { 0% { transform:scaleX(0); } 40%, 100% { transform:scaleX(.3); } 60% { opacity:1; } 70% { opacity:.2; } 80% { opacity:1; } }
+
+  /* Vidéo courte */
+  .avec-video { display:grid; grid-template-columns:1fr 300px; gap:64px; align-items:center; }
+  .court { position:relative; border:1px solid var(--trait); }
+  .court video { display:block; width:100%; aspect-ratio:9/16; object-fit:cover; background:#111; }
+  .court .son { position:absolute; left:12px; bottom:12px; background:rgba(10,10,10,.8); color:var(--blanc); border:1px solid #555; font:600 12px 'Inter', sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:9px 12px; cursor:pointer; }
+  .court .son:hover { border-color:var(--blanc); }
+
+  /* Images du programme */
+  .programme { margin-top:56px; }
+  .couvs { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin-top:6px; }
+  .couvs figure { margin:0; border:1px solid var(--trait); background:#000; }
+  .couvs img { width:100%; height:auto; display:block; filter:brightness(.85); transition:filter .6s; }
+  .couvs figure:hover img { filter:brightness(1.05); }
+  .couvs figcaption { padding:14px 14px 16px; font-size:15px; color:var(--gris); line-height:1.4; }
   @media (prefers-reduced-motion:reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
     .apparait { opacity:1; }
@@ -323,6 +377,12 @@
     .liste-grille, .avis-grille, .moi, .videos { grid-template-columns:1fr; gap:36px; }
     .liste-grille h2 { margin-bottom:0; }
     .parcours { grid-template-columns:1fr; }
+    .avec-video { grid-template-columns:1fr; gap:36px; }
+    .court { width:72%; max-width:300px; margin:0 auto; }
+    .couvs { grid-template-columns:1fr 1fr; gap:10px; }
+    .couvs figcaption { font-size:14px; padding:10px; }
+    .schema { margin:0 -14px 30px; }
+    .schema .legendes text { font-size:26px; letter-spacing:.1em; }
     .pas, .pas + .pas { padding:26px 0; border-left:0; border-bottom:1px solid var(--trait); }
     .moi img { max-width:340px; margin:0 auto; }
     .preuves { grid-template-columns:1fr; }
@@ -395,6 +455,70 @@
   <div class="fond" aria-hidden="true"></div>
   <div class="wrap">
     <h2 class="apparait">La matrice porno, <span class="gris">c'est quoi ?</span></h2>
+    <figure class="schema apparait" aria-hidden="true">
+      <svg viewBox="0 0 1060 340" xmlns="http://www.w3.org/2000/svg">
+        <g class="pluie">
+        <text class="goutte" style="animation-duration:7.2s;animation-delay:-6.8s" y="-40"><tspan x="20" dy="26">1</tspan><tspan x="20" dy="26">0</tspan><tspan x="20" dy="26">1</tspan><tspan x="20" dy="26">0</tspan><tspan x="20" dy="26">0</tspan><tspan x="20" dy="26">0</tspan><tspan x="20" dy="26">1</tspan><tspan x="20" dy="26">0</tspan><tspan x="20" dy="26">0</tspan></text>
+        <text class="goutte" style="animation-duration:7.3s;animation-delay:-9.3s" y="-40"><tspan x="61" dy="26">0</tspan><tspan x="61" dy="26">0</tspan><tspan x="61" dy="26">0</tspan><tspan x="61" dy="26">1</tspan><tspan x="61" dy="26">0</tspan><tspan x="61" dy="26">0</tspan><tspan x="61" dy="26">0</tspan><tspan x="61" dy="26">0</tspan><tspan x="61" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:9.2s;animation-delay:-5.4s" y="-40"><tspan x="102" dy="26">0</tspan><tspan x="102" dy="26">1</tspan><tspan x="102" dy="26">1</tspan><tspan x="102" dy="26">0</tspan><tspan x="102" dy="26">0</tspan><tspan x="102" dy="26">1</tspan><tspan x="102" dy="26">0</tspan><tspan x="102" dy="26">0</tspan><tspan x="102" dy="26">0</tspan></text>
+        <text class="goutte" style="animation-duration:8.8s;animation-delay:-2.5s" y="-40"><tspan x="143" dy="26">0</tspan><tspan x="143" dy="26">0</tspan><tspan x="143" dy="26">0</tspan><tspan x="143" dy="26">1</tspan><tspan x="143" dy="26">1</tspan><tspan x="143" dy="26">1</tspan><tspan x="143" dy="26">1</tspan><tspan x="143" dy="26">1</tspan><tspan x="143" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:10.1s;animation-delay:-10.0s" y="-40"><tspan x="184" dy="26">0</tspan><tspan x="184" dy="26">0</tspan><tspan x="184" dy="26">1</tspan><tspan x="184" dy="26">1</tspan><tspan x="184" dy="26">1</tspan><tspan x="184" dy="26">1</tspan><tspan x="184" dy="26">1</tspan><tspan x="184" dy="26">0</tspan><tspan x="184" dy="26">0</tspan></text>
+        <text class="goutte" style="animation-duration:10.6s;animation-delay:-5.0s" y="-40"><tspan x="225" dy="26">1</tspan><tspan x="225" dy="26">0</tspan><tspan x="225" dy="26">1</tspan><tspan x="225" dy="26">1</tspan><tspan x="225" dy="26">0</tspan><tspan x="225" dy="26">0</tspan><tspan x="225" dy="26">1</tspan><tspan x="225" dy="26">1</tspan><tspan x="225" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:8.7s;animation-delay:-7.4s" y="-40"><tspan x="266" dy="26">1</tspan><tspan x="266" dy="26">0</tspan><tspan x="266" dy="26">0</tspan><tspan x="266" dy="26">1</tspan><tspan x="266" dy="26">1</tspan><tspan x="266" dy="26">0</tspan><tspan x="266" dy="26">0</tspan><tspan x="266" dy="26">1</tspan><tspan x="266" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:11.6s;animation-delay:-10.4s" y="-40"><tspan x="307" dy="26">1</tspan><tspan x="307" dy="26">0</tspan><tspan x="307" dy="26">1</tspan><tspan x="307" dy="26">1</tspan><tspan x="307" dy="26">0</tspan><tspan x="307" dy="26">0</tspan><tspan x="307" dy="26">1</tspan><tspan x="307" dy="26">0</tspan><tspan x="307" dy="26">0</tspan></text>
+        <text class="goutte" style="animation-duration:12.3s;animation-delay:-2.2s" y="-40"><tspan x="348" dy="26">0</tspan><tspan x="348" dy="26">1</tspan><tspan x="348" dy="26">1</tspan><tspan x="348" dy="26">1</tspan><tspan x="348" dy="26">0</tspan><tspan x="348" dy="26">0</tspan><tspan x="348" dy="26">1</tspan><tspan x="348" dy="26">1</tspan><tspan x="348" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:8.4s;animation-delay:-9.2s" y="-40"><tspan x="389" dy="26">1</tspan><tspan x="389" dy="26">1</tspan><tspan x="389" dy="26">1</tspan><tspan x="389" dy="26">1</tspan><tspan x="389" dy="26">0</tspan><tspan x="389" dy="26">0</tspan><tspan x="389" dy="26">0</tspan><tspan x="389" dy="26">0</tspan><tspan x="389" dy="26">0</tspan></text>
+        <text class="goutte" style="animation-duration:12.7s;animation-delay:-3.7s" y="-40"><tspan x="430" dy="26">1</tspan><tspan x="430" dy="26">0</tspan><tspan x="430" dy="26">1</tspan><tspan x="430" dy="26">1</tspan><tspan x="430" dy="26">0</tspan><tspan x="430" dy="26">0</tspan><tspan x="430" dy="26">1</tspan><tspan x="430" dy="26">1</tspan><tspan x="430" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:7.4s;animation-delay:-11.2s" y="-40"><tspan x="471" dy="26">0</tspan><tspan x="471" dy="26">1</tspan><tspan x="471" dy="26">1</tspan><tspan x="471" dy="26">1</tspan><tspan x="471" dy="26">1</tspan><tspan x="471" dy="26">1</tspan><tspan x="471" dy="26">0</tspan><tspan x="471" dy="26">1</tspan><tspan x="471" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:10.2s;animation-delay:-0.6s" y="-40"><tspan x="512" dy="26">0</tspan><tspan x="512" dy="26">1</tspan><tspan x="512" dy="26">0</tspan><tspan x="512" dy="26">0</tspan><tspan x="512" dy="26">1</tspan><tspan x="512" dy="26">0</tspan><tspan x="512" dy="26">0</tspan><tspan x="512" dy="26">0</tspan><tspan x="512" dy="26">0</tspan></text>
+        <text class="goutte" style="animation-duration:7.7s;animation-delay:-1.8s" y="-40"><tspan x="553" dy="26">0</tspan><tspan x="553" dy="26">0</tspan><tspan x="553" dy="26">0</tspan><tspan x="553" dy="26">1</tspan><tspan x="553" dy="26">0</tspan><tspan x="553" dy="26">1</tspan><tspan x="553" dy="26">1</tspan><tspan x="553" dy="26">1</tspan><tspan x="553" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:9.9s;animation-delay:-3.7s" y="-40"><tspan x="594" dy="26">1</tspan><tspan x="594" dy="26">1</tspan><tspan x="594" dy="26">1</tspan><tspan x="594" dy="26">1</tspan><tspan x="594" dy="26">0</tspan><tspan x="594" dy="26">0</tspan><tspan x="594" dy="26">0</tspan><tspan x="594" dy="26">1</tspan><tspan x="594" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:12.4s;animation-delay:-7.7s" y="-40"><tspan x="635" dy="26">0</tspan><tspan x="635" dy="26">0</tspan><tspan x="635" dy="26">1</tspan><tspan x="635" dy="26">0</tspan><tspan x="635" dy="26">0</tspan><tspan x="635" dy="26">1</tspan><tspan x="635" dy="26">0</tspan><tspan x="635" dy="26">1</tspan><tspan x="635" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:9.1s;animation-delay:-11.7s" y="-40"><tspan x="676" dy="26">0</tspan><tspan x="676" dy="26">1</tspan><tspan x="676" dy="26">0</tspan><tspan x="676" dy="26">0</tspan><tspan x="676" dy="26">0</tspan><tspan x="676" dy="26">1</tspan><tspan x="676" dy="26">0</tspan><tspan x="676" dy="26">0</tspan><tspan x="676" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:7.5s;animation-delay:-10.8s" y="-40"><tspan x="717" dy="26">0</tspan><tspan x="717" dy="26">1</tspan><tspan x="717" dy="26">1</tspan><tspan x="717" dy="26">1</tspan><tspan x="717" dy="26">0</tspan><tspan x="717" dy="26">1</tspan><tspan x="717" dy="26">1</tspan><tspan x="717" dy="26">1</tspan><tspan x="717" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:12.0s;animation-delay:-10.6s" y="-40"><tspan x="758" dy="26">1</tspan><tspan x="758" dy="26">0</tspan><tspan x="758" dy="26">1</tspan><tspan x="758" dy="26">0</tspan><tspan x="758" dy="26">1</tspan><tspan x="758" dy="26">0</tspan><tspan x="758" dy="26">1</tspan><tspan x="758" dy="26">1</tspan><tspan x="758" dy="26">0</tspan></text>
+        <text class="goutte" style="animation-duration:9.4s;animation-delay:-0.6s" y="-40"><tspan x="799" dy="26">1</tspan><tspan x="799" dy="26">0</tspan><tspan x="799" dy="26">1</tspan><tspan x="799" dy="26">0</tspan><tspan x="799" dy="26">1</tspan><tspan x="799" dy="26">1</tspan><tspan x="799" dy="26">0</tspan><tspan x="799" dy="26">1</tspan><tspan x="799" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:7.9s;animation-delay:-5.4s" y="-40"><tspan x="840" dy="26">0</tspan><tspan x="840" dy="26">0</tspan><tspan x="840" dy="26">0</tspan><tspan x="840" dy="26">0</tspan><tspan x="840" dy="26">0</tspan><tspan x="840" dy="26">1</tspan><tspan x="840" dy="26">0</tspan><tspan x="840" dy="26">1</tspan><tspan x="840" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:8.3s;animation-delay:-6.0s" y="-40"><tspan x="881" dy="26">0</tspan><tspan x="881" dy="26">0</tspan><tspan x="881" dy="26">0</tspan><tspan x="881" dy="26">0</tspan><tspan x="881" dy="26">1</tspan><tspan x="881" dy="26">0</tspan><tspan x="881" dy="26">0</tspan><tspan x="881" dy="26">0</tspan><tspan x="881" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:10.2s;animation-delay:-5.7s" y="-40"><tspan x="922" dy="26">1</tspan><tspan x="922" dy="26">1</tspan><tspan x="922" dy="26">1</tspan><tspan x="922" dy="26">0</tspan><tspan x="922" dy="26">0</tspan><tspan x="922" dy="26">1</tspan><tspan x="922" dy="26">1</tspan><tspan x="922" dy="26">1</tspan><tspan x="922" dy="26">0</tspan></text>
+        <text class="goutte" style="animation-duration:10.3s;animation-delay:-8.1s" y="-40"><tspan x="963" dy="26">0</tspan><tspan x="963" dy="26">1</tspan><tspan x="963" dy="26">0</tspan><tspan x="963" dy="26">0</tspan><tspan x="963" dy="26">0</tspan><tspan x="963" dy="26">0</tspan><tspan x="963" dy="26">0</tspan><tspan x="963" dy="26">1</tspan><tspan x="963" dy="26">0</tspan></text>
+        <text class="goutte" style="animation-duration:10.4s;animation-delay:-2.9s" y="-40"><tspan x="1004" dy="26">1</tspan><tspan x="1004" dy="26">0</tspan><tspan x="1004" dy="26">0</tspan><tspan x="1004" dy="26">0</tspan><tspan x="1004" dy="26">0</tspan><tspan x="1004" dy="26">1</tspan><tspan x="1004" dy="26">0</tspan><tspan x="1004" dy="26">0</tspan><tspan x="1004" dy="26">1</tspan></text>
+        <text class="goutte" style="animation-duration:12.5s;animation-delay:-1.3s" y="-40"><tspan x="1045" dy="26">0</tspan><tspan x="1045" dy="26">1</tspan><tspan x="1045" dy="26">1</tspan><tspan x="1045" dy="26">0</tspan><tspan x="1045" dy="26">1</tspan><tspan x="1045" dy="26">1</tspan><tspan x="1045" dy="26">1</tspan><tspan x="1045" dy="26">0</tspan><tspan x="1045" dy="26">1</tspan></text>
+        </g>
+        <g class="liens">
+          <path id="m1-0" d="M232 172 C 330 172, 380 103, 470 103"/><path id="m1-1" d="M232 172 C 330 172, 485 83, 575 83"/><path id="m1-2" d="M232 172 C 330 172, 550 191, 640 191"/><path id="m1-3" d="M232 172 C 330 172, 455 266, 545 266"/><path id="m1-4" d="M232 172 C 330 172, 360 206, 450 206"/>
+          <path id="m2-0" d="M518 103 C 608 103, 760 158, 842 158"/><path id="m2-1" d="M623 83 C 713 83, 760 158, 842 158"/><path id="m2-2" d="M688 191 C 778 191, 760 158, 842 158"/><path id="m2-3" d="M593 266 C 683 266, 760 158, 842 158"/><path id="m2-4" d="M498 206 C 588 206, 760 158, 842 158"/>
+        </g>
+        <g class="paquets">
+          <circle r="3.5"><animateMotion dur="2.2s" begin="0.0s" repeatCount="indefinite"><mpath href="#m1-0"/></animateMotion></circle><circle r="3.5"><animateMotion dur="2.0s" begin="1.1s" repeatCount="indefinite"><mpath href="#m2-0"/></animateMotion></circle><circle r="3.5"><animateMotion dur="2.2s" begin="0.5s" repeatCount="indefinite"><mpath href="#m1-1"/></animateMotion></circle><circle r="3.5"><animateMotion dur="2.0s" begin="1.6s" repeatCount="indefinite"><mpath href="#m2-1"/></animateMotion></circle><circle r="3.5"><animateMotion dur="2.2s" begin="1.0s" repeatCount="indefinite"><mpath href="#m1-2"/></animateMotion></circle><circle r="3.5"><animateMotion dur="2.0s" begin="2.1s" repeatCount="indefinite"><mpath href="#m2-2"/></animateMotion></circle><circle r="3.5"><animateMotion dur="2.2s" begin="1.5s" repeatCount="indefinite"><mpath href="#m1-3"/></animateMotion></circle><circle r="3.5"><animateMotion dur="2.0s" begin="2.6s" repeatCount="indefinite"><mpath href="#m2-3"/></animateMotion></circle><circle r="3.5"><animateMotion dur="2.2s" begin="2.0s" repeatCount="indefinite"><mpath href="#m1-4"/></animateMotion></circle><circle r="3.5"><animateMotion dur="2.0s" begin="3.1s" repeatCount="indefinite"><mpath href="#m2-4"/></animateMotion></circle>
+        </g>
+        <g class="camera">
+          <rect x="88" y="132" width="132" height="84" rx="8"/>
+          <circle cx="140" cy="174" r="26"/>
+          <circle class="iris" cx="140" cy="174" r="11"/>
+          <path d="M220 152 L262 132 L262 216 L220 196 Z"/>
+          <rect x="104" y="112" width="40" height="20" rx="4"/>
+          <circle class="rec" cx="200" cy="148" r="5"/>
+        </g>
+        <g class="ecrans">
+          <g class="ecran" style="animation-delay:0.0s"><rect x="470" y="62" width="48" height="82" rx="7"/><rect class="lum" x="475" y="70" width="38" height="62" rx="2"/><line x1="488" y1="138" x2="500" y2="138"/></g><g class="ecran" style="animation-delay:0.45s"><rect x="575" y="42" width="48" height="82" rx="7"/><rect class="lum" x="580" y="50" width="38" height="62" rx="2"/><line x1="593" y1="118" x2="605" y2="118"/></g><g class="ecran" style="animation-delay:0.9s"><rect x="640" y="150" width="48" height="82" rx="7"/><rect class="lum" x="645" y="158" width="38" height="62" rx="2"/><line x1="658" y1="226" x2="670" y2="226"/></g><g class="ecran" style="animation-delay:1.35s"><rect x="545" y="225" width="48" height="82" rx="7"/><rect class="lum" x="550" y="233" width="38" height="62" rx="2"/><line x1="563" y1="301" x2="575" y2="301"/></g><g class="ecran" style="animation-delay:1.8s"><rect x="450" y="165" width="48" height="82" rx="7"/><rect class="lum" x="455" y="173" width="38" height="62" rx="2"/><line x1="468" y1="241" x2="480" y2="241"/></g>
+        </g>
+        <g class="tete">
+          <path d="M965 300 C 990 252, 1004 182, 978 126 C 955 76, 886 62, 858 100 C 846 117, 848 138, 846 150 L 832 178 C 830 183, 840 186, 848 188 L 846 198 C 852 201, 850 206, 848 210 C 852 214, 852 222, 856 230 C 862 240, 878 242, 888 246 L 892 300"/>
+          <circle class="halo" cx="928" cy="150" r="34"/>
+          <g class="code">
+            <rect x="904" y="126" width="12" height="12"/><rect x="922" y="126" width="12" height="12" style="animation-delay:.3s"/><rect x="940" y="126" width="12" height="12" style="animation-delay:.6s"/>
+            <rect x="904" y="144" width="12" height="12" style="animation-delay:.9s"/><rect x="922" y="144" width="12" height="12" style="animation-delay:1.2s"/><rect x="940" y="144" width="12" height="12" style="animation-delay:1.5s"/>
+            <rect x="904" y="162" width="12" height="12" style="animation-delay:1.8s"/><rect x="922" y="162" width="12" height="12" style="animation-delay:2.1s"/><rect x="940" y="162" width="12" height="12" style="animation-delay:2.4s"/>
+          </g>
+        </g>
+        <g class="legendes">
+          <text x="175" y="262">LES STUDIOS</text>
+          <text x="545" y="334">PARTOUT AUTOUR DE TOI</text>
+          <text x="915" y="334">DANS TA TÊTE</text>
+        </g>
+      </svg>
+    </figure>
     <div class="etapes">
       <div class="etape apparait"><span class="num">01</span><div class="gros">Les studios porno ont écrit le code</div><p>Les corps, les poses, les scénarios qui excitent.</p></div>
       <div class="fleche" aria-hidden="true"></div>
@@ -416,10 +540,10 @@
     <h2 class="apparait">Tu n'as pas échoué. <span class="gris">On t'a donné les mauvais outils.</span></h2>
     <p class="chapeau apparait">On t'a dit que tu étais accro et que tu n'y pouvais rien. Puis on t'a demandé de tenir à la force de la volonté. <span>Cherche l'erreur.</span></p>
     <div class="methodes apparait">
-      <div class="methode"><div class="barre-x">✕</div><h3>La volonté seule</h3><p>Tu tiens tant que tu es motivé. Un jour de fatigue ou de stress, tu y retournes.</p></div>
-      <div class="methode"><div class="barre-x">✕</div><h3>Les bloqueurs</h3><p>Tu bloques un site, tu en trouves un autre. Tu bloques le geste, pas l'envie.</p></div>
-      <div class="methode"><div class="barre-x">✕</div><h3>NoFap et les compteurs de jours</h3><p>Tu comptes les jours. Au premier écart, tu repars de zéro, avec la honte en plus.</p></div>
-      <div class="methode"><div class="barre-x">✕</div><h3>Les formations, seul devant un écran</h3><p>Tu comprends tout, et personne n'est là quand ça coince.</p></div>
+      <div class="methode"><svg class="ico pile" viewBox="0 0 64 40" aria-hidden="true"><rect x="2" y="6" width="52" height="28" rx="4"/><rect class="borne" x="56" y="14" width="6" height="12" rx="2"/><rect class="charge" x="7" y="11" width="42" height="18" rx="2"/></svg><h3>La volonté seule</h3><p>Tu tiens tant que tu es motivé. Un jour de fatigue ou de stress, tu y retournes.</p></div>
+      <div class="methode"><svg class="ico cadenas" viewBox="0 0 64 64" aria-hidden="true"><path class="anse" d="M20 30 V20 a12 12 0 0 1 24 0 V30"/><rect x="12" y="30" width="40" height="28" rx="4"/><circle cx="32" cy="42" r="4"/><line x1="32" y1="46" x2="32" y2="51"/></svg><h3>Les bloqueurs</h3><p>Tu bloques un site, tu en trouves un autre. Tu bloques le geste, pas l'envie.</p></div>
+      <div class="methode"><svg class="ico compteur-j" viewBox="0 0 80 48" aria-hidden="true"><rect x="2" y="2" width="76" height="44" rx="4"/><text class="j-haut" x="40" y="33">J 23</text><text class="j-zero" x="40" y="33">J 0</text></svg><h3>NoFap et les compteurs de jours</h3><p>Tu comptes les jours. Au premier écart, tu repars de zéro, avec la honte en plus.</p></div>
+      <div class="methode"><svg class="ico portable" viewBox="0 0 80 56" aria-hidden="true"><rect x="10" y="4" width="60" height="38" rx="3"/><path d="M2 48 H78 L72 52 H8 Z"/><path class="play" d="M34 14 L48 23 L34 32 Z"/><rect class="rail" x="16" y="36" width="48" height="2"/><rect class="avance" x="16" y="36" width="48" height="2"/></svg><h3>Les formations, seul devant un écran</h3><p>Tu comprends tout, et personne n'est là quand ça coince.</p></div>
     </div>
     <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
   </div>
@@ -447,10 +571,18 @@
 <section>
   <div class="wrap">
     <span class="repere apparait">Pourquoi ici, et pas ailleurs</span>
-    <h2 class="apparait">Des vidéos sur le porno, <span class="gris">tu en trouves partout</span></h2>
-    <p class="intro apparait">Je publie moi-même des vidéos gratuites sur YouTube, et je vais continuer : c'est très bien pour commencer.</p>
-    <p class="intro apparait">Mais les hommes qui m'écrivent bloquent presque tous au même endroit. Ils ne savent pas quoi faire le jour où l'envie monte. Et ils sont seuls.</p>
-    <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
+    <div class="avec-video">
+      <div>
+        <h2 class="apparait">Des vidéos sur le porno, <span class="gris">tu en trouves partout</span></h2>
+        <p class="intro apparait">Je publie moi-même des vidéos gratuites sur YouTube, et je vais continuer : c'est très bien pour commencer.</p>
+        <p class="intro apparait">Mais les hommes qui m'écrivent bloquent presque tous au même endroit. Ils ne savent pas quoi faire le jour où l'envie monte. Et ils sont seuls.</p>
+        <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
+      </div>
+      <div class="court apparait">
+        <video id="court" src="theo-moreau-video.mp4" poster="theo-moreau-video.jpg" muted loop playsinline preload="none" aria-label="Théo Moreau explique pourquoi 200 vidéos ne suffisent pas pour arrêter le porno"></video>
+        <button type="button" class="son" id="son" aria-label="Activer le son">Activer le son</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -480,6 +612,15 @@
       <div class="pas apparait"><div class="num">01</div><h3>Tu rejoins le Cercle</h3><p>Un groupe privé et gratuit, entre hommes qui vivent la même chose. Tu y comprends pourquoi tu rechutes.</p></div>
       <div class="pas apparait"><div class="num">02</div><h3>On fait le point</h3><p>Je t'écris moi-même. Si tu veux, on regarde ta situation en appel. Si je ne peux pas t'aider, je te le dis, et je te dis vers qui aller.</p></div>
       <div class="pas apparait"><div class="num">03</div><h3>Tu construis ton système</h3><p>Pendant 90 jours :</p><ul><li>la carte des moments où tu rechutes, et pourquoi</li><li>ton plan écrit pour le moment où tu as envie d'y retourner</li><li>après une rechute, tu l'analyses au lieu de repartir de zéro</li><li>chaque semaine, un coaching avec moi pour ajuster ton plan</li></ul></div>
+    </div>
+    <div class="programme apparait">
+      <span class="repere">Dans le programme</span>
+      <div class="couvs">
+        <figure><img src="programme/clarte.webp" alt="" width="800" height="412" loading="lazy"><figcaption>Comprendre pourquoi tu rechutes</figcaption></figure>
+        <figure><img src="programme/controle.webp" alt="" width="800" height="412" loading="lazy"><figcaption>Être prêt avant l'envie</figcaption></figure>
+        <figure><img src="programme/stabilite.webp" alt="" width="800" height="412" loading="lazy"><figcaption>Tenir dans la durée</figcaption></figure>
+        <figure><img src="programme/reconstruction.webp" alt="" width="800" height="412" loading="lazy"><figcaption>Construire la vie que tu veux</figcaption></figure>
+      </div>
     </div>
     <div class="parcours-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
   </div>
@@ -622,6 +763,26 @@
       if (i < items.length) { items[i].classList.add('allume'); i++; }
       else { items.forEach(function (li) { li.classList.remove('allume'); }); i = 0; }
     }, 700);
+  }
+
+  // Schéma de la matrice : figé si l'utilisateur préfère moins d'animation
+  var svgM = document.querySelector('.schema svg');
+  if (svgM && calme && svgM.pauseAnimations) svgM.pauseAnimations();
+
+  // Vidéo courte : démarre sans le son quand elle arrive à l'écran, s'arrête quand elle en sort
+  var court = document.getElementById('court'), son = document.getElementById('son');
+  if (court) {
+    if ('IntersectionObserver' in window && !calme) {
+      new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) { court.play().catch(function () {}); } else { court.pause(); }
+      }, { threshold: 0.5 }).observe(court);
+    }
+    son.addEventListener('click', function () {
+      court.muted = !court.muted;
+      if (!court.muted) { court.currentTime = 0; court.play(); }
+      son.textContent = court.muted ? 'Activer le son' : 'Couper le son';
+      son.setAttribute('aria-label', son.textContent);
+    });
   }
 
   // Compteurs
