@@ -221,6 +221,17 @@
   .note-tp .gros { font-size:clamp(96px, 11vw, 150px); margin:18px 0 6px; }
   .note-tp .gros small { display:block; font-size:.5em; }
   .note-tp p { color:var(--gris); font-size:15px; margin-bottom:20px; }
+  section.clair { background:#F2EFE9; color:#1A1A1A; border-top:0; }
+  .clair .gros, .clair .repere { color:#0A0A0A; }
+  .clair .repere { color:#6B665E; }
+  .clair .note-tp .etoiles { color:#D9D3C8; }
+  .clair .note-tp .etoiles span { color:#0A0A0A; }
+  .clair .note-tp p { color:#55514A; }
+  .clair .citations { gap:0; }
+  .clair .citation { background:none; color:#1A1A1A; padding:28px 0; border-top:1px solid #D9D3C8; }
+  .clair .citation:last-child { border-bottom:1px solid #D9D3C8; }
+  .clair .citation q { font-size:clamp(19px, 1.7vw, 22px); }
+  .clair .citation cite { color:#6B665E; }
   .citations { display:grid; gap:18px; }
   .citation { background:var(--blanc); color:#111; padding:26px 30px; }
   .citation q { display:block; font-style:italic; font-size:18px; line-height:1.5; quotes:"« " " »"; }
@@ -647,7 +658,7 @@
 </section>
 
 <!-- 7. Preuve -->
-<section>
+<section class="clair">
   <div class="wrap avis-grille">
     <div class="note-tp apparait" id="note">
       <span class="repere">Avis Trustpilot</span>
