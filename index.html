@@ -237,6 +237,11 @@
   .moi .certifie { margin-top:34px; padding-top:22px; border-top:1px solid var(--trait); color:var(--gris); font-size:15px; line-height:1.6; }
   .moi .certifie strong { color:var(--blanc); font-weight:600; }
   .moi .certifie .lien { margin-left:6px; white-space:nowrap; }
+  .visionneuse { padding:0; border:0; background:transparent; width:min(92vw, 967px); max-width:none; overflow:visible; }
+  .visionneuse::backdrop { background:rgba(0,0,0,.88); }
+  .visionneuse img { display:block; width:100%; height:auto; max-height:86vh; max-width:none; margin:0; object-fit:contain; scale:none; -webkit-mask-image:none; mask-image:none; }
+  .visionneuse .fermer { position:absolute; top:10px; right:10px; width:38px; height:38px; background:rgba(10,10,10,.8); color:var(--blanc); border:1px solid #555; font-size:24px; line-height:1; cursor:pointer; }
+  .visionneuse .fermer:hover { border-color:var(--blanc); }
   .preuves { display:grid; grid-template-columns:repeat(2,1fr); margin:34px 0 30px; border-top:1px solid var(--trait); }
   .preuves > div { padding:22px 18px 4px 0; }
   .preuves > div + div { padding-left:18px; border-left:1px solid var(--trait); }
@@ -276,7 +281,8 @@
   .chiffres-bande .c { padding:34px 24px; text-align:center; }
   .chiffres-bande .c + .c { border-left:1px solid var(--trait); }
   .chiffres-bande .gros { font-size:clamp(40px, 4.4vw, 60px); display:block; }
-  .chiffres-bande .gros.mot { font-size:clamp(24px, 2.4vw, 32px); line-height:1.05; padding-top:8px; }
+  .chiffres-bande .gros.mot { font-size:clamp(24px, 2.4vw, 32px); line-height:1.05; }
+  .chiffres-bande .vu-sur { display:block; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--gris); margin-bottom:8px; }
   .chiffres-bande small { display:block; margin-top:10px; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gris); line-height:1.4; }
   .chiffres-bande a { text-decoration:none; color:inherit; }
   .chiffres-bande .etoiles { position:relative; display:block; width:106px; height:18px; margin:10px auto 0; }
@@ -485,7 +491,7 @@
     <div class="c"><span class="gros"><span class="compteur" data-fin="7">7</span>+ ans</span><small>à sortir des hommes du porno</small></div>
     <div class="c"><span class="gros"><span class="compteur" data-fin="32.4" data-virgule="1">32,4</span> K</span><small>abonnés YouTube</small></div>
     <div class="c"><span class="gros"><span class="compteur" data-debut="4" data-fin="4.6" data-virgule="1">4,6</span>/5</span><span class="etoiles" role="img" aria-label="4,6 étoiles sur 5"><span class="vides"><svg viewBox="0 0 24 24" style="left:0px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:22px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:44px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:66px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:88px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg></span><span class="pleines"><svg viewBox="0 0 24 24" style="left:0px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:22px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:44px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:66px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:88px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg></span></span><small>Excellent sur Trustpilot</small></div>
-    <div class="c"><span class="gros mot">France Télévisions</span><small>série «&nbsp;Dans&nbsp;ma&nbsp;tête&nbsp;»</small></div>
+    <div class="c"><span class="vu-sur">Vu sur</span><span class="gros mot">France Télévisions</span><small>série «&nbsp;Dans&nbsp;ma&nbsp;tête&nbsp;»</small></div>
   </div>
 </section>
 
@@ -595,7 +601,8 @@
       <h2 class="apparait">Je ne fais que ça, <span class="gris">et je ne juge personne</span></h2>
       <p class="apparait">Je m'appelle Théo Moreau. Pendant des années, je ne choisissais plus ma sexualité. J'en suis sorti, c'est derrière moi, et je me suis formé pour aider les autres hommes à en sortir.</p>
       <p class="apparait">Je n'accompagne que des hommes qui veulent sortir du porno. Avec moi, tu peux tout dire : ce que tu regardes, ce que tu caches, ce qui te fait honte. Je ne te ferai pas la morale.</p>
-      <p class="certifie apparait"><strong>Coach certifié</strong> par Elevated Recovery, aux États-Unis. <a class="lien" href="certificat-elevated-recovery.jpg" target="_blank" rel="noopener">Voir le certificat</a></p>
+      <p class="certifie apparait"><strong>Coach certifié</strong> par Elevated Recovery, aux États-Unis. <a class="lien" id="voir-certificat" href="certificat-elevated-recovery.jpg">Voir le certificat</a></p>
+      <dialog class="visionneuse" id="certificat" aria-label="Certificat Elevated Recovery de Théo Moreau"><img src="certificat-elevated-recovery.jpg" alt="Certificat Reboot Coach Certification Program d'Elevated Recovery, au nom de Théo Moreau, juin 2025" width="967" height="747" loading="lazy"><button class="fermer" type="button" aria-label="Fermer le certificat">×</button></dialog>
     </div>
   </div>
 </section>
@@ -605,12 +612,12 @@
   <div class="wrap">
     <h2 class="apparait">Comment <span class="gris">ça se passe</span></h2>
     <div class="parcours">
-      <div class="pas apparait"><div class="num">01</div><h3>Tu rejoins le Cercle</h3><p>Un groupe privé et gratuit, entre hommes qui vivent la même chose. Tu y comprends pourquoi tu rechutes.</p></div>
+      <div class="pas apparait"><div class="num">01</div><h3>Tu rejoins le Cercle</h3><p>Un groupe privé et gratuit, entre hommes qui vivent la même chose. Tu y vois pourquoi la volonté n'a pas suffi, et tu prends un premier engagement concret.</p></div>
       <div class="pas apparait"><div class="num">02</div><h3>On fait le point</h3><p>Je t'écris moi-même. Si tu veux, on regarde ta situation en appel. Si je ne peux pas t'aider, je te le dis, et je te dis vers qui aller.</p></div>
-      <div class="pas apparait"><div class="num">03</div><h3>Tu construis ton système</h3><p>Pendant 90 jours :</p><ul><li>la carte des moments où tu rechutes, et pourquoi</li><li>ton plan écrit pour le moment où tu as envie d'y retourner</li><li>après une rechute, tu l'analyses au lieu de repartir de zéro</li><li>chaque semaine, un coaching avec moi pour ajuster ton plan</li></ul></div>
+      <div class="pas apparait"><div class="num">03</div><h3>Tu construis ton système</h3><p>Si tu choisis l'accompagnement, pendant 90 jours, tu repères les moments où tu rechutes et tu écris ton plan pour celui où tu as envie d'y retourner. Chaque semaine, on l'ajuste ensemble en coaching.</p></div>
     </div>
     <div class="programme apparait">
-      <span class="repere">Dans le programme</span>
+      <span class="repere">Dans l'accompagnement</span>
       <div class="couvs">
         <figure><img src="programme/clarte.webp" alt="" width="800" height="412" loading="lazy"><figcaption>Comprendre pourquoi tu rechutes</figcaption></figure>
         <figure><img src="programme/controle.webp" alt="" width="800" height="412" loading="lazy"><figcaption>Être prêt avant l'envie</figcaption></figure>
@@ -824,6 +831,13 @@
   if (courts.length && 'IntersectionObserver' in window) {
     var obsCourts = new IntersectionObserver(function (e) { e.forEach(function (x) { if (!x.isIntersecting) x.target.pause(); }); }, { threshold: 0.2 });
     courts.forEach(function (v) { obsCourts.observe(v); });
+  }
+
+  // Certificat : s'ouvre sur la page, se ferme avec la croix, un clic à côté ou Échap
+  var voirCertif = document.getElementById('voir-certificat'), certif = document.getElementById('certificat');
+  if (voirCertif && certif && certif.showModal) {
+    voirCertif.addEventListener('click', function (e) { e.preventDefault(); certif.showModal(); });
+    certif.addEventListener('click', function (e) { if (e.target === certif || e.target.classList.contains('fermer')) certif.close(); });
   }
 
   // Compteurs
