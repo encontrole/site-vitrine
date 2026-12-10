@@ -360,6 +360,9 @@
   .court video { display:block; width:100%; aspect-ratio:9/16; object-fit:cover; background:#111; }
   .court .son { position:absolute; left:12px; bottom:12px; background:rgba(10,10,10,.8); color:var(--blanc); border:1px solid #555; font:600 12px 'Inter', sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:9px 12px; cursor:pointer; }
   .court .son:hover { border-color:var(--blanc); }
+  .cercle-vu { margin:0; }
+  .court.telephone { border:10px solid #262626; border-radius:30px; overflow:hidden; background:#000; }
+  .cercle-vu figcaption { margin-top:14px; font-size:13px; color:var(--gris); text-align:center; }
 
   /* Images du programme */
   .programme { margin-top:56px; }
@@ -552,13 +555,17 @@
 <section class="sortie">
   <div class="wrap">
     <span class="repere apparait">Pourquoi ici, et pas ailleurs</span>
-    <div>
+    <div class="avec-video">
       <div>
         <h2 class="apparait">Des vidéos sur le porno, <span class="gris">tu en trouves partout</span></h2>
         <p class="intro apparait">Tu en as sûrement regardé des dizaines. Tu t'es reconnu dans chacune. Et le lendemain, tu y es retourné quand même.</p>
         <p class="intro apparait">Tu sais déjà ce qu'il faudrait faire. Dans le Cercle, tu commences enfin à le faire, avec des hommes qui vivent la même chose que toi.</p>
         <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
       </div>
+      <figure class="cercle-vu apparait">
+        <div class="court telephone"><video id="court" src="cercle-en-controle.mp4" poster="cercle-en-controle.jpg" muted loop playsinline preload="none" aria-label="Le fil du Cercle EN CONTRÔLE™ qui défile, noms et messages des membres floutés"></video></div>
+        <figcaption>Le Cercle, vu de l'intérieur. Les membres sont floutés.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -775,7 +782,7 @@
         if (e[0].isIntersecting) { court.play().catch(function () {}); } else { court.pause(); }
       }, { threshold: 0.5 }).observe(court);
     }
-    son.addEventListener('click', function () {
+    if (son) son.addEventListener('click', function () {
       court.muted = !court.muted;
       if (!court.muted) { court.currentTime = 0; court.play(); }
       son.textContent = court.muted ? 'Activer le son' : 'Couper le son';
