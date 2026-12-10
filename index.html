@@ -179,6 +179,8 @@
   .parcours { display:grid; grid-template-columns:repeat(3, 1fr); gap:0; border-top:2px solid var(--trait); }
   .pas { padding:34px 30px 10px 0; position:relative; }
   .pas + .pas { padding-left:30px; border-left:1px solid var(--trait); }
+  .pas .tel { margin:0 0 28px; width:200px; aspect-ratio:9/16; border:7px solid #262626; border-radius:26px; overflow:hidden; background:#fff; box-shadow:0 18px 40px rgba(0,0,0,.45); }
+  .pas .tel img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; }
   .pas .num { font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; font-size:64px; line-height:1; color:#333; }
   .pas.vu .num { color:var(--blanc); transition:color 1s; }
   .pas h3 { font-size:15px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--blanc); margin:18px 0 10px; }
@@ -451,6 +453,10 @@
     .pluie-hero { width:100%; bottom:auto; height:min(72vw, 400px); }
     .pluie-hero span { opacity:.08; font-size:14px; line-height:24px; }
     .pas, .pas + .pas { padding:26px 0; border-left:0; border-bottom:1px solid var(--trait); }
+    .pas { display:grid; grid-template-columns:118px 1fr; column-gap:20px; align-items:start; }
+    .pas .tel { grid-row:1 / span 3; width:118px; margin:0; border-width:5px; border-radius:18px; }
+    .pas .num { font-size:40px; }
+    .pas h3 { margin:10px 0 8px; }
     .moi img { max-width:340px; margin:0 auto; }
     .preuves { grid-template-columns:1fr; }
     .preuves > div, .preuves > div + div { padding:18px 0; border-left:0; border-bottom:1px solid var(--trait); }
@@ -610,20 +616,11 @@
 <!-- 5. Comment ça se passe -->
 <section class="sortie">
   <div class="wrap">
-    <h2 class="apparait">Comment <span class="gris">ça se passe</span></h2>
+    <h2 class="apparait">Tu ne sors pas seul de la matrice. <span class="gris">Voilà par où tu commences.</span></h2>
     <div class="parcours">
-      <div class="pas apparait"><div class="num">01</div><h3>Tu rejoins le Cercle</h3><p>Un groupe privé et gratuit, entre hommes qui vivent la même chose. Tu y vois pourquoi la volonté n'a pas suffi, et tu prends un premier engagement concret.</p></div>
-      <div class="pas apparait"><div class="num">02</div><h3>On fait le point</h3><p>Je t'écris moi-même. Si tu veux, on regarde ta situation en appel. Si je ne peux pas t'aider, je te le dis, et je te dis vers qui aller.</p></div>
-      <div class="pas apparait"><div class="num">03</div><h3>Tu construis ton système</h3><p>Si tu choisis l'accompagnement, pendant 90 jours, tu repères les moments où tu rechutes et tu écris ton plan pour celui où tu as envie d'y retourner. Chaque semaine, on l'ajuste ensemble en coaching.</p></div>
-    </div>
-    <div class="programme apparait">
-      <span class="repere">Dans l'accompagnement</span>
-      <div class="couvs">
-        <figure><img src="programme/clarte.webp" alt="" width="800" height="412" loading="lazy"><figcaption>Comprendre pourquoi tu rechutes</figcaption></figure>
-        <figure><img src="programme/controle.webp" alt="" width="800" height="412" loading="lazy"><figcaption>Être prêt avant l'envie</figcaption></figure>
-        <figure><img src="programme/stabilite.webp" alt="" width="800" height="412" loading="lazy"><figcaption>Tenir dans la durée</figcaption></figure>
-        <figure><img src="programme/reconstruction.webp" alt="" width="800" height="412" loading="lazy"><figcaption>Construire la vie que tu veux</figcaption></figure>
-      </div>
+      <div class="pas apparait"><figure class="tel"><img src="parcours-1.webp" alt="Le fil du Cercle EN CONTRÔLE™ sur téléphone : le message d'accueil de Théo Moreau, et les messages des membres floutés" width="480" height="853" loading="lazy"></figure><div class="num">01</div><h3>Tu rejoins le Cercle</h3><p>Un groupe privé et gratuit. Je t'y accueille moi-même, et tu y trouves des hommes qui vivent la même chose que toi.</p></div>
+      <div class="pas apparait"><figure class="tel"><img src="parcours-2.webp" alt="La leçon « Pourquoi tes tentatives n'ont pas tenu » ouverte sur téléphone, avec sa vidéo et son exercice" width="480" height="853" loading="lazy"></figure><div class="num">02</div><h3>Tu poses les bases</h3><p>Tu vois pourquoi la volonté n'a pas suffi jusqu'ici, et tu prends un premier engagement concret.</p></div>
+      <div class="pas apparait"><figure class="tel"><img src="parcours-3.webp" alt="La page de réservation de l'appel « Échange avec Théo », 30 minutes" width="480" height="853" loading="lazy"></figure><div class="num">03</div><h3>On fait le point</h3><p>Si tu veux, on prend un moment en appel pour regarder ta situation et voir comment je peux t'aider. Si ce n'est pas moi, je te dis vers qui aller.</p></div>
     </div>
     <div class="parcours-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
   </div>
@@ -656,13 +653,12 @@
       <span class="repere">Avis Trustpilot</span>
       <div class="etoiles" role="img" aria-label="4,6 étoiles sur 5">★★★★★<span aria-hidden="true">★★★★★</span></div>
       <div class="gros">4,6 <small>sur 5</small></div>
-      <p>28 avis sur Trustpilot, laissés par les hommes que j'accompagne. Chaque extrait renvoie à l'avis complet.</p>
-      <a class="lien" href="https://fr.trustpilot.com/review/encontrole.fr">Lire tous les avis sur Trustpilot</a>
+      <p>28 avis sur Trustpilot, laissés par les hommes que j'accompagne.</p>
     </div>
     <div class="citations">
-      <blockquote class="citation apparait"><q>… j'ai pu pour la première fois de ma vie dépasser la barre des 1 ans sans porno grâce aux conseils et outils du programme.</q><cite>Boris <a href="https://fr.trustpilot.com/reviews/69ff920b9666bf4b91cdaf34">Voir son avis</a></cite></blockquote>
-      <blockquote class="citation apparait"><q>… mon esprit est si libre, je ne vis plus dans le brouillard mental comme avant.</q><cite>Max <a href="https://fr.trustpilot.com/reviews/6876ce3272359857de20939e">Voir son avis</a></cite></blockquote>
-      <blockquote class="citation apparait"><q>En 2 ans de programme, j'ai plus avancé qu'en 5 ans de lutte contre mon addiction tout seul.</q><cite>Emmanuel <a href="https://fr.trustpilot.com/reviews/688515f8e682fe3b17d534d9">Voir son avis</a></cite></blockquote>
+      <blockquote class="citation apparait"><q>… j'ai pu pour la première fois de ma vie dépasser la barre des 1 ans sans porno grâce aux conseils et outils du programme.</q><cite>Boris</cite></blockquote>
+      <blockquote class="citation apparait"><q>… mon esprit est si libre, je ne vis plus dans le brouillard mental comme avant.</q><cite>Max</cite></blockquote>
+      <blockquote class="citation apparait"><q>Théo m'a aidé à mettre en place un système qui me correspond et qui me permet de ne plus avoir besoin du porno dans ma vie.</q><cite>Titouan</cite></blockquote>
     </div>
   </div>
 </section>
