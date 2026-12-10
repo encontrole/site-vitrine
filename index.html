@@ -68,7 +68,7 @@
         {"@type": "Question", "name": "Comment arrêter le porno quand on a déjà tout essayé ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec la volonté, les bloqueurs ou NoFap, tu bloques le geste sans toucher à ce qui te ramène au porno. Avec la Méthode EN CONTRÔLE™, tu repères ce qui te fait rechuter, toi, et tu construis un système qui tient les jours difficiles."}},
         {"@type": "Question", "name": "Ma femme a découvert que je regarde du porno. Qu'est-ce que je fais ?", "acceptedAnswer": {"@type": "Answer", "text": "Elle peut être ta raison d'arrêter, elle ne peut pas être ton système. Tu travailles d'abord à ne plus rechuter, puis, si tu le veux, à reconstruire sa confiance."}},
         {"@type": "Question", "name": "Je suis célibataire, est-ce que c'est pour moi ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Parmi les hommes que j'accompagne, il y a autant de célibataires que d'hommes en couple."}},
-        {"@type": "Question", "name": "Est-ce que je suis addict au porno ?", "acceptedAnswer": {"@type": "Answer", "text": "Je ne pose pas de diagnostic. La question qui compte : est-ce que tu choisis encore ? Si tu as décidé plusieurs fois d'arrêter et que tu y retournes, tu ne choisis plus vraiment."}},
+        {"@type": "Question", "name": "Est-ce que je suis addict au porno ?", "acceptedAnswer": {"@type": "Answer", "text": "Je ne pose pas de diagnostic. La question qui compte : est-ce que tu choisis encore ? Si tu as décidé plusieurs fois d'arrêter et que tu y retournes, tu ne choisis plus vraiment. Pour y voir plus clair, fais le test en 7 questions sur encontrole.fr/matrice-porno : tu as ton résultat tout de suite."}},
         {"@type": "Question", "name": "Coach, psy ou sexologue : quelle différence ?", "acceptedAnswer": {"@type": "Answer", "text": "Un psy ou un sexologue t'aide à comprendre ton histoire et soigne un trouble. Moi, je travaille avec toi sur ce que tu fais au quotidien : tes rechutes, ton plan, ton suivi. Je ne remplace pas un suivi médical ou psychologique."}},
         {"@type": "Question", "name": "Combien coûte l'accompagnement ?", "acceptedAnswer": {"@type": "Answer", "text": "Le Cercle est gratuit. Pour l'accompagnement, on regarde d'abord ta situation ensemble en appel, puis je te dis ce que je te recommande et à quel prix."}},
         {"@type": "Question", "name": "Combien de temps faut-il pour arrêter ?", "acceptedAnswer": {"@type": "Answer", "text": "Je ne promets pas de date, chacun avance à son rythme. L'accompagnement dure 90 jours, et le programme reste à toi sans limite de durée."}},
@@ -121,8 +121,9 @@
   .hero { position:relative; min-height:100vh; display:flex; align-items:center; overflow:hidden; border-top:0; padding:130px 0 80px;
           background:radial-gradient(ellipse at 72% 40%, #1E1E1E 0%, #0A0A0A 55%, #000 100%); }
   .hero .grille { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:30px; align-items:center; width:100%; }
-  .hero .photo { height:min(78vh,700px); aspect-ratio:485/720; justify-self:end; }
-  .hero .photo img { width:100%; height:100%; object-fit:contain; object-position:bottom; filter:brightness(.92); }
+  .hero .grille > div:first-child { position:relative; z-index:1; }
+  .hero .photo { position:absolute; right:0; bottom:0; width:min(58vw, 1060px); aspect-ratio:1107/900; z-index:0; }
+  .hero .photo img { width:100%; height:100%; object-fit:contain; object-position:right bottom; filter:brightness(.92); }
   .hero h1 { animation:sortir 1.8s ease-out both; }
   .hero h1 .gris { animation:sortir 1.8s .7s ease-out both; }
   .hero .accroche { font-size:clamp(19px, 1.7vw, 22px); color:var(--blanc); margin:30px 0 10px; max-width:520px; line-height:1.5; animation:sortir 1.6s 1.1s ease-out both; }
@@ -237,6 +238,7 @@
   .faq summary::after { content:""; position:absolute; right:6px; top:50%; width:14px; height:14px; margin-top:-10px; border-right:2px solid var(--gris); border-bottom:2px solid var(--gris); transform:rotate(45deg); transition:transform .3s; }
   .faq details[open] > summary::after { transform:rotate(-135deg); margin-top:-3px; }
   .faq details p { padding:0 0 26px; color:var(--texte); }
+  .faq details p .lien { font-size:inherit; color:var(--blanc); border-color:var(--gris); }
 
   /* Fin */
   .fin { text-align:center; padding:140px 0; background:radial-gradient(ellipse at 50% 50%, #1E1E1E 0%, #0A0A0A 60%); }
@@ -261,7 +263,6 @@
   .chiffres-bande .gros.mot { font-size:clamp(24px, 2.4vw, 32px); line-height:1.05; padding-top:8px; }
   .chiffres-bande small { display:block; margin-top:10px; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gris); line-height:1.4; }
   .chiffres-bande a { text-decoration:none; color:inherit; }
-  .hero .rassure.test { margin-top:28px; }
   .hero .rassure { margin-top:16px; max-width:460px; font-size:15px; line-height:1.5; color:var(--gris); animation:sortir 1.6s 1.7s ease-out both; }
 
   /* Méthodes qui ratent */
@@ -297,7 +298,8 @@
     section { padding:84px 0; }
     .hero { min-height:auto; display:block; padding:100px 0 64px; }
     .hero .grille { grid-template-columns:1fr; gap:6px; }
-    .hero .photo { order:-1; height:auto; width:50%; max-width:210px; justify-self:center; margin-bottom:-10px; }
+    .hero .photo { position:relative; order:-1; width:calc(100% + 28px); margin:-20px -28px -24px 0; justify-self:end; }
+    .hero .photo img { -webkit-mask-image:linear-gradient(180deg, #000 62%, transparent 100%); mask-image:linear-gradient(180deg, #000 62%, transparent 100%); }
     .hero .accroche { margin-top:22px; }
     .hero .quoi { margin-bottom:26px; }
     .lien-cercle { display:none; }
@@ -351,9 +353,8 @@
       <p class="quoi">Coaching en ligne pour arrêter le porno, avec Théo Moreau.</p>
       <a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a>
       <p class="rassure">Je t'accueille moi-même. Aucune image explicite.</p>
-      <p class="rassure test">Tu te demandes si ça prend trop de place ? <a class="lien" href="/matrice-porno/">Fais le test</a></p>
     </div>
-    <div class="photo"><img src="theo-moreau-coach.webp" alt="Théo Moreau, coach EN CONTRÔLE" width="485" height="720"></div>
+    <div class="photo"><img src="theo-moreau-hero.webp" alt="Théo Moreau, coach EN CONTRÔLE" width="1107" height="900"></div>
   </div>
 </section>
 
@@ -541,7 +542,7 @@
       <details><summary>Comment arrêter le porno quand on a déjà tout essayé ?</summary><p>Avec la volonté, les bloqueurs ou NoFap, tu bloques le geste sans toucher à ce qui te ramène au porno. Avec la Méthode EN CONTRÔLE™, tu repères ce qui te fait rechuter, toi, et tu construis un système qui tient les jours difficiles.</p></details>
       <details><summary>Ma femme a découvert que je regarde du porno. Qu'est-ce que je fais ?</summary><p>Elle peut être ta raison d'arrêter, elle ne peut pas être ton système. Tu travailles d'abord à ne plus rechuter, puis, si tu le veux, à reconstruire sa confiance.</p></details>
       <details><summary>Je suis célibataire, est-ce que c'est pour moi ?</summary><p>Oui. Parmi les hommes que j'accompagne, il y a autant de célibataires que d'hommes en couple.</p></details>
-      <details><summary>Est-ce que je suis addict au porno ?</summary><p>Je ne pose pas de diagnostic. La question qui compte : est-ce que tu choisis encore ? Si tu as décidé plusieurs fois d'arrêter et que tu y retournes, tu ne choisis plus vraiment.</p></details>
+      <details><summary>Est-ce que je suis addict au porno ?</summary><p>Je ne pose pas de diagnostic. La question qui compte : est-ce que tu choisis encore ? Si tu as décidé plusieurs fois d'arrêter et que tu y retournes, tu ne choisis plus vraiment. Pour y voir plus clair, <a class="lien" href="/matrice-porno/">fais le test en 7 questions</a> : tu as ton résultat tout de suite.</p></details>
       <details><summary>Coach, psy ou sexologue : quelle différence ?</summary><p>Un psy ou un sexologue t'aide à comprendre ton histoire et soigne un trouble. Moi, je travaille avec toi sur ce que tu fais au quotidien : tes rechutes, ton plan, ton suivi. Je ne remplace pas un suivi médical ou psychologique.</p></details>
       <details><summary>Combien coûte l'accompagnement ?</summary><p>Le Cercle est gratuit. Pour l'accompagnement, on regarde d'abord ta situation ensemble en appel, puis je te dis ce que je te recommande et à quel prix.</p></details>
       <details><summary>Combien de temps faut-il pour arrêter ?</summary><p>Je ne promets pas de date, chacun avance à son rythme. L'accompagnement dure 90 jours, et le programme reste à toi sans limite de durée.</p></details>
