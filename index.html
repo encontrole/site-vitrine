@@ -169,6 +169,10 @@
   .matrice .source a:hover { color:var(--blanc); }
 
   /* Ça ne s'arrête pas au porno */
+  section.partout { position:relative; overflow:hidden; }
+  .partout .fond-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.55; pointer-events:none; }
+  .partout::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, var(--noir) 0%, rgba(10,10,10,.55) 22%, rgba(10,10,10,.6) 78%, var(--noir) 100%); pointer-events:none; }
+  .partout .wrap { position:relative; z-index:1; }
   .liste-grille { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:60px; align-items:center; }
   .liste-grille h2 { margin-bottom:0; }
   .liste { list-style:none; border-top:1px solid #2A2A2A; }
@@ -562,7 +566,8 @@
 </section>
 
 <!-- 4. Ça ne s'arrête pas au porno -->
-<section>
+<section class="partout">
+  <video class="fond-video" src="fond-rose.mp4" poster="fond-rose.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
   <div class="wrap liste-grille">
     <div>
       <h2 class="apparait">Ça ne s'arrête pas <span class="gris">au porno</span></h2>
@@ -619,7 +624,7 @@
     <h2 class="apparait">Tu ne sors pas seul de la matrice. <span class="gris">Voilà par où tu commences.</span></h2>
     <div class="parcours">
       <div class="pas apparait"><figure class="tel"><img src="parcours-1.webp" alt="Le fil du Cercle EN CONTRÔLE™ sur téléphone : le message d'accueil de Théo Moreau, et les messages des membres floutés" width="480" height="853" loading="lazy"></figure><div class="num">01</div><h3>Tu rejoins le Cercle</h3><p>Un groupe privé et gratuit. Je t'y accueille moi-même, et tu y trouves des hommes qui vivent la même chose que toi.</p></div>
-      <div class="pas apparait"><figure class="tel"><img src="parcours-2.webp" alt="La leçon « Pourquoi tes tentatives n'ont pas tenu » ouverte sur téléphone, avec sa vidéo et son exercice" width="480" height="853" loading="lazy"></figure><div class="num">02</div><h3>Tu poses les bases</h3><p>Tu vois pourquoi la volonté n'a pas suffi jusqu'ici, et tu prends un premier engagement concret.</p></div>
+      <div class="pas apparait"><figure class="tel"><img src="parcours-2.webp" alt="La leçon « Ce que le porno t'apporte encore » ouverte sur téléphone, avec sa vidéo et son exercice" width="480" height="853" loading="lazy"></figure><div class="num">02</div><h3>Tu vois ce que tu y cherches</h3><p>Tout le monde te dit d'arrêter. Ici, tu commences par regarder ce que tu vas chercher dans le porno, et ce que tu en retires vraiment. Tant que tu ne le sais pas, tu y retournes.</p></div>
       <div class="pas apparait"><figure class="tel"><img src="parcours-3.webp" alt="La page de réservation de l'appel « Échange avec Théo », 30 minutes" width="480" height="853" loading="lazy"></figure><div class="num">03</div><h3>On fait le point</h3><p>Si tu veux, on prend un moment en appel pour regarder ta situation et voir comment je peux t'aider. Si ce n'est pas moi, je te dis vers qui aller.</p></div>
     </div>
     <div class="parcours-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
@@ -742,6 +747,7 @@
 <script>
 (function () {
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calme) document.querySelectorAll('.fond-video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
 
   // Fondu depuis le noir au défilement, et les flèches du schéma qui se tracent
   var cibles = document.querySelectorAll('.apparait, .fleche, .pas, #note');
