@@ -263,6 +263,15 @@
   .chiffres-bande .gros.mot { font-size:clamp(24px, 2.4vw, 32px); line-height:1.05; padding-top:8px; }
   .chiffres-bande small { display:block; margin-top:10px; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gris); line-height:1.4; }
   .chiffres-bande a { text-decoration:none; color:inherit; }
+  .chiffres-bande .etoiles { position:relative; display:block; width:106px; height:18px; margin:10px auto 0; }
+  .chiffres-bande .etoiles > span { position:absolute; top:0; left:0; height:18px; overflow:hidden; }
+  .chiffres-bande .etoiles .vides { width:106px; }
+  .chiffres-bande .etoiles .pleines { width:92%; }
+  .chiffres-bande .etoiles svg { position:absolute; top:0; width:18px; height:18px; }
+  .chiffres-bande .etoiles .vides svg { fill:#2c2c2c; }
+  .chiffres-bande .etoiles .pleines svg { fill:var(--blanc); }
+  .chiffres-bande .c:last-child { display:flex; flex-direction:column; justify-content:center; }
+  @media (min-width:861px) { .chiffres-bande .gros.mot { white-space:nowrap; font-size:clamp(20px, 2.1vw, 28px); } }
   .hero .rassure { margin-top:16px; max-width:460px; font-size:15px; line-height:1.5; color:var(--gris); animation:sortir 1.6s 1.7s ease-out both; }
 
   /* Méthodes qui ratent */
@@ -441,10 +450,10 @@
 <!-- 1 bis. Chiffres -->
 <section class="chiffres-bande">
   <div class="wrap">
-    <div class="c"><span class="gros"><span class="compteur" data-fin="7">7</span>+ ans</span><small>à accompagner des hommes</small></div>
-    <div class="c"><a href="https://www.youtube.com/@encontrolefr" target="_blank" rel="noopener"><span class="gros"><span class="compteur" data-fin="32.4" data-virgule="1">32,4</span> K</span><small>abonnés YouTube</small></a></div>
-    <div class="c"><a href="https://fr.trustpilot.com/review/encontrole.fr" target="_blank" rel="noopener"><span class="gros"><span class="compteur" data-fin="4.6" data-virgule="1">4,6</span>/5</span><small>28 avis Trustpilot</small></a></div>
-    <div class="c"><span class="gros mot">France Télévisions</span><small>vu en interview</small></div>
+    <div class="c"><span class="gros"><span class="compteur" data-fin="7">7</span>+ ans</span><small>spécialisé dans l'arrêt du porno</small></div>
+    <div class="c"><span class="gros"><span class="compteur" data-fin="32.4" data-virgule="1">32,4</span> K</span><small>abonnés YouTube</small></div>
+    <div class="c"><span class="gros"><span class="compteur" data-debut="4" data-fin="4.6" data-virgule="1">4,6</span>/5</span><span class="etoiles" role="img" aria-label="4,6 étoiles sur 5"><span class="vides"><svg viewBox="0 0 24 24" style="left:0px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:22px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:44px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:66px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:88px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg></span><span class="pleines"><svg viewBox="0 0 24 24" style="left:0px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:22px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:44px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:66px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:88px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg></span></span><small>Excellent sur Trustpilot</small></div>
+    <div class="c"><span class="gros mot">France Télévisions</span><small>interviewé sur le porno</small></div>
   </div>
 </section>
 
@@ -823,10 +832,10 @@
 
   // Compteurs
   function compter(el) {
-    var fin = parseFloat(el.dataset.fin), virgule = el.dataset.virgule ? 1 : 0, t0 = null;
+    var debut = parseFloat(el.dataset.debut || 0), fin = parseFloat(el.dataset.fin), virgule = el.dataset.virgule ? 1 : 0, t0 = null;
     function pas(t) {
       if (!t0) t0 = t;
-      var p = Math.min((t - t0) / 1400, 1), v = fin * (1 - Math.pow(1 - p, 3));
+      var p = Math.min((t - t0) / 1400, 1), v = debut + (fin - debut) * (1 - Math.pow(1 - p, 3));
       el.textContent = v.toFixed(virgule).replace('.', ',');
       if (p < 1) requestAnimationFrame(pas);
     }
