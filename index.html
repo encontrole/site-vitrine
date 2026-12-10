@@ -102,6 +102,19 @@
   section { padding:120px 0; border-top:1px solid var(--trait); }
   /* 3 chapitres : le problème (noir), la sortie (noir plus clair), la preuve (noir) */
   section.sortie { background:#131313; border-top-color:#202020; }
+  /* Transitions (2026-12-10) : pas de ligne à l'intérieur d'une partie ; entre deux parties, une coupe en diagonale */
+  section { border-top:0; }
+  .coupe { position:relative; height:clamp(70px, 11vw, 160px); background:var(--noir); }
+  .coupe::after { content:''; position:absolute; inset:0; background:#131313; }
+  .coupe-entree::after { clip-path:polygon(100% 0, 100% 100%, 0 100%); }
+  .coupe-sortie::after { clip-path:polygon(0 0, 100% 0, 100% 100%); }
+  section:has(+ .coupe) { padding-bottom:70px; }
+  .coupe + section { padding-top:70px; }
+  /* Entrée dans la sortie : la pluie de la matrice s'arrête sur la coupe et s'efface */
+  .coupe .pluie { position:absolute; left:0; right:0; top:-70px; bottom:0; z-index:1; overflow:hidden; pointer-events:none; clip-path:polygon(0 0, 100% 0, 100% 70px, 0 100%);
+    -webkit-mask-image:linear-gradient(180deg, transparent 0%, #000 35%, transparent 98%); mask-image:linear-gradient(180deg, transparent 0%, #000 35%, transparent 98%); }
+  .coupe .pluie span { position:absolute; top:0; font-family:'Archivo', monospace; font-size:15px; line-height:26px; color:#fff; white-space:pre; text-align:center; width:18px; animation:tomber-coupe linear infinite; }
+  @keyframes tomber-coupe { from { transform:translateY(-100%); } to { transform:translateY(240px); } }
   .bouton { display:inline-block; background:var(--blanc); color:var(--noir); text-decoration:none; font-weight:600; font-size:16px; letter-spacing:.06em; text-transform:uppercase; padding:19px 32px; border:2px solid var(--blanc); transition:background .2s, color .2s; }
   .bouton:hover { background:transparent; color:var(--blanc); }
   .lien { color:var(--gris); font-size:15px; text-decoration:none; border-bottom:1px solid #444; padding-bottom:2px; }
@@ -446,7 +459,7 @@
     .parcours { grid-template-columns:1fr; }
     .avec-video { grid-template-columns:1fr; gap:36px; }
     .court { width:72%; max-width:300px; margin:0 auto; }
-    .courts { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; margin-top:36px; padding-bottom:6px; }
+    .courts { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; margin-top:36px; padding-bottom:6px; scrollbar-width:thin; scrollbar-color:#3A3A3A transparent; }
     .courts .court { flex:0 0 72%; max-width:300px; margin:0; scroll-snap-align:center; }
     .couvs { grid-template-columns:1fr 1fr; gap:10px; }
     .couvs figcaption { font-size:14px; padding:10px; }
@@ -579,6 +592,8 @@
   </div>
 </section>
 
+<div class="coupe coupe-entree" aria-hidden="true"><div class="pluie" id="pluie-coupe"></div></div>
+
 <!-- 4 bis. Pourquoi ici, et pas ailleurs -->
 <section class="sortie">
   <div class="wrap">
@@ -640,11 +655,13 @@
     <div class="courts">
       <div class="court apparait"><video src="court-addiction.mp4" poster="court-addiction.jpg" playsinline preload="none" aria-label="Short de Théo Moreau : « Le porno, c'est pas une addiction ! » Je réponds"></video><button class="lire" type="button" aria-label="Lire le short : « Le porno, c'est pas une addiction ! » Je réponds"><span class="lecture"></span></button></div>
       <div class="court apparait"><video src="court-gratuit.mp4" poster="court-gratuit.jpg" playsinline preload="none" aria-label="Short de Théo Moreau : Le porno est gratuit, alors qui paie ?"></video><button class="lire" type="button" aria-label="Lire le short : Le porno est gratuit, alors qui paie ?"><span class="lecture"></span></button></div>
-      <div class="court apparait"><video src="court-silence.mp4" poster="court-silence.jpg" playsinline preload="none" aria-label="Short de Théo Moreau : T'as encore un seul moment de silence dans ta journée ?"></video><button class="lire" type="button" aria-label="Lire le short : T'as encore un seul moment de silence dans ta journée ?"><span class="lecture"></span></button></div>
+      <div class="court apparait"><video src="court-fiction.mp4" poster="court-fiction.jpg" playsinline preload="none" aria-label="Short de Théo Moreau : Le porno, c'est que de la fiction ?"></video><button class="lire" type="button" aria-label="Lire le short : Le porno, c'est que de la fiction ?"><span class="lecture"></span></button></div>
     </div>
     <p class="chaine"><a class="lien" href="https://www.youtube.com/@encontrolefr" target="_blank" rel="noopener">Toutes les vidéos sur la chaîne YouTube</a></p>
   </div>
 </section>
+
+<div class="coupe coupe-sortie" aria-hidden="true"></div>
 
 <!-- 7. Preuve -->
 <section>
@@ -778,6 +795,20 @@
   document.querySelectorAll('.duo .case').forEach(function (c, k) { c.style.transitionDelay = (Math.floor(k / 2) * 0.45 + 0.3) + 's'; });
 
   // Pluie de code derrière la photo du haut
+  var pc = document.getElementById('pluie-coupe');
+  if (pc) {
+    var nc = window.innerWidth < 860 ? 14 : 34;
+    for (var c2 = 0; c2 < nc; c2++) {
+      var col2 = document.createElement('span'), t2 = [];
+      for (var k2 = 0; k2 < 10; k2++) t2.push(Math.random() < .5 ? '0' : '1');
+      col2.textContent = t2.join(String.fromCharCode(10));
+      col2.style.left = (c2 / nc * 100 + Math.random() * 1.5) + '%';
+      col2.style.opacity = (0.05 + Math.random() * 0.09).toFixed(2);
+      if (calme) { col2.style.animation = 'none'; col2.style.transform = 'translateY(' + (-Math.random() * 80) + 'px)'; }
+      else { col2.style.animationDuration = (7 + Math.random() * 7) + 's'; col2.style.animationDelay = (-Math.random() * 14) + 's'; }
+      pc.appendChild(col2);
+    }
+  }
   var ph = document.getElementById('pluie-hero');
   if (ph && !calme) {
     var nb = window.innerWidth < 860 ? 12 : 22;
