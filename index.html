@@ -531,15 +531,15 @@
   <div class="wrap liste-grille">
     <div>
       <h2 class="apparait">Ça ne s'arrête pas <span class="gris">au porno</span></h2>
-      <span class="bandeau apparait">Si tu ne choisis plus ta sexualité, tu es au bon endroit</span>
+      <span class="bandeau apparait">Peu importe où tu retombes, ici tu travailles la même chose : pourquoi tu y retournes.</span>
     </div>
     <ul class="liste" id="liste">
+      <li>Masturbation</li>
       <li>Comptes Instagram</li>
       <li>Vidéos érotiques</li>
       <li>OnlyFans</li>
-      <li>Masturbation</li>
-      <li>Escorts</li>
       <li>Salons de massage</li>
+      <li>Escorts</li>
     </ul>
   </div>
 </section>
@@ -731,15 +731,17 @@
     cibles.forEach(function (el) { obs.observe(el); });
   }
 
-  // La liste s'allume ligne après ligne, en boucle
+  // La liste s'allume ligne après ligne, une seule fois, puis reste allumée
   var items = document.querySelectorAll('#liste li');
-  if (calme) { items.forEach(function (li) { li.classList.add('allume'); }); }
+  var liste = document.getElementById('liste');
+  if (calme || !('IntersectionObserver' in window)) { items.forEach(function (li) { li.classList.add('allume'); }); }
   else {
-    var i = 0;
-    setInterval(function () {
-      if (i < items.length) { items[i].classList.add('allume'); i++; }
-      else { items.forEach(function (li) { li.classList.remove('allume'); }); i = 0; }
-    }, 700);
+    var obsListe = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      obsListe.disconnect();
+      items.forEach(function (li, k) { setTimeout(function () { li.classList.add('allume'); }, 300 + k * 350); });
+    }, { threshold: 0.4 });
+    obsListe.observe(liste);
   }
 
   // Tableau avant / après : les lignes basculent l'une après l'autre
