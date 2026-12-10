@@ -140,6 +140,9 @@
   .duo .case.avant { color:#8A8A8A; border-right:2px solid var(--trait); }
   .duo .case.apres { color:var(--blanc); font-weight:500; }
   .duo .case:nth-last-child(-n+2) { border-bottom:0; }
+  .duo .case { transition:color 1.1s ease, opacity 1.1s ease; }
+  .duo:not(.vu) .case.avant { color:#D8D8D8; }
+  .duo:not(.vu) .case.apres { color:#2E2E2E; }
 
   /* Matrice */
   .matrice { position:relative; overflow:hidden; }
@@ -392,10 +395,14 @@
     .collant.visible { transform:none; }
     footer { padding-bottom:110px; }
     .bouton { display:block; text-align:center; padding:18px 20px; }
-    .duo { grid-template-columns:1fr 1fr; }
-    .duo .tete, .duo .case { padding:16px 14px; }
-    .duo .tete { font-size:11px; letter-spacing:.2em; }
-    .duo .case { font-size:15px; }
+    .duo { grid-template-columns:1fr; }
+    .duo .tete { display:none; }
+    .duo .case { padding:0 18px; }
+    .duo .case.avant { border-right:0; border-bottom:0; padding-top:20px; font-size:15px; }
+    .duo .case.apres { padding-top:8px; padding-bottom:20px; font-size:17px; }
+    .duo .case.apres::before { content:'→ '; color:var(--gris); font-weight:400; }
+    .duo .case.apres:last-child { border-bottom:0; }
+    .duo .case.avant:nth-last-child(2) { border-bottom:0; }
     .etapes { grid-template-columns:1fr; }
     .fleche { width:2px; height:34px; justify-self:center; margin:8px 0; transform-origin:top; transform:scaleY(0); }
     .fleche.vu { transform:scaleY(1); }
@@ -464,17 +471,17 @@
     <p class="chapeau apparait">Il y a l'homme que les autres voient, celui qui tient son travail et sa vie. <span>Et celui qui, le jour où il n'en peut plus, ouvre un onglet.</span></p>
     <div class="duo apparait">
       <div class="tete">Aujourd'hui</div>
-      <div class="tete apres">Quand tu choisis à nouveau</div>
-      <div class="case avant">Tu promets d'arrêter, et tu y retournes.</div>
-      <div class="case apres">Tu sais quoi faire les jours où l'envie monte.</div>
+      <div class="tete apres">Quand c'est toi qui choisis</div>
+      <div class="case avant">Tu tiens trois jours, dix jours, puis tu replonges.</div>
+      <div class="case apres">Tu sens l'envie venir, et tu ne cèdes plus.</div>
       <div class="case avant">Tu y penses du lever au coucher.</div>
-      <div class="case apres">Tu te réveilles sans cette envie en tête.</div>
+      <div class="case apres">Tu passes des journées entières sans y penser.</div>
       <div class="case avant">Devant un écran tu bandes, avec une vraie femme tu n'y arrives plus.</div>
-      <div class="case apres">Tu la regardes sans la comparer à un écran.</div>
+      <div class="case apres">Avec une vraie femme, tu bandes à nouveau.</div>
       <div class="case avant">Tu caches, tu mens, et elle sent que ta tête est ailleurs.</div>
-      <div class="case apres">Tu n'as plus rien à cacher.</div>
-      <div class="case avant">Tu fais du surplace dans tes projets.</div>
-      <div class="case apres">Tu remets cette énergie dans ta vie.</div>
+      <div class="case apres">Tu n'as plus rien à cacher, et tu es vraiment là.</div>
+      <div class="case avant">Tu perds des heures, et tu n'avances pas dans tes projets.</div>
+      <div class="case apres">Ces heures, tu les mets dans ce qui compte pour toi.</div>
     </div>
   </div>
 </section>
@@ -793,6 +800,9 @@
       else { items.forEach(function (li) { li.classList.remove('allume'); }); i = 0; }
     }, 700);
   }
+
+  // Tableau avant / après : les lignes basculent l'une après l'autre
+  document.querySelectorAll('.duo .case').forEach(function (c, k) { c.style.transitionDelay = (Math.floor(k / 2) * 0.45 + 0.3) + 's'; });
 
   // Pluie de code derrière la photo du haut
   var ph = document.getElementById('pluie-hero');
