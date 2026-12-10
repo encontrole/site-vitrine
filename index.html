@@ -149,14 +149,12 @@
   .matrice .fond { position:absolute; inset:0; background:url('matrice-porno-ecrans.jpg') center 30%/cover no-repeat; opacity:.34; filter:grayscale(.3); }
   .matrice .fond::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, var(--noir) 0%, rgba(10,10,10,.55) 35%, rgba(10,10,10,.75) 70%, var(--noir) 100%); }
   .matrice .wrap { position:relative; }
-  .etapes { display:grid; grid-template-columns:1fr 56px 1fr 56px 1fr; align-items:stretch; }
-  .etape { border:2px solid #555; padding:30px 28px 34px; background:rgba(10,10,10,.85); transition:background 1s, color 1s, border-color 1s; }
+  .etapes { display:grid; grid-template-columns:1fr 1fr 1fr; gap:48px; }
+  .etape { border-top:2px solid #333; padding-top:20px; transition:border-color 1s; }
   .etape .num { font-size:13px; letter-spacing:.2em; color:var(--gris); }
-  .etape .gros { font-size:clamp(26px, 2.6vw, 34px); margin:14px 0 14px; }
+  .etape .gros { font-size:clamp(24px, 2.3vw, 30px); margin:12px 0 10px; }
   .etape p { font-size:16px; color:var(--gris); line-height:1.5; }
-  .etape.finale.vu { background:var(--blanc); border-color:var(--blanc); }
-  .etape.finale.vu .gros { color:var(--noir); }
-  .etape.finale.vu p, .etape.finale.vu .num { color:#333; }
+  .etape.finale.vu { border-color:var(--blanc); }
   .fleche { align-self:center; height:2px; background:var(--blanc); position:relative; margin:0 8px; transform-origin:left; transform:scaleX(0); transition:transform .7s ease-out; }
   .fleche::after { content:""; position:absolute; right:-2px; top:-7px; border-left:12px solid var(--blanc); border-top:8px solid transparent; border-bottom:8px solid transparent; }
   .fleche.vu { transform:scaleX(1); }
@@ -402,9 +400,9 @@
     .duo .case.apres { padding-left:18px; }
     .duo .case.apres:last-child { border-bottom:0; }
     .duo .case.avant:nth-last-child(2) { border-bottom:0; }
-    .etapes { grid-template-columns:1fr; }
+    .etapes { grid-template-columns:1fr; gap:26px; }
     .fleche { width:2px; height:22px; justify-self:center; margin:6px 0; transform-origin:top; transform:scaleY(0); }
-    .etape { padding:18px 20px 20px; }
+    .etape { padding-top:14px; }
     .etape .num { display:block; margin-bottom:6px; }
     .etape .gros { font-size:22px; margin:0 0 6px; }
     .etape p { font-size:15px; }
@@ -491,39 +489,10 @@
 
 <!-- 3. La matrice porno, en schéma -->
 <section class="matrice">
-  <div class="fond" aria-hidden="true"></div>
   <div class="wrap">
     <h2 class="apparait">La matrice porno. <span class="gris">Tu y es, même écran éteint.</span></h2>
     <figure class="schema apparait" aria-hidden="true">
       <svg viewBox="0 0 1060 340" xmlns="http://www.w3.org/2000/svg">
-        <g class="pluie">
-        <text class="goutte" style="animation-duration:7.2s;animation-delay:-6.8s" y="-40"><tspan x="20" dy="26">1</tspan><tspan x="20" dy="26">0</tspan><tspan x="20" dy="26">1</tspan><tspan x="20" dy="26">0</tspan><tspan x="20" dy="26">0</tspan><tspan x="20" dy="26">0</tspan><tspan x="20" dy="26">1</tspan><tspan x="20" dy="26">0</tspan><tspan x="20" dy="26">0</tspan></text>
-        <text class="goutte" style="animation-duration:7.3s;animation-delay:-9.3s" y="-40"><tspan x="61" dy="26">0</tspan><tspan x="61" dy="26">0</tspan><tspan x="61" dy="26">0</tspan><tspan x="61" dy="26">1</tspan><tspan x="61" dy="26">0</tspan><tspan x="61" dy="26">0</tspan><tspan x="61" dy="26">0</tspan><tspan x="61" dy="26">0</tspan><tspan x="61" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:9.2s;animation-delay:-5.4s" y="-40"><tspan x="102" dy="26">0</tspan><tspan x="102" dy="26">1</tspan><tspan x="102" dy="26">1</tspan><tspan x="102" dy="26">0</tspan><tspan x="102" dy="26">0</tspan><tspan x="102" dy="26">1</tspan><tspan x="102" dy="26">0</tspan><tspan x="102" dy="26">0</tspan><tspan x="102" dy="26">0</tspan></text>
-        <text class="goutte" style="animation-duration:8.8s;animation-delay:-2.5s" y="-40"><tspan x="143" dy="26">0</tspan><tspan x="143" dy="26">0</tspan><tspan x="143" dy="26">0</tspan><tspan x="143" dy="26">1</tspan><tspan x="143" dy="26">1</tspan><tspan x="143" dy="26">1</tspan><tspan x="143" dy="26">1</tspan><tspan x="143" dy="26">1</tspan><tspan x="143" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:10.1s;animation-delay:-10.0s" y="-40"><tspan x="184" dy="26">0</tspan><tspan x="184" dy="26">0</tspan><tspan x="184" dy="26">1</tspan><tspan x="184" dy="26">1</tspan><tspan x="184" dy="26">1</tspan><tspan x="184" dy="26">1</tspan><tspan x="184" dy="26">1</tspan><tspan x="184" dy="26">0</tspan><tspan x="184" dy="26">0</tspan></text>
-        <text class="goutte" style="animation-duration:10.6s;animation-delay:-5.0s" y="-40"><tspan x="225" dy="26">1</tspan><tspan x="225" dy="26">0</tspan><tspan x="225" dy="26">1</tspan><tspan x="225" dy="26">1</tspan><tspan x="225" dy="26">0</tspan><tspan x="225" dy="26">0</tspan><tspan x="225" dy="26">1</tspan><tspan x="225" dy="26">1</tspan><tspan x="225" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:8.7s;animation-delay:-7.4s" y="-40"><tspan x="266" dy="26">1</tspan><tspan x="266" dy="26">0</tspan><tspan x="266" dy="26">0</tspan><tspan x="266" dy="26">1</tspan><tspan x="266" dy="26">1</tspan><tspan x="266" dy="26">0</tspan><tspan x="266" dy="26">0</tspan><tspan x="266" dy="26">1</tspan><tspan x="266" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:11.6s;animation-delay:-10.4s" y="-40"><tspan x="307" dy="26">1</tspan><tspan x="307" dy="26">0</tspan><tspan x="307" dy="26">1</tspan><tspan x="307" dy="26">1</tspan><tspan x="307" dy="26">0</tspan><tspan x="307" dy="26">0</tspan><tspan x="307" dy="26">1</tspan><tspan x="307" dy="26">0</tspan><tspan x="307" dy="26">0</tspan></text>
-        <text class="goutte" style="animation-duration:12.3s;animation-delay:-2.2s" y="-40"><tspan x="348" dy="26">0</tspan><tspan x="348" dy="26">1</tspan><tspan x="348" dy="26">1</tspan><tspan x="348" dy="26">1</tspan><tspan x="348" dy="26">0</tspan><tspan x="348" dy="26">0</tspan><tspan x="348" dy="26">1</tspan><tspan x="348" dy="26">1</tspan><tspan x="348" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:8.4s;animation-delay:-9.2s" y="-40"><tspan x="389" dy="26">1</tspan><tspan x="389" dy="26">1</tspan><tspan x="389" dy="26">1</tspan><tspan x="389" dy="26">1</tspan><tspan x="389" dy="26">0</tspan><tspan x="389" dy="26">0</tspan><tspan x="389" dy="26">0</tspan><tspan x="389" dy="26">0</tspan><tspan x="389" dy="26">0</tspan></text>
-        <text class="goutte" style="animation-duration:12.7s;animation-delay:-3.7s" y="-40"><tspan x="430" dy="26">1</tspan><tspan x="430" dy="26">0</tspan><tspan x="430" dy="26">1</tspan><tspan x="430" dy="26">1</tspan><tspan x="430" dy="26">0</tspan><tspan x="430" dy="26">0</tspan><tspan x="430" dy="26">1</tspan><tspan x="430" dy="26">1</tspan><tspan x="430" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:7.4s;animation-delay:-11.2s" y="-40"><tspan x="471" dy="26">0</tspan><tspan x="471" dy="26">1</tspan><tspan x="471" dy="26">1</tspan><tspan x="471" dy="26">1</tspan><tspan x="471" dy="26">1</tspan><tspan x="471" dy="26">1</tspan><tspan x="471" dy="26">0</tspan><tspan x="471" dy="26">1</tspan><tspan x="471" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:10.2s;animation-delay:-0.6s" y="-40"><tspan x="512" dy="26">0</tspan><tspan x="512" dy="26">1</tspan><tspan x="512" dy="26">0</tspan><tspan x="512" dy="26">0</tspan><tspan x="512" dy="26">1</tspan><tspan x="512" dy="26">0</tspan><tspan x="512" dy="26">0</tspan><tspan x="512" dy="26">0</tspan><tspan x="512" dy="26">0</tspan></text>
-        <text class="goutte" style="animation-duration:7.7s;animation-delay:-1.8s" y="-40"><tspan x="553" dy="26">0</tspan><tspan x="553" dy="26">0</tspan><tspan x="553" dy="26">0</tspan><tspan x="553" dy="26">1</tspan><tspan x="553" dy="26">0</tspan><tspan x="553" dy="26">1</tspan><tspan x="553" dy="26">1</tspan><tspan x="553" dy="26">1</tspan><tspan x="553" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:9.9s;animation-delay:-3.7s" y="-40"><tspan x="594" dy="26">1</tspan><tspan x="594" dy="26">1</tspan><tspan x="594" dy="26">1</tspan><tspan x="594" dy="26">1</tspan><tspan x="594" dy="26">0</tspan><tspan x="594" dy="26">0</tspan><tspan x="594" dy="26">0</tspan><tspan x="594" dy="26">1</tspan><tspan x="594" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:12.4s;animation-delay:-7.7s" y="-40"><tspan x="635" dy="26">0</tspan><tspan x="635" dy="26">0</tspan><tspan x="635" dy="26">1</tspan><tspan x="635" dy="26">0</tspan><tspan x="635" dy="26">0</tspan><tspan x="635" dy="26">1</tspan><tspan x="635" dy="26">0</tspan><tspan x="635" dy="26">1</tspan><tspan x="635" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:9.1s;animation-delay:-11.7s" y="-40"><tspan x="676" dy="26">0</tspan><tspan x="676" dy="26">1</tspan><tspan x="676" dy="26">0</tspan><tspan x="676" dy="26">0</tspan><tspan x="676" dy="26">0</tspan><tspan x="676" dy="26">1</tspan><tspan x="676" dy="26">0</tspan><tspan x="676" dy="26">0</tspan><tspan x="676" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:7.5s;animation-delay:-10.8s" y="-40"><tspan x="717" dy="26">0</tspan><tspan x="717" dy="26">1</tspan><tspan x="717" dy="26">1</tspan><tspan x="717" dy="26">1</tspan><tspan x="717" dy="26">0</tspan><tspan x="717" dy="26">1</tspan><tspan x="717" dy="26">1</tspan><tspan x="717" dy="26">1</tspan><tspan x="717" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:12.0s;animation-delay:-10.6s" y="-40"><tspan x="758" dy="26">1</tspan><tspan x="758" dy="26">0</tspan><tspan x="758" dy="26">1</tspan><tspan x="758" dy="26">0</tspan><tspan x="758" dy="26">1</tspan><tspan x="758" dy="26">0</tspan><tspan x="758" dy="26">1</tspan><tspan x="758" dy="26">1</tspan><tspan x="758" dy="26">0</tspan></text>
-        <text class="goutte" style="animation-duration:9.4s;animation-delay:-0.6s" y="-40"><tspan x="799" dy="26">1</tspan><tspan x="799" dy="26">0</tspan><tspan x="799" dy="26">1</tspan><tspan x="799" dy="26">0</tspan><tspan x="799" dy="26">1</tspan><tspan x="799" dy="26">1</tspan><tspan x="799" dy="26">0</tspan><tspan x="799" dy="26">1</tspan><tspan x="799" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:7.9s;animation-delay:-5.4s" y="-40"><tspan x="840" dy="26">0</tspan><tspan x="840" dy="26">0</tspan><tspan x="840" dy="26">0</tspan><tspan x="840" dy="26">0</tspan><tspan x="840" dy="26">0</tspan><tspan x="840" dy="26">1</tspan><tspan x="840" dy="26">0</tspan><tspan x="840" dy="26">1</tspan><tspan x="840" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:8.3s;animation-delay:-6.0s" y="-40"><tspan x="881" dy="26">0</tspan><tspan x="881" dy="26">0</tspan><tspan x="881" dy="26">0</tspan><tspan x="881" dy="26">0</tspan><tspan x="881" dy="26">1</tspan><tspan x="881" dy="26">0</tspan><tspan x="881" dy="26">0</tspan><tspan x="881" dy="26">0</tspan><tspan x="881" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:10.2s;animation-delay:-5.7s" y="-40"><tspan x="922" dy="26">1</tspan><tspan x="922" dy="26">1</tspan><tspan x="922" dy="26">1</tspan><tspan x="922" dy="26">0</tspan><tspan x="922" dy="26">0</tspan><tspan x="922" dy="26">1</tspan><tspan x="922" dy="26">1</tspan><tspan x="922" dy="26">1</tspan><tspan x="922" dy="26">0</tspan></text>
-        <text class="goutte" style="animation-duration:10.3s;animation-delay:-8.1s" y="-40"><tspan x="963" dy="26">0</tspan><tspan x="963" dy="26">1</tspan><tspan x="963" dy="26">0</tspan><tspan x="963" dy="26">0</tspan><tspan x="963" dy="26">0</tspan><tspan x="963" dy="26">0</tspan><tspan x="963" dy="26">0</tspan><tspan x="963" dy="26">1</tspan><tspan x="963" dy="26">0</tspan></text>
-        <text class="goutte" style="animation-duration:10.4s;animation-delay:-2.9s" y="-40"><tspan x="1004" dy="26">1</tspan><tspan x="1004" dy="26">0</tspan><tspan x="1004" dy="26">0</tspan><tspan x="1004" dy="26">0</tspan><tspan x="1004" dy="26">0</tspan><tspan x="1004" dy="26">1</tspan><tspan x="1004" dy="26">0</tspan><tspan x="1004" dy="26">0</tspan><tspan x="1004" dy="26">1</tspan></text>
-        <text class="goutte" style="animation-duration:12.5s;animation-delay:-1.3s" y="-40"><tspan x="1045" dy="26">0</tspan><tspan x="1045" dy="26">1</tspan><tspan x="1045" dy="26">1</tspan><tspan x="1045" dy="26">0</tspan><tspan x="1045" dy="26">1</tspan><tspan x="1045" dy="26">1</tspan><tspan x="1045" dy="26">1</tspan><tspan x="1045" dy="26">0</tspan><tspan x="1045" dy="26">1</tspan></text>
-        </g>
         <g class="liens">
           <path id="m1-0" d="M232 172 C 330 172, 380 103, 470 103"/><path id="m1-1" d="M232 172 C 330 172, 485 83, 575 83"/><path id="m1-2" d="M232 172 C 330 172, 550 191, 640 191"/><path id="m1-3" d="M232 172 C 330 172, 455 266, 545 266"/><path id="m1-4" d="M232 172 C 330 172, 360 206, 450 206"/>
           <path id="m2-0" d="M518 103 C 608 103, 760 158, 842 158"/><path id="m2-1" d="M623 83 C 713 83, 760 158, 842 158"/><path id="m2-2" d="M688 191 C 778 191, 760 158, 842 158"/><path id="m2-3" d="M593 266 C 683 266, 760 158, 842 158"/><path id="m2-4" d="M498 206 C 588 206, 760 158, 842 158"/>
@@ -560,9 +529,7 @@
     </figure>
     <div class="etapes">
       <div class="etape apparait"><span class="num">01</span><div class="gros">Les studios porno ont écrit le code</div><p>Les corps, les poses, les scénarios qui excitent.</p></div>
-      <div class="fleche" aria-hidden="true"></div>
       <div class="etape apparait"><span class="num">02</span><div class="gros">D'autres le copient partout</div><p>Créatrices OnlyFans, comptes Instagram, publicitaires.</p></div>
-      <div class="fleche" aria-hidden="true"></div>
       <div class="etape finale apparait"><span class="num">03</span><div class="gros">Tu ne peux plus y échapper</div><p>Tu y penses du lever au coucher. Tu essaies d'arrêter, tu y reviens.</p></div>
     </div>
     <span class="bandeau apparait">Ce code installé partout, jusque dans ta tête : c'est la matrice porno</span>
