@@ -289,6 +289,27 @@
   .faq details p { padding:0 0 26px; color:var(--texte); }
   .faq details p .lien { font-size:inherit; color:var(--blanc); border-color:var(--gris); }
   .faq .faq-groupe { margin:56px 0 4px; } .faq .faq-groupe:first-child { margin-top:0; }
+  .faq summary .num { font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; font-size:34px; line-height:1; color:#333; flex:0 0 64px; transition:color .3s; }
+  .faq summary { display:flex; align-items:baseline; }
+  .faq summary:hover .num, .faq details[open] .num { color:var(--gris); }
+  .faq details p { padding-left:64px; }
+  .faq .faq-index { display:none; }
+  .faq .faq-sortie { margin-top:44px; color:var(--gris); font-size:18px; }
+  .faq .faq-sortie .lien { font-size:inherit; color:var(--blanc); border-color:var(--gris); }
+  @media (min-width:861px) {
+    .faq .wrap { display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:72px; align-items:start; }
+    .faq .colle { position:sticky; top:72px; }
+    .faq .colle h2 { font-size:clamp(36px, 3.8vw, 52px); }
+    .faq .texte { max-width:none; }
+    .faq .faq-groupe { display:block; height:0; margin:0; overflow:hidden; visibility:hidden; scroll-margin-top:72px; }
+    .faq .faq-index { display:block; list-style:none; margin:0; padding:0; }
+    .faq .faq-index li { border-top:1px solid var(--trait); }
+    .faq .faq-index a { display:block; padding:14px 0; text-decoration:none; color:#555; font-size:13px; letter-spacing:.32em; text-transform:uppercase; transition:color .3s; }
+    .faq .faq-index a span { display:block; font-size:12px; letter-spacing:.2em; margin-bottom:4px; color:#3A3A3A; transition:color .3s; }
+    .faq .faq-index a:hover, .faq .faq-index a.actif { color:var(--blanc); }
+    .faq .faq-index a.actif span { color:var(--gris); }
+    .faq #faq-deroule { margin-top:72px; }
+  }
 
   /* Fin */
   .fin { text-align:center; padding:140px 0; background:radial-gradient(ellipse at 50% 50%, #1E1E1E 0%, #0A0A0A 60%); }
@@ -489,6 +510,7 @@
     .pas { display:grid; grid-template-columns:118px 1fr; column-gap:20px; align-items:start; }
     .pas .tel { grid-row:1 / span 3; width:118px; margin:0; border-width:5px; border-radius:18px; }
     .pas .num { font-size:40px; }
+    .faq summary .num { font-size:24px; flex-basis:40px; } .faq details p { padding-left:40px; } .faq summary { padding:20px 36px 20px 0; font-size:18px; }
     .pas h3 { margin:10px 0 8px; }
     .moi img { max-width:340px; margin:0 auto; }
     .preuves { grid-template-columns:1fr; }
@@ -733,25 +755,32 @@
 <!-- 9. Questions -->
 <section class="faq">
   <div class="wrap">
-    <h2 class="apparait">Questions <span class="gris">fréquentes</span></h2>
+    <div class="colle">
+      <h2 class="apparait">Les questions qu'on me pose <span class="gris">en&nbsp;privé</span></h2>
+      <ul class="faq-index">
+        <li><a href="#faq-situation" class="actif"><span>01 — 09</span>Ta situation</a></li>
+        <li><a href="#faq-deroule"><span>10 — 15</span>Comment ça se passe</a></li>
+      </ul>
+    </div>
     <div class="texte">
-      <span class="repere faq-groupe">Ta situation</span>
-      <details><summary>Comment arrêter le porno quand on a déjà tout essayé&nbsp;?</summary><p>Avec la volonté, les bloqueurs ou NoFap, tu t'interdis d'y aller, mais tu gardes la même chose dans la tête. Avec la Méthode EN CONTRÔLE™, tu repères ce qui te fait rechuter, toi, et tu construis un système qui tient les jours difficiles.</p></details>
-      <details><summary>Est-ce que je suis addict au porno&nbsp;?</summary><p>Je ne pose pas de diagnostic. La question qui compte : est-ce que tu choisis encore ? Si tu as décidé plusieurs fois d'arrêter et que tu y retournes, tu ne choisis plus vraiment. Pour y voir plus clair, <a class="lien" href="/matrice-porno/">fais le test en 7 questions</a> : tu as ton résultat tout de suite.</p></details>
-      <details><summary>Et si ce n'est pas que le porno&nbsp;?</summary><p>OnlyFans, vidéos érotiques, masturbation, escorts ou salons de massage : si tu ne choisis plus, tu es au bon endroit. On travaille de la même façon.</p></details>
-      <details><summary>Ma femme a découvert que je regarde du porno. Qu'est-ce que je fais&nbsp;?</summary><p>Ne lui promets pas que c'est la dernière fois, elle l'a sûrement déjà entendu. Montre-lui ce que tu mets en place pour ne plus rechuter. Elle peut être ta raison d'arrêter, mais c'est toi qui construis le système. Ensuite, si tu le veux, tu reconstruis sa confiance.</p></details>
-      <details><summary>Je suis sa compagne. Comment je peux l'aider&nbsp;?</summary><p>Tu ne peux pas le faire à sa place, et ce n'est pas à toi de le porter. Ce que tu peux faire : lui montrer cette page. La première étape, le Cercle, il la fait lui-même, quand il le décide. Si tu as une question, écris-moi à <a class="lien" href="mailto:theo@encontrole.fr">theo@encontrole.fr</a>.</p></details>
-      <details><summary>Je suis célibataire, est-ce que c'est pour moi&nbsp;?</summary><p>Oui. Parmi les hommes avec qui je travaille, il y a autant de célibataires que d'hommes en couple.</p></details>
-      <details><summary>J'ai honte d'en parler. Comment je fais&nbsp;?</summary><p>Tu n'as pas à tout raconter d'un coup. Dans le Cercle, tu peux commencer par lire ce que d'autres hommes écrivent, et parler quand tu es prêt. En appel, on part de ce qui se passe pour toi au quotidien : quand ça arrive, et ce que tu as déjà essayé.</p></details>
-      <details><summary>Est-ce que c'est religieux&nbsp;?</summary><p>Non. Des croyants, chrétiens ou musulmans, y ont leur place, mais la foi n'est pas une condition.</p></details>
-      <details><summary>Coach, psy ou sexologue&nbsp;: quelle différence&nbsp;?</summary><p>Un psy ou un sexologue t'aide à comprendre ton histoire et soigne un trouble. Moi, je travaille avec toi sur ce que tu fais au quotidien : tes rechutes, ton plan, ton suivi. Je ne remplace pas un suivi médical ou psychologique.</p></details>
-      <span class="repere faq-groupe">Comment ça se passe</span>
-      <details><summary>Qu'est-ce qui se passe quand je rejoins le Cercle&nbsp;?</summary><p>Tu entres dans un groupe privé et gratuit sur Skool. Avec les vidéos, tu comprends. Dans le Cercle, tu vois pourquoi tu rechutes, et tu échanges avec des hommes qui vivent la même chose. Je t'écris moi-même pour savoir ce qui t'amène, et si tu veux, on regarde ta situation ensemble en appel.</p></details>
-      <details><summary>Est-ce que c'est discret&nbsp;?</summary><p>Tout se passe en ligne. Le Cercle est un groupe privé : les personnes qui n'en font pas partie ne voient ni les membres ni les messages. À l'intérieur, les membres se voient entre eux.</p></details>
-      <details><summary>Qu'est-ce qui se passe pendant l'appel&nbsp;?</summary><p>On prend une demi-heure, en visio, pour regarder ta situation : depuis quand ça dure, ce que tu as déjà essayé, et le moment où tu craques. Ensuite, je te dis comment je peux t'aider, et si ce n'est pas moi, vers qui aller. L'appel est gratuit, et tu le réserves sur <a class="lien" href="https://calendly.com/theomoreau/echange-avec-theo">mon agenda en ligne</a>.</p></details>
-      <details><summary>C'est payant&nbsp;?</summary><p>Le Cercle est gratuit, l'appel aussi. Le reste, on en parle en appel, si tu en as besoin.</p></details>
-      <details><summary>Combien de temps faut-il pour arrêter&nbsp;?</summary><p>Je ne promets pas de date : chacun avance à son rythme. Ce que je peux te dire, c'est par où commencer. Dans le Cercle, tu vois d'abord pourquoi tu rechutes.</p></details>
-      <details><summary>Reboot Mastery, c'est toi&nbsp;?</summary><p>Oui. EN CONTRÔLE™ est le nouveau nom de Reboot Mastery : c'est le même coach.</p></details>
+      <span class="repere faq-groupe" id="faq-situation">Ta situation</span>
+      <details><summary><span class="num">01</span><span>Comment arrêter le porno quand on a déjà tout essayé&nbsp;?</span></summary><p>Avec la volonté, les bloqueurs ou NoFap, tu t'interdis d'y aller, mais tu gardes la même chose dans la tête. Avec la Méthode EN CONTRÔLE™, tu repères ce qui te fait rechuter, toi, et tu construis un système qui tient les jours difficiles.</p></details>
+      <details><summary><span class="num">02</span><span>Est-ce que je suis addict au porno&nbsp;?</span></summary><p>Je ne pose pas de diagnostic. La question qui compte : est-ce que tu choisis encore ? Si tu as décidé plusieurs fois d'arrêter et que tu y retournes, tu ne choisis plus vraiment. Pour y voir plus clair, <a class="lien" href="/matrice-porno/">fais le test en 7 questions</a> : tu as ton résultat tout de suite.</p></details>
+      <details><summary><span class="num">03</span><span>Et si ce n'est pas que le porno&nbsp;?</span></summary><p>OnlyFans, vidéos érotiques, masturbation, escorts ou salons de massage : si tu ne choisis plus, tu es au bon endroit. On travaille de la même façon.</p></details>
+      <details><summary><span class="num">04</span><span>Ma femme a découvert que je regarde du porno. Qu'est-ce que je fais&nbsp;?</span></summary><p>Ne lui promets pas que c'est la dernière fois, elle l'a sûrement déjà entendu. Montre-lui ce que tu mets en place pour ne plus rechuter. Elle peut être ta raison d'arrêter, mais c'est toi qui construis le système. Ensuite, si tu le veux, tu reconstruis sa confiance.</p></details>
+      <details><summary><span class="num">05</span><span>Je suis sa compagne. Comment je peux l'aider&nbsp;?</span></summary><p>Tu ne peux pas le faire à sa place, et ce n'est pas à toi de le porter. Ce que tu peux faire : lui montrer cette page. La première étape, le Cercle, il la fait lui-même, quand il le décide. Si tu as une question, écris-moi à <a class="lien" href="mailto:theo@encontrole.fr">theo@encontrole.fr</a>.</p></details>
+      <details><summary><span class="num">06</span><span>Je suis célibataire, est-ce que c'est pour moi&nbsp;?</span></summary><p>Oui. Parmi les hommes avec qui je travaille, il y a autant de célibataires que d'hommes en couple.</p></details>
+      <details><summary><span class="num">07</span><span>J'ai honte d'en parler. Comment je fais&nbsp;?</span></summary><p>Tu n'as pas à tout raconter d'un coup. Dans le Cercle, tu peux commencer par lire ce que d'autres hommes écrivent, et parler quand tu es prêt. En appel, on part de ce qui se passe pour toi au quotidien : quand ça arrive, et ce que tu as déjà essayé.</p></details>
+      <details><summary><span class="num">08</span><span>Est-ce que c'est religieux&nbsp;?</span></summary><p>Non. Des croyants, chrétiens ou musulmans, y ont leur place, mais la foi n'est pas une condition.</p></details>
+      <details><summary><span class="num">09</span><span>Coach, psy ou sexologue&nbsp;: quelle différence&nbsp;?</span></summary><p>Un psy ou un sexologue t'aide à comprendre ton histoire et soigne un trouble. Moi, je travaille avec toi sur ce que tu fais au quotidien : tes rechutes, ton plan, ton suivi. Je ne remplace pas un suivi médical ou psychologique.</p></details>
+      <span class="repere faq-groupe" id="faq-deroule">Comment ça se passe</span>
+      <details><summary><span class="num">10</span><span>Qu'est-ce qui se passe quand je rejoins le Cercle&nbsp;?</span></summary><p>Tu entres dans un groupe privé et gratuit sur Skool. Avec les vidéos, tu comprends. Dans le Cercle, tu vois pourquoi tu rechutes, et tu échanges avec des hommes qui vivent la même chose. Je t'écris moi-même pour savoir ce qui t'amène, et si tu veux, on regarde ta situation ensemble en appel.</p></details>
+      <details><summary><span class="num">11</span><span>Est-ce que c'est discret&nbsp;?</span></summary><p>Tout se passe en ligne. Le Cercle est un groupe privé : les personnes qui n'en font pas partie ne voient ni les membres ni les messages. À l'intérieur, les membres se voient entre eux.</p></details>
+      <details><summary><span class="num">12</span><span>Qu'est-ce qui se passe pendant l'appel&nbsp;?</span></summary><p>On prend une demi-heure, en visio, pour regarder ta situation : depuis quand ça dure, ce que tu as déjà essayé, et le moment où tu craques. Ensuite, je te dis comment je peux t'aider, et si ce n'est pas moi, vers qui aller. L'appel est gratuit, et tu le réserves sur <a class="lien" href="https://calendly.com/theomoreau/echange-avec-theo">mon agenda en ligne</a>.</p></details>
+      <details><summary><span class="num">13</span><span>C'est payant&nbsp;?</span></summary><p>Le Cercle est gratuit, l'appel aussi. Le reste, on en parle en appel, si tu en as besoin.</p></details>
+      <details><summary><span class="num">14</span><span>Combien de temps faut-il pour arrêter&nbsp;?</span></summary><p>Je ne promets pas de date : chacun avance à son rythme. Ce que je peux te dire, c'est par où commencer. Dans le Cercle, tu vois d'abord pourquoi tu rechutes.</p></details>
+      <details><summary><span class="num">15</span><span>Reboot Mastery, c'est toi&nbsp;?</span></summary><p>Oui. EN CONTRÔLE™ est le nouveau nom de Reboot Mastery : c'est le même coach.</p></details>
+      <p class="faq-sortie">Ta question n'est pas là&nbsp;? <a class="lien" href="https://ig.me/m/encontrolefr" target="_blank" rel="noopener">Écris-moi en privé sur Instagram</a>, je te réponds moi-même.</p>
     </div>
   </div>
 </section>
@@ -939,6 +968,13 @@
     // et se cache quand un bouton du bloc est déjà à l'écran, pour ne pas voir deux fois le même
     var obsBouton = new IntersectionObserver(function (e) { e.forEach(function (x) { boutonsVus += x.isIntersecting ? 1 : (x.target.dataset.vu ? -1 : 0); x.target.dataset.vu = x.isIntersecting ? '1' : ''; }); boutonsVus = Math.max(0, boutonsVus); maj(); }, { rootMargin: '0px 0px -90px 0px' });
     document.querySelectorAll('main .bouton').forEach(function (b) { if (!hero.contains(b) && !fin.contains(b)) obsBouton.observe(b); });
+  }
+
+  // FAQ : sur ordinateur, le sommaire de gauche suit le groupe en cours
+  var faqLiens = document.querySelectorAll('.faq-index a'), faqDeux = document.getElementById('faq-deroule');
+  if (faqLiens.length && faqDeux) {
+    var faqMaj = function () { var b = faqDeux.getBoundingClientRect().top < window.innerHeight * 0.5; faqLiens[0].classList.toggle('actif', !b); faqLiens[1].classList.toggle('actif', b); };
+    window.addEventListener('scroll', faqMaj, { passive: true }); faqMaj();
   }
 
   // Vidéos : la vignette se remplace par le lecteur au clic (pas de cookie YouTube avant)
