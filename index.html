@@ -118,7 +118,7 @@
   .lien-cercle:hover { color:var(--blanc); }
 
   /* En-tête */
-  .hero { position:relative; min-height:100vh; display:flex; align-items:center; overflow:hidden; border-top:0; padding:130px 0 80px;
+  .hero { position:relative; min-height:min(100vh, 900px); display:flex; align-items:center; overflow:hidden; border-top:0; padding:130px 0 80px;
           background:radial-gradient(ellipse at 72% 40%, #1E1E1E 0%, #0A0A0A 55%, #000 100%); }
   .hero .grille { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:30px; align-items:center; width:100%; }
   .hero .grille > div:first-child { position:relative; z-index:1; }
@@ -356,12 +356,18 @@
     .fleche { transform:none; }
     .liste li { color:var(--blanc); }
   }
+  @media (min-width:1400px) {
+    .hero .photo { right:calc((100vw - 1120px) / 2 - 120px); width:min(46vw, 760px); }
+    .hero .photo img { -webkit-mask-image:linear-gradient(90deg, #000 78%, transparent 100%); mask-image:linear-gradient(90deg, #000 78%, transparent 100%); }
+    .pluie-hero { -webkit-mask-image:radial-gradient(ellipse 45% 70% at calc(100% - (100vw - 1120px) / 2 + 120px - 300px) 78%, transparent 0%, transparent 38%, #000 75%);
+      mask-image:radial-gradient(ellipse 45% 70% at calc(100% - (100vw - 1120px) / 2 + 120px - 300px) 78%, transparent 0%, transparent 38%, #000 75%); }
+  }
   @media (max-width:860px) {
     body { font-size:17px; }
     section { padding:84px 0; }
     .hero { min-height:auto; display:block; padding:100px 0 64px; }
     .hero .grille { grid-template-columns:1fr; gap:6px; }
-    .hero .photo { position:relative; order:-1; width:82%; margin:-20px -28px -24px auto; }
+    .hero .photo { position:relative; order:-1; width:min(82%, 440px); margin:-20px -28px -24px auto; }
     .hero .photo img { -webkit-mask-image:linear-gradient(180deg, #000 62%, transparent 100%); mask-image:linear-gradient(180deg, #000 62%, transparent 100%); }
     .hero .accroche { margin-top:22px; }
     .hero .quoi { margin-bottom:26px; }
@@ -391,7 +397,7 @@
     .couvs { grid-template-columns:1fr 1fr; gap:10px; }
     .couvs figcaption { font-size:14px; padding:10px; }
     .schema { margin:0 -14px 30px; }
-    .pluie-hero { width:100%; bottom:auto; height:290px;
+    .pluie-hero { width:100%; bottom:auto; height:min(72vw, 400px);
       -webkit-mask-image:radial-gradient(ellipse 55% 45% at 68% 48%, transparent 0%, transparent 45%, #000 90%);
       mask-image:radial-gradient(ellipse 55% 45% at 68% 48%, transparent 0%, transparent 45%, #000 90%); }
     .pluie-hero span { opacity:.08; font-size:14px; line-height:24px; }
