@@ -78,6 +78,7 @@
         {"@type": "Question", "name": "Qu'est-ce qui se passe quand je rejoins le Cercle ?", "acceptedAnswer": {"@type": "Answer", "text": "Tu entres dans un groupe privé et gratuit sur Skool, où tu comprends pourquoi tu rechutes. Je t'écris moi-même pour savoir ce qui t'amène, et si tu veux, on regarde ta situation ensemble en appel."}},
         {"@type": "Question", "name": "J'ai honte d'en parler. Comment je fais ?", "acceptedAnswer": {"@type": "Answer", "text": "Tu n'as pas à tout raconter d'un coup. Dans le Cercle, tu peux commencer par lire ce que d'autres hommes écrivent, et parler quand tu es prêt. En appel, on part de ce qui se passe pour toi au quotidien : quand ça arrive, et ce que tu as déjà essayé. Beaucoup d'hommes restent seuls avec ça pendant des années, justement parce qu'ils ont honte d'en parler."}},
         {"@type": "Question", "name": "Qu'est-ce qui se passe pendant l'appel ?", "acceptedAnswer": {"@type": "Answer", "text": "On prend une demi-heure, en visio, pour regarder ta situation : depuis quand ça dure, ce que tu as déjà essayé, et le moment où tu craques. Ensuite, je te dis comment je peux t'aider, et si ce n'est pas moi, vers qui aller. L'appel est gratuit, et tu le réserves sur mon agenda en ligne."}},
+        {"@type": "Question", "name": "Reboot Mastery, c'est toi ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. EN CONTRÔLE™ est le nouveau nom de Reboot Mastery : c'est le même coach."}},
         {"@type": "Question", "name": "Et après les 90 jours ?", "acceptedAnswer": {"@type": "Answer", "text": "Le programme reste à toi : tu y as accès aussi longtemps qu'il existe. Si tu veux aller plus loin, tu continues avec moi dans CONTINUITÉ™, sur ce que tu veux reconstruire après le porno : ton érection, ton regard sur les femmes, la confiance dans ton couple."}}
       ]
     }
@@ -229,14 +230,17 @@
   .chapeau span { color:var(--blanc); font-weight:500; }
   /* Qui je suis */
   .moi { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:60px; align-items:center; }
-  .moi img { width:100%; height:auto; -webkit-mask-image:linear-gradient(to bottom, #000 78%, transparent 100%); mask-image:linear-gradient(to bottom, #000 78%, transparent 100%); }
+  .moi img { width:100%; height:auto; scale:-1 1; -webkit-mask-image:linear-gradient(to bottom, #000 78%, transparent 100%); mask-image:linear-gradient(to bottom, #000 78%, transparent 100%); }
   .moi p { font-size:19px; }
   .moi p + p { margin-top:16px; }
   .moi .discret { color:var(--gris); font-size:15px; }
-  .preuves { display:grid; grid-template-columns:repeat(3,1fr); margin:34px 0 30px; border-top:1px solid var(--trait); }
+  .preuves { display:grid; grid-template-columns:repeat(2,1fr); margin:34px 0 30px; border-top:1px solid var(--trait); }
   .preuves > div { padding:22px 18px 4px 0; }
   .preuves > div + div { padding-left:18px; border-left:1px solid var(--trait); }
   .preuves .gros { display:block; font-family:'Archivo', sans-serif; font-stretch:80%; font-weight:700; text-transform:uppercase; font-size:clamp(24px, 2.4vw, 32px); line-height:1; color:var(--blanc); }
+  .moi .certif { display:block; margin-top:14px; max-width:170px; }
+  .moi .certif img { display:block; width:100%; height:auto; max-width:none; margin:0; scale:none; -webkit-mask-image:none; mask-image:none; filter:grayscale(1); opacity:.85; border:1px solid var(--trait); transition:opacity .2s; }
+  .moi .certif:hover img { opacity:1; }
   .preuves small { display:block; margin-top:10px; font-size:15px; line-height:1.45; color:var(--gris); }
 
   /* FAQ */
@@ -566,7 +570,7 @@
     <span class="repere apparait">Pourquoi ici, et pas ailleurs</span>
     <div class="avec-video">
       <div>
-        <h2 class="apparait">Des vidéos sur le porno, <span class="gris">tu en trouves partout</span></h2>
+        <h2 class="apparait">Des vidéos pour arrêter le porno, <span class="gris">tu en trouves partout</span></h2>
         <p class="intro apparait">Tu en as sûrement regardé des dizaines. Tu t'es reconnu dans chacune. Et le lendemain, tu y es retourné quand même.</p>
         <p class="intro apparait">Tu sais déjà ce qu'il faudrait faire. Dans le Cercle, tu commences enfin à le faire, avec des hommes qui vivent la même chose que toi.</p>
         <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
@@ -585,14 +589,13 @@
     <img class="apparait" src="theo-moreau-qui-je-suis.jpg" alt="Théo Moreau, coach EN CONTRÔLE™, en noir et blanc" width="1080" height="1350" loading="lazy">
     <div>
       <span class="repere apparait">Qui je suis</span>
-      <h2 class="apparait">Un seul sujet, <span class="gris">depuis plus de 7 ans</span></h2>
-      <p class="apparait">Je m'appelle Théo Moreau. Je n'accompagne que des hommes qui veulent sortir du porno, et rien d'autre.</p>
+      <h2 class="apparait">Je ne fais que ça, <span class="gris">et je ne juge personne</span></h2>
+      <p class="apparait">Je m'appelle Théo Moreau. Pendant des années, je ne choisissais plus ma sexualité. J'en suis sorti, c'est derrière moi, et je me suis formé pour aider les autres hommes à en sortir.</p>
+      <p class="apparait">Je n'accompagne que des hommes qui veulent sortir du porno. Avec moi, tu peux tout dire : ce que tu regardes, ce que tu caches, ce qui te fait honte. Je ne te ferai pas la morale.</p>
       <div class="preuves apparait">
-        <div><span class="gros">Des centaines</span><small>d'hommes suivis personnellement, en couple ou célibataires</small></div>
-        <div><span class="gros">Des millions</span><small>de vues sur mes vidéos YouTube</small></div>
-        <div><span class="gros">Certifié</span><small>coach formé par Elevated Recovery, aux États-Unis</small></div>
+        <div><span class="gros">Des centaines</span><small>d'hommes suivis personnellement</small></div>
+        <div><span class="gros">Certifié</span><small>coach formé par Elevated Recovery, aux États-Unis</small><a class="certif" href="certificat-elevated-recovery.jpg" target="_blank" rel="noopener"><img src="certificat-elevated-recovery-vignette.jpg" alt="Certificat Reboot Coach Certification Program d'Elevated Recovery, au nom de Théo Moreau, juin 2025" width="480" height="371" loading="lazy"></a></div>
       </div>
-      <p class="discret apparait">EN CONTRÔLE™ s'est appelé Goodbye Porno, puis Reboot Mastery : c'est le même coach.</p>
     </div>
   </div>
 </section>
@@ -692,6 +695,7 @@
       <details><summary>J'ai honte d'en parler. Comment je fais ?</summary><p>Tu n'as pas à tout raconter d'un coup. Dans le Cercle, tu peux commencer par lire ce que d'autres hommes écrivent, et parler quand tu es prêt. En appel, on part de ce qui se passe pour toi au quotidien : quand ça arrive, et ce que tu as déjà essayé. Beaucoup d'hommes restent seuls avec ça pendant des années, justement parce qu'ils ont honte d'en parler.</p></details>
       <details><summary>Qu'est-ce qui se passe pendant l'appel ?</summary><p>On prend une demi-heure, en visio, pour regarder ta situation : depuis quand ça dure, ce que tu as déjà essayé, et le moment où tu craques. Ensuite, je te dis comment je peux t'aider, et si ce n'est pas moi, vers qui aller. L'appel est gratuit, et tu le réserves sur <a class="lien" href="https://calendly.com/theomoreau/echange-avec-theo">mon agenda en ligne</a>.</p></details>
       <details><summary>Et après les 90 jours ?</summary><p>Le programme reste à toi : tu y as accès aussi longtemps qu'il existe. Si tu veux aller plus loin, tu continues avec moi dans CONTINUITÉ™, sur ce que tu veux reconstruire après le porno : ton érection, ton regard sur les femmes, la confiance dans ton couple.</p></details>
+      <details><summary>Reboot Mastery, c'est toi ?</summary><p>Oui. EN CONTRÔLE™ est le nouveau nom de Reboot Mastery : c'est le même coach.</p></details>
     </div>
   </div>
 </section>
