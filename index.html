@@ -202,6 +202,13 @@
   .videos .cote .video .titre { font-size:15px; }
   .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
   .chaine { margin-top:30px; }
+  .courts { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px; margin-top:24px; }
+  .courts video { cursor:pointer; }
+  .courts .lire { position:absolute; inset:0; background:rgba(0,0,0,.15); border:0; padding:0; cursor:pointer; }
+  .courts .lire:hover { background:rgba(0,0,0,.3); }
+  .courts .lire .lecture { position:absolute; left:50%; top:50%; width:60px; height:60px; margin:-30px 0 0 -30px; background:rgba(10,10,10,.75); border:2px solid var(--blanc); }
+  .courts .lire .lecture::after { content:""; position:absolute; left:23px; top:17px; border-left:18px solid var(--blanc); border-top:11px solid transparent; border-bottom:11px solid transparent; }
+  .courts .en-cours .lire { display:none; }
 
   /* Avis */
   .avis-grille { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:60px; align-items:center; }
@@ -424,6 +431,8 @@
     .parcours { grid-template-columns:1fr; }
     .avec-video { grid-template-columns:1fr; gap:36px; }
     .court { width:72%; max-width:300px; margin:0 auto; }
+    .courts { display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; margin-top:36px; padding-bottom:6px; }
+    .courts .court { flex:0 0 72%; max-width:300px; margin:0; scroll-snap-align:center; }
     .couvs { grid-template-columns:1fr 1fr; gap:10px; }
     .couvs figcaption { font-size:14px; padding:10px; }
     .pluie-hero { width:100%; bottom:auto; height:min(72vw, 400px); }
@@ -563,7 +572,7 @@
         <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
       </div>
       <figure class="cercle-vu apparait">
-        <div class="court telephone"><video id="court" src="cercle-en-controle.mp4" poster="cercle-en-controle.jpg" muted loop playsinline preload="none" aria-label="Le fil du Cercle EN CONTRÔLE™ qui défile, noms et messages des membres floutés"></video></div>
+        <div class="court telephone"><video id="court" src="cercle-en-controle-2.mp4" poster="cercle-en-controle-2.jpg" muted loop playsinline preload="none" aria-label="Le Cercle EN CONTRÔLE™ : les posts de Théo Moreau, le programme Fondations, puis le fil des membres, noms et messages floutés"></video></div>
         <figcaption>Le Cercle, vu de l'intérieur. Les membres sont floutés.</figcaption>
       </figure>
     </div>
@@ -620,6 +629,11 @@
         <button class="video" data-id="0_nxIrbt0fw" style="background-image:url('https://i.ytimg.com/vi/0_nxIrbt0fw/maxresdefault.jpg')" aria-label="Lire la vidéo : Tu penses que tu n'arrêteras jamais le porno"><span class="lecture"></span><span class="titre">Tu penses que tu n'arrêteras jamais le porno</span></button>
         <button class="video" data-id="0XDcVdVPiQg" style="background-image:url('https://i.ytimg.com/vi/0XDcVdVPiQg/maxresdefault.jpg')" aria-label="Lire la vidéo : Elle a découvert ton porno, et ce n'est pas le pire"><span class="lecture"></span><span class="titre">Elle a découvert ton porno, et ce n'est pas le pire</span></button>
       </div>
+    </div>
+    <div class="courts">
+      <div class="court apparait"><video src="court-1.mp4" poster="court-1.jpg" playsinline preload="none" aria-label="Short de Théo Moreau : Qui a filmé le porno que tu as regardé ?"></video><button class="lire" type="button" aria-label="Lire le short : Qui a filmé le porno que tu as regardé ?"><span class="lecture"></span></button></div>
+      <div class="court apparait"><video src="court-2.mp4" poster="court-2.jpg" playsinline preload="none" aria-label="Short de Théo Moreau : Elle est restée. Tu mesures vraiment ta chance ?"></video><button class="lire" type="button" aria-label="Lire le short : Elle est restée. Tu mesures vraiment ta chance ?"><span class="lecture"></span></button></div>
+      <div class="court apparait"><video src="court-3.mp4" poster="court-3.jpg" playsinline preload="none" aria-label="Short de Théo Moreau : Le plus dur, ce n'est pas la rechute. C'est le silence."></video><button class="lire" type="button" aria-label="Lire le short : Le plus dur, ce n'est pas la rechute. C'est le silence."><span class="lecture"></span></button></div>
     </div>
     <p class="chaine"><a class="lien" href="https://www.youtube.com/@encontrolefr">Toutes les vidéos sur la chaîne YouTube</a></p>
   </div>
@@ -788,6 +802,24 @@
       son.textContent = court.muted ? 'Activer le son' : 'Couper le son';
       son.setAttribute('aria-label', son.textContent);
     });
+  }
+
+  // Shorts du bloc Vidéos : rien ne démarre seul ; un clic lance le short avec le son et arrête les autres, un clic sur la vidéo la met en pause
+  var courts = [].slice.call(document.querySelectorAll('.courts video'));
+  courts.forEach(function (v) {
+    var cadre = v.parentNode;
+    cadre.querySelector('.lire').addEventListener('click', function () {
+      courts.forEach(function (w) { if (w !== v) w.pause(); });
+      v.play().catch(function () {});
+    });
+    v.addEventListener('click', function () { v.pause(); });
+    v.addEventListener('play', function () { cadre.classList.add('en-cours'); });
+    v.addEventListener('pause', function () { cadre.classList.remove('en-cours'); });
+    v.addEventListener('ended', function () { cadre.classList.remove('en-cours'); });
+  });
+  if (courts.length && 'IntersectionObserver' in window) {
+    var obsCourts = new IntersectionObserver(function (e) { e.forEach(function (x) { if (!x.isIntersecting) x.target.pause(); }); }, { threshold: 0.2 });
+    courts.forEach(function (v) { obsCourts.observe(v); });
   }
 
   // Compteurs
