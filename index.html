@@ -99,6 +99,8 @@
   h2::after { content:""; display:block; width:64px; height:2px; background:var(--gris); margin-top:22px; }
   .repere { display:block; font-size:13px; font-weight:500; letter-spacing:.32em; text-transform:uppercase; color:var(--gris); margin-bottom:18px; }
   section { padding:120px 0; border-top:1px solid var(--trait); }
+  /* 3 chapitres : le problème (noir), la sortie (noir plus clair), la preuve (noir) */
+  section.sortie { background:#131313; border-top-color:#202020; }
   .bouton { display:inline-block; background:var(--blanc); color:var(--noir); text-decoration:none; font-weight:600; font-size:16px; letter-spacing:.06em; text-transform:uppercase; padding:19px 32px; border:2px solid var(--blanc); transition:background .2s, color .2s; }
   .bouton:hover { background:transparent; color:var(--blanc); }
   .lien { color:var(--gris); font-size:15px; text-decoration:none; border-bottom:1px solid #444; padding-bottom:2px; }
@@ -547,7 +549,7 @@
 </section>
 
 <!-- 4 bis. Pourquoi ici, et pas ailleurs -->
-<section>
+<section class="sortie">
   <div class="wrap">
     <span class="repere apparait">Pourquoi ici, et pas ailleurs</span>
     <div class="avec-video">
@@ -566,7 +568,7 @@
 </section>
 
 <!-- 4 ter. Qui je suis -->
-<section>
+<section class="sortie">
   <div class="wrap moi">
     <img class="apparait" src="theo-moreau-qui-je-suis.jpg" alt="Théo Moreau, coach EN CONTRÔLE™, en noir et blanc" width="1080" height="1350" loading="lazy">
     <div>
@@ -584,7 +586,7 @@
 </section>
 
 <!-- 5. Comment ça se passe -->
-<section>
+<section class="sortie">
   <div class="wrap">
     <h2 class="apparait">Comment <span class="gris">ça se passe</span></h2>
     <div class="parcours">
@@ -606,7 +608,7 @@
 </section>
 
 <!-- 6. Vidéos -->
-<section>
+<section class="sortie">
   <div class="wrap">
     <h2 class="apparait">Regarde <span class="gris">avant de te décider</span></h2>
     <div class="videos apparait">
