@@ -67,6 +67,7 @@
       "mainEntity": [
         {"@type": "Question", "name": "Comment arrêter le porno quand on a déjà tout essayé ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec la volonté, les bloqueurs ou NoFap, tu t'interdis d'y aller, mais tu gardes la même chose dans la tête. Avec la Méthode EN CONTRÔLE™, tu repères ce qui te fait rechuter, toi, et tu construis un système qui tient les jours difficiles."}},
         {"@type": "Question", "name": "Ma femme a découvert que je regarde du porno. Qu'est-ce que je fais ?", "acceptedAnswer": {"@type": "Answer", "text": "Elle peut être ta raison d'arrêter, elle ne peut pas être ton système. Tu travailles d'abord à ne plus rechuter, puis, si tu le veux, à reconstruire sa confiance."}},
+        {"@type": "Question", "name": "Je suis sa compagne. Comment je peux l'aider ?", "acceptedAnswer": {"@type": "Answer", "text": "Tu ne peux pas le faire à sa place, et ce n'est pas à toi de le porter. Ce que tu peux faire : lui montrer cette page. La première étape, le Cercle, il la fait lui-même, quand il le décide. Si tu as une question, écris-moi à theo@encontrole.fr."}},
         {"@type": "Question", "name": "Je suis célibataire, est-ce que c'est pour moi ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Parmi les hommes que j'accompagne, il y a autant de célibataires que d'hommes en couple."}},
         {"@type": "Question", "name": "Est-ce que je suis addict au porno ?", "acceptedAnswer": {"@type": "Answer", "text": "Je ne pose pas de diagnostic. La question qui compte : est-ce que tu choisis encore ? Si tu as décidé plusieurs fois d'arrêter et que tu y retournes, tu ne choisis plus vraiment. Pour y voir plus clair, fais le test en 7 questions sur encontrole.fr/matrice-porno : tu as ton résultat tout de suite."}},
         {"@type": "Question", "name": "Coach, psy ou sexologue : quelle différence ?", "acceptedAnswer": {"@type": "Answer", "text": "Un psy ou un sexologue t'aide à comprendre ton histoire et soigne un trouble. Moi, je travaille avec toi sur ce que tu fais au quotidien : tes rechutes, ton plan, ton suivi. Je ne remplace pas un suivi médical ou psychologique."}},
@@ -342,8 +343,7 @@
   /* Même si */
   .memesi { display:grid; grid-template-columns:repeat(4, 1fr); gap:2px; background:var(--trait); border:2px solid var(--trait); }
   .memesi > div { background:var(--noir); padding:28px 26px 30px; }
-  .memesi .petit { font-size:12px; letter-spacing:.3em; text-transform:uppercase; color:var(--gris); }
-  .memesi .gros { font-size:clamp(22px, 2vw, 27px); margin:10px 0 12px; }
+  .memesi .gros { font-size:clamp(22px, 2vw, 27px); margin:0 0 14px; }
   .memesi p { font-size:16px; color:var(--gris); }
 
   /* Bouton qui reste en bas sur mobile */
@@ -716,14 +716,10 @@
   <div class="wrap">
     <h2 class="apparait">C'est pour toi, <span class="gris">même si…</span></h2>
     <div class="memesi apparait">
-      <div><span class="petit">Même si</span><div class="gros">Tu te dis que tu gères</div><p>Essaie une semaine sans. Si c'est facile, tant mieux. Sinon, le Cercle est là.</p></div>
-      <div><span class="petit">Même si</span><div class="gros">Tu as déjà tout essayé</div><p>Dans le Cercle, tu vois pourquoi ce que tu as essayé n'a pas tenu.</p></div>
-      <div><span class="petit">Même si</span><div class="gros">Tu as rechuté hier</div><p>Tu ne repars pas de zéro. Tu postes ce qui s'est passé, je te réponds, et les autres aussi.</p></div>
-      <div><span class="petit">Même si</span><div class="gros">Tu as honte d'en parler</div><p>Ici, les hommes vivent la même chose que toi. Personne ne te juge.</p></div>
-      <div><span class="petit">Même si</span><div class="gros">Tu attends que ton couple règle ça</div><p>Beaucoup d'hommes du Cercle sont en couple, et ils regardaient encore.</p></div>
-      <div><span class="petit">Même si</span><div class="gros">Tu es célibataire</div><p>Il y a autant de célibataires que d'hommes en couple.</p></div>
-      <div><span class="petit">Même si</span><div class="gros">Tu es croyant</div><p>Des chrétiens et des musulmans y ont leur place.</p></div>
-      <div><span class="petit">Même si</span><div class="gros">Tu manques de temps</div><p>Tout se passe en ligne, à ton rythme.</p></div>
+      <div><div class="gros">Tu te dis que tu gères</div><p>Tu as tes règles et tes mécanismes depuis des années. Essaie une semaine sans porno, juste pour voir. Si c'est facile, tant mieux. Sinon, tu sais où me trouver.</p></div>
+      <div><div class="gros">Tu as rechuté hier</div><p>Tu ne repars pas de zéro. Tu postes ce qui s'est passé, je te réponds, et les autres aussi.</p></div>
+      <div><div class="gros">Tu comptes sur une femme pour que ça passe</div><p>Beaucoup d'hommes du Cercle sont en couple. Ils regardaient quand même, à côté d'une femme qu'ils aimaient.</p></div>
+      <div><div class="gros">Ta vie est trop chargée</div><p>Le temps que tu passes à regarder, tu l'as déjà. Tu avances depuis ton téléphone, quand tu as cinq minutes.</p></div>
     </div>
     <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
   </div>
@@ -736,6 +732,7 @@
     <div class="texte">
       <details><summary>Comment arrêter le porno quand on a déjà tout essayé ?</summary><p>Avec la volonté, les bloqueurs ou NoFap, tu t'interdis d'y aller, mais tu gardes la même chose dans la tête. Avec la Méthode EN CONTRÔLE™, tu repères ce qui te fait rechuter, toi, et tu construis un système qui tient les jours difficiles.</p></details>
       <details><summary>Ma femme a découvert que je regarde du porno. Qu'est-ce que je fais ?</summary><p>Elle peut être ta raison d'arrêter, elle ne peut pas être ton système. Tu travailles d'abord à ne plus rechuter, puis, si tu le veux, à reconstruire sa confiance.</p></details>
+      <details><summary>Je suis sa compagne. Comment je peux l'aider ?</summary><p>Tu ne peux pas le faire à sa place, et ce n'est pas à toi de le porter. Ce que tu peux faire : lui montrer cette page. La première étape, le Cercle, il la fait lui-même, quand il le décide. Si tu as une question, écris-moi à <a class="lien" href="mailto:theo@encontrole.fr">theo@encontrole.fr</a>.</p></details>
       <details><summary>Je suis célibataire, est-ce que c'est pour moi ?</summary><p>Oui. Parmi les hommes que j'accompagne, il y a autant de célibataires que d'hommes en couple.</p></details>
       <details><summary>Est-ce que je suis addict au porno ?</summary><p>Je ne pose pas de diagnostic. La question qui compte : est-ce que tu choisis encore ? Si tu as décidé plusieurs fois d'arrêter et que tu y retournes, tu ne choisis plus vraiment. Pour y voir plus clair, <a class="lien" href="/matrice-porno/">fais le test en 7 questions</a> : tu as ton résultat tout de suite.</p></details>
       <details><summary>Coach, psy ou sexologue : quelle différence ?</summary><p>Un psy ou un sexologue t'aide à comprendre ton histoire et soigne un trouble. Moi, je travaille avec toi sur ce que tu fais au quotidien : tes rechutes, ton plan, ton suivi. Je ne remplace pas un suivi médical ou psychologique.</p></details>
@@ -769,6 +766,7 @@
   <div class="wrap">
     <div>
       EN CONTRÔLE™ · Reboot Mastery EURL<br>
+      Contact : <a href="mailto:theo@encontrole.fr">theo@encontrole.fr</a><br>
       <div class="liens">
         <a href="https://www.skool.com/encontrole">Le Cercle</a>
         <a href="https://www.youtube.com/@encontrolefr">YouTube</a>
