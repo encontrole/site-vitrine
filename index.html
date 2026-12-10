@@ -133,16 +133,16 @@
   .etoiles-tp { letter-spacing:.12em; color:var(--blanc); margin-right:6px; }
 
   /* Avant / après */
-  .duo { display:grid; grid-template-columns:1fr 1fr; border:2px solid var(--trait); }
-  .duo .tete { padding:20px 30px; font-size:13px; font-weight:500; letter-spacing:.32em; text-transform:uppercase; color:var(--gris); border-bottom:2px solid var(--trait); }
-  .duo .tete.apres { background:var(--blanc); color:var(--noir); border-bottom-color:var(--blanc); }
-  .duo .case { padding:24px 30px; border-bottom:1px solid var(--trait); font-size:19px; line-height:1.45; }
-  .duo .case.avant { color:#8A8A8A; border-right:2px solid var(--trait); }
-  .duo .case.apres { color:var(--blanc); font-weight:500; }
+  .duo { display:grid; grid-template-columns:1fr 1fr; max-width:940px; border:1px solid #2A2A2A; }
+  .duo .tete { padding:18px 30px; font-size:13px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; color:#8F8F8F; border-bottom:1px solid #2A2A2A; }
+  .duo .tete.apres { color:var(--blanc); font-weight:600; padding-left:44px; box-shadow:inset 0 -2px 0 var(--blanc); }
+  .duo .case { padding:22px 30px; border-bottom:1px solid #2A2A2A; font-size:18px; line-height:1.45; }
+  .duo .case.avant { color:#A6A6A6; border-right:1px solid #2A2A2A; }
+  .duo .case.apres { position:relative; padding-left:44px; color:var(--blanc); font-weight:500; }
+  .duo .case.apres::before { content:'→'; position:absolute; left:-12px; top:22px; width:24px; text-align:center; background:var(--noir); color:var(--blanc); font-weight:400; }
   .duo .case:nth-last-child(-n+2) { border-bottom:0; }
-  .duo .case { transition:color 1.1s ease, opacity 1.1s ease; }
-  .duo:not(.vu) .case.avant { color:#D8D8D8; }
-  .duo:not(.vu) .case.apres { color:#2E2E2E; }
+  .duo .case { transition:opacity .8s ease; }
+  .duo:not(.vu) .case { opacity:0; }
 
   /* Matrice */
   .matrice { position:relative; overflow:hidden; }
@@ -162,9 +162,7 @@
   .fleche.vu { transform:scaleX(1); }
   .matrice .conclusion { margin-top:44px; font-family:'Archivo', sans-serif; font-stretch:80%; font-weight:700; text-transform:uppercase; font-size:clamp(24px, 2.6vw, 34px); line-height:1.05; color:var(--blanc); max-width:760px; }
   .matrice .conclusion span { color:var(--gris); }
-  .matrice .etude { margin-top:44px; max-width:720px; font-size:19px; line-height:1.6; color:#cfcfcf; }
-  .matrice .etude + .conclusion { margin-top:26px; }
-  .matrice .source { margin-top:16px; font-size:13px; letter-spacing:.04em; }
+    .matrice .source { margin-top:16px; font-size:13px; letter-spacing:.04em; }
   .matrice .source a { color:var(--gris); text-decoration:underline; text-underline-offset:3px; }
   .matrice .source a:hover { color:var(--blanc); }
 
@@ -400,11 +398,16 @@
     .duo .case { padding:0 18px; }
     .duo .case.avant { border-right:0; border-bottom:0; padding-top:20px; font-size:15px; }
     .duo .case.apres { padding-top:8px; padding-bottom:20px; font-size:17px; }
-    .duo .case.apres::before { content:'→ '; color:var(--gris); font-weight:400; }
+    .duo .case.apres::before { content:'→ '; position:static; width:auto; background:none; color:var(--gris); }
+    .duo .case.apres { padding-left:18px; }
     .duo .case.apres:last-child { border-bottom:0; }
     .duo .case.avant:nth-last-child(2) { border-bottom:0; }
     .etapes { grid-template-columns:1fr; }
-    .fleche { width:2px; height:34px; justify-self:center; margin:8px 0; transform-origin:top; transform:scaleY(0); }
+    .fleche { width:2px; height:22px; justify-self:center; margin:6px 0; transform-origin:top; transform:scaleY(0); }
+    .etape { padding:18px 20px 20px; }
+    .etape .num { display:block; margin-bottom:6px; }
+    .etape .gros { font-size:22px; margin:0 0 6px; }
+    .etape p { font-size:15px; }
     .fleche.vu { transform:scaleY(1); }
     .fleche::after { right:auto; left:-7px; top:auto; bottom:-2px; border-left:8px solid transparent; border-right:8px solid transparent; border-top:12px solid var(--blanc); border-bottom:0; }
     .liste-grille, .avis-grille, .moi, .videos { grid-template-columns:1fr; gap:36px; }
@@ -471,10 +474,10 @@
     <p class="chapeau apparait">Devant les autres, tu tiens ton travail et ta vie. <span>Seul, dès que tu n'en peux plus, tu retournes sur le porno.</span></p>
     <div class="duo apparait">
       <div class="tete">Aujourd'hui</div>
-      <div class="tete apres">Quand c'est toi qui choisis</div>
+      <div class="tete apres">En contrôle</div>
       <div class="case avant">Tu tiens trois jours, dix jours, puis tu replonges.</div>
       <div class="case apres">Tu sens l'envie venir, et tu ne cèdes plus.</div>
-      <div class="case avant">Tu y penses du lever au coucher.</div>
+      <div class="case avant">Tu vois une story, et tu as déjà envie d'y aller.</div>
       <div class="case apres">Tu passes des journées entières sans y penser.</div>
       <div class="case avant">Devant un écran tu bandes, avec une vraie femme tu n'y arrives plus.</div>
       <div class="case apres">Avec une vraie femme, tu bandes à nouveau.</div>
@@ -490,7 +493,7 @@
 <section class="matrice">
   <div class="fond" aria-hidden="true"></div>
   <div class="wrap">
-    <h2 class="apparait">La matrice porno, <span class="gris">c'est quoi ?</span></h2>
+    <h2 class="apparait">La matrice porno. <span class="gris">Tu y es, même écran éteint.</span></h2>
     <figure class="schema apparait" aria-hidden="true">
       <svg viewBox="0 0 1060 340" xmlns="http://www.w3.org/2000/svg">
         <g class="pluie">
@@ -563,9 +566,7 @@
       <div class="etape finale apparait"><span class="num">03</span><div class="gros">Tu ne peux plus y échapper</div><p>Tu y penses du lever au coucher. Tu essaies d'arrêter, tu y reviens.</p></div>
     </div>
     <span class="bandeau apparait">Ce code installé partout, jusque dans ta tête : c'est la matrice porno</span>
-    <p class="etude apparait">À Cambridge, des chercheurs ont passé au scanner des hommes qui disent ne plus contrôler leur sexualité, et d'autres qui n'ont pas ce problème. Devant des vidéos porno, les premiers en avaient plus envie, sans y prendre plus de plaisir.</p>
     <p class="conclusion apparait"><span>Tu n'y retournes plus pour le plaisir.</span><br>Ce que les studios ont installé dans ta tête, tu peux le désinstaller.</p>
-    <p class="source apparait"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4094516/" target="_blank" rel="noopener">Voon et al., Université de Cambridge, PLOS ONE, 2014</a></p>
   </div>
 </section>
 
