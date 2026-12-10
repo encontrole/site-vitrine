@@ -243,13 +243,14 @@
   .citation cite { display:block; margin-top:16px; font-style:normal; font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gris); }
   /* Bande des autres avis (2026-12-10) : défile lentement, s'arrête au survol ou au toucher, immobile si l'appareil limite les animations */
   .defile { position:relative; margin-top:64px; overflow:hidden; border-top:1px solid var(--trait); border-bottom:1px solid var(--trait); padding:30px 0;
-    -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .defile .piste { display:flex; gap:56px; width:max-content; animation:defiler 90s linear infinite; }
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image:linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+  .defile .piste { display:flex; gap:56px; width:max-content; animation:defile-avis 75s linear infinite; }
   .defile:hover .piste, .defile.arret .piste { animation-play-state:paused; }
-  @keyframes defiler { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @keyframes defile-avis { from { transform:translateX(0); } to { transform:translateX(-50%); } }
   .defile .mot { width:320px; flex:0 0 auto; margin:0; }
   .defile .mini { display:block; color:var(--blanc); font-size:14px; letter-spacing:.12em; margin-bottom:10px; }
   .defile blockquote { margin:0; font-size:15px; line-height:1.55; color:var(--texte); }
+  .tous-avis { margin-top:28px; }
   .defile figcaption { margin-top:10px; font-size:12px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gris); }
   @media (prefers-reduced-motion: reduce) { .defile { overflow-x:auto; } .defile .piste { animation:none; } }
 
@@ -468,7 +469,7 @@
     .fleche::after { right:auto; left:-7px; top:auto; bottom:-2px; border-left:8px solid transparent; border-right:8px solid transparent; border-top:12px solid var(--blanc); border-bottom:0; }
     .liste-grille, .avis-grille, .moi, .videos { grid-template-columns:1fr; gap:36px; }
     .citations { grid-template-columns:1fr; gap:34px; margin-top:44px; }
-    .defile { margin-top:48px; padding:24px 0; } .defile .mot { width:260px; } .defile .piste { gap:36px; animation-duration:70s; }
+    .defile { margin-top:48px; padding:24px 0; } .defile .mot { width:260px; } .defile .piste { gap:36px; animation-duration:60s; }
     .liste-grille h2 { margin-bottom:0; }
     .parcours { grid-template-columns:1fr; }
     .avec-video { grid-template-columns:1fr; gap:36px; }
@@ -706,6 +707,7 @@
         <figure class="mot"><span class="mini" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« Théo est très à l'écoute, positif, n'est pas dans le jugement et a vraiment à cœur d'aider. »</blockquote><figcaption>Olivier</figcaption></figure>
       </div>
     </div>
+    <p class="tous-avis"><a class="lien" href="https://fr.trustpilot.com/review/encontrole.fr" target="_blank" rel="noopener">Lire les 28 avis sur Trustpilot</a></p>
   </div>
 </section>
 
