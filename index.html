@@ -227,19 +227,19 @@
   .courts .en-cours .lire { display:none; }
 
   /* Avis */
-  .avis-grille { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:60px; align-items:center; }
-  .note-tp .etoiles { font-size:40px; letter-spacing:.08em; position:relative; display:inline-block; color:#333; line-height:1; }
+  /* Avis (2026-12-10) : texte sur noir, trait à gauche, jamais d'encadré blanc (réservé aux boutons) */
+  .note-tp { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px; margin:-14px 0 0; }
+  .note-tp .etoiles { font-size:24px; letter-spacing:.08em; position:relative; display:inline-block; color:#333; line-height:1; }
   .note-tp .etoiles span { position:absolute; left:0; top:0; overflow:hidden; white-space:nowrap; color:var(--blanc); width:0; transition:width 1.6s ease-out; }
   .note-tp.vu .etoiles span { width:92%; }
-  .note-tp .gros { font-size:clamp(96px, 11vw, 150px); margin:18px 0 6px; }
-  .note-tp .gros small { display:block; font-size:.5em; }
-  .note-tp p { color:var(--gris); font-size:15px; margin-bottom:20px; }
-  .citations { display:grid; gap:18px; }
-  .citation { background:var(--blanc); color:#111; padding:26px 30px; }
-  .citation q { display:block; font-style:italic; font-size:18px; line-height:1.5; quotes:"« " " »"; }
-  .citation cite { display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-top:12px; font-style:normal; font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#111; }
-  .citation cite a { color:#555; font-weight:500; letter-spacing:.08em; text-transform:none; font-size:13px; text-decoration:none; border-bottom:1px solid #bbb; }
-  .citation cite a:hover { color:#111; border-color:#111; }
+  .note-tp .note-texte { color:var(--gris); font-size:15px; letter-spacing:.04em; }
+  h2.equilibre { text-wrap:balance; }
+  .citations { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:44px; margin-top:60px; }
+  .citation { border-left:3px solid var(--blanc); padding:2px 0 2px 24px; }
+  .citation::before { content:"«"; display:block; font-family:'Archivo', sans-serif; font-weight:700; font-size:56px; line-height:.8; color:#3A3A3A; margin-bottom:10px; }
+  .citation q { display:block; quotes:none; font-size:18px; line-height:1.55; color:var(--texte); }
+  .citation q strong { color:var(--blanc); font-weight:600; }
+  .citation cite { display:block; margin-top:16px; font-style:normal; font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gris); }
 
   .chapeau { max-width:640px; margin:0 0 56px; font-size:20px; line-height:1.6; color:var(--gris); }
   .chapeau span { color:var(--blanc); font-weight:500; }
@@ -455,6 +455,7 @@
     .fleche.vu { transform:scaleY(1); }
     .fleche::after { right:auto; left:-7px; top:auto; bottom:-2px; border-left:8px solid transparent; border-right:8px solid transparent; border-top:12px solid var(--blanc); border-bottom:0; }
     .liste-grille, .avis-grille, .moi, .videos { grid-template-columns:1fr; gap:36px; }
+    .citations { grid-template-columns:1fr; gap:34px; margin-top:44px; }
     .liste-grille h2 { margin-bottom:0; }
     .parcours { grid-template-columns:1fr; }
     .avec-video { grid-template-columns:1fr; gap:36px; }
@@ -655,7 +656,7 @@
     <div class="courts">
       <div class="court apparait"><video src="court-addiction.mp4" poster="court-addiction.jpg" playsinline preload="none" aria-label="Short de Théo Moreau : « Le porno, c'est pas une addiction ! » Je réponds"></video><button class="lire" type="button" aria-label="Lire le short : « Le porno, c'est pas une addiction ! » Je réponds"><span class="lecture"></span></button></div>
       <div class="court apparait"><video src="court-gratuit.mp4" poster="court-gratuit.jpg" playsinline preload="none" aria-label="Short de Théo Moreau : Le porno est gratuit, alors qui paie ?"></video><button class="lire" type="button" aria-label="Lire le short : Le porno est gratuit, alors qui paie ?"><span class="lecture"></span></button></div>
-      <div class="court apparait"><video src="court-fiction.mp4" poster="court-fiction.jpg" playsinline preload="none" aria-label="Short de Théo Moreau : Le porno, c'est que de la fiction ?"></video><button class="lire" type="button" aria-label="Lire le short : Le porno, c'est que de la fiction ?"><span class="lecture"></span></button></div>
+      <div class="court apparait"><video src="court-rocco.mp4" poster="court-rocco.jpg" playsinline preload="none" aria-label="Short de Théo Moreau : Rocco Siffredi avoue une addiction. Le plateau rigole"></video><button class="lire" type="button" aria-label="Lire le short : Rocco Siffredi avoue une addiction. Le plateau rigole"><span class="lecture"></span></button></div>
     </div>
     <p class="chaine"><a class="lien" href="https://www.youtube.com/@encontrolefr" target="_blank" rel="noopener">Toutes les vidéos sur la chaîne YouTube</a></p>
   </div>
@@ -665,17 +666,17 @@
 
 <!-- 7. Preuve -->
 <section>
-  <div class="wrap avis-grille">
+  <div class="wrap">
+    <span class="repere apparait">Avis Trustpilot</span>
+    <h2 class="apparait equilibre">Un an sans porno, <span class="gris">pour la première fois de&nbsp;sa&nbsp;vie</span></h2>
     <div class="note-tp apparait" id="note">
-      <span class="repere">Avis Trustpilot</span>
-      <div class="etoiles" role="img" aria-label="4,6 étoiles sur 5">★★★★★<span aria-hidden="true">★★★★★</span></div>
-      <div class="gros">4,6 <small>sur 5</small></div>
-      <p>28 avis sur Trustpilot, laissés par les hommes que j'accompagne.</p>
+      <span class="etoiles" role="img" aria-label="4,6 étoiles sur 5">★★★★★<span aria-hidden="true">★★★★★</span></span>
+      <span class="note-texte">4,6 sur 5, 28 avis sur Trustpilot</span>
     </div>
     <div class="citations">
-      <blockquote class="citation apparait"><q>… j'ai pu pour la première fois de ma vie dépasser la barre des 1 ans sans porno grâce aux conseils et outils du programme.</q><cite>Boris</cite></blockquote>
-      <blockquote class="citation apparait"><q>… mon esprit est si libre, je ne vis plus dans le brouillard mental comme avant.</q><cite>Max</cite></blockquote>
-      <blockquote class="citation apparait"><q>Théo m'a aidé à mettre en place un système qui me correspond et qui me permet de ne plus avoir besoin du porno dans ma vie.</q><cite>Titouan</cite></blockquote>
+      <blockquote class="citation apparait"><q>… j'ai pu pour la première fois de ma vie <strong>dépasser la barre des 1 ans sans porno</strong> grâce aux conseils et outils du programme.</q><cite>Boris</cite></blockquote>
+      <blockquote class="citation apparait"><q>… mon esprit est si libre, <strong>je ne vis plus dans le brouillard mental</strong> comme avant.</q><cite>Max</cite></blockquote>
+      <blockquote class="citation apparait"><q>Théo m'a aidé à mettre en place un système qui me correspond et qui me permet de <strong>ne plus avoir besoin du porno dans ma vie</strong>.</q><cite>Titouan</cite></blockquote>
     </div>
   </div>
 </section>
