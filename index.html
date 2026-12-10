@@ -220,10 +220,11 @@
   .chaine { margin-top:30px; }
   .courts { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:24px; margin-top:24px; }
   .courts video { cursor:pointer; }
-  .courts .lire { position:absolute; inset:0; background:rgba(0,0,0,.15); border:0; padding:0; cursor:pointer; }
-  .courts .lire:hover { background:rgba(0,0,0,.3); }
-  .courts .lire .lecture { position:absolute; left:50%; top:50%; width:60px; height:60px; margin:-30px 0 0 -30px; background:rgba(10,10,10,.75); border:2px solid var(--blanc); }
-  .courts .lire .lecture::after { content:""; position:absolute; left:23px; top:17px; border-left:18px solid var(--blanc); border-top:11px solid transparent; border-bottom:11px solid transparent; }
+  .courts .lire { position:absolute; inset:0; background:transparent; border:0; padding:0; cursor:pointer; }
+  .courts .lire:hover { background:rgba(0,0,0,.15); }
+  /* Bouton dans le coin (2026-12-10) : le visage et le titre de la couverture restent visibles */
+  .courts .lire .lecture { position:absolute; right:12px; top:12px; width:42px; height:42px; background:rgba(10,10,10,.7); border:1.5px solid var(--blanc); }
+  .courts .lire .lecture::after { content:""; position:absolute; left:15px; top:11.5px; border-left:13px solid var(--blanc); border-top:8px solid transparent; border-bottom:8px solid transparent; }
   .courts .en-cours .lire { display:none; }
 
   /* Avis */
@@ -240,6 +241,17 @@
   .citation q { display:block; quotes:none; font-size:18px; line-height:1.55; color:var(--texte); }
   .citation q strong { color:var(--blanc); font-weight:600; }
   .citation cite { display:block; margin-top:16px; font-style:normal; font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gris); }
+  /* Bande des autres avis (2026-12-10) : défile lentement, s'arrête au survol ou au toucher, immobile si l'appareil limite les animations */
+  .defile { position:relative; margin-top:64px; overflow:hidden; border-top:1px solid var(--trait); border-bottom:1px solid var(--trait); padding:30px 0;
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .defile .piste { display:flex; gap:56px; width:max-content; animation:defiler 90s linear infinite; }
+  .defile:hover .piste, .defile.arret .piste { animation-play-state:paused; }
+  @keyframes defiler { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  .defile .mot { width:320px; flex:0 0 auto; margin:0; }
+  .defile .mini { display:block; color:var(--blanc); font-size:14px; letter-spacing:.12em; margin-bottom:10px; }
+  .defile blockquote { margin:0; font-size:15px; line-height:1.55; color:var(--texte); }
+  .defile figcaption { margin-top:10px; font-size:12px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gris); }
+  @media (prefers-reduced-motion: reduce) { .defile { overflow-x:auto; } .defile .piste { animation:none; } }
 
   .chapeau { max-width:640px; margin:0 0 56px; font-size:20px; line-height:1.6; color:var(--gris); }
   .chapeau span { color:var(--blanc); font-weight:500; }
@@ -456,6 +468,7 @@
     .fleche::after { right:auto; left:-7px; top:auto; bottom:-2px; border-left:8px solid transparent; border-right:8px solid transparent; border-top:12px solid var(--blanc); border-bottom:0; }
     .liste-grille, .avis-grille, .moi, .videos { grid-template-columns:1fr; gap:36px; }
     .citations { grid-template-columns:1fr; gap:34px; margin-top:44px; }
+    .defile { margin-top:48px; padding:24px 0; } .defile .mot { width:260px; } .defile .piste { gap:36px; animation-duration:70s; }
     .liste-grille h2 { margin-bottom:0; }
     .parcours { grid-template-columns:1fr; }
     .avec-video { grid-template-columns:1fr; gap:36px; }
@@ -678,6 +691,21 @@
       <blockquote class="citation apparait"><q>… mon esprit est si libre, <strong>je ne vis plus dans le brouillard mental</strong> comme avant.</q><cite>Max</cite></blockquote>
       <blockquote class="citation apparait"><q>Théo m'a aidé à mettre en place un système qui me correspond et qui me permet de <strong>ne plus avoir besoin du porno dans ma vie</strong>.</q><cite>Titouan</cite></blockquote>
     </div>
+    <div class="defile apparait" aria-label="Autres avis Trustpilot">
+      <div class="piste" id="piste-avis">
+        <figure class="mot"><span class="mini" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« J'ai été pendant des années sous addiction au porno sans vraiment en avoir conscience. »</blockquote><figcaption>Jacques</figcaption></figure>
+        <figure class="mot"><span class="mini" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« … il trouvera une façon de vous aider, peu importe à quel point vous êtes au fond du trou. »</blockquote><figcaption>Anis</figcaption></figure>
+        <figure class="mot"><span class="mini" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« Je ne remets pas en cause le fait de se tourner vers des psychologues mais pour avoir testé les deux, il n'y a pas photo... »</blockquote><figcaption>Guerrier</figcaption></figure>
+        <figure class="mot"><span class="mini" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« Et depuis deux mois et 10 jours, j'ai complètement arrêté la masturbation sans rechute. »</blockquote><figcaption>Gabriel</figcaption></figure>
+        <figure class="mot"><span class="mini" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« J'ai mis du temps avant de me décider par peur d'une arnaque ou encore d'un de ces nombreux coach autoproclamés mais qui ne maîtrisent pas leurs sujets. Théo ne fait clairement pas partie de cette catégorie. »</blockquote><figcaption>Jericho</figcaption></figure>
+        <figure class="mot"><span class="mini" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« Aujourd'hui je me sens vraiment mieux et ai pris beaucoup de recul face au porno. »</blockquote><figcaption>Kevin</figcaption></figure>
+        <figure class="mot"><span class="mini" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« Il ne suffit pas d'arrêter le porno, mais d'être la nouvelle personne qui n'en a pas besoin. »</blockquote><figcaption>Bunyamin</figcaption></figure>
+        <figure class="mot"><span class="mini" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« … la capacité de Théo à être exempt de tout jugement, à me faire travailler dans un climat de confiance sur un sujet que je trouvais sensible. »</blockquote><figcaption>Côme</figcaption></figure>
+        <figure class="mot"><span class="mini" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« Hier, après 27 jours sans consommation, j'étais vraiment à deux doigts de rechuter. […] Aujourd'hui, cette envie est passée et me voilà reparti de plus belle ! »</blockquote><figcaption>FF</figcaption></figure>
+        <figure class="mot"><span class="mini" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« … cela était aidant mais pas suffisant. J'ai trouvé le chaînon manquant … »</blockquote><figcaption>Vincent</figcaption></figure>
+        <figure class="mot"><span class="mini" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« Théo est très à l'écoute, positif, n'est pas dans le jugement et a vraiment à cœur d'aider. »</blockquote><figcaption>Olivier</figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -796,6 +824,12 @@
   document.querySelectorAll('.duo .case').forEach(function (c, k) { c.style.transitionDelay = (Math.floor(k / 2) * 0.45 + 0.3) + 's'; });
 
   // Pluie de code derrière la photo du haut
+  var pa = document.getElementById('piste-avis');
+  if (pa) {
+    [].slice.call(pa.children).forEach(function (f) { var c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); pa.appendChild(c); });
+    var bande = pa.parentNode;
+    bande.addEventListener('touchstart', function () { bande.classList.toggle('arret'); }, { passive: true });
+  }
   var pc = document.getElementById('pluie-coupe');
   if (pc) {
     var nc = window.innerWidth < 860 ? 14 : 34;
