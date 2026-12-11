@@ -134,6 +134,10 @@
   .photo.fondu img { -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 28%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%); -webkit-mask-composite:source-in; mask-image:linear-gradient(90deg, transparent 0%, #000 28%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%); mask-composite:intersect; }
   /* Bloc 3 : photo à gauche (elle), texte à droite, en miroir du bloc 2 (lui) */
   @media (min-width:861px) { .cote.inverse .photo { order:-1; } }
+  .questions { list-style:none; margin:40px 0 44px; max-width:820px; }
+  .questions li { font-family:'Archivo', sans-serif; font-stretch:80%; font-weight:600; font-size:clamp(26px, 3vw, 38px); line-height:1.15; color:var(--blanc); padding:16px 0; border-top:1px solid var(--trait); }
+  .questions li:last-child { border-bottom:1px solid var(--trait); }
+  .questions li:nth-child(2) { transition-delay:.25s; } .questions li:nth-child(3) { transition-delay:.5s; } .questions li:nth-child(4) { transition-delay:.75s; }
   .cote.inverse .photo.fondu img { -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 16%, #000 72%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0%, #000 16%, #000 72%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%); }
   /* Qui je suis */
   .moi { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:60px; align-items:center; }
@@ -273,17 +277,15 @@
 <!-- 3. Elle, de son côté -->
 <section>
   <div class="wrap">
-    <div class="cote inverse">
-      <div>
-        <h2 class="apparait">Elle se demande <span class="gris">ce que tu lui caches encore</span></h2>
-        <div class="texte-long apparait">
-          <p>Elle a découvert que tu regardes du porno, et que tu le lui cachais, peut-être depuis longtemps. Alors elle repense à tout ce que tu lui as dit, et elle doute de chaque mot.</p>
-          <p>Souvent, elle se pose les mêmes questions en boucle : depuis quand, ce que tu regardes, à qui tu penses quand vous faites l'amour, si elle te suffit encore. Elle peut être en colère, se taire, ou te dire qu'elle ne sait plus si elle veut continuer.</p>
-          <p>Toi, tu penses peut-être que c'est juste du porno. Elle, elle se demande ce que ça dit de vous deux. Tu ne peux pas savoir à sa place ce qu'elle ressent, mais tu peux éviter de lui faire encore plus mal.</p>
-        </div>
-      </div>
-      <figure class="photo fondu apparait"><img src="elle-baignoire.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Une femme assise seule sur le rebord d'une baignoire, la nuit, tête baissée, le visage dans l'ombre."></figure>
-    </div>
+    <h2 class="apparait">Elle se demande <span class="gris">ce que tu lui caches encore</span></h2>
+    <p class="texte-long apparait">Elle a découvert que tu regardes du porno, et que tu le lui cachais. Alors elle doute de tout ce que tu lui as dit, et elle se pose les mêmes questions en boucle&nbsp;:</p>
+    <ul class="questions">
+      <li class="apparait">Depuis quand&nbsp;?</li>
+      <li class="apparait">Qu'est-ce que tu regardes&nbsp;?</li>
+      <li class="apparait">À qui tu penses quand on fait l'amour&nbsp;?</li>
+      <li class="apparait">Est-ce que je te suffis encore&nbsp;?</li>
+    </ul>
+    <p class="texte-long apparait">Toi, tu penses peut-être que c'est juste du porno. Elle, elle se demande ce que ça dit de vous deux.</p>
   </div>
 </section>
 
