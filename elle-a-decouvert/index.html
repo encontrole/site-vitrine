@@ -153,16 +153,8 @@
   .cote.inverse .photo.fondu img { -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 16%, #000 72%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0%, #000 16%, #000 72%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%); }
   /* Qui je suis */
   .moi { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:60px; align-items:center; }
-  .moi .portrait img { aspect-ratio:4/5; object-fit:cover; filter:none; }
-  .moi .video { margin-top:36px; }
+  .moi .portrait img { aspect-ratio:4/5; object-fit:cover; filter:none; scale:-1 1; -webkit-mask-image:linear-gradient(to bottom, #000 78%, transparent 100%); mask-image:linear-gradient(to bottom, #000 78%, transparent 100%); }
   .moi .texte-long { font-size:19px; }
-  .video { position:relative; aspect-ratio:16/9; background:#000 center/cover no-repeat; cursor:pointer; border:0; width:100%; padding:0; display:block; overflow:hidden; }
-  .video::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.85) 100%); transition:background .3s; }
-  .video:hover::before { background:linear-gradient(180deg, rgba(0,0,0,.1) 30%, rgba(0,0,0,.9) 100%); }
-  .video .lecture { position:absolute; left:50%; top:50%; width:72px; height:72px; margin:-36px 0 0 -36px; background:rgba(10,10,10,.75); border:2px solid var(--blanc); }
-  .video .lecture::after { content:""; position:absolute; left:28px; top:21px; border-left:22px solid var(--blanc); border-top:14px solid transparent; border-bottom:14px solid transparent; }
-  .video .titre-video { position:absolute; left:20px; right:20px; bottom:16px; text-align:left; color:var(--blanc); font-family:'Inter', sans-serif; font-weight:600; font-size:17px; line-height:1.3; }
-  .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 
   /* Avis : texte sur noir, trait à gauche, jamais d'encadré blanc (réservé aux boutons) */
   .citations { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:44px; margin-top:72px; }
@@ -411,14 +403,13 @@
       <figure class="photo portrait apparait"><img src="theo-moreau-qui-je-suis.webp" width="640" height="800" loading="lazy" decoding="async" alt="Théo Moreau, en noir et blanc, le regard baissé."></figure>
       <div>
         <h2 class="apparait">Je ne fais que ça, <span class="gris">et j'ai tout entendu</span></h2>
-        <p class="texte-long apparait">Je m'appelle Théo Moreau. Depuis plus de 7 ans, j'aide des hommes à sortir du porno, en couple ou non. Avec moi, tu peux tout dire, même ce que tu n'as pas encore réussi à lui dire.</p>
-        <button class="video apparait" data-id="0XDcVdVPiQg" style="background-image:url('/video-0XDcVdVPiQg.webp')" aria-label="Lire la vidéo : Elle a découvert ton porno, et ce n'est pas le pire"><span class="lecture"></span><span class="titre-video">Elle a découvert ton porno, et ce n'est pas le pire</span></button>
+        <p class="texte-long apparait">Je m'appelle Théo Moreau. Pendant des années, je ne choisissais plus ma sexualité. J'en suis sorti, c'est derrière moi. Depuis plus de 7 ans, j'aide des hommes à sortir du porno, en couple ou non. Avec moi, tu peux tout dire, même ce que tu n'as pas encore réussi à lui dire.</p>
       </div>
     </div>
     <div class="citations">
-      <blockquote class="citation apparait"><q>… je suis marié avec des enfants. […] oui c'est possible ce n'est pas des mensonges, j'en suis la preuve</q><cite>Mehdi</cite></blockquote>
+      <blockquote class="citation apparait"><q>Théo est à l'écoute et il ne juge pas.</q><cite>Boris</cite></blockquote>
       <blockquote class="citation apparait"><q>Je me sens plus aligné avec la personne que je veux être, plus dans le moment présent, plus proche de ma famille.</q><cite>Victor</cite></blockquote>
-      <blockquote class="citation apparait"><q>… ça a été pour moi un immense soulagement dans cette tornade émotionnelle …</q><cite>Ismahane<small>compagne d'un homme accro</small></cite></blockquote>
+      <blockquote class="citation apparait"><q>… il n'y a rien de mieux qu'un ancien addict pour conseiller et comprendre les personnes et leur entourage qui traversent cette épreuve.</q><cite>Ismahane<small>compagne d'un homme accro</small></cite></blockquote>
     </div>
     <p class="tous-avis apparait"><a class="lien" href="https://fr.trustpilot.com/review/encontrole.fr" target="_blank" rel="noopener">Lire les avis sur Trustpilot</a></p>
   </div>
@@ -500,18 +491,6 @@
     }, { threshold: 0.15 });
     cibles.forEach(function (el) { obs.observe(el); });
   }
-
-  // Vidéo : la vignette se remplace par le lecteur au clic (pas de cookie YouTube avant)
-  document.querySelectorAll('.video').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture';
-      f.allowFullscreen = true;
-      f.title = b.getAttribute('aria-label');
-      b.innerHTML = ''; b.appendChild(f); b.style.cursor = 'default';
-    });
-  });
 })();
 </script>
 
