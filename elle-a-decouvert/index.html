@@ -115,12 +115,10 @@
   .geste .reponse strong { color:var(--blanc); font-weight:600; }
 
   /* Avant / après */
-  .chantiers { display:grid; grid-template-columns:1fr 1fr; max-width:940px; margin-top:48px; border:1px solid #2A2A2A; }
-  .chantier { padding:30px 32px; }
-  .chantier + .chantier { border-left:1px solid #2A2A2A; }
-  .chantier .qui { display:block; font-size:12px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#7A7A7A; margin-bottom:12px; }
-  .chantier .quoi { font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; text-transform:uppercase; font-size:clamp(28px, 3vw, 40px); line-height:.95; color:var(--blanc); margin-bottom:14px; }
-  .chantier p { font-size:18px; line-height:1.5; color:var(--gris); }
+  .redite { margin:0 0 40px; font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; text-transform:uppercase; font-size:clamp(30px, 3.6vw, 48px); line-height:1.05; }
+  .redite span { display:block; color:var(--blanc); }
+  .redite span:nth-child(2) { color:#6A6A6A; }
+  .redite span:nth-child(3) { color:#343434; }
   .duo { display:grid; grid-template-columns:1fr 1fr; max-width:940px; border:1px solid #2A2A2A; }
   .duo .tete { padding:18px 30px; font-size:13px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; color:#8F8F8F; border-bottom:1px solid #2A2A2A; }
   .duo .tete.apres { color:var(--blanc); font-weight:600; padding-left:44px; box-shadow:inset 0 -2px 0 var(--blanc); }
@@ -222,9 +220,6 @@
     .geste { grid-template-columns:1fr; gap:18px; padding:34px 0; }
     .geste .reponse p { font-size:17px; }
     .duo { grid-template-columns:1fr; }
-    .chantiers { grid-template-columns:1fr; }
-    .chantier { padding:24px 22px; }
-    .chantier + .chantier { border-left:0; border-top:1px solid #2A2A2A; }
     .duo .tete { display:none; }
     .duo .case { padding:0 18px; }
     .duo .case.avant { border-right:0; border-bottom:0; padding-top:20px; font-size:15px; }
@@ -375,13 +370,11 @@
 <section>
   <div class="wrap">
     <h2 class="apparait">Elle ne croit plus <span class="gris">ce que tu lui promets</span></h2>
+    <p class="redite apparait"><span>«&nbsp;C'est la dernière fois.&nbsp;»</span><span>«&nbsp;C'est la dernière fois.&nbsp;»</span><span>«&nbsp;C'est la dernière fois.&nbsp;»</span></p>
     <div class="texte-long apparait">
-      <p>«&nbsp;C'est la dernière fois.&nbsp;» Elle l'a peut-être déjà entendu. Tu étais sincère, et tu y es retourné quand même, parce que tu n'avais rien construit pour tenir.</p>
+      <p>Tu étais sincère à chaque fois, et tu y es retourné quand même, parce que tu n'avais rien construit pour tenir.</p>
       <p>Et si tu penses que tu n'as pas de problème avec le porno, essaie de ne pas en regarder pendant un mois. Si c'est facile, tant mieux. Sinon, tu sais par où commencer.</p>
-    </div>
-    <div class="chantiers apparait">
-      <div class="chantier"><span class="qui">Entre tes mains</span><p class="quoi">Arrêter le porno</p><p>Avec un système sur lequel tu t'appuies les jours de fatigue et de stress.</p></div>
-      <div class="chantier"><span class="qui">Entre ses mains</span><p class="quoi">Regagner sa confiance</p><p>Elle en juge, avec le temps, sur ce que tu fais.</p></div>
+      <p>Arrêter, ça dépend de toi. Qu'elle te croie à nouveau, ça dépend d'elle, et ça prend du temps.</p>
     </div>
     <p class="bandeau apparait">Le jour où tu n'as plus besoin de lui promettre, tu lui donnes enfin une raison de te croire.</p>
     <p class="texte-long apparait" style="margin-top:44px">Le Cercle, c'est mon groupe gratuit&nbsp;: tu y trouves la première étape pour arrêter, et des hommes qui vivent la même chose que toi.</p>
