@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suis-je accro au porno ? Le test en 7 questions | EN CONTRÔLE™</title>
-<meta name="description" content="Tu te demandes si le porno te pose problème ? Ce qu'il change sans que tu fasses le lien, la matrice porno expliquée simplement, et un test de 7 questions, oui ou non.">
+<title>Suis-je accro au porno ? Le test en 8 questions | EN CONTRÔLE™</title>
+<meta name="description" content="Tu te demandes si le porno te pose problème ? Un test de 8 questions, oui ou non, avec ton résultat tout de suite, et la matrice porno expliquée simplement.">
 <link rel="canonical" href="https://www.encontrole.fr/matrice-porno/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.png" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Qui choisit ? Le test en 7 questions | EN CONTRÔLE™">
-<meta property="og:description" content="Quatre choses que tu mets sur le compte d'autre chose, et un test de 7 questions, oui ou non.">
+<meta property="og:title" content="Qui choisit ? Le test en 8 questions | EN CONTRÔLE™">
+<meta property="og:description" content="Un test de 8 questions, oui ou non, pour savoir si c'est encore toi qui choisis.">
 <meta property="og:url" content="https://www.encontrole.fr/matrice-porno/">
 <meta property="og:image" content="https://www.encontrole.fr/qui-choisit/apercu.png">
 <link rel="preload" href="/polices/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,7 +25,7 @@
       "@type": "WebPage",
       "@id": "https://www.encontrole.fr/matrice-porno/#page",
       "url": "https://www.encontrole.fr/matrice-porno/",
-      "name": "Suis-je accro au porno ? Le test en 7 questions",
+      "name": "Suis-je accro au porno ? Le test en 8 questions",
       "inLanguage": "fr-FR",
       "about": {
         "@id": "https://www.encontrole.fr/#organisation"
@@ -42,7 +42,7 @@
           "name": "Comment savoir si je suis accro au porno ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Le signe le plus clair, c'est quand tu te retrouves sur une vidéo sans l'avoir décidé. Regarde aussi si tu y penses dès que tu es fatigué ou stressé, et si tu y es déjà retourné après t'être promis d'arrêter. Dans le test de cette page, je te pose 7 questions de ce genre, oui ou non, et tu vois tout de suite où tu en es."
+            "text": "Le signe le plus clair, c'est quand tu te retrouves sur une vidéo sans l'avoir décidé. Regarde aussi si tu y penses dès que tu es fatigué ou stressé, et si tu y es déjà retourné après t'être promis d'arrêter. Dans le test de cette page, je te pose 8 questions de ce genre, oui ou non, et tu vois tout de suite où tu en es."
           }
         },
         {
@@ -367,8 +367,9 @@
 
   /* Page matrice porno */
   .ouverture { position:relative; overflow:hidden; border-top:0; min-height:92vh; display:flex; align-items:center; padding:150px 0 100px; }
-  .ouverture .fond { position:absolute; inset:0; background:url('../matrice-porno-ecrans.jpg') center 30%/cover no-repeat; opacity:.28; filter:grayscale(.4); }
-  .ouverture .fond::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,10,.6) 0%, rgba(10,10,10,.8) 60%, var(--noir) 100%); }
+  .ouverture .fond { position:absolute; inset:0; background:url('test-nuit.webp') left center/cover no-repeat; transform:scaleX(-1); filter:brightness(1.2); }
+  /* Le fond est retourné : dans ce dégradé, la droite est le côté du texte */
+  .ouverture .fond::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(10,10,10,0) 0%, rgba(10,10,10,.25) 30%, rgba(0,0,0,.85) 52%, #000 68%), linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 75%, #000 100%); }
   .ouverture .wrap { position:relative; width:100%; }
   .ouverture h1 { max-width:900px; animation:sortir 1.8s ease-out both; }
   .ouverture h1 .gris { animation:sortir 1.8s .7s ease-out both; }
@@ -379,11 +380,6 @@
   .ouverture .bouton { animation:sortir 1.6s 1.4s ease-out both; }
   .ouverture .rassure { margin-top:16px; font-size:15px; color:var(--gris); animation:sortir 1.6s 1.6s ease-out both; }
   .scene { max-width:720px; font-size:20px; line-height:1.6; color:var(--texte); margin:-8px 0 54px; }
-  .effets { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-  .effet { border:2px solid var(--trait); padding:32px 30px 28px; display:flex; flex-direction:column; }
-  .effet .num { font-size:13px; letter-spacing:.2em; color:var(--gris); }
-  .effet .dit { font-family:'Archivo', sans-serif; font-stretch:80%; font-weight:700; font-size:clamp(22px, 2.2vw, 28px); line-height:1.12; color:var(--blanc); margin:14px 0 18px; }
-  .effet p { font-size:17px; line-height:1.6; color:#cfcfcf; }
   .test .consigne-test { max-width:640px; font-size:19px; color:var(--texte); margin:-14px 0 40px; }
   .test .boite { max-width:620px; border:2px solid var(--trait); background:radial-gradient(120% 80% at 50% 0%, #1A1A1A 0%, #0A0A0A 60%); }
   #qc.cadre { min-height:560px; padding:26px 26px 30px; }
@@ -393,9 +389,9 @@
   #qc h2 { margin-top:40px; }
   #qc .score { margin-top:30px; }
   @media (max-width:860px) {
-    .ouverture { min-height:auto; padding:110px 0 70px; }
-    .effets { grid-template-columns:1fr; }
-    .effet { padding:26px 22px 22px; }
+    .ouverture { min-height:auto; padding:330px 0 70px; }
+    .ouverture .fond { bottom:auto; height:440px; background-image:url('test-nuit-mobile.webp'); background-position:left top; }
+    .ouverture .fond::after { background:linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,.3) 60%, #000 100%); }
     .scene { font-size:18px; }
     #qc.cadre { min-height:520px; padding:22px 18px 24px; }
   }
@@ -464,30 +460,23 @@
 .test #qc h2 { margin-top:36px; }
 .test #qc .score { margin-top:30px; }
 .test #qc .ecran[data-ecran="question"] .bas { padding-top:40px; }
-/* Le test, moment fort de la page : la scène de nuit à gauche, le test à droite */
-section.test { position:relative; overflow:hidden; padding:140px 0; }
-/* Hauteur fixe : l'image ne recadre plus quand le bloc grandit d'une question à l'autre */
-.test .fond-test { position:absolute; top:0; left:0; right:0; height:1100px; background:url('test-nuit.webp') left center/cover no-repeat; }
-.test .fond-test::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(10,10,10,0) 0%, rgba(10,10,10,.35) 24%, var(--noir) 42%), linear-gradient(180deg, var(--noir) 0%, rgba(10,10,10,0) 18%, rgba(10,10,10,0) 82%, var(--noir) 100%); }
+/* Le test, juste sous le haut : sur ordinateur, titre à gauche, test à droite */
+section.test { position:relative; padding:120px 0; }
 .test .wrap { position:relative; }
 .test .boite { border:1px solid rgba(255,255,255,.38); background:rgba(14,14,14,.9); box-shadow:0 0 0 6px rgba(255,255,255,.03), 0 0 70px rgba(255,255,255,.07), 0 40px 90px rgba(0,0,0,.7); }
-#qc .barre[data-cases] { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; height:4px; background:none; margin-top:14px; overflow:visible; }
+#qc .barre[data-cases] { display:grid; grid-template-columns:repeat(8, 1fr); gap:6px; height:4px; background:none; margin-top:14px; overflow:visible; }
 #qc .barre[data-cases] i { display:block; width:auto; height:100%; background:#2E2E2E; transition:background .4s ease; }
 #qc .barre[data-cases] i.faite { background:var(--blanc); }
 #qc .barre[data-cases] i.en-cours { background:#8A8A8A; }
 @media (min-width:1000px) {
-  .test .wrap { display:grid; grid-template-columns:minmax(0,1fr) 580px; column-gap:40px; }
-  .test .wrap > * { grid-column:2; }
+  .test .wrap { display:grid; grid-template-columns:minmax(0,1fr) 580px; column-gap:60px; align-content:start; }
+  .test .wrap > * { grid-column:1; }
+  .test .wrap > .boite { grid-column:2; grid-row:1 / span 4; align-self:start; }
   .test .boite { max-width:none; }
   .test h2 { font-size:clamp(44px, 4.4vw, 64px); }
   /* Même hauteur pour chaque question (jusqu'à 5 lignes) : Oui et Non restent à la même place */
   .test #qc .ecran[data-ecran="question"] { min-height:509px; }
   .test #qc .ecran[data-ecran="question"] .bas { margin-top:auto; }
-}
-@media (max-width:999px) {
-  section.test { padding-top:300px; }
-  .test .fond-test { bottom:auto; height:420px; background-image:url('test-nuit-mobile.webp'); background-position:left top; }
-  .test .fond-test::after { background:linear-gradient(180deg, rgba(10,10,10,0) 30%, var(--noir) 100%); }
 }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="54475980-299a-4263-b948-da50073b03c6" data-domains="www.encontrole.fr"></script>
@@ -514,75 +503,15 @@ section.test { position:relative; overflow:hidden; padding:140px 0; }
     <p class="moments"><span class="actif">Tu ouvres une vidéo sans l'avoir décidé.</span><span>Une vidéo pour dormir, puis une autre.</span><span>Tu regardes son corps avant son visage.</span><span>Il te faut des vidéos plus fortes qu'avant.</span><span>Tu as dit stop, et tu y es retourné.</span></p>
     <p class="chapeau">Tu mets peut-être ça sur le compte de la fatigue ou de la routine. Prends une minute pour regarder où tu en es.</p>
     <a class="bouton" href="#test">Faire le test</a>
-    <p class="rassure">7 questions, oui ou non. Aucune image explicite sur cette page.</p>
+    <p class="rassure">8 questions, oui ou non. Aucune image explicite sur cette page.</p>
   </div>
 </section>
 
-<!-- 2. La matrice porno -->
-<section class="matrice">
-  <div class="wrap">
-    <span class="repere apparait">La matrice porno</span>
-    <h2 class="apparait">La matrice porno, <span class="gris">c'est quoi ?</span></h2>
-    <p class="scene apparait">Sur Instagram, dans une pub, dans une série : tu retrouves les mêmes corps et les mêmes poses que dans le porno, à peine plus habillés.</p>
-    <div class="etapes">
-      <div class="etape apparait"><svg class="dessin" viewBox="80 104 190 120" aria-hidden="true"><g class="camera">
-          <rect x="88" y="132" width="132" height="84" rx="8"/>
-          <circle cx="140" cy="174" r="26"/>
-          <circle class="iris" cx="140" cy="174" r="11"/>
-          <path d="M220 152 L262 132 L262 216 L220 196 Z"/>
-          <rect x="104" y="112" width="40" height="20" rx="4"/>
-          <circle class="rec" cx="200" cy="148" r="5"/>
-        </g></svg><span class="num">01</span><div class="gros">Les studios porno ont écrit le code</div><p>Les corps, les poses, les scénarios qui excitent.</p></div>
-      <div class="fleche" aria-hidden="true"></div>
-      <div class="etape apparait"><svg class="dessin" viewBox="-2 -2 172 106" aria-hidden="true"><g class="ecrans"><g class="ecran" style="animation-delay:0s"><rect x="0" y="20" width="48" height="82" rx="7"/><rect class="lum" x="5" y="28" width="38" height="62" rx="2"/><line x1="18" y1="96" x2="30" y2="96"/></g><g class="ecran" style="animation-delay:0.45s"><rect x="60" y="0" width="48" height="82" rx="7"/><rect class="lum" x="65" y="8" width="38" height="62" rx="2"/><line x1="78" y1="76" x2="90" y2="76"/></g><g class="ecran" style="animation-delay:0.9s"><rect x="120" y="20" width="48" height="82" rx="7"/><rect class="lum" x="125" y="28" width="38" height="62" rx="2"/><line x1="138" y1="96" x2="150" y2="96"/></g></g></svg><span class="num">02</span><div class="gros">D'autres le copient partout</div><p>Créatrices OnlyFans, comptes Instagram, publicitaires.</p></div>
-      <div class="fleche" aria-hidden="true"></div>
-      <div class="etape finale apparait"><svg class="dessin" viewBox="-4 -4 128 116" aria-hidden="true"><g class="buste"><path d="M40 108 L40 92 C26 86 18 72 18 54 C18 28 38 10 62 10 C86 10 102 26 102 48 C102 54 101 58 104 64 L110 74 C112 77 110 79 106 79 L102 79 L102 88 C102 94 98 97 92 97 L82 97 L82 108"/><text class="xxx" x="58" y="52" text-anchor="middle">XXX</text></g></svg><span class="num">03</span><div class="gros">Tu ne peux plus y échapper</div><p>Tu y penses du lever au coucher. Tu essaies d'arrêter, tu y reviens.</p></div>
-    </div>
-    <span class="bandeau apparait">Ce code installé partout, jusque dans ta tête : c'est ça, la matrice porno.</span>
-  </div>
-</section>
-
-<!-- 3. Ce qu'il ne relie pas au porno -->
-<section>
-  <div class="wrap">
-    <span class="repere apparait">Ce que tu ne relies pas au porno</span>
-    <h2 class="apparait">Tu mets ça sur le compte <span class="gris">d'autre chose</span></h2>
-    <div class="effets">
-      <article class="effet apparait"><span class="num">01</span><p class="dit">« Je suis crevé, je me couche toujours trop tard. »</p><p>Une fois couché, tu prends ton téléphone pour te détendre, et tu le reposes une heure plus tard. Tu as refait ce geste tant de fois que tu le fais sans même le décider. Ta fatigue, c'est peut-être cette heure-là.</p></article>
-      <article class="effet apparait"><span class="num">02</span><p class="dit">« Dans la rue, je regarde son corps avant son visage, c'est la nature. »</p><p>Tu as passé des heures devant des vidéos où une femme se résume à son corps. Tu as appris à regarder comme la caméra, et tu continues dans la rue sans t'en rendre compte.</p></article>
-      <article class="effet apparait"><span class="num">03</span><p class="dit">« J'ai moins envie qu'avant, c'est la routine. »</p><p>Tu t'es habitué à une nouvelle femme à chaque clic, qui fait tout ce que tu veux. À côté, une vraie relation te paraît plate, et tu appelles ça la routine.</p></article>
-      <article class="effet apparait"><span class="num">04</span><p class="dit">« Il me faut des vidéos plus fortes qu'avant, je m'ennuie vite. »</p><p>Chaque fois que tu t'es lassé, tu as cherché plus nouveau ou plus fort. Tes goûts n'ont pas changé tout seuls : tu les as entraînés, vidéo après vidéo.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- 4. Ce qui change quand il en sort -->
-<section>
-  <div class="wrap">
-    <h2 class="apparait">Ce qui change <span class="gris">quand tu sors de la matrice</span></h2>
-    <div class="duo apparait">
-      <div class="tete">Dans la matrice</div>
-      <div class="tete apres">Quand tu en sors</div>
-      <div class="case avant">Tu prends ton téléphone pour un message, et tu finis sur une vidéo.</div>
-      <div class="case apres">Tu réponds au message, et tu reposes ton téléphone.</div>
-      <div class="case avant">Tu te couches tard, une vidéo puis une autre.</div>
-      <div class="case apres">Tu t'endors sans rien regarder, et tu te lèves la tête claire.</div>
-      <div class="case avant">Tu regardes son corps avant son visage.</div>
-      <div class="case apres">Tu regardes une femme dans les yeux, sans y penser.</div>
-      <div class="case avant">Tu as moins envie qu'avant, et tu mets ça sur la routine.</div>
-      <div class="case apres">Tu as de nouveau envie d'une vraie femme.</div>
-      <div class="case avant">Tu effaces ton historique, et tu mens si on te pose la question.</div>
-      <div class="case apres">Tu n'as plus rien à cacher sur ton téléphone.</div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. Le test -->
+<!-- 2. Le test -->
 <section class="test" id="test">
-  <div class="fond-test" aria-hidden="true"></div>
   <div class="wrap">
     <span class="repere apparait">Le test</span>
-    <h2 class="apparait">Où tu en es, <span class="gris">en 7 questions</span></h2>
+    <h2 class="apparait">Où tu en es, <span class="gris">en 8 questions</span></h2>
     <p class="consigne-test apparait">Tu réponds oui ou non, et tu vois ton résultat tout de suite, puis tu le reçois par mail pour le relire.</p>
     <div class="boite"><div class="cadre" id="qc">
 
@@ -590,9 +519,9 @@ section.test { position:relative; overflow:hidden; padding:140px 0; }
   <section class="ecran actif" data-ecran="question">
     <div class="entete">
       <span class="marque">Qui choisit ?</span>
-      <span class="repere" data-numero>1 / 7</span>
+      <span class="repere" data-numero>1 / 8</span>
     </div>
-    <div class="barre" data-cases><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="barre" data-cases><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="compteur"><button class="retour" data-action="retour">← Retour</button></div>
     <p class="phrase" data-phrase></p>
     <p class="consigne">Réponds sur ce que tu fais vraiment, même si ça ne te plaît pas.</p>
@@ -606,7 +535,7 @@ section.test { position:relative; overflow:hidden; padding:140px 0; }
   <section class="ecran" data-ecran="email">
     <div class="entete">
       <span class="marque">Qui choisit ?</span>
-      <span class="repere">7 / 7</span>
+      <span class="repere">8 / 8</span>
     </div>
     <h2>Ton résultat est prêt. Où je te l'envoie ?</h2>
     <div class="formulaire" data-formulaire></div>
@@ -633,12 +562,58 @@ section.test { position:relative; overflow:hidden; padding:140px 0; }
   </div>
 </section>
 
-<!-- 6. Questions -->
+<!-- 3. La matrice porno : pourquoi il y revient -->
+<section class="matrice">
+  <div class="wrap">
+    <span class="repere apparait">La matrice porno</span>
+    <h2 class="apparait">Pourquoi tu y reviens, <span class="gris">même après avoir dit stop</span></h2>
+    <p class="scene apparait">Parce que tu n'en sors jamais vraiment. Sur Instagram, dans une pub, dans une série : tu retrouves les mêmes corps et les mêmes poses que dans le porno, à peine plus habillés.</p>
+    <div class="etapes">
+      <div class="etape apparait"><svg class="dessin" viewBox="80 104 190 120" aria-hidden="true"><g class="camera">
+          <rect x="88" y="132" width="132" height="84" rx="8"/>
+          <circle cx="140" cy="174" r="26"/>
+          <circle class="iris" cx="140" cy="174" r="11"/>
+          <path d="M220 152 L262 132 L262 216 L220 196 Z"/>
+          <rect x="104" y="112" width="40" height="20" rx="4"/>
+          <circle class="rec" cx="200" cy="148" r="5"/>
+        </g></svg><span class="num">01</span><div class="gros">Les studios porno ont écrit le code</div><p>Les corps, les poses, les scénarios qui excitent.</p></div>
+      <div class="fleche" aria-hidden="true"></div>
+      <div class="etape apparait"><svg class="dessin" viewBox="-2 -2 172 106" aria-hidden="true"><g class="ecrans"><g class="ecran" style="animation-delay:0s"><rect x="0" y="20" width="48" height="82" rx="7"/><rect class="lum" x="5" y="28" width="38" height="62" rx="2"/><line x1="18" y1="96" x2="30" y2="96"/></g><g class="ecran" style="animation-delay:0.45s"><rect x="60" y="0" width="48" height="82" rx="7"/><rect class="lum" x="65" y="8" width="38" height="62" rx="2"/><line x1="78" y1="76" x2="90" y2="76"/></g><g class="ecran" style="animation-delay:0.9s"><rect x="120" y="20" width="48" height="82" rx="7"/><rect class="lum" x="125" y="28" width="38" height="62" rx="2"/><line x1="138" y1="96" x2="150" y2="96"/></g></g></svg><span class="num">02</span><div class="gros">D'autres le copient partout</div><p>Créatrices OnlyFans, comptes Instagram, publicitaires.</p></div>
+      <div class="fleche" aria-hidden="true"></div>
+      <div class="etape finale apparait"><svg class="dessin" viewBox="-4 -4 128 116" aria-hidden="true"><g class="buste"><path d="M40 108 L40 92 C26 86 18 72 18 54 C18 28 38 10 62 10 C86 10 102 26 102 48 C102 54 101 58 104 64 L110 74 C112 77 110 79 106 79 L102 79 L102 88 C102 94 98 97 92 97 L82 97 L82 108"/><text class="xxx" x="58" y="52" text-anchor="middle">XXX</text></g></svg><span class="num">03</span><div class="gros">Tu ne peux plus y échapper</div><p>Tu y penses du lever au coucher, même les jours où tu ne regardes pas.</p></div>
+    </div>
+    <span class="bandeau apparait">Ce code installé partout, jusque dans ta tête : c'est ça, la matrice porno.</span>
+  </div>
+</section>
+
+<!-- 4. Ce qui change quand il en sort -->
+<section>
+  <div class="wrap">
+    <h2 class="apparait">Ce qui change <span class="gris">quand tu sors de la matrice</span></h2>
+    <div class="duo apparait">
+      <div class="tete">Dans la matrice</div>
+      <div class="tete apres">Quand tu en sors</div>
+      <div class="case avant">Tu prends ton téléphone pour un message, et tu finis sur une vidéo.</div>
+      <div class="case apres">Tu réponds au message, et tu reposes ton téléphone.</div>
+      <div class="case avant">Tu te couches tard, une vidéo puis une autre.</div>
+      <div class="case apres">Tu t'endors sans rien regarder, et tu te lèves la tête claire.</div>
+      <div class="case avant">Tu regardes son corps avant son visage.</div>
+      <div class="case apres">Tu regardes une femme dans les yeux, sans y penser.</div>
+      <div class="case avant">Tu as moins envie qu'avant, et tu mets ça sur la routine.</div>
+      <div class="case apres">Tu as de nouveau envie d'une vraie femme.</div>
+      <div class="case avant">Tu effaces ton historique, et tu mens si on te pose la question.</div>
+      <div class="case apres">Tu n'as plus rien à cacher sur ton téléphone.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 5. Questions -->
 <section class="faq">
   <div class="wrap">
     <h2 class="apparait">Questions <span class="gris">fréquentes</span></h2>
     <div class="texte">
-      <details><summary>Comment savoir si je suis accro au porno ?</summary><p>Le signe le plus clair, c'est quand tu te retrouves sur une vidéo sans l'avoir décidé. Regarde aussi si tu y penses dès que tu es fatigué ou stressé, et si tu y es déjà retourné après t'être promis d'arrêter. Dans le test de cette page, je te pose 7 questions de ce genre, oui ou non, et tu vois tout de suite où tu en es.</p></details>
+      <details><summary>Comment savoir si je suis accro au porno ?</summary><p>Le signe le plus clair, c'est quand tu te retrouves sur une vidéo sans l'avoir décidé. Regarde aussi si tu y penses dès que tu es fatigué ou stressé, et si tu y es déjà retourné après t'être promis d'arrêter. Dans le test de cette page, je te pose 8 questions de ce genre, oui ou non, et tu vois tout de suite où tu en es.</p></details>
       <details><summary>Regarder du porno tous les jours, c'est être accro ?</summary><p>Si tu regardes tous les jours, tu as refait le même geste assez souvent pour le faire sans y penser, et c'est déjà une bonne raison de faire le point. Tu peux aussi regarder une fois par semaine et ne plus choisir. Ce qui compte, c'est si tu y vas sans l'avoir décidé, et si tu as besoin de vidéos plus fortes qu'avant pour ressentir la même chose.</p></details>
       <details><summary>Quels sont les signes d'une addiction au porno ?</summary><p>Tu vois les signes dans ta vie plus que dans ton historique. Tu te couches plus tard parce que tu es resté sur ton téléphone. Dans la rue, tu regardes le corps d'une femme avant son visage. Tu as moins envie de faire l'amour, ou plus de mal à avoir une érection sans écran. Et tu y retournes, même après t'être promis d'arrêter. Tu n'as pas besoin de te coller l'étiquette d'addict pour faire le point : le test de cette page est fait pour ça.</p></details>
       <details><summary>Problèmes d'érection et porno : il y a un lien ?</summary><p>Beaucoup d'hommes me racontent la même chose : ils ont une érection devant une vidéo, et plus de mal avec leur femme ou leur copine. Tu t'es habitué à une nouvelle image à chaque clic, et avec une vraie femme tu ne retrouves pas cette nouveauté. Ça se réapprend : quand tu arrêtes de nourrir ce besoin de nouveauté, tu retrouves du désir pour une vraie personne. Si ça dure, parle-en aussi à un médecin, pour écarter une autre cause.</p></details>
@@ -650,7 +625,7 @@ section.test { position:relative; overflow:hidden; padding:140px 0; }
   </div>
 </section>
 
-<!-- 7. Appel final -->
+<!-- 6. Appel final -->
 <section class="fin">
   <div class="wrap">
     <h2 class="apparait">Si tu veux savoir à quoi ressemble ta vie <span class="gris">sans la matrice porno</span></h2>
@@ -719,8 +694,8 @@ section.test { position:relative; overflow:hidden; padding:140px 0; }
      Laisser vide = mode aperçu : un faux formulaire, rien n'est envoyé. */
   var FORMULAIRES = {
     a: 'https://rebootmastery.systeme.io/public/remote/page/47283387e0f7810f7c45a8b55acba3a74ca6ea87.js', // 0 à 2 oui · étape « Formulaire 0-2 »
-    b: 'https://rebootmastery.systeme.io/public/remote/page/47381976ddb84824cf26bf8703fead8e2537624a.js', // 3 ou 4 oui · étape « Formulaire 3-4 »
-    c: 'https://rebootmastery.systeme.io/public/remote/page/47381990c404bfd4cc8a708f768e86b5b5c49eb2.js'  // 5 à 7 oui · étape « Formulaire 5-7 »
+    b: 'https://rebootmastery.systeme.io/public/remote/page/47381976ddb84824cf26bf8703fead8e2537624a.js', // 3 à 5 oui (8 questions depuis le 2026-12-11) · étape « Formulaire 3-4 »
+    c: 'https://rebootmastery.systeme.io/public/remote/page/47381990c404bfd4cc8a708f768e86b5b5c49eb2.js'  // 6 à 8 oui · étape « Formulaire 5-7 »
   };
 
   var QUESTIONS = [
@@ -730,7 +705,8 @@ section.test { position:relative; overflow:hidden; padding:140px 0; }
     "Tu passes plus de temps à chercher la bonne vidéo qu'à la regarder ?",
     "Dans la rue ou sur les réseaux, tu regardes le corps d'une femme avant même de t'en rendre compte ?",
     "Tu as moins envie de faire l'amour qu'avant, ou plus de mal à avoir une érection qu'avec un écran ?",
-    "Après, tu as un coup de vide, ou envie de cacher ce que tu as regardé ?"
+    "Après, tu as un coup de vide, ou envie de cacher ce que tu as regardé ?",
+    "Tu as déjà essayé d'arrêter ou de regarder moins, et tu y es retourné ?"
   ];
 
   var PALIERS = {
@@ -764,7 +740,7 @@ section.test { position:relative; overflow:hidden; padding:140px 0; }
     if (window.qcPret && racine.getBoundingClientRect().top < 0) racine.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function score() { return reponses.filter(Boolean).length; }
-  function palier() { var s = score(); return s <= 2 ? 'a' : (s <= 4 ? 'b' : 'c'); }
+  function palier() { var s = score(); return s <= 2 ? 'a' : (s <= 5 ? 'b' : 'c'); }
 
   function afficherQuestion() {
     var i = reponses.length;
@@ -820,7 +796,7 @@ section.test { position:relative; overflow:hidden; padding:140px 0; }
     resultatMontre = true;
     var p = PALIERS[palier()];
     var s = score();
-    q('[data-score]').textContent = s + ' oui sur 7';
+    q('[data-score]').textContent = s + ' oui sur ' + QUESTIONS.length;
     q('[data-niveau]').textContent = p.titre;
     q('[data-texte]').innerHTML = p.paragraphes.map(function (t) { return '<p>' + t + '</p>'; }).join('');
     montrer('resultat');
