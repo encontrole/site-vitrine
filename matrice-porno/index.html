@@ -39,15 +39,47 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Comment savoir si je suis accro au porno ?",
+          "name": "Comment savoir si je suis accro au porno ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Je n'utilise pas beaucoup le mot « accro ». La vraie question, c'est de savoir si c'est encore toi qui choisis quand tu regardes, ou si tu te retrouves sur une vidéo sans l'avoir décidé, quand tu es fatigué, stressé ou que tu t'ennuies. C'est la question que je te pose dans le test de cette page, en 7 questions."
+            "text": "Le signe le plus clair, c'est quand tu te retrouves sur une vidéo sans l'avoir décidé. Regarde aussi si tu y penses dès que tu es fatigué ou stressé, et si tu y es déjà retourné après t'être promis d'arrêter. Dans le test de cette page, je te pose 7 questions de ce genre, oui ou non, et tu vois tout de suite où tu en es."
           }
         },
         {
           "@type": "Question",
-          "name": "La matrice porno, c'est seulement les vidéos porno ?",
+          "name": "Regarder du porno tous les jours, c'est être accro ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si tu regardes tous les jours, tu as refait le même geste assez souvent pour le faire sans y penser, et c'est déjà une bonne raison de faire le point. Tu peux aussi regarder une fois par semaine et ne plus choisir. Ce qui compte, c'est si tu y vas sans l'avoir décidé, et si tu as besoin de vidéos plus fortes qu'avant pour ressentir la même chose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quels sont les signes d'une addiction au porno ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tu vois les signes dans ta vie plus que dans ton historique. Tu te couches plus tard parce que tu es resté sur ton téléphone. Dans la rue, tu regardes le corps d'une femme avant son visage. Tu as moins envie de faire l'amour, ou plus de mal à avoir une érection sans écran. Et tu y retournes, même après t'être promis d'arrêter. Tu n'as pas besoin de te coller l'étiquette d'addict pour faire le point : le test de cette page est fait pour ça."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Problèmes d'érection et porno : il y a un lien ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beaucoup d'hommes me racontent la même chose : ils ont une érection devant une vidéo, et plus de mal avec leur femme ou leur copine. Tu t'es habitué à une nouvelle image à chaque clic, et avec une vraie femme tu ne retrouves pas cette nouveauté. Ça se réapprend : quand tu arrêtes de nourrir ce besoin de nouveauté, tu retrouves du désir pour une vraie personne. Si ça dure, parle-en aussi à un médecin, pour écarter une autre cause."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment arrêter le porno ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La plupart des hommes essaient à la volonté, au dernier moment, quand ils ont déjà envie, et c'est le pire moment pour choisir. Tu as plus de chances en reprenant dans l'ordre : d'abord comprendre ce que tu vas y chercher, puis décider à froid, la tête claire, de ce que tu fais la prochaine fois. C'est la première étape que je donne dans le Cercle, mon groupe gratuit, où d'autres hommes font le même chemin que toi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "La matrice porno, c'est seulement les vidéos porno ?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Non. Les comptes Instagram, les créatrices OnlyFans et les vidéos érotiques reprennent les mêmes corps et les mêmes poses que les studios porno, et c'est tout ça, la matrice. Si tu ne choisis plus ta sexualité, avec ou sans vidéo porno, tu peux faire le test aussi."
@@ -55,7 +87,15 @@
         },
         {
           "@type": "Question",
-          "name": "Que deviennent mes réponses au test ?",
+          "name": "Ce test remplace l'avis d'un médecin ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. C'est un test pour faire le point sur ta façon de regarder, sans diagnostic. Si tu as des idées noires, ou que tu te sens à bout, parle à un médecin ou appelle le 3114, gratuit, jour et nuit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que deviennent mes réponses au test ?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Tes réponses restent sur ton téléphone. Je reçois seulement ton prénom, ton e-mail et ton résultat, pour te l'envoyer à relire, puis ma lettre du lundi. Tu te désinscris en un clic, quand tu veux."
@@ -137,6 +177,19 @@
   .fleche { align-self:center; height:2px; background:var(--blanc); position:relative; margin:0 8px; transform-origin:left; transform:scaleX(0); transition:transform .7s ease-out; }
   .fleche::after { content:""; position:absolute; right:-2px; top:-7px; border-left:12px solid var(--blanc); border-top:8px solid transparent; border-bottom:8px solid transparent; }
   .fleche.vu { transform:scaleX(1); }
+  /* Dessins animés des 3 étapes, repris de l'accueil */
+  .etape .dessin { display:block; height:96px; width:auto; margin:0 0 22px; overflow:visible; }
+  .matrice .camera rect, .matrice .camera path, .matrice .camera circle { fill:var(--noir); stroke:var(--blanc); stroke-width:2.5; }
+  .matrice .camera .iris { fill:#333; }
+  .matrice .camera .rec { fill:var(--blanc); stroke:none; animation:clignote 1.2s steps(2) infinite; }
+  @keyframes clignote { 50% { opacity:0; } }
+  .matrice .ecran rect, .matrice .ecran line { fill:var(--noir); stroke:#cfcfcf; stroke-width:2; }
+  .matrice .ecran .lum { stroke:none; fill:#2a2a2a; animation:allume 2.25s ease-in-out infinite; animation-delay:inherit; }
+  .matrice .ecran { animation:none; }
+  @keyframes allume { 0%, 100% { fill:#222; } 40%, 60% { fill:#d9d9d9; } }
+  .matrice .buste path, .matrice .buste > circle { fill:var(--noir); stroke:var(--blanc); stroke-width:2.5; }
+  .matrice .xxx { font-family:'Archivo', sans-serif; font-weight:700; font-size:19px; letter-spacing:1px; fill:var(--blanc); animation:xxx 2.25s ease-in-out infinite; }
+  @keyframes xxx { 0%, 100% { fill:#6a6a6a; } 50% { fill:#fff; } }
   .matrice .conclusion { margin-top:44px; font-family:'Archivo', sans-serif; font-stretch:80%; font-weight:700; text-transform:uppercase; font-size:clamp(24px, 2.6vw, 34px); line-height:1.05; color:var(--blanc); max-width:760px; }
   .matrice .conclusion span { color:var(--gris); }
   .matrice .etude { margin-top:44px; max-width:720px; font-size:19px; line-height:1.6; color:#cfcfcf; }
@@ -299,6 +352,7 @@
     .duo .tete { font-size:11px; letter-spacing:.2em; }
     .duo .case { font-size:15px; }
     .etapes { grid-template-columns:1fr; }
+    .etape .dessin { height:64px; margin-bottom:14px; }
     .fleche { width:2px; height:34px; justify-self:center; margin:8px 0; transform-origin:top; transform:scaleY(0); }
     .fleche.vu { transform:scaleY(1); }
     .fleche::after { right:auto; left:-7px; top:auto; bottom:-2px; border-left:8px solid transparent; border-right:8px solid transparent; border-top:12px solid var(--blanc); border-bottom:0; }
@@ -412,7 +466,8 @@
 .test #qc .ecran[data-ecran="question"] .bas { padding-top:40px; }
 /* Le test, moment fort de la page : la scène de nuit à gauche, le test à droite */
 section.test { position:relative; overflow:hidden; padding:140px 0; }
-.test .fond-test { position:absolute; inset:0; background:url('test-nuit.webp') left center/cover no-repeat; }
+/* Hauteur fixe : l'image ne recadre plus quand le bloc grandit d'une question à l'autre */
+.test .fond-test { position:absolute; top:0; left:0; right:0; height:1100px; background:url('test-nuit.webp') left center/cover no-repeat; }
 .test .fond-test::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(10,10,10,0) 0%, rgba(10,10,10,.35) 24%, var(--noir) 42%), linear-gradient(180deg, var(--noir) 0%, rgba(10,10,10,0) 18%, rgba(10,10,10,0) 82%, var(--noir) 100%); }
 .test .wrap { position:relative; }
 .test .boite { border:1px solid rgba(255,255,255,.38); background:rgba(14,14,14,.9); box-shadow:0 0 0 6px rgba(255,255,255,.03), 0 0 70px rgba(255,255,255,.07), 0 40px 90px rgba(0,0,0,.7); }
@@ -425,6 +480,9 @@ section.test { position:relative; overflow:hidden; padding:140px 0; }
   .test .wrap > * { grid-column:2; }
   .test .boite { max-width:none; }
   .test h2 { font-size:clamp(44px, 4.4vw, 64px); }
+  /* Même hauteur pour chaque question (jusqu'à 5 lignes) : Oui et Non restent à la même place */
+  .test #qc .ecran[data-ecran="question"] { min-height:509px; }
+  .test #qc .ecran[data-ecran="question"] .bas { margin-top:auto; }
 }
 @media (max-width:999px) {
   section.test { padding-top:300px; }
@@ -467,11 +525,18 @@ section.test { position:relative; overflow:hidden; padding:140px 0; }
     <h2 class="apparait">La matrice porno, <span class="gris">c'est quoi ?</span></h2>
     <p class="scene apparait">Sur Instagram, dans une pub, dans une série : tu retrouves les mêmes corps et les mêmes poses que dans le porno, à peine plus habillés.</p>
     <div class="etapes">
-      <div class="etape apparait"><span class="num">01</span><div class="gros">Les studios porno ont écrit le code</div><p>Les corps, les poses, les scénarios qui excitent.</p></div>
+      <div class="etape apparait"><svg class="dessin" viewBox="80 104 190 120" aria-hidden="true"><g class="camera">
+          <rect x="88" y="132" width="132" height="84" rx="8"/>
+          <circle cx="140" cy="174" r="26"/>
+          <circle class="iris" cx="140" cy="174" r="11"/>
+          <path d="M220 152 L262 132 L262 216 L220 196 Z"/>
+          <rect x="104" y="112" width="40" height="20" rx="4"/>
+          <circle class="rec" cx="200" cy="148" r="5"/>
+        </g></svg><span class="num">01</span><div class="gros">Les studios porno ont écrit le code</div><p>Les corps, les poses, les scénarios qui excitent.</p></div>
       <div class="fleche" aria-hidden="true"></div>
-      <div class="etape apparait"><span class="num">02</span><div class="gros">D'autres le copient partout</div><p>Créatrices OnlyFans, comptes Instagram, publicitaires.</p></div>
+      <div class="etape apparait"><svg class="dessin" viewBox="-2 -2 172 106" aria-hidden="true"><g class="ecrans"><g class="ecran" style="animation-delay:0s"><rect x="0" y="20" width="48" height="82" rx="7"/><rect class="lum" x="5" y="28" width="38" height="62" rx="2"/><line x1="18" y1="96" x2="30" y2="96"/></g><g class="ecran" style="animation-delay:0.45s"><rect x="60" y="0" width="48" height="82" rx="7"/><rect class="lum" x="65" y="8" width="38" height="62" rx="2"/><line x1="78" y1="76" x2="90" y2="76"/></g><g class="ecran" style="animation-delay:0.9s"><rect x="120" y="20" width="48" height="82" rx="7"/><rect class="lum" x="125" y="28" width="38" height="62" rx="2"/><line x1="138" y1="96" x2="150" y2="96"/></g></g></svg><span class="num">02</span><div class="gros">D'autres le copient partout</div><p>Créatrices OnlyFans, comptes Instagram, publicitaires.</p></div>
       <div class="fleche" aria-hidden="true"></div>
-      <div class="etape finale apparait"><span class="num">03</span><div class="gros">Tu ne peux plus y échapper</div><p>Tu y penses du lever au coucher. Tu essaies d'arrêter, tu y reviens.</p></div>
+      <div class="etape finale apparait"><svg class="dessin" viewBox="-4 -4 128 116" aria-hidden="true"><g class="buste"><path d="M40 108 L40 92 C26 86 18 72 18 54 C18 28 38 10 62 10 C86 10 102 26 102 48 C102 54 101 58 104 64 L110 74 C112 77 110 79 106 79 L102 79 L102 88 C102 94 98 97 92 97 L82 97 L82 108"/><text class="xxx" x="58" y="52" text-anchor="middle">XXX</text></g></svg><span class="num">03</span><div class="gros">Tu ne peux plus y échapper</div><p>Tu y penses du lever au coucher. Tu essaies d'arrêter, tu y reviens.</p></div>
     </div>
     <span class="bandeau apparait">Ce code installé partout, jusque dans ta tête : c'est ça, la matrice porno.</span>
   </div>
@@ -573,9 +638,14 @@ section.test { position:relative; overflow:hidden; padding:140px 0; }
   <div class="wrap">
     <h2 class="apparait">Questions <span class="gris">fréquentes</span></h2>
     <div class="texte">
-      <details><summary>Comment savoir si je suis accro au porno ?</summary><p>Je n'utilise pas beaucoup le mot « accro ». La vraie question, c'est de savoir si c'est encore toi qui choisis quand tu regardes, ou si tu te retrouves sur une vidéo sans l'avoir décidé, quand tu es fatigué, stressé ou que tu t'ennuies. C'est la question que je te pose dans le test de cette page, en 7 questions.</p></details>
-      <details><summary>La matrice porno, c'est seulement les vidéos porno ?</summary><p>Non. Les comptes Instagram, les créatrices OnlyFans et les vidéos érotiques reprennent les mêmes corps et les mêmes poses que les studios porno, et c'est tout ça, la matrice. Si tu ne choisis plus ta sexualité, avec ou sans vidéo porno, tu peux faire le test aussi.</p></details>
-      <details><summary>Que deviennent mes réponses au test ?</summary><p>Tes réponses restent sur ton téléphone. Je reçois seulement ton prénom, ton e-mail et ton résultat, pour te l'envoyer à relire, puis ma lettre du lundi. Tu te désinscris en un clic, quand tu veux.</p></details>
+      <details><summary>Comment savoir si je suis accro au porno ?</summary><p>Le signe le plus clair, c'est quand tu te retrouves sur une vidéo sans l'avoir décidé. Regarde aussi si tu y penses dès que tu es fatigué ou stressé, et si tu y es déjà retourné après t'être promis d'arrêter. Dans le test de cette page, je te pose 7 questions de ce genre, oui ou non, et tu vois tout de suite où tu en es.</p></details>
+      <details><summary>Regarder du porno tous les jours, c'est être accro ?</summary><p>Si tu regardes tous les jours, tu as refait le même geste assez souvent pour le faire sans y penser, et c'est déjà une bonne raison de faire le point. Tu peux aussi regarder une fois par semaine et ne plus choisir. Ce qui compte, c'est si tu y vas sans l'avoir décidé, et si tu as besoin de vidéos plus fortes qu'avant pour ressentir la même chose.</p></details>
+      <details><summary>Quels sont les signes d'une addiction au porno ?</summary><p>Tu vois les signes dans ta vie plus que dans ton historique. Tu te couches plus tard parce que tu es resté sur ton téléphone. Dans la rue, tu regardes le corps d'une femme avant son visage. Tu as moins envie de faire l'amour, ou plus de mal à avoir une érection sans écran. Et tu y retournes, même après t'être promis d'arrêter. Tu n'as pas besoin de te coller l'étiquette d'addict pour faire le point : le test de cette page est fait pour ça.</p></details>
+      <details><summary>Problèmes d'érection et porno : il y a un lien ?</summary><p>Beaucoup d'hommes me racontent la même chose : ils ont une érection devant une vidéo, et plus de mal avec leur femme ou leur copine. Tu t'es habitué à une nouvelle image à chaque clic, et avec une vraie femme tu ne retrouves pas cette nouveauté. Ça se réapprend : quand tu arrêtes de nourrir ce besoin de nouveauté, tu retrouves du désir pour une vraie personne. Si ça dure, parle-en aussi à un médecin, pour écarter une autre cause.</p></details>
+      <details><summary>Comment arrêter le porno ?</summary><p>La plupart des hommes essaient à la volonté, au dernier moment, quand ils ont déjà envie, et c'est le pire moment pour choisir. Tu as plus de chances en reprenant dans l'ordre : d'abord comprendre ce que tu vas y chercher, puis décider à froid, la tête claire, de ce que tu fais la prochaine fois. C'est la première étape que je donne dans <a href="https://www.skool.com/encontrole" target="_blank" rel="noopener">le Cercle, mon groupe gratuit</a>, où d'autres hommes font le même chemin que toi.</p></details>
+      <details><summary>La matrice porno, c'est seulement les vidéos porno ?</summary><p>Non. Les comptes Instagram, les créatrices OnlyFans et les vidéos érotiques reprennent les mêmes corps et les mêmes poses que les studios porno, et c'est tout ça, la matrice. Si tu ne choisis plus ta sexualité, avec ou sans vidéo porno, tu peux faire le test aussi.</p></details>
+      <details><summary>Ce test remplace l'avis d'un médecin ?</summary><p>Non. C'est un test pour faire le point sur ta façon de regarder, sans diagnostic. Si tu as des idées noires, ou que tu te sens à bout, parle à un médecin ou appelle le 3114, gratuit, jour et nuit.</p></details>
+      <details><summary>Que deviennent mes réponses au test ?</summary><p>Tes réponses restent sur ton téléphone. Je reçois seulement ton prénom, ton e-mail et ton résultat, pour te l'envoyer à relire, puis ma lettre du lundi. Tu te désinscris en un clic, quand tu veux.</p></details>
     </div>
   </div>
 </section>
@@ -726,6 +796,12 @@ section.test { position:relative; overflow:hidden; padding:140px 0; }
     if (src) {
       var s = document.createElement('script');
       s.src = src;
+      /* Systeme.io pose son iframe en chargement différé : sur certains téléphones, il ne se lançait jamais et le champ e-mail restait invisible. On le force. */
+      var obs = new MutationObserver(function () {
+        var f = zone.querySelector('iframe');
+        if (f) { obs.disconnect(); f.loading = 'eager'; }
+      });
+      obs.observe(zone, { childList: true });
       zone.appendChild(s);
     } else {
       zone.innerHTML =
