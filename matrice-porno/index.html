@@ -410,11 +410,26 @@
 .test #qc h2 { margin-top:36px; }
 .test #qc .score { margin-top:30px; }
 .test #qc .ecran[data-ecran="question"] .bas { padding-top:40px; }
+/* Le test, moment fort de la page : la scène de nuit à gauche, le test à droite */
+section.test { position:relative; overflow:hidden; padding:140px 0; }
+.test .fond-test { position:absolute; inset:0; background:url('test-nuit.webp') left center/cover no-repeat; }
+.test .fond-test::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(10,10,10,0) 0%, rgba(10,10,10,.35) 24%, var(--noir) 42%), linear-gradient(180deg, var(--noir) 0%, rgba(10,10,10,0) 18%, rgba(10,10,10,0) 82%, var(--noir) 100%); }
+.test .wrap { position:relative; }
+.test .boite { border:1px solid rgba(255,255,255,.38); background:rgba(14,14,14,.9); box-shadow:0 0 0 6px rgba(255,255,255,.03), 0 0 70px rgba(255,255,255,.07), 0 40px 90px rgba(0,0,0,.7); }
+#qc .barre[data-cases] { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; height:4px; background:none; margin-top:14px; overflow:visible; }
+#qc .barre[data-cases] i { display:block; width:auto; height:100%; background:#2E2E2E; transition:background .4s ease; }
+#qc .barre[data-cases] i.faite { background:var(--blanc); }
+#qc .barre[data-cases] i.en-cours { background:#8A8A8A; }
 @media (min-width:1000px) {
-  .test .wrap { display:grid; grid-template-columns:minmax(0,1fr) 560px; grid-template-rows:auto auto auto 1fr; column-gap:72px; }
-  .test .wrap > .repere, .test .wrap > h2, .test .wrap > .consigne-test { grid-column:1; }
-  .test .boite { grid-column:2; grid-row:1 / span 4; max-width:none; }
-  .test .consigne-test { margin:0; }
+  .test .wrap { display:grid; grid-template-columns:minmax(0,1fr) 580px; column-gap:40px; }
+  .test .wrap > * { grid-column:2; }
+  .test .boite { max-width:none; }
+  .test h2 { font-size:clamp(44px, 4.4vw, 64px); }
+}
+@media (max-width:999px) {
+  section.test { padding-top:300px; }
+  .test .fond-test { bottom:auto; height:420px; background-image:url('test-nuit-mobile.webp'); background-position:left top; }
+  .test .fond-test::after { background:linear-gradient(180deg, rgba(10,10,10,0) 30%, var(--noir) 100%); }
 }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="54475980-299a-4263-b948-da50073b03c6" data-domains="www.encontrole.fr"></script>
@@ -499,6 +514,7 @@
 
 <!-- 5. Le test -->
 <section class="test" id="test">
+  <div class="fond-test" aria-hidden="true"></div>
   <div class="wrap">
     <span class="repere apparait">Le test</span>
     <h2 class="apparait">Où tu en es, <span class="gris">en 7 questions</span></h2>
@@ -511,7 +527,7 @@
       <span class="marque">Qui choisit ?</span>
       <span class="repere" data-numero>1 / 7</span>
     </div>
-    <div class="barre"><i data-progression></i></div>
+    <div class="barre" data-cases><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="compteur"><button class="retour" data-action="retour">← Retour</button></div>
     <p class="phrase" data-phrase></p>
     <p class="consigne">Réponds sur ce que tu fais vraiment, même si ça ne te plaît pas.</p>
@@ -684,7 +700,7 @@
     var i = reponses.length;
     q('[data-phrase]').textContent = QUESTIONS[i];
     q('[data-numero]').textContent = (i + 1) + ' / ' + QUESTIONS.length;
-    q('[data-progression]').style.width = (i / QUESTIONS.length * 100) + '%';
+    racine.querySelectorAll('[data-cases] i').forEach(function (c, k) { c.className = k < i ? 'faite' : (k === i ? 'en-cours' : ''); });
     q('[data-action="retour"]').hidden = (i === 0);
     montrer('question');
   }
