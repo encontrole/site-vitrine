@@ -81,15 +81,15 @@
   /* En-tête */
   .ouverture { position:relative; overflow:hidden; border-top:0; min-height:min(92vh, 860px); display:flex; align-items:center; padding:150px 0 100px;
                background:radial-gradient(ellipse at 70% 35%, #1E1E1E 0%, #0A0A0A 55%, #000 100%); }
-  .ouverture .fond { position:absolute; top:0; right:0; bottom:0; left:36%; background:url('canape-nuit.webp') 50% 40%/cover no-repeat; opacity:.9; }
+  .ouverture .fond { position:absolute; top:0; right:0; bottom:0; left:36%; background:url('cuisine-telephone.webp') 50% 40%/cover no-repeat; opacity:.9; }
   .ouverture .fond::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--noir) 0%, rgba(10,10,10,.75) 22%, rgba(10,10,10,.15) 50%, rgba(10,10,10,0) 100%), linear-gradient(180deg, rgba(10,10,10,0) 70%, var(--noir) 100%); }
   .ouverture .wrap { position:relative; width:100%; }
-  .ouverture .titre { max-width:900px; animation:sortir 1.8s ease-out both; }
-  .ouverture .titre .gris { animation:sortir 1.8s .7s ease-out both; }
-  .ouverture h1 { margin:30px 0 0; max-width:640px; font-size:16px; font-weight:400; line-height:1.6; color:var(--gris); animation:sortir 1.6s 1s ease-out both; }
-  .ouverture .chapeau { margin:26px 0 0; max-width:660px; font-size:20px; line-height:1.6; color:var(--texte); animation:sortir 1.6s 1.2s ease-out both; }
+  .ouverture .titre { max-width:900px; animation:sortir .6s ease-out both; }
+  .ouverture .titre .gris { animation:sortir .6s .1s ease-out both; }
+  .ouverture h1 { margin:30px 0 0; max-width:640px; font-size:19px; font-weight:500; line-height:1.5; color:var(--blanc); animation:sortir .6s .15s ease-out both; }
+  .ouverture .chapeau { margin:26px 0 0; max-width:660px; font-size:20px; line-height:1.6; color:var(--texte); animation:sortir .6s .2s ease-out both; }
   .ouverture .chapeau + .chapeau { margin-top:16px; color:var(--blanc); font-weight:500; }
-  .ouverture .rassure { margin-top:30px; font-size:15px; color:var(--gris); animation:sortir 1.6s 1.6s ease-out both; }
+  .ouverture .rassure { margin-top:30px; font-size:15px; color:var(--gris); animation:sortir .6s .3s ease-out both; }
   @keyframes sortir { from { opacity:0; } to { opacity:1; } }
 
   /* Les gestes : sa phrase en grand, ce qu'elle entend et quoi faire à côté */
@@ -184,6 +184,7 @@
     section { padding:84px 0; }
     .ouverture { min-height:auto; padding:110px 0 70px; }
     .ouverture .chapeau { font-size:18px; }
+    .ouverture h1 { font-size:18px; }
     .texte-long { font-size:18px; }
     .bouton { display:block; text-align:center; padding:18px 20px; }
     .geste { grid-template-columns:1fr; gap:18px; padding:34px 0; }
@@ -230,9 +231,9 @@
   <div class="fond" aria-hidden="true"></div>
   <div class="wrap">
     <p class="titre">Elle a découvert <span class="gris">pour le porno</span></p>
-    <h1>Ta femme a découvert que tu regardes du porno : ce que tu fais maintenant.</h1>
+    <h1>Ta femme a découvert que tu regardes du porno&nbsp;: ce que tu dois éviter les premiers jours, et ce que tu peux faire à la place.</h1>
     <p class="chapeau">Elle a trouvé quelque chose sur ton téléphone, ou tu as fini par lui dire. Depuis, elle se tait, ou elle te pose les mêmes questions en boucle. Et toi, tu voudrais trouver les mots pour tout arranger, tout de suite.</p>
-    <p class="chapeau">Dans les prochains jours, tu peux l'aider à y voir plus clair, ou tout aggraver sans le vouloir.</p>
+    <p class="chapeau">Dans les prochains jours, tu peux commencer à regagner sa confiance, ou tout aggraver sans le vouloir.</p>
     <p class="rassure">Aucune image explicite sur cette page.</p>
   </div>
 </section>
