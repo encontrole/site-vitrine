@@ -84,22 +84,14 @@
   .ouverture .fond { position:absolute; top:0; right:0; bottom:0; left:36%; background:url('cuisine-telephone.webp') 50% 40%/cover no-repeat; opacity:.9; }
   .ouverture .fond::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--noir) 0%, rgba(10,10,10,.75) 22%, rgba(10,10,10,.15) 50%, rgba(10,10,10,0) 100%), linear-gradient(180deg, rgba(10,10,10,0) 70%, var(--noir) 100%); }
   .ouverture .wrap { position:relative; width:100%; }
-  /* Lumière de l'écran du téléphone, qui vacille en continu */
-  .ouverture .lueur { position:absolute; display:none; width:var(--l, 200px); height:var(--l, 200px); margin:calc(var(--l, 200px) / -2) 0 0 calc(var(--l, 200px) / -2); border-radius:50%; pointer-events:none; mix-blend-mode:screen;
-                      background:radial-gradient(circle, rgba(175,208,255,.85) 0%, rgba(125,165,240,.38) 26%, rgba(90,130,220,.1) 50%, rgba(90,130,220,0) 70%); animation:ecran 6.5s steps(1, end) infinite, ecran-doux 6.5s ease-in-out infinite; }
-  .ouverture .lueur.placee { display:block; }
-  .ouverture .ecran-defile { position:absolute; display:none; pointer-events:none; mix-blend-mode:screen; border-radius:4px; overflow:hidden; opacity:.55;
-                            background:repeating-linear-gradient(180deg, rgba(200,225,255,0) 0, rgba(200,225,255,0) 7px, rgba(200,225,255,.5) 7px, rgba(200,225,255,.5) 9px); background-size:100% 18px; animation:defile 2.6s linear infinite; }
-  .ouverture .ecran-defile.placee { display:block; }
-  @keyframes ecran { 0% { opacity:.55; } 9% { opacity:.95; } 14% { opacity:.6; } 31% { opacity:.8; } 36% { opacity:1; } 52% { opacity:.62; } 64% { opacity:.88; } 69% { opacity:.5; } 82% { opacity:.97; } 91% { opacity:.7; } }
-  @keyframes ecran-doux { 0%, 100% { transform:scale(1); } 50% { transform:scale(1.08); } }
-  @keyframes defile { from { background-position:0 0; } to { background-position:0 -36px; } }
+  /* Phrase qui change : un moment qu'il vit en ce moment, l'une après l'autre */
+  .ouverture .moments { display:grid; }
+  .ouverture .moments span { grid-area:1 / 1; opacity:0; transition:opacity .7s ease; }
+  .ouverture .moments span.actif { opacity:1; }
   /* Invitation à descendre */
-  .descendre { position:absolute; z-index:2; left:50%; bottom:28px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:12px; padding:8px 14px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gris); text-decoration:none; animation:sortir .6s .6s ease-out both; }
+  .descendre { position:absolute; z-index:2; left:50%; bottom:28px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; padding:8px 14px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gris); text-decoration:none; animation:sortir .6s .6s ease-out both; }
   .descendre:hover, .descendre:focus-visible { color:var(--blanc); }
-  .descendre .rail { position:relative; width:1px; height:52px; overflow:hidden; background:rgba(255,255,255,.18); }
-  .descendre .rail::after { content:""; position:absolute; left:0; top:-40%; width:1px; height:40%; background:var(--blanc); animation:glisse 2s cubic-bezier(.6,0,.4,1) infinite; }
-  @keyframes glisse { from { top:-40%; } to { top:100%; } }
+  .descendre .fleche { font-size:18px; line-height:1; letter-spacing:0; }
   .ouverture .titre { max-width:900px; animation:sortir .6s ease-out both; }
   .ouverture .titre .gris { display:block; animation:sortir .6s .1s ease-out both; }
   .ouverture p { text-wrap:pretty; }
@@ -195,9 +187,6 @@
     html { scroll-behavior:auto; }
     .apparait { opacity:1; }
     .duo:not(.vu) .case { opacity:1; }
-    .ouverture .lueur { opacity:.8; }
-    .ouverture .ecran-defile { display:none !important; }
-    .descendre .rail::after { top:30%; }
   }
   @media (max-width:860px) {
     body { font-size:17px; }
@@ -249,14 +238,14 @@
 
 <!-- 1. En-tête -->
 <section class="ouverture">
-  <div class="fond" aria-hidden="true"><div class="lueur"></div><div class="ecran-defile"></div></div>
+  <div class="fond" aria-hidden="true"></div>
   <div class="wrap">
     <h1 class="titre">Elle a découvert <span class="gris">pour le porno</span></h1>
-    <p class="promesse">Elle a trouvé quelque chose sur ton téléphone, ou tu as fini par lui dire.</p>
-    <p class="chapeau">Depuis, tu ne sais plus quoi lui dire. Dans les prochains jours, tu peux commencer à regagner sa confiance, ou tout aggraver sans le vouloir.</p>
+    <p class="promesse moments"><span class="actif">Elle a trouvé quelque chose sur ton téléphone.</span><span>Tu as fini par lui dire.</span><span>Elle t'a demandé depuis quand.</span><span>Elle t'a posé un ultimatum.</span><span>Elle ne te croit plus quand tu parles.</span></p>
+    <p class="chapeau">Maintenant, tu ne sais plus quoi lui dire. Dans les prochains jours, tu peux commencer à regagner sa confiance, ou tout aggraver sans le vouloir.</p>
     <p class="rassure">Aucune image explicite sur cette page.</p>
   </div>
-  <a class="descendre" href="#suite"><span>Lis la suite</span><span class="rail" aria-hidden="true"></span></a>
+  <a class="descendre" href="#suite"><span>Lis la suite</span><span class="fleche" aria-hidden="true">↓</span></a>
 </section>
 
 <!-- 2. Toi, en ce moment -->
@@ -446,30 +435,16 @@
 <script>
 (function () {
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Lumière du téléphone : posée sur l'écran de la photo, recalculée à chaque taille de fenêtre
-  var fond = document.querySelector('.ouverture .fond');
-  var lueur = fond && fond.querySelector('.lueur');
-  var defile = fond && fond.querySelector('.ecran-defile');
-  function placer() {
-    if (!fond) return;
-    var W = fond.clientWidth, H = fond.clientHeight;
-    if (!W || !H) return;
-    var pos = getComputedStyle(fond).backgroundPosition.split(' ');
-    var px = parseFloat(pos[0]) / 100, py = parseFloat(pos[1] || '50') / 100;
-    var s = Math.max(W / 1200, H / 675);
-    var ox = (W - 1200 * s) * px, oy = (H - 675 * s) * py;
-    var cx = ox + 729 * s, cy = oy + 417 * s;
-    lueur.style.left = cx + 'px'; lueur.style.top = cy + 'px';
-    lueur.style.setProperty('--l', Math.round(300 * s) + 'px');
-    lueur.classList.add('placee');
-    defile.style.left = (cx - 13 * s) + 'px'; defile.style.top = (cy - 30 * s) + 'px';
-    defile.style.width = (26 * s) + 'px'; defile.style.height = (60 * s) + 'px';
-    defile.style.transform = 'rotate(-27deg)';
-    defile.classList.add('placee');
+  // Phrase qui change toutes les 3 s (fixe sur la première si l'appareil réduit les animations)
+  var moments = document.querySelectorAll('.moments span');
+  if (moments.length > 1 && !calme) {
+    var n = 0;
+    setInterval(function () {
+      moments[n].classList.remove('actif');
+      n = (n + 1) % moments.length;
+      moments[n].classList.add('actif');
+    }, 3000);
   }
-  placer();
-  window.addEventListener('resize', placer);
-  window.addEventListener('load', placer);
   var cibles = document.querySelectorAll('.apparait');
   if (!('IntersectionObserver' in window) || calme) {
     cibles.forEach(function (el) { el.classList.add('vu'); });
