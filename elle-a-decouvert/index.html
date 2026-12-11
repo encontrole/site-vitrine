@@ -130,6 +130,8 @@
   .cote { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:60px; align-items:center; }
   .photo { margin:0; }
   .photo img { display:block; width:100%; height:auto; filter:grayscale(.2); }
+  /* Photo fondue dans le noir de la page : on ne voit plus le rectangle */
+  .photo.fondu img { -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 28%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%); -webkit-mask-composite:source-in; mask-image:linear-gradient(90deg, transparent 0%, #000 28%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%); mask-composite:intersect; }
   /* Qui je suis */
   .moi { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:60px; align-items:center; }
   .moi .portrait img { aspect-ratio:4/5; object-fit:cover; filter:none; }
@@ -253,13 +255,14 @@
   <div class="wrap">
     <div class="cote">
       <div>
-        <h2 class="apparait">Tu as peur <span class="gris">qu'elle parte</span></h2>
+        <h2 class="apparait">Tu veux <span class="gris">que ça passe vite</span></h2>
         <div class="texte-long apparait">
-          <p>Tu guettes son visage pour deviner où elle en est. La nuit, tu n'arrives pas à dormir, et tu te demandes si elle sera encore là dans un mois.</p>
-          <p>Tu as honte, et tu voudrais que ça s'arrête tout de suite. Tu as envie de lui expliquer pendant des heures, de lui jurer que c'est fini, de savoir dès ce soir si elle reste.</p>
+          <p>Peut-être que tu as peur qu'elle parte. Tu guettes son visage pour deviner où elle en est, et la nuit, tu te demandes si elle sera encore là dans un mois.</p>
+          <p>Ou peut-être que tu te dis qu'elle va s'en remettre. Que c'est juste du porno, que tous les hommes en regardent, qu'elle en fait trop.</p>
+          <p>Dans les deux cas, tu voudrais que ça passe vite : lui expliquer, lui jurer que c'est fini, et ne plus en parler.</p>
         </div>
       </div>
-      <figure class="photo apparait"><img src="homme-bord-du-lit.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Un homme assis seul au bord du lit, la nuit, tête baissée, l'autre moitié du lit vide."></figure>
+      <figure class="photo fondu apparait"><img src="homme-bord-du-lit.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Un homme assis seul au bord du lit, la nuit, tête baissée, l'autre moitié du lit vide."></figure>
     </div>
   </div>
 </section>
