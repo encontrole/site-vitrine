@@ -14,9 +14,9 @@
 <meta property="og:description" content="Ils l'ont construite pour t'enfermer. J'ai construit le système pour t'en sortir. Coaching pour arrêter le porno, avec Théo Moreau.">
 <meta property="og:url" content="https://www.encontrole.fr/">
 <meta property="og:image" content="https://www.encontrole.fr/theo-moreau-coach.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/polices/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/polices/polices.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -323,6 +323,12 @@
   footer .wrap { display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; }
   footer a { color:var(--gris); text-decoration:none; margin-right:18px; }
   footer a:hover { color:var(--blanc); }
+  /* Téléphone : zone de toucher agrandie sur les petits liens, sans changer leur apparence */
+  @media (pointer:coarse) {
+    footer .liens a { display:inline-block; padding:15px 0; }
+    .lien, footer a[href^="mailto:"] { position:relative; }
+    .lien::after, footer a[href^="mailto:"]::after { content:""; position:absolute; left:-6px; right:-6px; top:-13px; bottom:-13px; }
+  }
   footer .liens { margin-top:10px; }
 
 
@@ -333,7 +339,7 @@
   .chiffres-bande .c + .c { border-left:1px solid var(--trait); }
   .chiffres-bande .gros { font-size:clamp(40px, 4.4vw, 60px); display:block; }
   .chiffres-bande .gros.mot { font-size:clamp(24px, 2.4vw, 32px); line-height:1.05; }
-  .chiffres-bande .vu-sur { display:block; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--gris); margin-bottom:8px; }
+  .chiffres-bande .vu-sur { display:block; font-size:13px; letter-spacing:.22em; text-transform:uppercase; color:var(--gris); margin-bottom:8px; }
   .chiffres-bande small { display:block; margin-top:10px; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gris); line-height:1.4; }
   .chiffres-bande a { text-decoration:none; color:inherit; }
   .chiffres-bande .etoiles { position:relative; display:block; width:106px; height:18px; margin:10px auto 0; }
@@ -474,7 +480,7 @@
     .excuse .reponse { font-size:17px; }
     .collant { display:block; position:fixed; left:0; right:0; bottom:0; z-index:20; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:rgba(10,10,10,.94); border-top:1px solid var(--trait); transform:translateY(110%); transition:transform .4s ease-out; }
     .collant.visible { transform:none; }
-    footer { padding-bottom:110px; } footer .liens a { display:inline-block; padding:7px 0; }
+    footer { padding-bottom:110px; } footer .liens a { display:inline-block; padding:15px 0; }
     .bouton { display:block; text-align:center; padding:18px 20px; }
     .duo { grid-template-columns:1fr; }
     .duo .tete { display:none; }
@@ -691,10 +697,10 @@
   <div class="wrap">
     <h2 class="apparait">Tu vas te reconnaître <span class="gris">dès la première minute</span></h2>
     <div class="videos apparait">
-      <button class="video" data-id="VUyqX-LzqX4" style="background-image:url('https://i.ytimg.com/vi/VUyqX-LzqX4/maxresdefault.jpg')" aria-label="Lire la vidéo : On lui a conseillé 10 minutes de porno par jour"><span class="lecture"></span><span class="titre">On lui a conseillé 10 minutes de porno par jour</span></button>
+      <button class="video" data-id="VUyqX-LzqX4" style="background-image:url('/video-VUyqX-LzqX4.webp')" aria-label="Lire la vidéo : On lui a conseillé 10 minutes de porno par jour"><span class="lecture"></span><span class="titre">On lui a conseillé 10 minutes de porno par jour</span></button>
       <div class="cote">
-        <button class="video" data-id="u2n5yisXimw" style="background-image:url('https://i.ytimg.com/vi/u2n5yisXimw/maxresdefault.jpg')" aria-label="Lire la vidéo : Tu te promets que c'est ton dernier porno"><span class="lecture"></span><span class="titre">Tu te promets que c'est ton dernier porno</span></button>
-        <button class="video" data-id="0XDcVdVPiQg" style="background-image:url('https://i.ytimg.com/vi/0XDcVdVPiQg/maxresdefault.jpg')" aria-label="Lire la vidéo : Elle a découvert ton porno, et ce n'est pas le pire"><span class="lecture"></span><span class="titre">Elle a découvert ton porno, et ce n'est pas le pire</span></button>
+        <button class="video" data-id="u2n5yisXimw" style="background-image:url('/video-u2n5yisXimw.webp')" aria-label="Lire la vidéo : Tu te promets que c'est ton dernier porno"><span class="lecture"></span><span class="titre">Tu te promets que c'est ton dernier porno</span></button>
+        <button class="video" data-id="0XDcVdVPiQg" style="background-image:url('/video-0XDcVdVPiQg.webp')" aria-label="Lire la vidéo : Elle a découvert ton porno, et ce n'est pas le pire"><span class="lecture"></span><span class="titre">Elle a découvert ton porno, et ce n'est pas le pire</span></button>
       </div>
     </div>
     <div class="courts">
@@ -803,7 +809,7 @@
 <footer>
   <div class="wrap">
     <div>
-      EN CONTRÔLE™ · Reboot Mastery EURL<br>
+      EN CONTRÔLE™ · EURL REBOOT MASTERY<br>
       Contact : <a href="mailto:theo@encontrole.fr">theo@encontrole.fr</a><br>
       <div class="liens">
         <a href="https://www.skool.com/encontrole" target="_blank" rel="noopener">Le Cercle</a>

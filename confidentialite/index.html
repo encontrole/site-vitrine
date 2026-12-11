@@ -8,9 +8,9 @@
 <link rel="canonical" href="https://www.encontrole.fr/confidentialite/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/polices/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/polices/polices.css">
 <style>
   :root { --noir:#0A0A0A; --gris:#B4B4B4; --blanc:#FFFFFF; --texte:#E6E6E6; --trait:#1C1C1C; }
   *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
@@ -34,6 +34,12 @@
   footer .wrap { display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; }
   footer a { color:var(--gris); text-decoration:none; margin-right:18px; }
   footer a:hover { color:var(--blanc); }
+  /* Téléphone : zone de toucher agrandie sur les petits liens, sans changer leur apparence */
+  @media (pointer:coarse) {
+    footer .liens a { display:inline-block; padding:15px 0; }
+    .lien, footer a[href^="mailto:"] { position:relative; }
+    .lien::after, footer a[href^="mailto:"]::after { content:""; position:absolute; left:-6px; right:-6px; top:-13px; bottom:-13px; }
+  }
   footer .liens { margin-top:10px; }
 </style>
 </head>
@@ -79,7 +85,6 @@
 <li><p><strong>Anthropic</strong> (assistant d’intelligence artificielle Claude) : aide à la préparation des séances, des notes de suivi et des réponses ;</p></li>
 <li><p><strong>GitHub</strong> : hébergement du site et sauvegarde privée de nos dossiers de travail ;</p></li>
 <li><p><strong>Umami</strong> : mesure anonyme de la fréquentation du site, sans cookie ;</p></li>
-<li><p><strong>Google Fonts</strong> : polices de caractères du site ;</p></li>
 <li><p><strong>Dougs</strong> (expert-comptable) et <strong>Shine</strong> (banque) : comptabilité, factures et virements.</p></li></ul>
 <p>Plusieurs de ces prestataires sont situés hors de l’Union européenne, en particulier aux États-Unis. Ces transferts sont encadrés par les garanties prévues par le RGPD : décision d’adéquation (dont le cadre de protection des données UE–États-Unis, pour les prestataires qui y adhèrent) ou clauses contractuelles types de la Commission européenne. Vous pouvez en obtenir le détail en écrivant à <a href="mailto:theo@encontrole.fr">theo@encontrole.fr</a>.</p>
 <p><strong>4. Combien de temps nous les gardons</strong></p>
@@ -91,7 +96,7 @@
 <p><strong>5. Lettre d’information</strong></p>
 <p>Chaque e-mail de la lettre d’information contient un lien de désinscription. Si vous êtes client, nous pouvons vous écrire au sujet d’offres proches de celle que vous avez achetée ; vous pouvez vous y opposer à tout moment.</p>
 <p><strong>6. Mesure d’audience et cookies</strong></p>
-<p>Le site www.encontrole.fr ne dépose aucun cookie. La fréquentation est mesurée avec Umami, sans cookie, sans conserver votre adresse IP et sans permettre de vous identifier. Pour afficher les polices du site, votre navigateur contacte les serveurs de Google Fonts, qui reçoivent votre adresse IP. Les sites vers lesquels nous renvoyons (Skool, Calendly, Stripe, YouTube, Instagram…) appliquent leur propre politique. Le détail est dans la <a href="https://www.encontrole.fr/cookies/">Politique cookies</a>.</p>
+<p>Le site www.encontrole.fr ne dépose aucun cookie. La fréquentation est mesurée avec Umami, sans cookie, sans conserver votre adresse IP et sans permettre de vous identifier. Les polices de caractères sont hébergées sur le site lui-même : aucune donnée ne part chez un tiers pour les afficher. Les sites vers lesquels nous renvoyons (Skool, Calendly, Stripe, YouTube, Instagram…) appliquent leur propre politique. Le détail est dans la <a href="https://www.encontrole.fr/cookies/">Politique cookies</a>.</p>
 <p><strong>7. Sécurité</strong></p>
 <p>Nous protégeons vos données par des mesures raisonnables : accès limités et protégés par mot de passe, connexions chiffrées, sauvegardes privées. En cas de violation de données, nous prévenons la CNIL et, si nécessaire, les personnes concernées.</p>
 <p><strong>8. Vos droits</strong></p>

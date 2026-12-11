@@ -13,9 +13,9 @@
 <link rel="canonical" href="https://www.encontrole.fr/404/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/polices/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/polices/polices.css">
 <style>
   :root { --noir:#0A0A0A; --gris:#B4B4B4; --blanc:#FFFFFF; --texte:#E6E6E6; --trait:#1C1C1C; }
   *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
@@ -39,6 +39,12 @@
   footer .wrap { display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; }
   footer a { color:var(--gris); text-decoration:none; margin-right:18px; }
   footer a:hover { color:var(--blanc); }
+  /* Téléphone : zone de toucher agrandie sur les petits liens, sans changer leur apparence */
+  @media (pointer:coarse) {
+    footer .liens a { display:inline-block; padding:15px 0; }
+    .lien, footer a[href^="mailto:"] { position:relative; }
+    .lien::after, footer a[href^="mailto:"]::after { content:""; position:absolute; left:-6px; right:-6px; top:-13px; bottom:-13px; }
+  }
   footer .liens { margin-top:10px; }
 </style>
 </head>
@@ -60,7 +66,7 @@
 <footer>
   <div class="wrap">
     <div>
-      EN CONTRÔLE™ · Reboot Mastery EURL<br>
+      EN CONTRÔLE™ · EURL REBOOT MASTERY<br>
       <div class="liens">
         <a href="https://www.skool.com/encontrole">Le Cercle</a>
         <a href="https://www.youtube.com/@encontrolefr">YouTube</a>
