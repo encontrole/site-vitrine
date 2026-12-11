@@ -322,7 +322,10 @@
   .ouverture .wrap { position:relative; width:100%; }
   .ouverture h1 { max-width:900px; animation:sortir 1.8s ease-out both; }
   .ouverture h1 .gris { animation:sortir 1.8s .7s ease-out both; }
-  .ouverture .chapeau { margin:34px 0 40px; max-width:660px; color:var(--texte); animation:sortir 1.6s 1.1s ease-out both; }
+  .ouverture .moments { display:grid; margin:34px 0 0; max-width:760px; font-size:clamp(21px, 2.1vw, 27px); font-weight:500; line-height:1.35; color:var(--blanc); animation:sortir 1.6s 1s ease-out both; }
+  .ouverture .moments span { grid-area:1 / 1; opacity:0; transition:opacity .7s ease; }
+  .ouverture .moments span.actif { opacity:1; }
+  .ouverture .chapeau { margin:22px 0 40px; max-width:660px; color:var(--texte); animation:sortir 1.6s 1.1s ease-out both; }
   .ouverture .bouton { animation:sortir 1.6s 1.4s ease-out both; }
   .ouverture .rassure { margin-top:16px; font-size:15px; color:var(--gris); animation:sortir 1.6s 1.6s ease-out both; }
   .scene { max-width:720px; font-size:20px; line-height:1.6; color:var(--texte); margin:-8px 0 54px; }
@@ -430,8 +433,9 @@
 <section class="ouverture">
   <div class="fond" aria-hidden="true"></div>
   <div class="wrap">
-    <h1>Ce que le porno change chez toi, <span class="gris">sans que tu fasses le lien</span></h1>
-    <p class="chapeau">Tu te couches plus tard que tu ne voudrais, ton regard part tout seul sur le corps des femmes dans la rue, et tu as un peu moins envie de sexe en vrai qu'avant. Tu mets ça sur le compte de la fatigue, de la nature ou de la routine, et c'est peut-être vrai. Mais il y a une autre piste, que presque personne ne regarde.</p>
+    <h1>Suis-je accro<br> <span class="gris">au porno&nbsp;?</span></h1>
+    <p class="moments"><span class="actif">Tu ouvres une vidéo sans l'avoir décidé.</span><span>Une vidéo pour dormir, puis une autre.</span><span>Tu regardes son corps avant son visage.</span><span>Il te faut des vidéos plus fortes qu'avant.</span><span>Tu as dit stop, et tu y es retourné.</span></p>
+    <p class="chapeau">Tu mets peut-être ça sur le compte de la fatigue ou de la routine. Prends une minute pour regarder où tu en es.</p>
     <a class="bouton" href="#test">Faire le test</a>
     <p class="rassure">7 questions, oui ou non. Aucune image explicite sur cette page.</p>
   </div>
@@ -589,6 +593,16 @@
 <script>
 (function () {
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Phrase qui change toutes les 3 s (fixe sur la première si l'appareil réduit les animations)
+  var moments = document.querySelectorAll('.moments span');
+  if (moments.length > 1 && !calme) {
+    var n = 0;
+    setInterval(function () {
+      moments[n].classList.remove('actif');
+      n = (n + 1) % moments.length;
+      moments[n].classList.add('actif');
+    }, 3000);
+  }
   var cibles = document.querySelectorAll('.apparait, .fleche');
   if (!('IntersectionObserver' in window) || calme) {
     cibles.forEach(function (el) { el.classList.add('vu'); });
