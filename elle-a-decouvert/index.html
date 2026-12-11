@@ -81,6 +81,8 @@
   /* En-tête */
   .ouverture { position:relative; overflow:hidden; border-top:0; min-height:min(92vh, 860px); display:flex; align-items:center; padding:150px 0 100px;
                background:radial-gradient(ellipse at 70% 35%, #1E1E1E 0%, #0A0A0A 55%, #000 100%); }
+  .ouverture .fond { position:absolute; top:0; right:0; bottom:0; left:36%; background:url('fond-cuisine.webp') 50% 40%/cover no-repeat; opacity:.9; }
+  .ouverture .fond::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--noir) 0%, rgba(10,10,10,.75) 22%, rgba(10,10,10,.15) 50%, rgba(10,10,10,0) 100%), linear-gradient(180deg, rgba(10,10,10,0) 70%, var(--noir) 100%); }
   .ouverture .wrap { position:relative; width:100%; }
   .ouverture .titre { max-width:900px; animation:sortir 1.8s ease-out both; }
   .ouverture .titre .gris { animation:sortir 1.8s .7s ease-out both; }
@@ -117,8 +119,14 @@
   .duo .case { transition:opacity .8s ease; }
   .duo:not(.vu) .case { opacity:0; }
 
+  /* Image à côté du texte */
+  .cote { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:60px; align-items:center; }
+  .photo { margin:0; }
+  .photo img { display:block; width:100%; height:auto; filter:grayscale(.2); }
   /* Qui je suis */
-  .moi { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:60px; align-items:center; }
+  .moi { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:60px; align-items:center; }
+  .moi .portrait img { aspect-ratio:4/5; object-fit:cover; filter:none; }
+  .moi .video { margin-top:36px; }
   .moi .texte-long { font-size:19px; }
   .video { position:relative; aspect-ratio:16/9; background:#000 center/cover no-repeat; cursor:pointer; border:0; width:100%; padding:0; display:block; overflow:hidden; }
   .video::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.85) 100%); transition:background .3s; }
@@ -191,6 +199,11 @@
     .duo .case.apres:last-child { border-bottom:0; }
     .duo .case.avant:nth-last-child(2) { border-bottom:0; }
     .moi { grid-template-columns:1fr; gap:36px; }
+    .cote { grid-template-columns:1fr; gap:36px; }
+    .moi .portrait img { aspect-ratio:1/1; object-position:50% 20%; }
+    .ouverture { padding-top:300px; background:var(--noir); }
+    .ouverture .fond { left:0; bottom:auto; height:460px; background-position:60% 35%; opacity:.85; }
+    .ouverture .fond::after { background:linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,0) 25%, rgba(10,10,10,.55) 65%, var(--noir) 100%); }
     .citations { grid-template-columns:1fr; gap:34px; margin-top:52px; }
     .faq summary { padding:20px 36px 20px 0; font-size:18px; }
     .faq summary .num { font-size:24px; flex-basis:40px; }
@@ -216,6 +229,7 @@
 
 <!-- 1. En-tête -->
 <section class="ouverture">
+  <div class="fond" aria-hidden="true"></div>
   <div class="wrap">
     <p class="titre">Elle a découvert <span class="gris">pour le porno</span></p>
     <h1>Ta femme a découvert que tu regardes du porno : ce que tu fais maintenant.</h1>
@@ -229,10 +243,15 @@
 <!-- 2. Toi, en ce moment -->
 <section>
   <div class="wrap">
-    <h2 class="apparait">Tu as peur <span class="gris">qu'elle parte</span></h2>
-    <div class="texte-long apparait">
-      <p>Tu as honte, et tu voudrais que ça s'arrête tout de suite. Tu as envie de lui expliquer pendant des heures, de lui jurer que c'est fini, de savoir dès ce soir si elle reste.</p>
-      <p>Tu marches sur des œufs. Et ce que tu lui dis, elle ne le croit plus comme avant.</p>
+    <div class="cote">
+      <div>
+        <h2 class="apparait">Tu as peur <span class="gris">qu'elle parte</span></h2>
+        <div class="texte-long apparait">
+          <p>Tu as honte, et tu voudrais que ça s'arrête tout de suite. Tu as envie de lui expliquer pendant des heures, de lui jurer que c'est fini, de savoir dès ce soir si elle reste.</p>
+          <p>Tu marches sur des œufs. Et ce que tu lui dis, elle ne le croit plus comme avant.</p>
+        </div>
+      </div>
+      <figure class="photo apparait"><img src="telephone-retourne.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Un téléphone posé à l'envers sur la table d'une cuisine plongée dans le noir, à côté d'une tasse de café à moitié bue."></figure>
     </div>
   </div>
 </section>
@@ -339,11 +358,12 @@
 <section>
   <div class="wrap">
     <div class="moi">
+      <figure class="photo portrait apparait"><img src="theo-moreau-qui-je-suis.webp" width="640" height="800" loading="lazy" decoding="async" alt="Théo Moreau, en noir et blanc, le regard baissé."></figure>
       <div>
         <h2 class="apparait">Je ne fais que ça, <span class="gris">et je ne juge personne</span></h2>
         <p class="texte-long apparait">Je m'appelle Théo Moreau. Depuis plus de 7 ans, j'aide des hommes à sortir du porno, en couple ou non. Avec moi, tu peux tout dire, même ce que tu n'as pas encore réussi à lui dire. Je ne te ferai pas la morale.</p>
+        <button class="video apparait" data-id="0XDcVdVPiQg" style="background-image:url('/video-0XDcVdVPiQg.webp')" aria-label="Lire la vidéo : Elle a découvert ton porno, et ce n'est pas le pire"><span class="lecture"></span><span class="titre-video">Elle a découvert ton porno, et ce n'est pas le pire</span></button>
       </div>
-      <button class="video apparait" data-id="0XDcVdVPiQg" style="background-image:url('/video-0XDcVdVPiQg.webp')" aria-label="Lire la vidéo : Elle a découvert ton porno, et ce n'est pas le pire"><span class="lecture"></span><span class="titre-video">Elle a découvert ton porno, et ce n'est pas le pire</span></button>
     </div>
     <div class="citations">
       <blockquote class="citation apparait"><q>… je suis marié avec des enfants. […] oui c'est possible ce n'est pas des mensonges, j'en suis la preuve</q><cite>Mehdi</cite></blockquote>
