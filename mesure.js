@@ -6,7 +6,7 @@
     if (/ig\.me|instagram\.com/.test(href)) return 'Instagram';
     if (/youtube\.com|youtu\.be/.test(href)) return 'YouTube';
     if (/trustpilot\.com/.test(href)) return 'Trustpilot';
-    if (/\/matrice-porno\/?$/.test(href)) return 'Test suis-je accro';
+    if (/\/(test-addiction-porno|matrice-porno)\/?$/.test(href)) return 'Test suis-je accro';
     if (/\/qui-choisit\/?$/.test(href)) return 'Test qui choisit';
     return null;
   }
