@@ -369,6 +369,9 @@
   .ouverture { position:relative; overflow:hidden; border-top:0; min-height:92vh; display:flex; align-items:center; padding:150px 0 100px; }
   .ouverture .fond { position:absolute; inset:0; background:url('test-nuit.webp') left center/cover no-repeat; transform:scaleX(-1); filter:brightness(1.2); }
   /* Le fond est retourné : dans ce dégradé, la droite est le côté du texte */
+  /* La photo qui bouge : il fait défiler, la lumière de l'écran change sur son visage (vidéo de 9 s en boucle, sans son). La photo reste dessous tant que la vidéo n'a pas démarré, et quand l'appareil réduit les animations. */
+  .ouverture .fond video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:left center; opacity:0; transition:opacity 1.2s ease; }
+  .ouverture .fond video.pret { opacity:1; }
   .ouverture .fond::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(10,10,10,0) 0%, rgba(10,10,10,.25) 30%, rgba(0,0,0,.85) 52%, #000 68%), linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 75%, #000 100%); }
   .ouverture .wrap { position:relative; width:100%; }
   .ouverture h1 { max-width:900px; animation:sortir 1.8s ease-out both; }
@@ -391,6 +394,7 @@
   @media (max-width:860px) {
     .ouverture { min-height:auto; padding:330px 0 70px; }
     .ouverture .fond { bottom:auto; height:440px; background-image:url('test-nuit-mobile.webp'); background-position:left top; }
+    .ouverture .fond video { object-position:left top; }
     .ouverture .fond::after { background:linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,.3) 60%, #000 100%); }
     .scene { font-size:18px; }
     #qc.cadre { min-height:520px; padding:22px 18px 24px; }
@@ -497,7 +501,7 @@ section.test { position:relative; padding:120px 0; }
 
 <!-- 1. En-tête -->
 <section class="ouverture">
-  <div class="fond" aria-hidden="true"></div>
+  <div class="fond" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture></video></div>
   <div class="wrap">
     <h1>Suis-je accro<br> <span class="gris">au porno&nbsp;?</span></h1>
     <p class="moments"><span class="actif">Tu ouvres une vidéo sans l'avoir décidé.</span><span>Une vidéo pour dormir, puis une autre.</span><span>Tu regardes son corps avant son visage.</span><span>Il te faut des vidéos plus fortes qu'avant.</span><span>Tu as dit stop, et tu y es retourné.</span></p>
@@ -659,6 +663,14 @@ section.test { position:relative; padding:120px 0; }
 <script>
 (function () {
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function () {
+    var v = document.querySelector('.ouverture .fond video');
+    if (!v || calme) return;
+    v.src = window.matchMedia('(max-width:860px)').matches ? 'test-nuit-mobile.mp4' : 'test-nuit.mp4';
+    v.addEventListener('playing', function () { v.classList.add('pret'); });
+    var lecture = v.play();
+    if (lecture && lecture.catch) lecture.catch(function () {});
+  })();
   // Phrase qui change toutes les 3 s (fixe sur la première si l'appareil réduit les animations)
   var moments = document.querySelectorAll('.moments span');
   if (moments.length > 1 && !calme) {
