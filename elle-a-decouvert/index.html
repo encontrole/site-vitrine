@@ -83,6 +83,9 @@
   .ouverture { position:relative; overflow:hidden; border-top:0; min-height:min(92vh, 860px); display:flex; align-items:center; padding:150px 0 100px;
                background:radial-gradient(ellipse at 70% 35%, #1E1E1E 0%, #0A0A0A 55%, #000 100%); }
   .ouverture .fond { position:absolute; top:0; right:0; bottom:0; left:36%; background:url('cuisine-telephone.webp') 50% 40%/cover no-repeat; opacity:.9; }
+  /* La photo qui bouge : elle fait défiler, lui reste figé dans l'encadrement */
+  .ouverture .fond video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; opacity:0; transition:opacity 1.2s ease; }
+  .ouverture .fond video.pret { opacity:1; }
   .ouverture .fond::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--noir) 0%, rgba(10,10,10,.75) 22%, rgba(10,10,10,.15) 50%, rgba(10,10,10,0) 100%), linear-gradient(180deg, rgba(10,10,10,0) 70%, var(--noir) 100%); }
   .ouverture .wrap { position:relative; width:100%; }
   /* Phrase qui change : un moment qu'il vit en ce moment, l'une après l'autre */
@@ -226,6 +229,7 @@
     .ouverture { padding-top:300px; padding-bottom:120px; background:var(--noir); }
     .descendre { bottom:22px; }
     .ouverture .fond { left:0; bottom:auto; height:460px; background-position:60% 35%; opacity:.85; }
+    .ouverture .fond video { object-position:50% 35%; }
     .ouverture .fond::after { background:linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,0) 25%, rgba(10,10,10,.55) 65%, var(--noir) 100%); }
     .citations { grid-template-columns:1fr; gap:34px; margin-top:52px; }
     .faq summary { padding:20px 36px 20px 0; font-size:18px; }
@@ -252,7 +256,7 @@
 
 <!-- 1. En-tête -->
 <section class="ouverture">
-  <div class="fond" aria-hidden="true"></div>
+  <div class="fond" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture></video></div>
   <div class="wrap">
     <h1 class="titre">Elle a découvert <span class="gris">pour le porno</span></h1>
     <p class="promesse moments"><span class="actif">Elle a vu ton historique.</span><span>Elle a vu un abonnement sur le relevé.</span><span>Elle t'a surpris en pleine nuit.</span><span>Elle a vu une notification sur ton écran.</span><span>Tu as fini par tout avouer.</span></p>
@@ -470,6 +474,14 @@
 <script>
 (function () {
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function () {
+    var v = document.querySelector('.ouverture .fond video');
+    if (!v || calme) return;
+    v.src = window.matchMedia('(max-width:860px)').matches ? 'cuisine-telephone-mobile.mp4' : 'cuisine-telephone.mp4';
+    v.addEventListener('playing', function () { v.classList.add('pret'); });
+    var lecture = v.play();
+    if (lecture && lecture.catch) lecture.catch(function () {});
+  })();
   // Phrase qui change toutes les 3 s (fixe sur la première si l'appareil réduit les animations)
   var moments = document.querySelectorAll('.moments span');
   if (moments.length > 1 && !calme) {
