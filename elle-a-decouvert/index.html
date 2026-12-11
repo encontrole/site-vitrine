@@ -79,14 +79,31 @@
   .marque svg { width:34px; height:34px; }
 
   /* En-tête */
-  .ouverture { position:relative; overflow:hidden; border-top:0; min-height:min(92vh, 860px); display:flex; align-items:center; padding:150px 0 100px;
+  .ouverture { position:relative; overflow:hidden; border-top:0; display:flex; align-items:center; padding:130px 0 64px;
                background:radial-gradient(ellipse at 70% 35%, #1E1E1E 0%, #0A0A0A 55%, #000 100%); }
   .ouverture .fond { position:absolute; top:0; right:0; bottom:0; left:36%; background:url('cuisine-telephone.webp') 50% 40%/cover no-repeat; opacity:.9; }
   .ouverture .fond::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--noir) 0%, rgba(10,10,10,.75) 22%, rgba(10,10,10,.15) 50%, rgba(10,10,10,0) 100%), linear-gradient(180deg, rgba(10,10,10,0) 70%, var(--noir) 100%); }
   .ouverture .wrap { position:relative; width:100%; }
+  .ouverture + section { padding-top:64px; }
+  /* Notification qui arrive sur la photo */
+  .notif { position:absolute; z-index:2; top:150px; right:6%; width:320px; padding:14px 16px 15px; border-radius:18px; background:rgba(30,30,32,.72); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.09); box-shadow:0 24px 60px rgba(0,0,0,.55); font-family:'Inter', sans-serif; opacity:0; transform:translateY(-14px); animation:notif-arrive .6s 1s cubic-bezier(.2,.8,.2,1) forwards; }
+  .notif-tete { display:flex; justify-content:space-between; font-size:12px; letter-spacing:.03em; color:var(--gris); }
+  .notif-nom { margin-top:7px; font-size:15px; font-weight:600; color:var(--blanc); }
+  .notif-texte { position:relative; margin-top:3px; min-height:22px; font-size:15px; line-height:1.45; color:var(--texte); }
+  .notif .points { position:absolute; left:0; top:8px; display:flex; gap:5px; animation:notif-cacher .01s 3.4s forwards; }
+  .notif .points i { width:6px; height:6px; border-radius:50%; background:var(--gris); animation:notif-tape 1s infinite; }
+  .notif .points i:nth-child(2) { animation-delay:.15s; }
+  .notif .points i:nth-child(3) { animation-delay:.3s; }
+  .notif .mot { opacity:0; animation:notif-montrer .45s 3.4s forwards; }
+  @keyframes notif-arrive { to { opacity:1; transform:none; } }
+  @keyframes notif-tape { 0%, 60%, 100% { opacity:.35; transform:translateY(0); } 30% { opacity:1; transform:translateY(-3px); } }
+  @keyframes notif-cacher { to { opacity:0; visibility:hidden; } }
+  @keyframes notif-montrer { to { opacity:1; } }
+  @media (min-width:861px) and (max-width:1180px) { .notif { top:auto; bottom:64px; right:3%; width:290px; } }
   .ouverture .titre { max-width:900px; animation:sortir .6s ease-out both; }
   .ouverture .titre .gris { animation:sortir .6s .1s ease-out both; }
-  .ouverture h1 { margin:30px 0 0; max-width:640px; font-size:19px; font-weight:500; line-height:1.5; color:var(--blanc); animation:sortir .6s .15s ease-out both; }
+  .ouverture p { text-wrap:pretty; }
+  .ouverture .promesse { margin:30px 0 0; max-width:640px; font-size:19px; font-weight:500; line-height:1.5; color:var(--blanc); animation:sortir .6s .15s ease-out both; }
   .ouverture .chapeau { margin:26px 0 0; max-width:660px; font-size:20px; line-height:1.6; color:var(--texte); animation:sortir .6s .2s ease-out both; }
   .ouverture .chapeau + .chapeau { margin-top:16px; color:var(--blanc); font-weight:500; }
   .ouverture .rassure { margin-top:30px; font-size:15px; color:var(--gris); animation:sortir .6s .3s ease-out both; }
@@ -178,13 +195,16 @@
     html { scroll-behavior:auto; }
     .apparait { opacity:1; }
     .duo:not(.vu) .case { opacity:1; }
+    .notif { opacity:1; transform:none; }
+    .notif .points { display:none; }
+    .notif .mot { opacity:1; }
   }
   @media (max-width:860px) {
     body { font-size:17px; }
     section { padding:84px 0; }
     .ouverture { min-height:auto; padding:110px 0 70px; }
     .ouverture .chapeau { font-size:18px; }
-    .ouverture h1 { font-size:18px; }
+    .ouverture .promesse { font-size:18px; }
     .texte-long { font-size:18px; }
     .bouton { display:block; text-align:center; padding:18px 20px; }
     .geste { grid-template-columns:1fr; gap:18px; padding:34px 0; }
@@ -200,7 +220,9 @@
     .moi { grid-template-columns:1fr; gap:36px; }
     .cote { grid-template-columns:1fr; gap:36px; }
     .moi .portrait img { aspect-ratio:1/1; object-position:50% 20%; }
-    .ouverture { padding-top:300px; background:var(--noir); }
+    .ouverture { padding-top:215px; padding-bottom:36px; background:var(--noir); }
+    .ouverture + section { padding-top:48px; }
+    .notif { top:92px; left:28px; right:auto; width:min(320px, calc(100% - 56px)); }
     .ouverture .fond { left:0; bottom:auto; height:460px; background-position:60% 35%; opacity:.85; }
     .ouverture .fond::after { background:linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,0) 25%, rgba(10,10,10,.55) 65%, var(--noir) 100%); }
     .citations { grid-template-columns:1fr; gap:34px; margin-top:52px; }
@@ -229,11 +251,15 @@
 <!-- 1. En-tête -->
 <section class="ouverture">
   <div class="fond" aria-hidden="true"></div>
+  <div class="notif" aria-hidden="true">
+    <p class="notif-tete"><span>Messages</span><span>maintenant</span></p>
+    <p class="notif-nom">Elle</p>
+    <p class="notif-texte"><span class="points"><i></i><i></i><i></i></span><span class="mot">J'ai vu ce que tu regardes.</span></p>
+  </div>
   <div class="wrap">
-    <p class="titre">Elle a découvert <span class="gris">pour le porno</span></p>
-    <h1>Ta femme a découvert que tu regardes du porno&nbsp;: ce que tu dois éviter les premiers jours, et ce que tu peux faire à la place.</h1>
-    <p class="chapeau">Elle a trouvé quelque chose sur ton téléphone, ou tu as fini par lui dire. Depuis, elle se tait, ou elle te pose les mêmes questions en boucle. Et toi, tu voudrais trouver les mots pour tout arranger, tout de suite.</p>
-    <p class="chapeau">Dans les prochains jours, tu peux commencer à regagner sa confiance, ou tout aggraver sans le vouloir.</p>
+    <h1 class="titre">Elle a découvert <span class="gris">pour le porno</span></h1>
+    <p class="promesse">Elle a trouvé quelque chose sur ton téléphone, ou tu as fini par lui dire.</p>
+    <p class="chapeau">Depuis, tu ne sais plus quoi lui dire. Dans les prochains jours, tu peux commencer à regagner sa confiance, ou tout aggraver sans le vouloir.</p>
     <p class="rassure">Aucune image explicite sur cette page.</p>
   </div>
 </section>
