@@ -360,7 +360,7 @@
   .chiffres-bande .etoiles svg { position:absolute; top:0; width:18px; height:18px; }
   .chiffres-bande .etoiles .vides svg { fill:#2c2c2c; }
   .chiffres-bande .etoiles .pleines svg { fill:var(--blanc); }
-  .chiffres-bande .c:last-child { display:flex; flex-direction:column; justify-content:center; }
+  .chiffres-bande .c { display:flex; flex-direction:column; justify-content:center; align-items:center; }
   @media (min-width:861px) { .chiffres-bande .gros.mot { white-space:nowrap; font-size:clamp(20px, 2.1vw, 28px); } }
   .hero .rassure { margin-top:16px; max-width:460px; font-size:15px; line-height:1.5; color:var(--gris); animation:sortir 1.6s 1.7s ease-out both; }
 
@@ -483,11 +483,11 @@
     .hero .quoi { margin-bottom:26px; }
     .lien-cercle { display:none; }
     .preuves-mini { display:block; background:#070707; border-top:1px solid var(--trait); border-bottom:1px solid var(--trait); }
-    .preuves-mini .wrap { display:grid; grid-template-columns:repeat(4, 1fr); padding:0; }
+    .preuves-mini .wrap { display:grid; grid-template-columns:1fr 1fr 1fr 1.2fr; padding:0 6px; }
     .preuves-mini .wrap > div { padding:12px 2px; text-align:center; }
     .preuves-mini .wrap > div + div { border-left:1px solid var(--trait); }
-    .preuves-mini b { display:block; font-family:'Archivo', sans-serif; font-stretch:80%; font-weight:700; text-transform:uppercase; font-size:17px; line-height:1.1; color:var(--blanc); white-space:nowrap; }
-    .preuves-mini span { display:block; margin-top:3px; font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--gris); white-space:nowrap; }
+    .preuves-mini b { display:block; font-family:'Archivo', sans-serif; font-stretch:80%; font-weight:700; text-transform:uppercase; font-size:16px; line-height:1.1; color:var(--blanc); white-space:nowrap; }
+    .preuves-mini span { display:block; margin-top:3px; font-size:9px; letter-spacing:.04em; text-transform:uppercase; color:var(--gris); white-space:nowrap; }
     .hero .photo { width:min(58%, 340px); }
     .chiffres-bande { display:none; }
     .chiffres-bande .wrap { grid-template-columns:1fr 1fr; padding:0; }
