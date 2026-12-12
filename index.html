@@ -145,10 +145,10 @@
   .hero .quoi { font-weight:400; line-height:1.6; color:var(--gris); font-size:16px; margin-bottom:36px; animation:sortir 1.6s 1.3s ease-out both; }
   .hero .bouton { animation:sortir 1.6s 1.5s ease-out both; }
   @keyframes sortir { from { opacity:0; } to { opacity:1; } }
-  /* Preuves visibles dès l'arrivée (demande du dirigeant, 12/12) : sur ordinateur, le haut laisse la place au bandeau ; sur téléphone, version compacte sous la photo */
+  /* Preuves visibles dès l'arrivée (demande du dirigeant, 12/12) : le bandeau suit le bloc du haut ; sur téléphone et tablette, version courte sur toute la largeur */
   .preuves-mini { display:none; }
   @media (min-width:861px) {
-    .hero { min-height:min(calc(100vh - 124px), 820px); padding:96px 0 24px; }
+    .hero { min-height:0; padding:104px 0 40px; }
     .hero .titre { font-size:clamp(52px, min(7vw, 10.5vh), 104px); }
     .hero .accroche { margin-top:22px; }
     .hero .quoi { margin-bottom:26px; }
@@ -475,19 +475,20 @@
   @media (max-width:860px) {
     body { font-size:17px; }
     section { padding:84px 0; }
-    .hero { min-height:auto; display:block; padding:100px 0 64px; }
+    .hero { min-height:auto; display:block; padding:100px 0 20px; }
     .hero .grille { grid-template-columns:1fr; gap:6px; }
     .hero .photo { position:relative; top:auto; transform:none; order:-1; width:min(82%, 440px); margin:-20px -28px -24px auto; }
     .hero .photo img { -webkit-mask-image:linear-gradient(180deg, #000 62%, transparent 100%); mask-image:linear-gradient(180deg, #000 62%, transparent 100%); }
     .hero .accroche { margin-top:22px; }
     .hero .quoi { margin-bottom:26px; }
     .lien-cercle { display:none; }
-    .preuves-mini { display:grid; grid-template-columns:repeat(4, 1fr); margin:0 0 22px; border-top:1px solid #2A2A2A; border-bottom:1px solid #2A2A2A; animation:sortir 1.2s ease-out both; }
-    .preuves-mini div { padding:10px 2px; text-align:center; }
-    .preuves-mini div + div { border-left:1px solid #2A2A2A; }
+    .preuves-mini { display:block; background:#070707; border-top:1px solid var(--trait); border-bottom:1px solid var(--trait); }
+    .preuves-mini .wrap { display:grid; grid-template-columns:repeat(4, 1fr); padding:0; }
+    .preuves-mini .wrap > div { padding:12px 2px; text-align:center; }
+    .preuves-mini .wrap > div + div { border-left:1px solid var(--trait); }
     .preuves-mini b { display:block; font-family:'Archivo', sans-serif; font-stretch:80%; font-weight:700; text-transform:uppercase; font-size:17px; line-height:1.1; color:var(--blanc); white-space:nowrap; }
     .preuves-mini span { display:block; margin-top:3px; font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--gris); white-space:nowrap; }
-    .hero .photo { width:min(64%, 360px); }
+    .hero .photo { width:min(58%, 340px); }
     .chiffres-bande { display:none; }
     .chiffres-bande .wrap { grid-template-columns:1fr 1fr; padding:0; }
     .chiffres-bande .c { padding:24px 12px; }
@@ -563,12 +564,6 @@
   <div class="pluie-hero" id="pluie-hero" aria-hidden="true"></div>
   <div class="wrap grille">
     <div>
-      <div class="preuves-mini" aria-label="Preuves">
-        <div><b>7+ ans</b><span>sur ce sujet</span></div>
-        <div><b>32,4 K</b><span>sur YouTube</span></div>
-        <div><b>4,6/5</b><span>Trustpilot</span></div>
-        <div><b>France TV</b><span>témoignage</span></div>
-      </div>
       <p class="titre">Sors de la matrice <span class="gris">porno</span></p>
       <p class="accroche">Ils l'ont construite pour t'enfermer. J'ai construit le système pour t'en sortir.</p>
       <h1 class="quoi">Coaching en ligne pour arrêter le porno, avec Théo Moreau. J'en suis sorti, et j'ai accompagné des centaines d'hommes.</h1>
@@ -578,6 +573,14 @@
     <div class="photo"><img src="theo-moreau-hero.webp" alt="Théo Moreau, coach EN CONTRÔLE" width="1107" height="900"></div>
   </div>
 </section>
+<div class="preuves-mini" aria-label="Preuves">
+  <div class="wrap">
+    <div><b>7+ ans</b><span>sur ce sujet</span></div>
+    <div><b>32,4 K</b><span>sur YouTube</span></div>
+    <div><b>4,6/5</b><span>Trustpilot</span></div>
+    <div><b>France TV</b><span>témoignage</span></div>
+  </div>
+</div>
 
 <!-- 1 bis. Chiffres -->
 <section class="chiffres-bande">
