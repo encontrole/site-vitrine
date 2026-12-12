@@ -483,7 +483,7 @@
     var lecture = v.play();
     if (lecture && lecture.catch) lecture.catch(function () {});
   })();
-  // Phrase qui change toutes les 3 s (fixe sur la première si l'appareil réduit les animations)
+  // Phrase qui change toutes les 4 s (fixe sur la première si l'appareil réduit les animations)
   var moments = document.querySelectorAll('.moments span');
   if (moments.length > 1 && !calme) {
     var n = 0;
@@ -491,7 +491,7 @@
       moments[n].classList.remove('actif');
       n = (n + 1) % moments.length;
       moments[n].classList.add('actif');
-    }, 3000);
+    }, 4000);
   }
   var cibles = document.querySelectorAll('.apparait');
   if (!('IntersectionObserver' in window) || calme) {
