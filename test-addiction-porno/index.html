@@ -530,7 +530,6 @@ section.test { position:relative; padding:120px 0; }
     <div class="barre" data-cases><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="compteur"><button class="retour" data-action="retour">← Retour</button></div>
     <p class="phrase" data-phrase></p>
-    <p class="consigne">Pense à tes trois derniers mois.</p>
     <div class="bas rangee">
       <button class="contour" data-action="non">Non</button>
       <button class="plein" data-action="oui">Oui</button>
@@ -785,13 +784,11 @@ section.test { position:relative; padding:120px 0; }
   function retirerSecours() {
     clearTimeout(minuteurSecours);
     var b = q('[data-secours]'); if (b) b.remove();
-    var f = q('[data-formulaire] iframe'); if (f) f.style.display = '';
     q('[data-ecran="email"] .petit').hidden = false;
   }
   function montrerSecours() {
     if (hauteurDepart !== null || resultatMontre || q('[data-secours]')) return;
     var zone = q('[data-formulaire]');
-    var f = zone.querySelector('iframe'); if (f) f.style.display = 'none';
     var div = document.createElement('div');
     div.className = 'secours'; div.setAttribute('data-secours', '');
     div.innerHTML = '<p>Tu ne vois pas le formulaire ? C\'est souvent un bloqueur de pub. Ton résultat est quand même prêt.</p>' +
