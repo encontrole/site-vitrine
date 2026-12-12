@@ -763,7 +763,23 @@ section.test { position:relative; padding:120px 0; }
     racine.querySelectorAll('[data-cases] i').forEach(function (c, k) { c.className = k < i ? 'faite' : (k === i ? 'en-cours' : ''); });
     q('[data-action="retour"]').hidden = (i === 0);
     montrer('question');
+    calerHauteur();
   }
+
+  /* Oui et Non restent à la même place d'une question à l'autre : la phrase prend la hauteur de la plus longue */
+  var largeurCalee = 0;
+  function calerHauteur() {
+    var p = q('[data-phrase]'), w = p.clientWidth;
+    if (!w || w === largeurCalee) return;
+    largeurCalee = w;
+    var texte = p.textContent, max = 0;
+    p.style.minHeight = '0';
+    QUESTIONS.forEach(function (t) { p.textContent = t; max = Math.max(max, p.offsetHeight); });
+    p.textContent = texte;
+    p.style.minHeight = max + 'px';
+  }
+  window.addEventListener('resize', calerHauteur);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { largeurCalee = 0; calerHauteur(); });
 
   /* L'iframe de Systeme.io envoie sa taille par postMessage. Après l'envoi du formulaire, sa page change
      et sa taille aussi : on montre alors le résultat. */
