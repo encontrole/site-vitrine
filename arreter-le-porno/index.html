@@ -35,7 +35,7 @@
       "mainEntity": [
         {"@type": "Question", "name": "Combien de temps faut-il pour arrêter le porno ?", "acceptedAnswer": {"@type": "Answer", "text": "Je ne te donnerai pas de durée : personne ne peut la connaître à l'avance. Tu en sors quand tu as reconstruit ce que tu avais laissé au porno, et ça dépend de ta situation et de ce que tu mets en place. Tu ne le lis pas sur un compteur de jours."}},
         {"@type": "Question", "name": "Est-ce que je dois arrêter la masturbation aussi ?", "acceptedAnswer": {"@type": "Answer", "text": "En général, oui, pour commencer. Le porno et la masturbation vont presque toujours ensemble, et tant que tu gardes l'une, tu retournes plus vite vers l'autre. D'abord une vraie pause des deux, puis, la tête claire, tu décides ce que tu gardes."}},
-        {"@type": "Question", "name": "Les bloqueurs, ça sert à quelque chose ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, comme une barrière de plus les jours où tu es fatigué. Avec un bloqueur, tu gardes la même envie : tu bloques un site, tu en trouves un autre. Garde-le si ça t'aide, sans compter sur lui pour en sortir."}},
+        {"@type": "Question", "name": "Les bloqueurs, ça sert à quelque chose ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, comme une barrière de plus les jours où tu es fatigué. Avec un bloqueur, tu fermes les sites, et tu gardes Instagram, les vidéos érotiques et ta tête. Garde-le si ça t'aide, sans compter sur lui pour en sortir."}},
         {"@type": "Question", "name": "NoFap, c'est une bonne idée ?", "acceptedAnswer": {"@type": "Answer", "text": "Tenir des semaines sans porno, c'est déjà beaucoup, et certains y arrivent avec NoFap. Le piège, c'est le compteur : tu mesures ce que tu as arrêté et jamais ce que tu as reconstruit, et au premier écart tu as l'impression de tout perdre. Arrêter est nécessaire, et ça ne suffit pas pour en sortir."}},
         {"@type": "Question", "name": "Et si je rechute ?", "acceptedAnswer": {"@type": "Answer", "text": "Tu ne repars pas de zéro. Tu regardes ce qui s'est passé juste avant, et tu ajustes ton plan. Dans le Cercle, tu peux l'écrire le jour même : je te réponds, et les autres aussi."}},
         {"@type": "Question", "name": "Je devrais plutôt voir un psy ou un addictologue ?", "acceptedAnswer": {"@type": "Answer", "text": "Les deux peuvent aller ensemble. Un psy ou un addictologue t'aide à comprendre ton histoire et soigne un trouble : si tu en ressens le besoin, va le voir. Dans le Cercle, tu travailles sur ce que tu vis au quotidien : les moments où tu craques, et ce que tu fais après une rechute. Je ne remplace pas un suivi médical ou psychologique."}},
@@ -84,7 +84,12 @@
                background:radial-gradient(ellipse at 70% 35%, #1E1E1E 0%, #0A0A0A 55%, #000 100%); }
   .ouverture .fond { position:absolute; top:0; right:0; bottom:0; left:36%; background:url('homme-fenetre-nuit.webp') 55% 40%/cover no-repeat; opacity:.9; }
   .ouverture .fond::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--noir) 0%, rgba(10,10,10,.75) 22%, rgba(10,10,10,.15) 50%, rgba(10,10,10,0) 100%), linear-gradient(180deg, rgba(10,10,10,0) 70%, var(--noir) 100%); }
+  .ouverture .fond video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:55% 40%; opacity:0; transition:opacity 1.2s ease; }
+  .ouverture .fond video.pret { opacity:1; }
   .ouverture .wrap { position:relative; width:100%; }
+  .ouverture .moments { display:grid; }
+  .ouverture .moments span { grid-area:1 / 1; opacity:0; transition:opacity .7s ease; }
+  .ouverture .moments span.actif { opacity:1; }
   /* Invitation à descendre */
   .descendre { position:absolute; z-index:2; left:50%; bottom:28px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; padding:8px 14px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gris); text-decoration:none; animation:sortir .6s .6s ease-out both; }
   .descendre:hover, .descendre:focus-visible { color:var(--blanc); }
@@ -210,6 +215,7 @@
     .ouverture { padding-top:300px; padding-bottom:120px; background:var(--noir); }
     .descendre { bottom:22px; }
     .ouverture .fond { left:0; bottom:auto; height:460px; background-position:66% 35%; opacity:.85; }
+    .ouverture .fond video { object-position:66% 35%; }
     .ouverture .fond::after { background:linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,0) 25%, rgba(10,10,10,.55) 65%, var(--noir) 100%); }
     .citations { grid-template-columns:1fr; gap:34px; margin-top:52px; }
     .faq summary { padding:20px 36px 20px 0; font-size:18px; }
@@ -255,25 +261,25 @@
 
 <!-- 1. En-tête -->
 <section class="ouverture">
-  <div class="fond" aria-hidden="true"></div>
+  <div class="fond" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture></video></div>
   <div class="wrap">
     <p class="titre">Tu as déjà arrêté le porno. <span class="gris">Cent fois.</span></p>
     <h1 class="google">Comment arrêter le porno et la masturbation, quand tu as déjà tout essayé</h1>
-    <p class="chapeau">Tu as tenu quelques jours, parfois plusieurs semaines, et tu t'es dit que cette fois c'était la bonne. Puis un jour de fatigue, de stress ou d'ennui, tu y es retourné, avec l'impression de repartir de zéro.</p>
-    <p class="chapeau">De la volonté, tu en as&nbsp;: sans elle, tu n'aurais jamais tenu tout ce temps. Ce qui t'a manqué, c'est de comprendre pourquoi tu y retournes, même après avoir tenu.</p>
+    <p class="promesse moments"><span class="actif">Tu as tenu 4 jours.</span><span>Tu as tenu 11 jours.</span><span>Tu as tenu 3 semaines.</span><span>Tu as tenu 2 mois.</span><span>Et tu y es retourné.</span></p>
     <p class="rassure">Aucune image explicite sur cette page.</p>
   </div>
-  <a class="descendre" href="#commencer"><span>Par où commencer</span><span class="fleche" aria-hidden="true">↓</span></a>
+  <a class="descendre" href="#suite"><span>Lis la suite</span><span class="fleche" aria-hidden="true">↓</span></a>
 </section>
 
 <!-- 2. Ce que tu as déjà essayé -->
-<section>
+<section id="suite">
   <div class="wrap">
     <h2 class="apparait">Tu as tout essayé. <span class="gris">Tu y es toujours.</span></h2>
     <p class="redite apparait"><span>«&nbsp;Plus jamais.&nbsp;»</span><span>«&nbsp;À partir de lundi.&nbsp;»</span><span>«&nbsp;Cette fois, c'est la bonne.&nbsp;»</span></p>
     <div class="texte-long apparait">
       <p>Tu as installé un bloqueur, et tu as trouvé un autre chemin. Tu as compté les jours, parfois longtemps, et le compteur est retombé à zéro. Tu as peut-être vu un psy ou un sexologue, et tu as compris d'où ça venait, mais les jours difficiles tu restais seul face à l'envie.</p>
       <p>Avec chacun de ces moyens, tu as tenu un temps. Avec aucun, tu n'en es sorti.</p>
+      <p>De la volonté, tu en as&nbsp;: sans elle, tu n'aurais jamais tenu tout ce temps. Ce qui t'a manqué, c'est de comprendre pourquoi tu y retournes, même après avoir tenu.</p>
     </div>
     <p class="bandeau apparait">Beaucoup d'hommes me le disent avec les mêmes mots&nbsp;: «&nbsp;je trouve toujours une porte de sortie&nbsp;».</p>
   </div>
@@ -285,18 +291,20 @@
     <h2 class="apparait">Arrêter le porno, <span class="gris">ce n'est pas en sortir</span></h2>
     <div class="cote">
       <div class="texte-long apparait">
-        <p>Quand tu arrêtes, tu retires le porno de ta vie. Mais pendant des années, tu t'en es servi pour quelque chose&nbsp;: te calmer après une journée tendue, remplir l'ennui, t'endormir, ne pas te sentir seul, ressentir du désir sans risquer d'être rejeté.</p>
-        <p>Si tu le retires sans reconstruire tout ça, la place reste vide. Tu tiens tant que tout va bien, et le premier jour où tu n'as plus la force d'affronter ce que tu vis, tu retournes vers la seule chose que tu connais pour tenir.</p>
-        <p class="voix-client">«&nbsp;C'est souvent des moments où je me sens pas capable d'affronter la situation.&nbsp;»</p>
+        <p>Quand tu arrêtes le porno, tu fermes les sites. Le problème, c'est que le porno est partout ailleurs.</p>
+        <p>Des studios ont écrit le code de ce qui doit t'exciter&nbsp;: les corps, les poses, les scénarios. Puis d'autres l'ont copié partout, jusque sur ton téléphone.</p>
+        <p>Alors tu y penses du lever au coucher. Tu essaies d'arrêter, tu y reviens.</p>
       </div>
-      <figure class="laisse apparait" aria-label="Ce que tu gérais avec le porno : ta façon de gérer le stress, l'ennui, la fatigue, la solitude, et ton désir.">
-        <figcaption>Ce que tu gérais avec le porno</figcaption>
-        <p>Le stress</p><p>L'ennui</p><p>La fatigue</p><p>La solitude</p><p>Ton désir</p>
+      <figure class="laisse apparait" aria-label="Ce que tu n'as pas fermé : OnlyFans, ton fil Instagram, les vidéos érotiques, ton regard sur les femmes, ton désir.">
+        <figcaption>Ce que tu n'as pas fermé</figcaption>
+        <p>OnlyFans</p><p>Ton fil Instagram</p><p>Les vidéos érotiques</p><p>Ton regard sur les femmes</p><p>Ton désir</p>
       </figure>
     </div>
-    <p class="bandeau apparait">Arrêter, c'est nécessaire. En sortir, c'est reconstruire ce que tu avais laissé au porno.</p>
+    <p class="bandeau apparait">Ce code installé partout, jusque dans ta tête&nbsp;: c'est la matrice porno.</p>
     <div class="texte-long apparait" style="margin-top:44px">
-      <p>Et ce n'est pas un défaut chez toi. Des studios ont fabriqué ce porno pour que tu reviennes, puis d'autres l'ont copié partout, jusque sur ton fil Instagram. Tu as passé des années dans une matrice faite pour te garder dedans.</p>
+      <p>Pendant des années, c'est dans la matrice que tu allais te calmer après une journée tendue, remplir l'ennui, t'endormir, ne pas te sentir seul. Le premier jour où tu n'as plus la force d'affronter ce que tu vis, tu y retournes par la porte la plus proche.</p>
+      <p class="voix-client">«&nbsp;C'est souvent des moments où je me sens pas capable d'affronter la situation.&nbsp;»</p>
+      <p>Ce n'est pas un défaut chez toi&nbsp;: tu vis dans une matrice faite pour te garder dedans. En sortir, c'est fermer toutes les portes, et reconstruire ce que tu y allais chercher.</p>
     </div>
   </div>
 </section>
@@ -304,31 +312,31 @@
 <!-- 4. Par où commencer -->
 <section id="commencer">
   <div class="wrap">
-    <h2 class="apparait">Par où commencer, <span class="gris">dès aujourd'hui</span></h2>
-    <p class="texte-long apparait" style="margin:-14px 0 44px">Ces gestes ne suffisent pas pour en sortir. Avec eux, tu tiens mieux pendant que tu reconstruis le reste.</p>
+    <h2 class="apparait">Sortir de la matrice, <span class="gris">par où commencer</span></h2>
+    <p class="texte-long apparait" style="margin:-14px 0 44px">Ces gestes ne suffisent pas pour en sortir. Avec eux, tu fermes les portes par lesquelles tu revenais, pendant que tu reconstruis le reste.</p>
     <div class="gestes">
       <div class="geste apparait">
-        <div><span class="num">01</span><p class="voix"><span>«&nbsp;</span>J'arrête, et cette fois je tiendrai.<span>&nbsp;»</span></p></div>
+        <div><span class="num">01</span><p class="voix"><span>«&nbsp;</span>J'ai arrêté le porno.<span>&nbsp;»</span></p></div>
         <div class="reponse">
-          <p class="place"><span class="etiquette">À la place</span><strong>Prépare ta décision à froid.</strong> Le moment de l'envie, c'est le pire moment pour décider&nbsp;: tu es fatigué, et tu as déjà le téléphone en main. Écris maintenant, la tête claire, ce que tu fais à la place quand l'envie arrive, et où tu poses ton téléphone.</p>
+          <p class="place"><span class="etiquette">À la place</span><strong>Fais la liste de toutes tes portes.</strong> Même celles que tu n'appelles pas du porno&nbsp;: la série que tu regardes pour ses scènes, ou le salon de massage. Si tu fermes seulement les sites, tu passes par la porte d'à côté le premier jour difficile.</p>
         </div>
       </div>
       <div class="geste apparait">
-        <div><span class="num">02</span><p class="voix"><span>«&nbsp;</span>On verra bien.<span>&nbsp;»</span></p></div>
+        <div><span class="num">02</span><p class="voix"><span>«&nbsp;</span>Je regarde juste Instagram.<span>&nbsp;»</span></p></div>
         <div class="reponse">
-          <p class="place"><span class="etiquette">À la place</span><strong>Repère tes moments.</strong> L'heure, et l'état dans lequel tu es. Pour beaucoup d'hommes, c'est la fatigue du coucher, ou un moment d'ennui seul à la maison. Un homme me disait&nbsp;: «&nbsp;quand j'arrive à l'heure où je dois aller me coucher…&nbsp;». Quand tu connais tes moments, tu les vois venir.</p>
+          <p class="place"><span class="etiquette">À la place</span><strong>Nettoie ton fil aujourd'hui.</strong> Des ingénieurs ont réglé Instagram sur ce qui te retient&nbsp;: chaque fois que tu t'arrêtes sur un corps, tu en vois dix autres le lendemain. Désabonne-toi de chaque compte sur lequel tu t'arrêtes pour ça, même si on n'y voit «&nbsp;rien de mal&nbsp;».</p>
         </div>
       </div>
       <div class="geste apparait">
         <div><span class="num">03</span><p class="voix acte">Le téléphone posé à côté du lit.</p></div>
         <div class="reponse">
-          <p class="place"><span class="etiquette">À la place</span><strong>Ton téléphone reste hors de la chambre la nuit.</strong> Un réveil à dix euros, et tu as retiré un des moments où tu y vas le plus. Un homme l'a remarqué tout de suite&nbsp;: «&nbsp;loin des appareils, je n'ai pas du tout les mêmes envies&nbsp;».</p>
+          <p class="place"><span class="etiquette">À la place</span><strong>Ton téléphone reste hors de la chambre la nuit.</strong> La matrice tient dans ta poche, et tu la poses à côté de toi pour dormir. Un réveil à dix euros, et tu retires un des moments où tu y vas le plus. Un homme l'a remarqué tout de suite&nbsp;: «&nbsp;loin des appareils, je n'ai pas du tout les mêmes envies&nbsp;».</p>
         </div>
       </div>
       <div class="geste apparait">
-        <div><span class="num">04</span><p class="voix acte">Compter les jours, et retomber à zéro.</p></div>
+        <div><span class="num">04</span><p class="voix"><span>«&nbsp;</span>On verra bien.<span>&nbsp;»</span></p></div>
         <div class="reponse">
-          <p class="place"><span class="etiquette">À la place</span><strong>Après une rechute, tu ne repars pas de zéro.</strong> Tu regardes ce qui s'est passé juste avant&nbsp;: à quelle heure, et ce que tu ressentais à ce moment-là. À chaque rechute, tu apprends à quel moment ton plan ne tenait plus.</p>
+          <p class="place"><span class="etiquette">À la place</span><strong>Repère tes moments, et prépare-les à froid.</strong> L'heure, et l'état dans lequel tu es. Pour beaucoup d'hommes, c'est la fatigue de fin de journée. Un homme me disait&nbsp;: «&nbsp;quand j'arrive à l'heure où je dois aller me coucher…&nbsp;». Au moment de l'envie, tu es fatigué et tu as déjà le téléphone en main. Alors écris maintenant, la tête claire, ce que tu fais à la place.</p>
         </div>
       </div>
       <div class="geste apparait">
@@ -363,12 +371,12 @@
       <div class="tete apres">En contrôle</div>
       <div class="case avant">Tu te réveilles fatigué, la tête dans le brouillard.</div>
       <div class="case apres">Tu te réveilles la tête claire.</div>
-      <div class="case avant">L'envie arrive, et tu as déjà le téléphone en main.</div>
-      <div class="case apres">Une envie arrive, et tu la laisses passer.</div>
+      <div class="case avant">Tu croises une femme, et tu la regardes comme sur un écran.</div>
+      <div class="case apres">Tu croises une femme, et tu vois une personne.</div>
       <div class="case avant">Tu attends que tout le monde dorme.</div>
       <div class="case apres">Quand tout le monde dort, tu dors aussi.</div>
-      <div class="case avant">Tu comptes les jours, et tu as peur de craquer.</div>
-      <div class="case apres">Tu ne comptes plus les jours.</div>
+      <div class="case avant">Tu revois des images toute la journée.</div>
+      <div class="case apres">Tu es présent à ce que tu vis.</div>
       <div class="case avant">Tu effaces ton historique avant de poser ton téléphone.</div>
       <div class="case apres">Tu n'as plus rien à effacer.</div>
     </div>
@@ -405,7 +413,7 @@
     <div class="texte">
       <details><summary><span class="num">01</span><span>Combien de temps faut-il pour arrêter le porno&nbsp;?</span></summary><p>Je ne te donnerai pas de durée&nbsp;: personne ne peut la connaître à l'avance. Tu en sors quand tu as reconstruit ce que tu avais laissé au porno, et ça dépend de ta situation et de ce que tu mets en place. Tu ne le lis pas sur un compteur de jours.</p></details>
       <details><summary><span class="num">02</span><span>Est-ce que je dois arrêter la masturbation aussi&nbsp;?</span></summary><p>En général, oui, pour commencer. Le porno et la masturbation vont presque toujours ensemble, et tant que tu gardes l'une, tu retournes plus vite vers l'autre. D'abord une vraie pause des deux, puis, la tête claire, tu décides ce que tu gardes.</p></details>
-      <details><summary><span class="num">03</span><span>Les bloqueurs, ça sert à quelque chose&nbsp;?</span></summary><p>Oui, comme une barrière de plus les jours où tu es fatigué. Avec un bloqueur, tu gardes la même envie&nbsp;: tu bloques un site, tu en trouves un autre. Garde-le si ça t'aide, sans compter sur lui pour en sortir.</p></details>
+      <details><summary><span class="num">03</span><span>Les bloqueurs, ça sert à quelque chose&nbsp;?</span></summary><p>Oui, comme une barrière de plus les jours où tu es fatigué. Avec un bloqueur, tu fermes les sites, et tu gardes Instagram, les vidéos érotiques et ta tête. Garde-le si ça t'aide, sans compter sur lui pour en sortir.</p></details>
       <details><summary><span class="num">04</span><span>NoFap, c'est une bonne idée&nbsp;?</span></summary><p>Tenir des semaines sans porno, c'est déjà beaucoup, et certains y arrivent avec NoFap. Le piège, c'est le compteur&nbsp;: tu mesures ce que tu as arrêté et jamais ce que tu as reconstruit, et au premier écart tu as l'impression de tout perdre. Arrêter est nécessaire, et ça ne suffit pas pour en sortir.</p></details>
       <details><summary><span class="num">05</span><span>Et si je rechute&nbsp;?</span></summary><p>Tu ne repars pas de zéro. Tu regardes ce qui s'est passé juste avant, et tu ajustes ton plan. Dans le Cercle, tu peux l'écrire le jour même&nbsp;: je te réponds, et les autres aussi.</p></details>
       <details><summary><span class="num">06</span><span>Je devrais plutôt voir un psy ou un addictologue&nbsp;?</span></summary><p>Les deux peuvent aller ensemble. Un psy ou un addictologue t'aide à comprendre ton histoire et soigne un trouble&nbsp;: si tu en ressens le besoin, va le voir. Dans le Cercle, tu travailles sur ce que tu vis au quotidien&nbsp;: les moments où tu craques, et ce que tu fais après une rechute. Je ne remplace pas un suivi médical ou psychologique.</p></details>
@@ -454,6 +462,24 @@
 <script>
 (function () {
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function () {
+    var v = document.querySelector('.ouverture .fond video');
+    if (!v || calme) return;
+    v.src = window.matchMedia('(max-width:860px)').matches ? 'homme-fenetre-nuit-mobile.mp4?v=1' : 'homme-fenetre-nuit.mp4?v=1';
+    v.addEventListener('playing', function () { v.classList.add('pret'); });
+    var lecture = v.play();
+    if (lecture && lecture.catch) lecture.catch(function () {});
+  })();
+  // Phrase qui change toutes les 4 s (fixe sur la première si l'appareil réduit les animations)
+  var moments = document.querySelectorAll('.moments span');
+  if (moments.length > 1 && !calme) {
+    var n = 0;
+    setInterval(function () {
+      moments[n].classList.remove('actif');
+      n = (n + 1) % moments.length;
+      moments[n].classList.add('actif');
+    }, 4000);
+  }
   var cibles = document.querySelectorAll('.apparait');
   if (!('IntersectionObserver' in window) || calme) {
     cibles.forEach(function (el) { el.classList.add('vu'); });
