@@ -145,6 +145,17 @@
   .hero .quoi { font-weight:400; line-height:1.6; color:var(--gris); font-size:16px; margin-bottom:36px; animation:sortir 1.6s 1.3s ease-out both; }
   .hero .bouton { animation:sortir 1.6s 1.5s ease-out both; }
   @keyframes sortir { from { opacity:0; } to { opacity:1; } }
+  /* Preuves visibles dès l'arrivée (demande du dirigeant, 12/12) : sur ordinateur, le haut laisse la place au bandeau ; sur téléphone, version compacte sous la photo */
+  .preuves-mini { display:none; }
+  @media (min-width:861px) {
+    .hero { min-height:min(calc(100vh - 124px), 820px); padding:96px 0 24px; }
+    .hero .titre { font-size:clamp(52px, min(7vw, 10.5vh), 104px); }
+    .hero .accroche { margin-top:22px; }
+    .hero .quoi { margin-bottom:26px; }
+    body .chiffres-bande .c { padding:14px 24px; }
+    body .chiffres-bande .gros { font-size:clamp(30px, 3vw, 42px); }
+    body .chiffres-bande small { margin-top:6px; }
+  }
   .etoiles-tp { letter-spacing:.12em; color:var(--blanc); margin-right:6px; }
 
   /* Avant / après */
@@ -471,6 +482,13 @@
     .hero .accroche { margin-top:22px; }
     .hero .quoi { margin-bottom:26px; }
     .lien-cercle { display:none; }
+    .preuves-mini { display:grid; grid-template-columns:repeat(4, 1fr); margin:0 0 22px; border-top:1px solid #2A2A2A; border-bottom:1px solid #2A2A2A; animation:sortir 1.2s ease-out both; }
+    .preuves-mini div { padding:10px 2px; text-align:center; }
+    .preuves-mini div + div { border-left:1px solid #2A2A2A; }
+    .preuves-mini b { display:block; font-family:'Archivo', sans-serif; font-stretch:80%; font-weight:700; text-transform:uppercase; font-size:17px; line-height:1.1; color:var(--blanc); white-space:nowrap; }
+    .preuves-mini span { display:block; margin-top:3px; font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--gris); white-space:nowrap; }
+    .hero .photo { width:min(64%, 360px); }
+    .chiffres-bande { display:none; }
     .chiffres-bande .wrap { grid-template-columns:1fr 1fr; padding:0; }
     .chiffres-bande .c { padding:24px 12px; }
     .chiffres-bande .c:nth-child(3) { border-left:0; }
@@ -545,9 +563,15 @@
   <div class="pluie-hero" id="pluie-hero" aria-hidden="true"></div>
   <div class="wrap grille">
     <div>
+      <div class="preuves-mini" aria-label="Preuves">
+        <div><b>7+ ans</b><span>sur ce sujet</span></div>
+        <div><b>32,4 K</b><span>sur YouTube</span></div>
+        <div><b>4,6/5</b><span>Trustpilot</span></div>
+        <div><b>France TV</b><span>témoignage</span></div>
+      </div>
       <p class="titre">Sors de la matrice <span class="gris">porno</span></p>
       <p class="accroche">Ils l'ont construite pour t'enfermer. J'ai construit le système pour t'en sortir.</p>
-      <h1 class="quoi">Coaching en ligne pour arrêter le porno, avec Théo Moreau.</h1>
+      <h1 class="quoi">Coaching en ligne pour arrêter le porno, avec Théo Moreau. J'en suis sorti, et j'ai accompagné des centaines d'hommes.</h1>
       <a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a>
       <p class="rassure">Un groupe privé et gratuit, entre hommes qui vivent la même chose. Je t'y accueille moi-même.</p>
     </div>
