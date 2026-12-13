@@ -88,7 +88,7 @@
   .ouverture .fond video.pret { opacity:1; }
   .ouverture .wrap { position:relative; width:100%; }
   .ouverture .moments { display:grid; }
-  .ouverture .moments span { grid-area:1 / 1; opacity:0; transition:opacity .7s ease; }
+  .ouverture .moments span { grid-area:1 / 1; opacity:0; transition:opacity .3s ease; }
   .ouverture .moments span.actif { opacity:1; }
   /* Invitation à descendre */
   .descendre { position:absolute; z-index:2; left:50%; bottom:28px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; padding:8px 14px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--gris); text-decoration:none; animation:sortir .6s .6s ease-out both; }
@@ -264,7 +264,7 @@
   <div class="fond" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture></video></div>
   <div class="wrap">
     <p class="titre">Tu as déjà arrêté le porno. <span class="gris">Cent fois.</span></p>
-    <h1 class="google">Comment arrêter le porno et la masturbation, quand tu as déjà tout essayé</h1>
+    <h1 class="google">Comment arrêter le porno et la masturbation</h1>
     <p class="promesse moments"><span class="actif">Tu as tenu 4 jours.</span><span>Tu as tenu 11 jours.</span><span>Tu as tenu 3 semaines.</span><span>Tu as tenu 2 mois.</span><span>Et tu y es retourné.</span></p>
     <p class="rassure">Aucune image explicite sur cette page.</p>
   </div>
@@ -471,15 +471,18 @@
     var lecture = v.play();
     if (lecture && lecture.catch) lecture.catch(function () {});
   })();
-  // Phrase qui change toutes les 4 s (fixe sur la première si l'appareil réduit les animations)
+  // Phrase qui change (fixe sur la première si l'appareil réduit les animations)
   var moments = document.querySelectorAll('.moments span');
   if (moments.length > 1 && !calme) {
+    // Les durées défilent vite (1,5 s), la dernière phrase reste 4 s
     var n = 0;
-    setInterval(function () {
+    var suivant = function () {
       moments[n].classList.remove('actif');
       n = (n + 1) % moments.length;
       moments[n].classList.add('actif');
-    }, 4000);
+      setTimeout(suivant, n === moments.length - 1 ? 4000 : 1500);
+    };
+    setTimeout(suivant, 1500);
   }
   var cibles = document.querySelectorAll('.apparait');
   if (!('IntersectionObserver' in window) || calme) {
