@@ -247,12 +247,14 @@
   .scenes li { border-top:1px solid #262626; padding-top:14px; color:#5C5C5C; font-size:16px; line-height:1.5; transition:color .4s, border-color .4s; }
   .scenes p { margin:0; }
   .scenes .h { display:block; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; margin-bottom:6px; }
+  .scenes .m { display:block; margin-top:8px; font-size:12px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:#4A4A4A; transition:color .4s; }
+  .scenes li.tombe .m, .scenes li.coupe .m { color:var(--gris); }
   .scenes .alt { display:none; }
   .scenes li.tombe { color:var(--blanc); border-top-color:#5A5A5A; }
   .scenes li.coupe { color:var(--blanc); border-top-color:var(--blanc); }
   .scenes li.coupe .avant { display:none; }
   .scenes li.coupe .alt { display:block; }
-  .scenes li.evite p { text-decoration:line-through; text-decoration-color:#7A7A7A; color:#6E6E6E; }
+  .scenes li.evite p, .scenes li.evite .m { text-decoration:line-through; text-decoration-color:#7A7A7A; color:#6E6E6E; }
   .rejouer { margin-top:30px; background:none; border-top:0; border-left:0; border-right:0; padding:0 0 2px; font:inherit; font-size:15px; cursor:pointer; }
   @media (max-width:860px) {
     .dominos { margin-top:44px; }
@@ -260,6 +262,7 @@
     .scenes { grid-template-columns:1fr; gap:0; margin-top:26px; }
     .scenes li { display:grid; grid-template-columns:104px minmax(0,1fr); gap:12px; padding:11px 0; font-size:15px; }
     .scenes .h { font-size:11px; letter-spacing:.14em; margin:3px 0 0; }
+    .scenes .m { grid-column:2; margin-top:-4px; font-size:11px; }
   }
   .certif { margin-top:20px; font-size:16px; color:var(--gris); }
   .certif strong { color:var(--blanc); font-weight:600; }
@@ -325,16 +328,16 @@
       <p class="voix-client">«&nbsp;C'est souvent des moments où je me sens pas capable d'affronter la situation.&nbsp;»</p>
     </div>
     <figure class="dominos apparait">
-      <figcaption class="dominos-titre">Un lundi comme un autre</figcaption>
+      <figcaption class="dominos-titre">Une journée comme une autre</figcaption>
       <div class="rang" aria-hidden="true">
         <span class="d" style="--h:1"></span><span class="d" style="--h:1.3"></span><span class="d" style="--h:1.69"></span><span class="d" style="--h:2.2"></span><span class="d" style="--h:2.86"></span><span class="d" style="--h:3.71"></span>
       </div>
       <ol class="scenes">
-        <li><span class="h">Lundi, 9 h 15</span><p>Ton chef te reprend devant tout le monde. Tu ne dis rien.</p></li>
-        <li><span class="h">12 h 30</span><p>Tu manges seul, le téléphone à la main. Tu fais défiler sans rien regarder.</p></li>
-        <li><span class="h">18 h 40</span><p class="avant">Un ami te propose un verre. Tu lui dis que tu es crevé.</p><p class="alt">Un ami te propose un verre. Tu y vas, et tu lui racontes ta journée.</p></li>
-        <li><span class="h">23 h 50</span><p>Tu n'arrives pas à dormir. Tu repasses la scène du matin.</p></li>
-        <li><span class="h">Mardi, 6 h 40</span><p>Tu te réveilles, le téléphone à côté du lit. Tu ouvres Instagram, juste 5 minutes.</p></li>
+        <li><span class="h">7 h 10</span><p>Tu as mal dormi. Tu commences la journée déjà vidé.</p><span class="m">La fatigue</span></li>
+        <li><span class="h">11 h</span><p>Tu reçois un message qui t'énerve. Tu n'en parles à personne.</p><span class="m">Tu encaisses seul</span></li>
+        <li><span class="h">18 h 30</span><p class="avant">Un ami te propose de passer. Tu lui dis que tu es crevé.</p><p class="alt">Un ami te propose de passer. Tu lui dis de venir, et tu lui racontes ta journée.</p><span class="m avant">Tu t'isoles</span><span class="m alt">Tu n'es plus seul</span></li>
+        <li><span class="h">21 h</span><p>Canapé, téléphone, tu fais défiler sans rien regarder.</p><span class="m">L'ennui</span></li>
+        <li><span class="h">Le lendemain, 6 h 40</span><p>Tu te réveilles, le téléphone à côté du lit. Instagram, juste 5 minutes.</p><span class="m">Une porte entrouverte</span></li>
         <li><span class="h">6 h 55</span><p>Le porno.</p></li>
       </ol>
       <button type="button" class="lien rejouer" hidden>Revoir</button>
@@ -527,7 +530,7 @@
     var ls = [].slice.call(fig.querySelectorAll('.scenes li'));
     var titre = fig.querySelector('.dominos-titre');
     var bouton = fig.querySelector('.rejouer');
-    var T1 = 'Un lundi comme un autre', T2 = 'Le même lundi, quand tu repères le moment où tu bascules';
+    var T1 = 'Une journée comme une autre', T2 = 'La même journée, quand tu repères le moment où tu bascules';
     // Angle où chaque domino vient s'appuyer sur le suivant (ou se coucher au sol)
     var angles = function (presents, nbDebout) {
       var g = ds.map(function (d) { return { x: d.offsetLeft + d.offsetWidth, w: d.offsetWidth, h: d.offsetHeight }; });
