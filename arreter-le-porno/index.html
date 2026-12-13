@@ -294,8 +294,8 @@
     <h2 class="apparait">Arrêter le porno, <span class="gris">ce n'est pas en sortir</span></h2>
     <div class="cote">
       <div class="texte-long apparait">
-        <p>Arrêter, tu l'as déjà fait 100 fois. Tu fermes les sites, tu tiens, et un jour tu y retournes. Ce n'est pas que tu as mal arrêté&nbsp;: l'abstinence seule ne suffit pas, parce qu'en arrêtant, tu ne touches pas à ce qu'il y a derrière.</p>
-        <p>Derrière tes rechutes, il y a des mécanismes, toujours les mêmes depuis des années. Par exemple&nbsp;: une journée tendue, un moment où tu te sens seul ou pas à la hauteur, et tu vas chercher dans le porno de quoi ne plus rien sentir. Quand tu arrêtes, tu enlèves seulement la dernière étape. Tout ce qui vient avant est toujours là, et le jour où tu n'as plus la force, tu reprends le seul chemin que tu connais.</p>
+        <p>Arrêter, tu l'as déjà fait 100 fois. Tu tiens, et un jour tu y retournes, parce qu'en arrêtant, tu ne touches pas à ce qu'il y a derrière.</p>
+        <p>Derrière tes rechutes, il y a des mécanismes, toujours les mêmes. Une journée tendue, tu te sens seul, et tu vas chercher dans le porno de quoi ne plus rien sentir. Quand tu arrêtes, tu enlèves seulement la dernière étape. Le reste est toujours là, et le jour où tu n'as plus la force, tu reprends le même chemin.</p>
         <p class="voix-client">«&nbsp;C'est souvent des moments où je me sens pas capable d'affronter la situation.&nbsp;»</p>
       </div>
       <figure class="laisse schema apparait" aria-label="Un de tes mécanismes : une journée tendue, tu te sens seul, ton téléphone en main, le porno. Quand tu arrêtes, tu enlèves seulement le porno.">
@@ -303,10 +303,8 @@
         <p>Une journée tendue</p><p>Tu te sens seul</p><p>Ton téléphone en main</p><p>Le porno</p>
       </figure>
     </div>
-    <p class="bandeau apparait">Tant que tu ne touches pas à ces mécanismes, tu y retournes, même après 1 an.</p>
     <div class="texte-long apparait" style="margin-top:44px">
-      <p>Si tu y retournes encore, ce n'est pas un défaut chez toi&nbsp;: tu suis des mécanismes que personne ne t'a appris à voir.</p>
-      <p>En sortir, c'est repérer tes mécanismes&nbsp;: pour chacun, le moment exact où tu bascules, et ce que tu essaies de ne plus sentir. Puis tu apprends à les court-circuiter à ce moment-là, bien avant de te retrouver devant l'écran, et tu trouves autre chose pour traverser ces moments. Ce jour-là, tu n'as plus besoin du porno, et c'est toi qui choisis ta sexualité.</p>
+      <p>En sortir, c'est repérer tes mécanismes, et apprendre à les court-circuiter au moment où tu bascules, bien avant l'écran. Ce n'est pas un défaut chez toi&nbsp;: personne ne t'a appris à les voir.</p>
     </div>
     <p class="bandeau apparait">Arrêter, c'est tenir. En sortir, c'est ne plus en avoir besoin.</p>
   </div>
@@ -316,7 +314,7 @@
 <section id="commencer">
   <div class="wrap">
     <h2 class="apparait">En sortir, <span class="gris">par où commencer</span></h2>
-    <p class="texte-long apparait" style="margin:-14px 0 44px">Ces gestes ne suffisent pas pour en sortir&nbsp;: avec eux, tu ne touches pas encore à tes mécanismes. Tu fermes les portes par lesquelles tu revenais, le temps d'apprendre à les court-circuiter.</p>
+    <p class="texte-long apparait" style="margin:-14px 0 44px">Voici 5 gestes à faire dès aujourd'hui. Avec eux, tu fermes les portes par lesquelles tu revenais, le temps d'apprendre à court-circuiter tes mécanismes. À eux seuls, ils ne suffisent pas pour en sortir.</p>
     <div class="gestes">
       <div class="geste apparait">
         <div><span class="num">01</span><p class="voix"><span>«&nbsp;</span>J'ai arrêté le porno.<span>&nbsp;»</span></p></div>
@@ -399,7 +397,6 @@
         <p class="certif apparait"><strong>Coach certifié</strong> par Elevated Recovery, aux États-Unis.</p>
       </div>
     </div>
-    <button class="video apparait" data-id="u2n5yisXimw" style="background-image:url('/video-u2n5yisXimw.webp')" aria-label="Lire la vidéo : Tu te promets que c'est ton dernier porno"><span class="lecture" aria-hidden="true"></span><span class="nom">Tu te promets que c'est ton dernier porno</span></button>
     <div class="citations">
       <blockquote class="citation apparait"><q>Il ne suffit pas d'arrêter le porno, mais d'être la nouvelle personne qui n'en a pas besoin.</q><cite>Bunyamin</cite></blockquote>
       <blockquote class="citation apparait"><q>Hier, après 27 jours sans consommation, j'étais vraiment à deux doigts de rechuter. […] Aujourd'hui, cette envie est passée et me voilà reparti de plus belle&nbsp;!</q><cite>FF</cite></blockquote>
@@ -499,17 +496,6 @@
     }, { threshold: 0.15 });
     cibles.forEach(function (el) { obs.observe(el); });
   }
-  // Vidéo : la vignette se remplace par le lecteur au clic (pas de cookie YouTube avant)
-  document.querySelectorAll('.video').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
-      f.allow = 'autoplay; encrypted-media; picture-in-picture';
-      f.allowFullscreen = true;
-      f.title = b.getAttribute('aria-label');
-      b.innerHTML = ''; b.appendChild(f); b.style.cursor = 'default';
-    });
-  });
 })();
 </script>
 
