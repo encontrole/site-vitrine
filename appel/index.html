@@ -105,6 +105,17 @@
     .ouverture .rassure { margin-top:12px; }
     body .chiffres-bande .c { padding:14px 24px; }
     body .chiffres-bande .gros { font-size:clamp(30px, 3vw, 42px); }
+    /* Lui en grand sur le côté, posé sur le bandeau (demande du dirigeant, 13/12) : le visage est ce qui décide */
+    .ouverture { padding:84px 0 0; text-align:left; background:radial-gradient(ellipse at 70% 42%, #1A1A1A 0%, #0A0A0A 58%); }
+    .ouverture .wrap { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:20px; align-items:center; }
+    .ouverture .texte-ouverture { grid-column:1; grid-row:1; padding-bottom:24px; }
+    .ouverture .regard { grid-column:2; grid-row:1; align-self:end; justify-self:center; margin:0; width:min(42vw, 560px, calc((100vh - 250px) * .87)); }
+    .ouverture .titre { font-size:clamp(48px, min(5.4vw, 8.6vh), 92px); }
+    .ouverture .promesse { margin:22px 0 0; max-width:520px; }
+    .ouverture .action { margin-top:28px; }
+    .ouverture .rassure { margin-top:14px; }
+    .ouverture .regard .ondes i { top:34%; }
+    @keyframes onde { 0% { transform:translate(-50%,-50%) scale(.5); opacity:0; } 12% { opacity:.34; } 100% { transform:translate(-50%,-50%) scale(1.75); opacity:0; } }
   }
 
 
@@ -192,8 +203,27 @@
   .tous-avis { margin-top:28px; }
 
   /* Agenda */
-  .agenda .consigne { max-width:720px; font-size:18px; color:var(--gris); margin:-14px 0 36px; }
-  .calendly-inline-widget { min-width:320px; height:1000px; background:#141414; }
+  /* Agenda en deux colonnes (13/12) : à gauche, avec qui et ce qu'il emporte ; à droite, le calendrier */
+  .agenda .rdv { display:grid; grid-template-columns:300px minmax(0,1fr); gap:56px; align-items:start; }
+  .agenda .avec-qui { position:sticky; top:40px; padding-top:28px; }
+  .agenda .qui { display:flex; align-items:center; gap:16px; }
+  .agenda .qui img { width:72px; height:72px; border-radius:50%; object-fit:cover; object-position:50% 22%; background:#222; flex:0 0 72px; }
+  .agenda .qui b { display:block; font-family:'Archivo', sans-serif; font-stretch:80%; font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:18px; color:var(--blanc); }
+  .agenda .qui span { display:block; margin-top:4px; font-size:16px; line-height:1.4; color:var(--texte); }
+  .agenda .ce-que { list-style:none; margin:30px 0 0; padding:0; border-top:1px solid var(--trait); }
+  .agenda .ce-que li { padding:14px 0 14px 26px; border-bottom:1px solid var(--trait); font-size:17px; color:var(--blanc); position:relative; }
+  .agenda .ce-que li::before { content:""; position:absolute; left:2px; top:50%; width:9px; height:5px; margin-top:-5px; border-left:2px solid var(--gris); border-bottom:2px solid var(--gris); transform:rotate(-45deg); }
+  .agenda .consigne { margin-top:24px; font-size:14px; line-height:1.55; color:var(--gris); }
+  .calendly-inline-widget { position:relative; min-width:320px; height:1000px; background:#141414; }
+  /* Pendant que l'agenda charge : la forme du calendrier, qui respire, au lieu d'un trou noir */
+  .calendly-inline-widget::before { content:""; position:absolute; left:50%; top:66px; width:min(100% - 40px, 520px); height:560px; transform:translateX(-50%); box-sizing:border-box; border:1px solid #2A2A2A; border-radius:8px;
+    padding:140px calc((100% - 287px) / 2) 174px;
+    background:linear-gradient(#222, #222) 50% 36px / 220px 14px no-repeat, linear-gradient(#1C1C1C, #1C1C1C) 50% 84px / 150px 10px no-repeat, radial-gradient(circle at 20.5px 20.5px, #1F1F1F 0 15px, transparent 16px) 0 0 / 41px 41px repeat;
+    background-origin:padding-box, padding-box, content-box; background-clip:padding-box, padding-box, content-box;
+    animation:respire 1.6s ease-in-out infinite; }
+  .calendly-inline-widget iframe { position:relative; z-index:1; }
+  .calendly-inline-widget .calendly-spinner { z-index:2; }
+  @keyframes respire { 0%, 100% { opacity:.55; } 50% { opacity:1; } }
   .agenda { background:#141414; }
   .agenda .secours { margin-top:22px; font-size:15px; color:var(--gris); }
 
@@ -254,6 +284,10 @@
     .citations { grid-template-columns:1fr; gap:34px; }
     .note { margin-top:56px; }
     .calendly-inline-widget { height:1060px; margin:0 -28px; }
+    .agenda .rdv { grid-template-columns:1fr; gap:28px; }
+    .agenda .avec-qui { position:static; padding-top:0; }
+    .agenda .ce-que { margin-top:20px; }
+    .agenda .ce-que li { font-size:16px; padding:10px 0 10px 24px; }
     .faq summary { padding:20px 36px 20px 0; font-size:18px; }
     .faq summary .num { font-size:24px; flex-basis:40px; }
     .faq details p { padding-left:40px; }
@@ -279,10 +313,12 @@
 <section class="ouverture">
   <div class="wrap">
     <figure class="regard"><span class="ondes" aria-hidden="true"><i></i><i></i><i></i></span><img src="/theo-moreau-appel-hero.webp" alt="Théo Moreau, qui regarde droit devant lui." width="600" height="690" fetchpriority="high"></figure>
+    <div class="texte-ouverture">
     <h1 class="titre">Parles-en à quelqu'un <span class="gris">qui en est sorti</span></h1>
     <p class="promesse">Un appel gratuit d'une demi-heure en visio. Tu me dis où tu en es avec le porno. Je te montre ce que tu ne vois pas tout seul.</p>
     <div class="action"><a class="bouton" href="#agenda">Je choisis mon créneau</a></div>
     <p class="rassure">Gratuit · 30 minutes · Caméra facultative</p>
+    </div>
   </div>
 </section>
 
@@ -378,8 +414,19 @@
 <section class="agenda" id="agenda">
   <div class="wrap">
     <h2>Choisis <span class="gris">ton créneau</span></h2>
-    <p class="consigne">Prévois un endroit calme où tu peux parler librement. Pour les questions avant l'appel, quelques lignes suffisent, sans détails intimes.</p>
+    <div class="rdv">
+    <aside class="avec-qui">
+      <div class="qui"><img src="/theo-moreau-appel-hero.webp" alt="" width="600" height="690" loading="lazy"><div><b>Théo Moreau</b><span>C'est moi que tu auras en face. Personne d'autre.</span></div></div>
+      <ul class="ce-que">
+        <li>30 minutes en visio</li>
+        <li>Gratuit</li>
+        <li>Caméra facultative</li>
+        <li>Tu repars avec une direction</li>
+      </ul>
+      <p class="consigne">Prévois un endroit calme pour parler librement. Pour les questions avant l'appel, quelques lignes suffisent. Pas besoin de détails intimes.</p>
+    </aside>
     <div class="calendly-inline-widget" data-url="https://calendly.com/theomoreau/echange-avec-theo?hide_event_type_details=1&amp;hide_gdpr_banner=1&amp;background_color=141414&amp;text_color=d6d6d6&amp;primary_color=e8e8e8"></div>
+    </div>
     <p class="secours">Aucun créneau ne te va&nbsp;? <a class="lien" href="https://ig.me/m/encontrolefr">Écris-moi sur Instagram</a> ou à <a class="lien" href="mailto:theo@encontrole.fr">theo@encontrole.fr</a>, et on trouve un autre moment.</p>
     <p class="secours">L'agenda ne s'affiche pas&nbsp;? <a class="lien" href="https://calendly.com/theomoreau/echange-avec-theo">Ouvre-le ici</a></p>
   </div>
