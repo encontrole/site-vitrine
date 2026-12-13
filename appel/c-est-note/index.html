@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appel réservé : on se parle bientôt | EN CONTRÔLE™</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.png?v=3" type="image/png" sizes="512x512">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" sizes="any">
+<link rel="preload" href="/polices/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/polices/polices.css">
+<!-- Page après la réservation de l'appel (13/12, accord du dirigeant) : la page d'appel y envoie dès que Calendly confirme la réservation. Hors du sitemap, pas indexée. -->
+<style>
+  :root { --noir:#0A0A0A; --gris:#B4B4B4; --blanc:#FFFFFF; --texte:#E6E6E6; --trait:#1C1C1C; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--noir); color:var(--texte); font-family:'Inter', system-ui, sans-serif; font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:var(--blanc); }
+  img { display:block; max-width:100%; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 28px; }
+  .titre, h2 { font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; text-transform:uppercase; line-height:.92; color:var(--blanc); letter-spacing:.005em; }
+  .titre .gris { color:var(--gris); display:block; }
+  .lien { color:var(--gris); font-size:inherit; text-decoration:none; border-bottom:1px solid #444; padding-bottom:2px; }
+  .lien:hover { color:var(--blanc); border-color:var(--blanc); }
+
+  header.barre { position:absolute; top:0; left:0; right:0; z-index:5; }
+  header.barre .wrap { display:flex; align-items:center; justify-content:space-between; height:84px; }
+  .marque { display:flex; align-items:center; gap:12px; text-decoration:none; font-family:'Archivo', sans-serif; font-stretch:80%; font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:17px; color:var(--blanc); }
+  .marque svg { width:34px; height:34px; }
+
+  /* Haut : la même fenêtre d'appel que la page /appel/, il retrouve la personne qu'il vient de réserver */
+  .note-haut { padding:100px 0 60px; text-align:center; background:radial-gradient(ellipse at 50% 22%, #181818 0%, #0A0A0A 60%); }
+  .note-haut .wrap { display:flex; flex-direction:column; align-items:center; }
+  .regard { position:relative; width:clamp(120px, 20vh, 170px); margin-bottom:26px; border-radius:16px; overflow:hidden; background:radial-gradient(ellipse at 50% 35%, #262626 0%, #141414 70%); border:1px solid #2C2C2C; animation:sortir .9s ease-out both; }
+  .regard img { width:100%; height:auto; aspect-ratio:600/690; object-fit:cover; }
+  .regard .nom { position:absolute; left:10px; bottom:10px; padding:5px 10px; border-radius:7px; background:rgba(10,10,10,.72); font-size:13px; font-weight:500; letter-spacing:.02em; color:var(--blanc); line-height:1; }
+  .coche { display:inline-flex; align-items:center; gap:10px; margin-bottom:18px; font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--gris); animation:sortir .6s .1s ease-out both; }
+  .coche svg { width:20px; height:20px; }
+  .titre { font-size:clamp(48px, min(6vw, 8.4vh), 84px); animation:sortir .6s .15s ease-out both; }
+  .chapeau { margin:26px auto 0; max-width:560px; font-size:20px; line-height:1.55; text-wrap:pretty; animation:sortir .6s .25s ease-out both; }
+  @keyframes sortir { from { opacity:0; } to { opacity:1; } }
+
+  /* Les 3 choses à savoir */
+  .suite { padding:30px 0 110px; }
+  .suite ol { list-style:none; max-width:720px; margin:0 auto; border-top:1px solid var(--trait); }
+  .suite li { display:grid; grid-template-columns:64px 1fr; gap:6px; padding:30px 0; border-bottom:1px solid var(--trait); }
+  .suite .num { font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; font-size:30px; line-height:1; color:#5A5A5A; padding-top:4px; }
+  .suite h2 { font-size:28px; line-height:1; margin-bottom:10px; }
+  .suite p { color:var(--texte); }
+  .suite p + p { margin-top:8px; }
+  .suite p.petit { font-size:16px; color:var(--gris); }
+
+  /* D'ici là : sa phrase à lui, en citation */
+  .d-ici-la { max-width:720px; margin:70px auto 0; padding:36px 40px; background:#111; border-left:2px solid var(--gris); }
+  .d-ici-la .etiquette { font-size:13px; letter-spacing:.22em; text-transform:uppercase; color:var(--gris); margin-bottom:14px; }
+  .d-ici-la p.dit { font-size:21px; line-height:1.55; color:var(--blanc); }
+  .d-ici-la p.signe { margin-top:18px; font-size:16px; color:var(--gris); }
+  .cercle { max-width:720px; margin:44px auto 0; font-size:16px; color:var(--gris); text-align:center; }
+
+  footer { border-top:1px solid var(--trait); padding:46px 0 60px; font-size:14px; color:var(--gris); }
+  footer .wrap { display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; }
+  footer a { color:var(--gris); text-decoration:none; margin-right:18px; }
+  footer a:hover { color:var(--blanc); }
+  footer .liens { margin-top:10px; }
+  @media (pointer:coarse) {
+    footer .liens a { display:inline-block; padding:15px 0; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+  }
+  @media (max-width:860px) {
+    body { font-size:17px; }
+    .note-haut { padding:104px 0 50px; }
+    .regard { width:min(150px, 42vw); margin-bottom:26px; border-radius:12px; }
+    .regard .nom { left:7px; bottom:7px; font-size:11px; padding:4px 7px; border-radius:5px; }
+    .titre { font-size:clamp(44px, 12.5vw, 60px); }
+    .chapeau { font-size:18px; }
+    .suite { padding:10px 0 80px; }
+    .suite li { grid-template-columns:42px 1fr; padding:26px 0; }
+    .suite .num { font-size:24px; }
+    .suite h2 { font-size:24px; }
+    .d-ici-la { margin-top:50px; padding:28px 24px; }
+    .d-ici-la p.dit { font-size:19px; }
+  }
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="54475980-299a-4263-b948-da50073b03c6" data-domains="www.encontrole.fr"></script>
+<script defer src="/mesure.js"></script>
+</head>
+<body>
+
+<header class="barre">
+  <div class="wrap">
+    <a class="marque" href="https://www.encontrole.fr/" aria-label="EN CONTRÔLE, accueil">
+      <svg viewBox="187 187 880 880" aria-hidden="true"><mask id="m"><rect width="1254" height="1254" fill="#fff"/><rect x="622" y="437" width="700" height="380" fill="#000"/></mask><circle cx="627" cy="627" r="305" fill="none" stroke="#fff" stroke-width="92" mask="url(#m)"/><rect x="482" y="437" width="92" height="380" fill="#fff"/><rect x="482" y="437" width="305" height="92" fill="#fff"/><rect x="482" y="581" width="245" height="92" fill="#fff"/><rect x="482" y="725" width="305" height="92" fill="#fff"/></svg>
+      EN CONTRÔLE™
+    </a>
+  </div>
+</header>
+
+<main>
+
+<section class="note-haut">
+  <div class="wrap">
+    <figure class="regard"><img src="/theo-moreau-appel-hero.webp" alt="Théo Moreau, dans une fenêtre d'appel visio, qui regarde droit devant lui." width="600" height="690"><figcaption class="nom" aria-hidden="true">Théo Moreau</figcaption></figure>
+    <p class="coche"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Appel réservé</p>
+    <h1 class="titre">Tu n'es plus seul avec ça. <span class="gris">On se parle bientôt.</span></h1>
+    <p class="chapeau">Cette fois, tu en parles à quelqu'un qui est passé par là. Voilà ce qui se passe maintenant.</p>
+  </div>
+</section>
+
+<section class="suite">
+  <div class="wrap">
+    <ol>
+      <li>
+        <span class="num">01</span>
+        <div>
+          <h2>Regarde tes e-mails</h2>
+          <p>Tu as reçu une invitation qui s'appelle «&nbsp;Appel&nbsp;», avec ton prénom et le mien. Tu n'y trouveras le mot porno nulle part.</p>
+          <p class="petit">Tu ne la vois pas&nbsp;? Regarde dans les spams ou l'onglet Promotions.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <div>
+          <h2>Le jour de l'appel</h2>
+          <p>Tu cliques sur le lien Google Meet de l'invitation, depuis ton téléphone ou ton ordinateur. Prévois 30 minutes dans un endroit calme, où tu peux parler librement. La caméra est facultative.</p>
+          <p class="petit">Je t'envoie un rappel la veille, puis 1 heure avant.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <div>
+          <h2>Un empêchement&nbsp;?</h2>
+          <p>Tu peux déplacer ou annuler l'appel avec le lien en bas de l'invitation. Je préfère que tu le déplaces plutôt que de ne pas venir&nbsp;: le créneau reste à toi.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="d-ici-la">
+      <p class="etiquette">D'ici là, si tu veux</p>
+      <p class="dit">Imagine que le porno est derrière toi, pour de bon. Qu'est-ce que tu fais dans ta vie que tu ne fais pas aujourd'hui&nbsp;? On partira de là.</p>
+      <p class="signe">Théo</p>
+    </div>
+
+    <p class="cercle">En attendant l'appel, tu peux aussi rejoindre <a class="lien" href="https://www.skool.com/encontrole">le Cercle</a>, l'espace gratuit où d'autres hommes avancent sur le même sujet.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      EN CONTRÔLE™ · EURL REBOOT MASTERY<br>
+      Contact : <a href="mailto:theo@encontrole.fr">theo@encontrole.fr</a><br>
+      <div class="liens">
+        <a href="https://www.skool.com/encontrole" target="_blank" rel="noopener">Le Cercle</a>
+        <a href="https://www.youtube.com/@encontrolefr" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/encontrolefr/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="liens">
+      <a href="https://www.encontrole.fr/mentions-legales">Mentions légales</a>
+      <a href="https://www.encontrole.fr/cgue/">CGU</a>
+      <a href="https://www.encontrole.fr/cgv">CGV</a>
+      <a href="https://www.encontrole.fr/confidentialite">Confidentialité</a>
+      <a href="https://www.encontrole.fr/cookies">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

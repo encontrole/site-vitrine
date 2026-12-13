@@ -625,6 +625,10 @@
       var haut = agenda.getBoundingClientRect().top;
       if (haut < 0) window.scrollTo({ top: window.scrollY + haut - 24, behavior: calme ? 'auto' : 'smooth' });
     }
+    // Réservation confirmée : page « C'est noté » (13/12), après un court délai pour laisser partir la mesure Umami
+    if (e.data.event === 'calendly.event_scheduled') {
+      setTimeout(function () { window.location.href = '/appel/c-est-note/'; }, 700);
+    }
   });
   window.addEventListener('message', function (e) {
     if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
