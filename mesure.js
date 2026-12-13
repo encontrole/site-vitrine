@@ -2,7 +2,7 @@
 (function () {
   function cible(href) {
     if (/skool\.com\/encontrole/.test(href)) return 'Cercle';
-    if (/calendly\.com/.test(href)) return 'Appel';
+    if (/calendly\.com/.test(href) || /\/appel\/?$/.test(href)) return 'Appel';
     if (/ig\.me|instagram\.com/.test(href)) return 'Instagram';
     if (/youtube\.com|youtu\.be/.test(href)) return 'YouTube';
     if (/trustpilot\.com/.test(href)) return 'Trustpilot';
