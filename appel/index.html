@@ -243,6 +243,7 @@
     background-origin:padding-box, padding-box, content-box; background-clip:padding-box, padding-box, content-box;
     animation:respire 1.6s ease-in-out infinite; }
   .calendly-inline-widget iframe { position:relative; z-index:1; }
+  .calendly-inline-widget.pret::before { display:none; }
   .calendly-inline-widget .calendly-spinner { z-index:2; }
   @keyframes respire { 0%, 100% { opacity:.55; } 50% { opacity:1; } }
   .agenda { background:#141414; }
@@ -612,6 +613,19 @@
       return u.hostname.indexOf('encontrole.fr') !== -1 ? u.pathname : u.hostname;
     } catch (e) { return 'Inconnu'; }
   }
+  // L'agenda prend la hauteur de ce qu'il affiche (13/12) : plus de défilement caché dans l'agenda, le bouton « Confirmer » se trouve en faisant défiler la page.
+  // Au passage au formulaire, la page remonte en haut de l'agenda.
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string' || !agenda) return;
+    if (e.data.event === 'calendly.page_height' && e.data.payload && e.data.payload.height) {
+      var h = parseInt(e.data.payload.height, 10);
+      if (h > 300) { agenda.style.height = (h + 20) + 'px'; agenda.classList.add('pret'); }
+    }
+    if (e.data.event === 'calendly.date_and_time_selected') {
+      var haut = agenda.getBoundingClientRect().top;
+      if (haut < 0) window.scrollTo({ top: window.scrollY + haut - 24, behavior: calme ? 'auto' : 'smooth' });
+    }
+  });
   window.addEventListener('message', function (e) {
     if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
     if (!window.umami || typeof window.umami.track !== 'function') return;
