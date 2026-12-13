@@ -231,9 +231,36 @@
   .laisse figcaption { font-family:'Inter', sans-serif; font-size:13px; font-weight:500; letter-spacing:.28em; color:var(--gris); margin-bottom:18px; }
   .laisse p { color:#3A3A3A; }
   .laisse p:last-child { color:var(--blanc); }
-  .schema { font-size:clamp(24px, 2.6vw, 38px); line-height:1.05; }
-  .schema p:not(:last-child)::after { content:'↓'; display:block; font-size:.55em; color:#555; margin:.2em 0 .25em; }
-  .schema p:last-child { text-decoration:line-through; text-decoration-thickness:.09em; }
+  /* Dominos : une journée, du plus petit au plus gros */
+  .dominos { margin:60px 0 0; }
+  .dominos-titre { font-size:13px; font-weight:500; letter-spacing:.28em; text-transform:uppercase; color:var(--gris); margin:0 0 30px; min-height:1.4em; }
+  .rang { --u:44px; display:flex; align-items:flex-end; width:max-content; max-width:100%; padding:0 calc(var(--u)*3.3) 0 4px; border-bottom:1px solid #2A2A2A; }
+  .d { position:relative; flex:none; height:calc(var(--u)*var(--h)); width:calc(var(--u)*var(--h)*.34); margin-right:calc(var(--u)*var(--h)*.45); border:1.5px solid #5A5A5A; border-radius:calc(var(--u)*var(--h)*.07); background:#111; transform-origin:100% 100%; transition:transform .5s cubic-bezier(.55,0,.95,.5), border-color .3s, opacity .45s; }
+  .d:last-child { margin-right:0; }
+  .d::before { content:""; position:absolute; left:16%; right:16%; top:50%; border-top:1.5px solid #5A5A5A; transition:border-color .3s; }
+  .d::after { content:""; position:absolute; left:50%; top:25%; width:18%; aspect-ratio:1; border-radius:50%; background:#5A5A5A; transform:translate(-50%,-50%); transition:background .3s; }
+  .d.tombe { border-color:var(--blanc); }
+  .d.tombe::before { border-color:var(--blanc); }
+  .d.tombe::after { background:var(--blanc); }
+  .d.retire { opacity:0; transform:translateY(-45%); }
+  .scenes { list-style:none; margin:36px 0 0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:30px 44px; max-width:1000px; }
+  .scenes li { border-top:1px solid #262626; padding-top:14px; color:#5C5C5C; font-size:16px; line-height:1.5; transition:color .4s, border-color .4s; }
+  .scenes p { margin:0; }
+  .scenes .h { display:block; font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; margin-bottom:6px; }
+  .scenes .alt { display:none; }
+  .scenes li.tombe { color:var(--blanc); border-top-color:#5A5A5A; }
+  .scenes li.coupe { color:var(--blanc); border-top-color:var(--blanc); }
+  .scenes li.coupe .avant { display:none; }
+  .scenes li.coupe .alt { display:block; }
+  .scenes li.evite p { text-decoration:line-through; text-decoration-color:#7A7A7A; color:#6E6E6E; }
+  .rejouer { margin-top:30px; background:none; border-top:0; border-left:0; border-right:0; padding:0 0 2px; font:inherit; font-size:15px; cursor:pointer; }
+  @media (max-width:860px) {
+    .dominos { margin-top:44px; }
+    .rang { --u:24px; }
+    .scenes { grid-template-columns:1fr; gap:0; margin-top:26px; }
+    .scenes li { display:grid; grid-template-columns:104px minmax(0,1fr); gap:12px; padding:11px 0; font-size:15px; }
+    .scenes .h { font-size:11px; letter-spacing:.14em; margin:3px 0 0; }
+  }
   .certif { margin-top:20px; font-size:16px; color:var(--gris); }
   .certif strong { color:var(--blanc); font-weight:600; }
   /* Vidéo : vignette, le lecteur YouTube se charge au clic */
@@ -292,19 +319,28 @@
 <section>
   <div class="wrap">
     <h2 class="apparait">Arrêter le porno, <span class="gris">ce n'est pas en sortir</span></h2>
-    <div class="cote">
-      <div class="texte-long apparait">
-        <p>Arrêter, tu l'as déjà fait 100 fois. Tu tiens, et un jour tu y retournes, parce qu'en arrêtant, tu ne touches pas à ce qu'il y a derrière.</p>
-        <p>Derrière tes rechutes, il y a des mécanismes, toujours les mêmes. Une journée tendue, tu te sens seul, et tu vas chercher dans le porno de quoi ne plus rien sentir. Quand tu arrêtes, tu enlèves seulement la dernière étape. Le reste est toujours là, et le jour où tu n'as plus la force, tu reprends le même chemin.</p>
-        <p class="voix-client">«&nbsp;C'est souvent des moments où je me sens pas capable d'affronter la situation.&nbsp;»</p>
-      </div>
-      <figure class="laisse schema apparait" aria-label="Un de tes mécanismes : une journée tendue, tu te sens seul, ton téléphone en main, le porno. Quand tu arrêtes, tu enlèves seulement le porno.">
-        <figcaption>Un de tes mécanismes</figcaption>
-        <p>Une journée tendue</p><p>Tu te sens seul</p><p>Ton téléphone en main</p><p>Le porno</p>
-      </figure>
+    <div class="texte-long apparait">
+      <p>Arrêter, tu l'as déjà fait 100 fois. Tu tiens, et un jour tu y retournes, parce qu'en arrêtant, tu ne touches pas à ce qu'il y a derrière.</p>
+      <p>Derrière tes rechutes, il y a des mécanismes, toujours les mêmes. Tu les mets en route des heures avant l'écran, sur un moment que tu ne remarques même pas. Quand tu arrêtes, tu enlèves seulement le dernier domino.</p>
+      <p class="voix-client">«&nbsp;C'est souvent des moments où je me sens pas capable d'affronter la situation.&nbsp;»</p>
     </div>
-    <div class="texte-long apparait" style="margin-top:44px">
-      <p>En sortir, c'est repérer tes mécanismes, et apprendre à les court-circuiter au moment où tu bascules, bien avant l'écran. Ce n'est pas un défaut chez toi&nbsp;: personne ne t'a appris à les voir.</p>
+    <figure class="dominos apparait">
+      <figcaption class="dominos-titre">Un lundi comme un autre</figcaption>
+      <div class="rang" aria-hidden="true">
+        <span class="d" style="--h:1"></span><span class="d" style="--h:1.3"></span><span class="d" style="--h:1.69"></span><span class="d" style="--h:2.2"></span><span class="d" style="--h:2.86"></span><span class="d" style="--h:3.71"></span>
+      </div>
+      <ol class="scenes">
+        <li><span class="h">Lundi, 9 h 15</span><p>Ton chef te reprend devant tout le monde. Tu ne dis rien.</p></li>
+        <li><span class="h">12 h 30</span><p>Tu manges seul, le téléphone à la main. Tu fais défiler sans rien regarder.</p></li>
+        <li><span class="h">18 h 40</span><p class="avant">Un ami te propose un verre. Tu lui dis que tu es crevé.</p><p class="alt">Un ami te propose un verre. Tu y vas, et tu lui racontes ta journée.</p></li>
+        <li><span class="h">23 h 50</span><p>Tu n'arrives pas à dormir. Tu repasses la scène du matin.</p></li>
+        <li><span class="h">Mardi, 6 h 40</span><p>Tu te réveilles, le téléphone à côté du lit. Tu ouvres Instagram, juste 5 minutes.</p></li>
+        <li><span class="h">6 h 55</span><p>Le porno.</p></li>
+      </ol>
+      <button type="button" class="lien rejouer" hidden>Revoir</button>
+    </figure>
+    <div class="texte-long apparait" style="margin-top:52px">
+      <p>Le premier domino est minuscule, et c'est le seul que tu peux arrêter du bout du doigt. Ce qui marche, c'est de repérer tes mécanismes, et d'apprendre à les court-circuiter au moment où tu bascules, bien avant le porno. Ce n'est pas un défaut chez toi&nbsp;: personne ne t'a appris à les voir.</p>
     </div>
     <p class="bandeau apparait">Arrêter, c'est tenir. En sortir, c'est ne plus en avoir besoin.</p>
   </div>
@@ -313,8 +349,8 @@
 <!-- 4. Par où commencer -->
 <section id="commencer">
   <div class="wrap">
-    <h2 class="apparait">En sortir, <span class="gris">par où commencer</span></h2>
-    <p class="texte-long apparait" style="margin:-14px 0 44px">Voici 5 gestes à faire dès aujourd'hui. Avec eux, tu fermes les portes par lesquelles tu revenais, le temps d'apprendre à court-circuiter tes mécanismes. À eux seuls, ils ne suffisent pas pour en sortir.</p>
+    <h2 class="apparait">Par où <span class="gris">commencer</span></h2>
+    <p class="texte-long apparait" style="margin:-14px 0 44px">Voici 5 gestes à faire dès aujourd'hui. Avec eux, tu fermes les portes par lesquelles tu revenais, le temps d'apprendre à court-circuiter tes mécanismes. À eux seuls, ils ne suffisent pas.</p>
     <div class="gestes">
       <div class="geste apparait">
         <div><span class="num">01</span><p class="voix"><span>«&nbsp;</span>J'ai arrêté le porno.<span>&nbsp;»</span></p></div>
@@ -483,6 +519,102 @@
     };
     setTimeout(suivant, 1500);
   }
+  // Dominos : la journée tombe, puis le même lundi court-circuité au 3e
+  (function () {
+    var fig = document.querySelector('.dominos');
+    if (!fig) return;
+    var ds = [].slice.call(fig.querySelectorAll('.d'));
+    var ls = [].slice.call(fig.querySelectorAll('.scenes li'));
+    var titre = fig.querySelector('.dominos-titre');
+    var bouton = fig.querySelector('.rejouer');
+    var T1 = 'Un lundi comme un autre', T2 = 'Le même lundi, quand tu repères le moment où tu bascules';
+    // Angle où chaque domino vient s'appuyer sur le suivant (ou se coucher au sol)
+    var angles = function (presents, nbDebout) {
+      var g = ds.map(function (d) { return { x: d.offsetLeft + d.offsetWidth, w: d.offsetWidth, h: d.offsetHeight }; });
+      var res = {}, rad = Math.PI / 180;
+      for (var k = presents.length - 1; k >= 0; k--) {
+        var i = presents[k], a = 90;
+        if (k >= presents.length - (nbDebout || 0)) { res[i] = 0; continue; }
+        if (k < presents.length - 1) {
+          var j = presents[k + 1], f = res[j] * rad;
+          for (var th = 1; th <= 90; th += 0.5) {
+            var px = g[i].x + g[i].h * Math.sin(th * rad) - g[j].x, py = g[i].h * Math.cos(th * rad);
+            var lx = px * Math.cos(f) - py * Math.sin(f), ly = px * Math.sin(f) + py * Math.cos(f);
+            if (lx >= -g[j].w && lx <= 0 && ly >= 0 && ly <= g[j].h) { a = th; break; }
+          }
+        }
+        res[i] = a;
+      }
+      return res;
+    };
+    var minuteurs = [];
+    var plus = function (f, t) { minuteurs.push(setTimeout(f, t)); };
+    var debout = function () {
+      minuteurs.forEach(clearTimeout); minuteurs = [];
+      ds.forEach(function (d) { d.style.transitionDuration = '.5s'; d.style.transform = ''; d.classList.remove('tombe', 'retire'); });
+      ls.forEach(function (l) { l.classList.remove('tombe', 'coupe', 'evite'); });
+    };
+    var chute = function (coupe, t) {
+      var an = coupe ? angles([0, 1, 3], 1) : angles([0, 1, 2, 3, 4, 5]);
+      ds.forEach(function (d, i) {
+        if (coupe && i >= 2) return;
+        var h = parseFloat(d.style.getPropertyValue('--h'));
+        var duree = Math.round(330 * Math.sqrt(h));
+        var angle = an[i];
+        plus(function () {
+          d.style.transitionDuration = duree + 'ms, .3s, .45s';
+          d.style.transform = 'rotate(' + angle + 'deg)';
+          d.classList.add('tombe'); ls[i].classList.add('tombe');
+        }, t);
+        t += Math.round(duree * 0.8);
+      });
+      return t;
+    };
+    var tour2 = function () {
+      debout(); titre.textContent = T2;
+      plus(function () { ds[2].classList.add('retire'); ls[2].classList.add('coupe'); }, 700);
+      var fin = chute(true, 1500);
+      plus(function () { for (var i = 3; i < ls.length; i++) ls[i].classList.add('evite'); }, fin + 300);
+      plus(function () { bouton.textContent = 'Revoir'; bouton.hidden = false; }, fin + 900);
+    };
+    var jouer = function () {
+      debout(); titre.textContent = T1; bouton.hidden = true;
+      var fin = chute(false, 350);
+      plus(tour2, fin + 2400);
+    };
+    if (calme || !('IntersectionObserver' in window)) {
+      // Sans animation : la chute d'abord, le court-circuit au clic
+      var etat = 1;
+      var poser = function () {
+        debout();
+        ds.forEach(function (d) { d.style.transitionDuration = '0s'; });
+        if (etat === 1) {
+          titre.textContent = T1;
+          var an = angles([0, 1, 2, 3, 4, 5]);
+          ds.forEach(function (d, i) { d.style.transform = 'rotate(' + an[i] + 'deg)'; d.classList.add('tombe'); ls[i].classList.add('tombe'); });
+          bouton.textContent = 'Et si tu court-circuites ?';
+        } else {
+          titre.textContent = T2;
+          var an2 = angles([0, 1, 3], 1);
+          ds[0].style.transform = 'rotate(' + an2[0] + 'deg)'; ds[1].style.transform = 'rotate(' + an2[1] + 'deg)';
+          ds[0].classList.add('tombe'); ds[1].classList.add('tombe'); ds[2].classList.add('retire');
+          ls[0].classList.add('tombe'); ls[1].classList.add('tombe'); ls[2].classList.add('coupe');
+          for (var i = 3; i < ls.length; i++) ls[i].classList.add('evite');
+          bouton.textContent = 'Revoir la chute';
+        }
+        bouton.hidden = false;
+      };
+      bouton.addEventListener('click', function () { etat = etat === 1 ? 2 : 1; poser(); });
+      poser();
+      return;
+    }
+    bouton.addEventListener('click', jouer);
+    var vu = new IntersectionObserver(function (entrees) {
+      if (!entrees[0].isIntersecting) return;
+      vu.disconnect(); setTimeout(jouer, 300);
+    }, { threshold: 0.55 });
+    vu.observe(fig.querySelector('.rang'));
+  })();
   var cibles = document.querySelectorAll('.apparait');
   if (!('IntersectionObserver' in window) || calme) {
     cibles.forEach(function (el) { el.classList.add('vu'); });
