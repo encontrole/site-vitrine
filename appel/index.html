@@ -82,14 +82,18 @@
   .ouverture .regard { margin:0 0 -8px; width:min(270px, 60vw); animation:sortir .9s ease-out both; }
   .ouverture .regard img, .ouverture .regard video { display:block; width:100%; height:auto; aspect-ratio:600/690; object-fit:cover; background:#0A0A0A; -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 30%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 26%, #000 60%, transparent 100%); -webkit-mask-composite:source-in; mask-image:linear-gradient(to right, transparent 0%, #000 30%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 26%, #000 60%, transparent 100%); mask-composite:intersect; }
   .ouverture .titre { animation:sortir .6s .15s ease-out both; }
-  /* Même photo que l'accueil ; à la place de la pluie de la matrice, des ondes qui partent de lui comme une voix (demande du dirigeant, 13/12) */
+  /* Même photo que l'accueil, dans une fenêtre d'appel visio (13/12) : il voit l'appel qu'il réserve, en face de lui. Les cercles ont été refusés (« on comprend pas trop ») */
   .ouverture .regard { position:relative; }
-  .ouverture .regard img { position:relative; z-index:1; background:none; -webkit-mask-image:linear-gradient(to bottom, #000 62%, transparent 98%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%); -webkit-mask-composite:source-in; mask-image:linear-gradient(to bottom, #000 62%, transparent 98%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%); mask-composite:intersect; }
-  .ouverture .regard .ondes { position:absolute; z-index:0; inset:0; pointer-events:none; }
-  .ouverture .regard .ondes i { position:absolute; left:50%; top:36%; width:100%; aspect-ratio:1; border:1px solid rgba(255,255,255,.55); border-radius:50%; opacity:0; animation:onde 7.5s cubic-bezier(.2,.6,.35,1) infinite; }
-  .ouverture .regard .ondes i:nth-child(2) { animation-delay:2.5s; }
-  .ouverture .regard .ondes i:nth-child(3) { animation-delay:5s; }
-  @keyframes onde { 0% { transform:translate(-50%,-50%) scale(.55); opacity:0; } 12% { opacity:.42; } 100% { transform:translate(-50%,-50%) scale(2.3); opacity:0; } }
+  .ouverture .regard.visio { border-radius:18px; overflow:hidden; background:radial-gradient(ellipse at 50% 35%, #262626 0%, #141414 70%); border:1px solid #2C2C2C; }
+  .ouverture .regard.visio::after { content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 2px rgba(255,255,255,.9); opacity:0; animation:parle 3.2s ease-in-out infinite; pointer-events:none; }
+  .ouverture .regard.visio img { -webkit-mask-image:none; mask-image:none; background:none; }
+  .ouverture .regard .nom { position:absolute; left:12px; bottom:12px; display:flex; align-items:center; gap:8px; padding:6px 11px 6px 9px; border-radius:8px; background:rgba(10,10,10,.72); font-size:14px; font-weight:500; letter-spacing:.02em; color:var(--blanc); line-height:1; }
+  .ouverture .regard .parle { display:flex; align-items:center; gap:2px; height:14px; }
+  .ouverture .regard .parle i { display:block; width:3px; height:100%; border-radius:2px; background:var(--blanc); transform:scaleY(.3); animation:barre 1.1s ease-in-out infinite; }
+  .ouverture .regard .parle i:nth-child(2) { animation-delay:.18s; animation-duration:.9s; }
+  .ouverture .regard .parle i:nth-child(3) { animation-delay:.36s; animation-duration:1.3s; }
+  @keyframes parle { 0%, 100% { opacity:0; } 30%, 70% { opacity:1; } }
+  @keyframes barre { 0%, 100% { transform:scaleY(.3); } 50% { transform:scaleY(1); } }
   .ouverture .titre .gris { display:block; }
   .ouverture .promesse { margin:28px auto 0; max-width:580px; font-size:20px; line-height:1.55; color:var(--texte); text-wrap:pretty; animation:sortir .6s .25s ease-out both; }
   .ouverture .action { margin-top:38px; animation:sortir .6s .35s ease-out both; }
@@ -109,13 +113,11 @@
     .ouverture { padding:84px 0 0; text-align:left; background:radial-gradient(ellipse at 70% 42%, #1A1A1A 0%, #0A0A0A 58%); }
     .ouverture .wrap { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:20px; align-items:center; }
     .ouverture .texte-ouverture { grid-column:1; grid-row:1; padding-bottom:24px; }
-    .ouverture .regard { grid-column:2; grid-row:1; align-self:end; justify-self:center; margin:0; width:min(42vw, 560px, calc((100vh - 250px) * .87)); }
+    .ouverture .regard { grid-column:2; grid-row:1; align-self:center; justify-self:center; margin:0 0 24px; width:min(40vw, 520px, calc((100vh - 290px) * .87)); }
     .ouverture .titre { font-size:clamp(48px, min(5.4vw, 8.6vh), 92px); }
     .ouverture .promesse { margin:22px 0 0; max-width:520px; }
     .ouverture .action { margin-top:28px; }
     .ouverture .rassure { margin-top:14px; }
-    .ouverture .regard .ondes i { top:34%; }
-    @keyframes onde { 0% { transform:translate(-50%,-50%) scale(.5); opacity:0; } 12% { opacity:.34; } 100% { transform:translate(-50%,-50%) scale(1.75); opacity:0; } }
   }
 
 
@@ -266,7 +268,11 @@
     body { font-size:17px; }
     section { padding:84px 0; }
     .ouverture { min-height:auto; padding:84px 0 24px; }
-    .ouverture .regard { width:min(180px, 48vw, 22vh); }
+    .ouverture .regard { width:min(160px, 44vw, 20vh); margin-bottom:14px; }
+    .ouverture .regard.visio { border-radius:14px; }
+    .ouverture .regard .nom { left:8px; bottom:8px; gap:6px; padding:5px 8px 5px 7px; font-size:11px; border-radius:6px; }
+    .ouverture .regard .parle { height:11px; }
+    .ouverture .regard .parle i { width:2px; }
     .ouverture .titre { font-size:clamp(44px, 12.5vw, 60px); }
     .ouverture .promesse { margin-top:22px; }
     .ouverture .action { margin-top:28px; }
@@ -312,7 +318,7 @@
 <!-- 1. En-tête -->
 <section class="ouverture">
   <div class="wrap">
-    <figure class="regard"><span class="ondes" aria-hidden="true"><i></i><i></i><i></i></span><img src="/theo-moreau-appel-hero.webp" alt="Théo Moreau, qui regarde droit devant lui." width="600" height="690" fetchpriority="high"></figure>
+    <figure class="regard visio"><img src="/theo-moreau-appel-hero.webp" alt="Théo Moreau, dans une fenêtre d'appel visio, qui regarde droit devant lui." width="600" height="690" fetchpriority="high"><figcaption class="nom" aria-hidden="true"><span class="parle"><i></i><i></i><i></i></span>Théo Moreau</figcaption></figure>
     <div class="texte-ouverture">
     <h1 class="titre">Parles-en à quelqu'un <span class="gris">qui en est sorti</span></h1>
     <p class="promesse">Un appel gratuit d'une demi-heure en visio. Tu me dis où tu en es avec le porno. Je te montre ce que tu ne vois pas tout seul.</p>
@@ -486,8 +492,6 @@
 (function () {
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Ondes du bloc 1 : retirées si la personne a demandé moins d'animations
-  if (calme) { document.querySelectorAll('.regard .ondes').forEach(function (o) { o.style.display = 'none'; }); }
 
   // Apparition au défilement
   var cibles = document.querySelectorAll('.apparait');
