@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Réserver un appel gratuit avec Théo Moreau | EN CONTRÔLE™</title>
-<meta name="description" content="Une demi-heure en visio, gratuite, pour regarder ta situation avec quelqu'un qui est sorti du porno. Tu repars en sachant par où commencer.">
+<meta name="description" content="Un appel gratuit d'une demi-heure en visio avec quelqu'un qui est sorti du porno. Tu me dis où tu en es, je te montre ce que tu ne vois pas tout seul.">
 <link rel="canonical" href="https://www.encontrole.fr/appel/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.png" type="image/png">
@@ -35,7 +35,6 @@
       "@type": "FAQPage",
       "mainEntity": [
         {"@type": "Question", "name": "C'est vraiment gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Tu n'as rien à payer pour réserver, et aucune carte bancaire n'est demandée."}},
-        {"@type": "Question", "name": "C'est un appel de vente ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Je ne vais pas te pousser à acheter quoi que ce soit. On regarde ta situation et tu repars avec des pistes. Si tu as besoin d'aller plus loin, on en parle, et c'est toi qui décides."}},
         {"@type": "Question", "name": "L'appel est filmé ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, je ne filme pas l'appel. Si tu es d'accord, je garde une retranscription écrite, pour me souvenir de ce que tu m'as dit et suivre où tu en es. Tu coches la case en réservant, ou pas : si tu ne coches pas, je prends mes notes à la main et l'appel se passe pareil."}},
         {"@type": "Question", "name": "C'est confidentiel ?", "acceptedAnswer": {"@type": "Answer", "text": "Ce que tu me dis reste entre nous, et je ne le partage avec personne."}},
         {"@type": "Question", "name": "Je ne sais pas quoi dire.", "acceptedAnswer": {"@type": "Answer", "text": "Tu n'as rien à préparer. Je pose les questions, et tu réponds comme ça vient."}},
@@ -81,13 +80,24 @@
                background:radial-gradient(ellipse at 50% 28%, #161616 0%, #0A0A0A 58%); }
   .ouverture .wrap { position:relative; width:100%; display:flex; flex-direction:column; align-items:center; }
   .ouverture .regard { margin:0 0 -8px; width:min(270px, 60vw); animation:sortir .9s ease-out both; }
-  .ouverture .regard img { display:block; width:100%; height:auto; -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 30%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 26%, #000 60%, transparent 100%); -webkit-mask-composite:source-in; mask-image:linear-gradient(to right, transparent 0%, #000 30%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 26%, #000 60%, transparent 100%); mask-composite:intersect; }
+  .ouverture .regard img, .ouverture .regard video { display:block; width:100%; height:auto; aspect-ratio:600/690; object-fit:cover; background:#0A0A0A; -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 30%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 26%, #000 60%, transparent 100%); -webkit-mask-composite:source-in; mask-image:linear-gradient(to right, transparent 0%, #000 30%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 26%, #000 60%, transparent 100%); mask-composite:intersect; }
   .ouverture .titre { animation:sortir .6s .15s ease-out both; }
   .ouverture .titre .gris { display:block; }
   .ouverture .promesse { margin:28px auto 0; max-width:580px; font-size:20px; line-height:1.55; color:var(--texte); text-wrap:pretty; animation:sortir .6s .25s ease-out both; }
   .ouverture .action { margin-top:38px; animation:sortir .6s .35s ease-out both; }
   .ouverture .rassure { margin-top:18px; font-size:15px; letter-spacing:.04em; color:var(--gris); animation:sortir .6s .4s ease-out both; }
   @keyframes sortir { from { opacity:0; } to { opacity:1; } }
+  /* Bandeau de preuves visible dès l'arrivée, comme sur l'accueil (demande du dirigeant, 13/12) : sur ordinateur, le bloc du haut tient dans l'écran avec le bandeau */
+  @media (min-width:861px) {
+    .ouverture { min-height:0; padding:78px 0 24px; }
+    .ouverture .regard { width:clamp(130px, 21vh, 260px); }
+    .ouverture .titre { font-size:clamp(44px, min(6vw, 7.6vh), 92px); }
+    .ouverture .promesse { margin-top:18px; font-size:clamp(17px, 2.4vh, 20px); }
+    .ouverture .action { margin-top:22px; }
+    .ouverture .rassure { margin-top:12px; }
+    body .chiffres-bande .c { padding:14px 24px; }
+    body .chiffres-bande .gros { font-size:clamp(30px, 3vw, 42px); }
+  }
 
 
   /* Bandeau de preuves (copié de l'accueil, 13/12) : complet sur ordinateur, version courte sur téléphone */
@@ -200,8 +210,8 @@
   @media (max-width:860px) {
     body { font-size:17px; }
     section { padding:84px 0; }
-    .ouverture { min-height:auto; padding:92px 0 70px; }
-    .ouverture .regard { width:min(210px, 56vw); }
+    .ouverture { min-height:auto; padding:84px 0 24px; }
+    .ouverture .regard { width:min(180px, 48vw, 22vh); }
     .ouverture .titre { font-size:clamp(44px, 12.5vw, 60px); }
     .ouverture .promesse { margin-top:22px; }
     .ouverture .action { margin-top:28px; }
@@ -241,7 +251,7 @@
   <div class="wrap">
     <figure class="regard"><img src="/theo-moreau-appel.webp" width="600" height="690" decoding="async" fetchpriority="high" alt="Théo Moreau, en noir et blanc, qui regarde droit devant lui."></figure>
     <h1 class="titre">Parles-en à quelqu'un <span class="gris">qui en est sorti</span></h1>
-    <p class="promesse">Un appel en visio, gratuit, d'une demi-heure. Tu me racontes où tu en es, et tu repars en sachant par où commencer.</p>
+    <p class="promesse">Un appel gratuit d'une demi-heure en visio. Tu me dis où tu en es avec le porno. Je te montre ce que tu ne vois pas tout seul.</p>
     <div class="action"><a class="bouton" href="#agenda">Je choisis mon créneau</a></div>
     <p class="rassure">Gratuit · 30 minutes · Caméra facultative</p>
   </div>
@@ -273,19 +283,18 @@
     <div class="temps">
       <div class="apparait">
         <span class="num">01</span>
-        <h3>Tu me racontes</h3>
-        <p>Depuis quand ça dure, ce que tu as déjà essayé. Tu dis ce que tu veux, au rythme que tu veux.</p>
+        <h3>Tu me dis tout</h3>
+        <p>Tu peux me dire ce que tu n'as jamais dit à personne. Tu prends ton temps. Moi, je découvre qui tu es et tout ce que tu as déjà essayé.</p>
       </div>
       <div class="apparait">
         <span class="num">02</span>
-        <h3>On cherche pourquoi tu replonges</h3>
-        <p>Je te pose des questions sur ce qui se passe juste avant&nbsp;: les moments, les pensées, ce que tu fais sans t'en rendre compte. Seul, on ne le voit pas.</p>
+        <h3>Je te montre ce que tu ne vois pas</h3>
+        <p>Il y a des blocages que tu ne vois pas quand tu es seul. Pourtant ils sont là, et sans eux tu t'en sortirais. Je te les montre.</p>
       </div>
       <div class="apparait">
         <span class="num">03</span>
-        <h3>Tu sais par où commencer</h3>
-        <p>Je te dis ce que je vois et <strong>la première chose à changer</strong>.</p>
-        <p>Si quelqu'un d'autre peut mieux t'aider que moi, je te le dis aussi. Pour la suite, c'est toi qui décides.</p>
+        <h3>Tu sais vers où aller</h3>
+        <p>Tu repars avec une direction. Si tu veux aller plus loin et que je peux t'aider, on en parle. Sinon, je te dis vers qui te tourner.</p>
       </div>
     </div>
   </div>
@@ -319,10 +328,10 @@
 <!-- 4. Qui je suis -->
 <section>
   <div class="wrap">
-    <h2 class="apparait">Je suis passé par là, <span class="gris">et je ne juge personne</span></h2>
+    <h2 class="apparait">Je suis passé par là, <span class="gris">et j'en suis sorti</span></h2>
     <div class="texte-long apparait">
       <p>Je m'appelle Théo Moreau. Pendant des années, je ne choisissais plus ma sexualité. J'en suis sorti, c'est derrière moi, et depuis plus de 7 ans, j'aide des hommes à en sortir.</p>
-      <p>Avec moi, tu peux tout dire : ce que tu regardes, ce que tu caches, ce qui te fait honte. Je ne te ferai pas la morale.</p>
+      <p>Avec moi, tu peux tout dire : ce que tu regardes, ce que tu caches, ce dont tu as honte.</p>
     </div>
     <p class="preuves apparait"><strong>Coach certifié</strong> par Elevated Recovery, aux États-Unis. <a class="lien" href="/certificat-elevated-recovery.jpg" target="_blank" rel="noopener">Voir le certificat</a><br>J'ai témoigné dans la série «&nbsp;Dans ma tête&nbsp;» de France Télévisions.</p>
     <p class="note apparait"><span class="etoiles">★★★★★</span>4,6 sur 5 sur Trustpilot</p>
@@ -352,11 +361,10 @@
     <h2 class="apparait">Les questions <span class="gris">avant l'appel</span></h2>
     <div class="texte">
       <details><summary><span class="num">01</span><span>C'est vraiment gratuit&nbsp;?</span></summary><p>Oui. Tu n'as rien à payer pour réserver, et aucune carte bancaire n'est demandée.</p></details>
-      <details><summary><span class="num">02</span><span>C'est un appel de vente&nbsp;?</span></summary><p>Non. Je ne vais pas te pousser à acheter quoi que ce soit. On regarde ta situation et tu repars avec des pistes. Si tu as besoin d'aller plus loin, on en parle, et c'est toi qui décides.</p></details>
-      <details><summary><span class="num">03</span><span>L'appel est filmé&nbsp;?</span></summary><p>Non, je ne filme pas l'appel. Si tu es d'accord, je garde une retranscription écrite, pour me souvenir de ce que tu m'as dit et suivre où tu en es. Tu coches la case en réservant, ou pas&nbsp;: si tu ne coches pas, je prends mes notes à la main et l'appel se passe pareil.</p></details>
-      <details><summary><span class="num">04</span><span>C'est confidentiel&nbsp;?</span></summary><p>Ce que tu me dis reste entre nous, et je ne le partage avec personne (détails sur la page <a class="lien" href="/confidentialite">confidentialité</a>).</p></details>
-      <details><summary><span class="num">05</span><span>Je ne sais pas quoi dire.</span></summary><p>Tu n'as rien à préparer. Je pose les questions, et tu réponds comme ça vient.</p></details>
-      <details><summary><span class="num">06</span><span>Je peux déplacer ou annuler l'appel&nbsp;?</span></summary><p>Oui. Le lien pour le faire est dans l'e-mail de confirmation que tu reçois après ta réservation.</p></details>
+      <details><summary><span class="num">02</span><span>L'appel est filmé&nbsp;?</span></summary><p>Non, je ne filme pas l'appel. Si tu es d'accord, je garde une retranscription écrite, pour me souvenir de ce que tu m'as dit et suivre où tu en es. Tu coches la case en réservant, ou pas&nbsp;: si tu ne coches pas, je prends mes notes à la main et l'appel se passe pareil.</p></details>
+      <details><summary><span class="num">03</span><span>C'est confidentiel&nbsp;?</span></summary><p>Ce que tu me dis reste entre nous, et je ne le partage avec personne (détails sur la page <a class="lien" href="/confidentialite">confidentialité</a>).</p></details>
+      <details><summary><span class="num">04</span><span>Je ne sais pas quoi dire.</span></summary><p>Tu n'as rien à préparer. Je pose les questions, et tu réponds comme ça vient.</p></details>
+      <details><summary><span class="num">05</span><span>Je peux déplacer ou annuler l'appel&nbsp;?</span></summary><p>Oui. Le lien pour le faire est dans l'e-mail de confirmation que tu reçois après ta réservation.</p></details>
     </div>
   </div>
 </section>
@@ -364,7 +372,7 @@
 <!-- 7. Fin -->
 <section class="fin">
   <div class="wrap">
-    <h2 class="apparait">Une demi-heure, <span class="gris">et tu sais par où commencer</span></h2>
+    <h2 class="apparait">Une demi-heure, <span class="gris">et tu sais vers où aller</span></h2>
     <a class="bouton apparait" href="#agenda">Je choisis mon créneau</a>
     <p class="cercle apparait">Pas encore prêt à en parler&nbsp;? <a class="lien" href="https://www.skool.com/encontrole">Commence par le Cercle</a>, c'est gratuit.</p>
   </div>
@@ -400,6 +408,9 @@
 <script>
 (function () {
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Boucle du bloc 1 : arrêtée sur la première image si la personne a demandé moins d'animations
+  if (calme) { document.querySelectorAll('.regard video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); }
 
   // Apparition au défilement
   var cibles = document.querySelectorAll('.apparait');
