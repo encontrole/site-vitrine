@@ -6,8 +6,8 @@
 <title>Réserver un appel gratuit avec Théo Moreau | EN CONTRÔLE™</title>
 <meta name="description" content="Un appel gratuit d'une demi-heure en visio avec quelqu'un qui est sorti du porno. Tu me dis où tu en es, je te montre ce que tu ne vois pas tout seul.">
 <link rel="canonical" href="https://www.encontrole.fr/appel/">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="../favicon.png?v=2" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Parles-en à quelqu'un qui en est sorti">
@@ -190,7 +190,21 @@
   .gestes { border-top:1px solid var(--trait); }
   .geste { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:56px; align-items:center; padding:44px 0; border-bottom:1px solid var(--trait); }
   .geste .voix { margin:0; font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; text-transform:uppercase; font-size:clamp(30px, 3.4vw, 46px); line-height:.98; color:var(--blanc); }
-  .geste .voix span { color:#555; }
+  .geste .voix { position:relative; }
+  .geste .voix .dit > span { color:#555; }
+  /* Les hésitations arrivent comme des messages (13/12) : 3 petits points qui écrivent, puis sa phrase, puis ma réponse */
+  .geste .ecrit { position:absolute; left:0; top:50%; display:flex; gap:7px; transform:translateY(-50%); opacity:0; }
+  .geste .ecrit i { display:block; width:10px; height:10px; border-radius:50%; background:#8A8A8A; animation:point 1s ease-in-out infinite; }
+  .geste .ecrit i:nth-child(2) { animation-delay:.15s; }
+  .geste .ecrit i:nth-child(3) { animation-delay:.3s; }
+  .geste .dit, .geste .reponse { opacity:0; }
+  .geste.apparait { opacity:1; transition:none; }
+  .geste.vu .ecrit { animation:ecrit 1.3s .1s ease forwards; }
+  .geste.vu .dit { animation:arrive .5s 1.3s ease-out forwards; }
+  .geste.vu .reponse { animation:arrive .7s 1.8s ease-out forwards; }
+  @keyframes point { 0%, 100% { opacity:.3; } 50% { opacity:1; } }
+  @keyframes ecrit { 0% { opacity:0; } 15%, 80% { opacity:1; } 100% { opacity:0; } }
+  @keyframes arrive { from { opacity:0; } to { opacity:1; } }
   .geste .reponse p { margin:0; max-width:480px; font-size:18px; line-height:1.6; color:var(--gris); }
   .geste .reponse strong { color:var(--blanc); font-weight:600; }
 
@@ -268,6 +282,8 @@
     *, *::before, *::after { animation:none !important; transition:none !important; }
     html { scroll-behavior:auto; }
     .apparait { opacity:1; }
+    .geste .dit, .geste .reponse { opacity:1; }
+    .geste .ecrit { display:none; }
   }
   @media (max-width:860px) {
     body { font-size:17px; }
@@ -385,20 +401,32 @@
     <h2 class="apparait">Ce qui te fait <span class="gris">hésiter</span></h2>
     <div class="gestes">
       <div class="geste apparait">
-        <p class="voix"><span>«&nbsp;</span>J'ai jamais dit ça à voix haute.<span>&nbsp;»</span></p>
+        <p class="voix"><span class="ecrit" aria-hidden="true"><i></i><i></i><i></i></span><span class="dit"><span>«&nbsp;</span>J'ai jamais dit ça à voix haute.<span>&nbsp;»</span></span></p>
         <div class="reponse"><p>C'est normal que ça fasse peur. <strong>Tu n'as pas à tout raconter</strong> : on part de ton quotidien, et tu en dis autant que tu veux. Souvent, le plus dur, c'est la première phrase.</p></div>
       </div>
       <div class="geste apparait">
-        <p class="voix"><span>«&nbsp;</span>Mon cas est particulier.<span>&nbsp;»</span></p>
+        <p class="voix"><span class="ecrit" aria-hidden="true"><i></i><i></i><i></i></span><span class="dit"><span>«&nbsp;</span>J'ai déjà tout essayé.<span>&nbsp;»</span></span></p>
+        <div class="reponse"><p>Justement. Tu me dis ce que tu as fait, et <strong>on regarde pourquoi ça n'a pas tenu</strong>. C'est souvent là qu'il y a ce que tu ne vois pas.</p></div>
+      </div>
+      <div class="geste apparait">
+        <p class="voix"><span class="ecrit" aria-hidden="true"><i></i><i></i><i></i></span><span class="dit"><span>«&nbsp;</span>Mon cas est particulier.<span>&nbsp;»</span></span></p>
         <div class="reponse"><p>C'est souvent ce que j'entends en premier. <strong>Justement, on regarde le tien</strong>, je ne vais pas te réciter une méthode.</p></div>
       </div>
       <div class="geste apparait">
-        <p class="voix"><span>«&nbsp;</span>Je vais te déranger pour rien.<span>&nbsp;»</span></p>
+        <p class="voix"><span class="ecrit" aria-hidden="true"><i></i><i></i><i></i></span><span class="dit"><span>«&nbsp;</span>Je sais pas si c'est vraiment un problème.<span>&nbsp;»</span></span></p>
+        <div class="reponse"><p>Tu n'as pas besoin d'en être sûr pour m'appeler. <strong>C'est une des choses qu'on regarde ensemble.</strong></p></div>
+      </div>
+      <div class="geste apparait">
+        <p class="voix"><span class="ecrit" aria-hidden="true"><i></i><i></i><i></i></span><span class="dit"><span>«&nbsp;</span>Je vais te déranger pour rien.<span>&nbsp;»</span></span></p>
         <div class="reponse"><p>Ces appels, c'est mon métier, et je les prends parce que j'en ai envie. <strong>Tu ne déranges personne.</strong></p></div>
       </div>
       <div class="geste apparait">
-        <p class="voix"><span>«&nbsp;</span>Je veux pas qu'on me voie.<span>&nbsp;»</span></p>
+        <p class="voix"><span class="ecrit" aria-hidden="true"><i></i><i></i><i></i></span><span class="dit"><span>«&nbsp;</span>Je veux pas qu'on me voie.<span>&nbsp;»</span></span></p>
         <div class="reponse"><p><strong>Tu peux garder la caméra coupée</strong>, et réserver avec un prénom ou un pseudo. Ce qui compte, c'est ce que tu me dis, pas ton visage.</p></div>
+      </div>
+      <div class="geste apparait">
+        <p class="voix"><span class="ecrit" aria-hidden="true"><i></i><i></i><i></i></span><span class="dit"><span>«&nbsp;</span>Ma femme pourrait tomber dessus.<span>&nbsp;»</span></span></p>
+        <div class="reponse"><p>Tu reçois une seule invitation, « Appel », avec ton prénom et le mien. <strong>Tu n'y trouveras le mot porno nulle part.</strong> Et tu peux réserver avec une autre adresse e-mail.</p></div>
       </div>
     </div>
   </div>
@@ -441,7 +469,7 @@
         <li>Caméra facultative</li>
         <li>Tu repars avec une direction</li>
       </ul>
-      <p class="consigne">Prévois un endroit calme pour parler librement. Pour les questions avant l'appel, quelques lignes suffisent. Pas besoin de détails intimes.</p>
+      <p class="consigne">Prévois un endroit calme pour parler librement. Avant l'appel, une seule question, et elle est facultative.</p>
     </aside>
     <div class="calendly-inline-widget" data-url="https://calendly.com/theomoreau/echange-avec-theo?hide_event_type_details=1&amp;hide_gdpr_banner=1&amp;background_color=141414&amp;text_color=d6d6d6&amp;primary_color=e8e8e8"></div>
     </div>
@@ -504,6 +532,33 @@
 (function () {
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+
+  // Chiffres du bandeau qui comptent jusqu'à leur valeur quand on arrive dessus (13/12)
+  var chiffres = document.querySelectorAll('.chiffres-bande .gros:not(.mot), .preuves-mini b');
+  function compter(el) {
+    var fin = el.textContent, m = fin.match(/(\d+)(?:,(\d+))?/);
+    if (!m) return;
+    var cible = parseFloat(m[1] + '.' + (m[2] || '0')), dec = m[2] ? m[2].length : 0, t0 = null, duree = 1400;
+    el.setAttribute('aria-label', fin);
+    function pas(t) {
+      if (!t0) t0 = t;
+      var k = Math.min((t - t0) / duree, 1), v = cible * (1 - Math.pow(1 - k, 3));
+      el.textContent = fin.replace(m[0], v.toFixed(dec).replace('.', ','));
+      if (k < 1) requestAnimationFrame(pas); else el.textContent = fin;
+    }
+    el.textContent = fin.replace(m[0], (0).toFixed(dec).replace('.', ','));
+    requestAnimationFrame(pas);
+  }
+  if (!calme && 'IntersectionObserver' in window) {
+    var obsC = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        compter(e.target);
+        obsC.unobserve(e.target);
+      });
+    }, { threshold: 0.6 });
+    chiffres.forEach(function (el) { obsC.observe(el); });
+  }
 
   // Apparition au défilement
   var cibles = document.querySelectorAll('.apparait');
