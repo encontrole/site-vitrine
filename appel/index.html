@@ -82,6 +82,14 @@
   .ouverture .regard { margin:0 0 -8px; width:min(270px, 60vw); animation:sortir .9s ease-out both; }
   .ouverture .regard img, .ouverture .regard video { display:block; width:100%; height:auto; aspect-ratio:600/690; object-fit:cover; background:#0A0A0A; -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 30%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 26%, #000 60%, transparent 100%); -webkit-mask-composite:source-in; mask-image:linear-gradient(to right, transparent 0%, #000 30%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 26%, #000 60%, transparent 100%); mask-composite:intersect; }
   .ouverture .titre { animation:sortir .6s .15s ease-out both; }
+  /* Même photo que l'accueil ; à la place de la pluie de la matrice, des ondes qui partent de lui comme une voix (demande du dirigeant, 13/12) */
+  .ouverture .regard { position:relative; }
+  .ouverture .regard img { position:relative; z-index:1; background:none; -webkit-mask-image:linear-gradient(to bottom, #000 62%, transparent 98%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%); -webkit-mask-composite:source-in; mask-image:linear-gradient(to bottom, #000 62%, transparent 98%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%); mask-composite:intersect; }
+  .ouverture .regard .ondes { position:absolute; z-index:0; inset:0; pointer-events:none; }
+  .ouverture .regard .ondes i { position:absolute; left:50%; top:36%; width:100%; aspect-ratio:1; border:1px solid rgba(255,255,255,.55); border-radius:50%; opacity:0; animation:onde 7.5s cubic-bezier(.2,.6,.35,1) infinite; }
+  .ouverture .regard .ondes i:nth-child(2) { animation-delay:2.5s; }
+  .ouverture .regard .ondes i:nth-child(3) { animation-delay:5s; }
+  @keyframes onde { 0% { transform:translate(-50%,-50%) scale(.55); opacity:0; } 12% { opacity:.42; } 100% { transform:translate(-50%,-50%) scale(2.3); opacity:0; } }
   .ouverture .titre .gris { display:block; }
   .ouverture .promesse { margin:28px auto 0; max-width:580px; font-size:20px; line-height:1.55; color:var(--texte); text-wrap:pretty; animation:sortir .6s .25s ease-out both; }
   .ouverture .action { margin-top:38px; animation:sortir .6s .35s ease-out both; }
@@ -142,6 +150,23 @@
   .temps p { font-size:18px; line-height:1.6; color:var(--gris); }
   .temps p + p { margin-top:14px; }
   .temps strong { color:var(--blanc); font-weight:600; }
+  /* La demi-heure qui avance (13/12) : un trait se dessine de 01 à 03, chaque étape s'allume quand il l'atteint ;
+     dans l'étape 02, « ce que tu ne vois pas » passe du flou au net. Un seul passage, rien ne tourne en boucle. */
+  .parcours { position:relative; }
+  .parcours .trait { position:absolute; left:0; right:0; top:22px; height:1px; background:linear-gradient(to right, #8A8A8A, #3A3A3A); transform:scaleX(0); transform-origin:left center; transition:transform 2.6s linear; }
+  .parcours .etape { position:relative; opacity:.18; transition:opacity .9s ease-out; }
+  .parcours .num { position:relative; display:inline-block; padding-right:18px; background:var(--noir); transition:color .9s ease-out; }
+  .parcours .flou { display:inline-block; filter:blur(7px); opacity:.45; transition:filter 1.6s ease-out, opacity 1.6s ease-out; }
+  .parcours.vu .trait { transform:scaleX(1); }
+  .parcours.vu .etape { opacity:1; }
+  .parcours.vu .etape:nth-of-type(1) { transition-delay:.1s; }
+  .parcours.vu .etape:nth-of-type(2) { transition-delay:.95s; }
+  .parcours.vu .etape:nth-of-type(3) { transition-delay:1.8s; }
+  .parcours.vu .num { color:#CFCFCF; }
+  .parcours.vu .etape:nth-of-type(1) .num { transition-delay:.1s; }
+  .parcours.vu .etape:nth-of-type(2) .num { transition-delay:.95s; }
+  .parcours.vu .etape:nth-of-type(3) .num { transition-delay:1.8s; }
+  .parcours.vu .flou { filter:blur(0); opacity:1; transition-delay:1.5s; }
 
   /* Ce qui le fait hésiter : sa phrase en grand, ma réponse à côté */
   .gestes { border-top:1px solid var(--trait); }
@@ -220,6 +245,10 @@
     .bouton { display:block; text-align:center; padding:18px 20px; }
     .ouverture .rassure { text-align:center; }
     .temps { grid-template-columns:1fr; gap:40px; }
+    .parcours { padding-left:26px; }
+    .parcours .trait { left:0; right:auto; top:6px; bottom:6px; width:1px; height:auto; background:linear-gradient(to bottom, #8A8A8A, #3A3A3A); transform:scaleY(0); transform-origin:center top; }
+    .parcours.vu .trait { transform:scaleY(1); }
+    .parcours .num { padding-right:0; background:none; }
     .geste { grid-template-columns:1fr; gap:18px; padding:34px 0; }
     .geste .reponse p { font-size:17px; }
     .citations { grid-template-columns:1fr; gap:34px; }
@@ -249,7 +278,7 @@
 <!-- 1. En-tête -->
 <section class="ouverture">
   <div class="wrap">
-    <figure class="regard"><img src="/theo-moreau-appel.webp" width="600" height="690" decoding="async" fetchpriority="high" alt="Théo Moreau, en noir et blanc, qui regarde droit devant lui."></figure>
+    <figure class="regard"><span class="ondes" aria-hidden="true"><i></i><i></i><i></i></span><img src="/theo-moreau-appel-hero.webp" alt="Théo Moreau, qui regarde droit devant lui." width="600" height="690" fetchpriority="high"></figure>
     <h1 class="titre">Parles-en à quelqu'un <span class="gris">qui en est sorti</span></h1>
     <p class="promesse">Un appel gratuit d'une demi-heure en visio. Tu me dis où tu en es avec le porno. Je te montre ce que tu ne vois pas tout seul.</p>
     <div class="action"><a class="bouton" href="#agenda">Je choisis mon créneau</a></div>
@@ -280,18 +309,19 @@
 <section>
   <div class="wrap">
     <h2 class="apparait">Ce qu'on fait <span class="gris">pendant ces 30 minutes</span></h2>
-    <div class="temps">
-      <div class="apparait">
+    <div class="temps parcours">
+      <span class="trait" aria-hidden="true"></span>
+      <div class="etape">
         <span class="num">01</span>
         <h3>Tu me dis tout</h3>
         <p>Tu peux me dire ce que tu n'as jamais dit à personne. Tu prends ton temps. Moi, je découvre qui tu es et tout ce que tu as déjà essayé.</p>
       </div>
-      <div class="apparait">
+      <div class="etape">
         <span class="num">02</span>
-        <h3>Je te montre ce que tu ne vois pas</h3>
+        <h3>Je te montre <span class="flou">ce que tu ne vois pas</span></h3>
         <p>Il y a des blocages que tu ne vois pas quand tu es seul. Pourtant ils sont là, et sans eux tu t'en sortirais. Je te les montre.</p>
       </div>
-      <div class="apparait">
+      <div class="etape">
         <span class="num">03</span>
         <h3>Tu sais vers où aller</h3>
         <p>Tu repars avec une direction. Si tu veux aller plus loin et que je peux t'aider, on en parle. Sinon, je te dis vers qui te tourner.</p>
@@ -409,8 +439,8 @@
 (function () {
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Boucle du bloc 1 : arrêtée sur la première image si la personne a demandé moins d'animations
-  if (calme) { document.querySelectorAll('.regard video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); }
+  // Ondes du bloc 1 : retirées si la personne a demandé moins d'animations
+  if (calme) { document.querySelectorAll('.regard .ondes').forEach(function (o) { o.style.display = 'none'; }); }
 
   // Apparition au défilement
   var cibles = document.querySelectorAll('.apparait');
@@ -425,6 +455,21 @@
       });
     }, { threshold: 0.15 });
     cibles.forEach(function (el) { obs.observe(el); });
+  }
+
+  // Les 3 étapes : le trait part quand la moitié de la section est à l'écran
+  var parcours = document.querySelectorAll('.parcours');
+  if (!('IntersectionObserver' in window) || calme) {
+    parcours.forEach(function (el) { el.classList.add('vu'); });
+  } else {
+    var obsP = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('vu');
+        obsP.unobserve(e.target);
+      });
+    }, { threshold: 0.5 });
+    parcours.forEach(function (el) { obsP.observe(el); });
   }
 
   // Agenda Calendly : chargé dès que la page est affichée (il met plusieurs secondes à venir), ou au clic sur un bouton
