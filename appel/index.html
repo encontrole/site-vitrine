@@ -131,6 +131,9 @@
   .preuves-mini { display:none; }
   .chiffres-bande { border-top:1px solid var(--trait); border-bottom:1px solid var(--trait); padding:0; background:#070707; }
   .chiffres-bande .wrap { display:grid; grid-template-columns:repeat(4, 1fr); }
+  .chiffres-bande a.c { color:inherit; text-decoration:none; }
+  .chiffres-bande a.c small u { text-decoration:none; border-bottom:1px solid #444; }
+  .chiffres-bande a.c:hover .gros, .chiffres-bande a.c:hover small u { color:var(--blanc); border-color:var(--blanc); }
   .chiffres-bande .c { padding:34px 24px; text-align:center; }
   .chiffres-bande .c + .c { border-left:1px solid var(--trait); }
   .chiffres-bande .gros { font-size:clamp(40px, 4.4vw, 60px); display:block; }
@@ -367,7 +370,7 @@
     <div class="c"><span class="gros">7+ ans</span><small>à sortir des hommes du porno</small></div>
     <div class="c"><span class="gros">32,4 K</span><small>abonnés YouTube</small></div>
     <div class="c"><span class="gros">4,6/5</span><span class="etoiles" role="img" aria-label="4,6 étoiles sur 5"><span class="vides"><svg viewBox="0 0 24 24" style="left:0px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:22px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:44px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:66px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:88px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg></span><span class="pleines"><svg viewBox="0 0 24 24" style="left:0px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:22px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:44px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:66px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:88px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg></span></span><small>Excellent sur Trustpilot</small></div>
-    <div class="c"><span class="vu-sur">Vu sur</span><span class="gros mot">France Télévisions</span><small>série «&nbsp;Dans&nbsp;ma&nbsp;tête&nbsp;»</small></div>
+    <a class="c vu-sur-lien" href="/mon-histoire/#interview" aria-label="Voir mon témoignage dans la série Dans ma tête"><span class="vu-sur">Vu sur</span><span class="gros mot">France Télévisions</span><small>série «&nbsp;Dans&nbsp;ma&nbsp;tête&nbsp;» · <u>voir</u></small></a>
   </div>
 </section>
 
@@ -444,7 +447,7 @@
       <p>Je m'appelle Théo Moreau. Pendant des années, je ne choisissais plus ma sexualité. J'en suis sorti, c'est derrière moi, et depuis plus de 7 ans, j'aide des hommes à en sortir.</p>
       <p>Avec moi, tu peux tout dire : ce que tu regardes, ce que tu caches, ce dont tu as honte.</p>
     </div>
-    <p class="preuves apparait"><strong>Coach certifié</strong> par Elevated Recovery, aux États-Unis. <a class="lien" href="/certificat-elevated-recovery.jpg" target="_blank" rel="noopener">Voir le certificat</a><br>J'ai témoigné dans la série «&nbsp;Dans ma tête&nbsp;» de France Télévisions.</p>
+    <p class="preuves apparait"><strong>Coach certifié aux États-Unis</strong>, spécialisé dans l'addiction au sexe et au porno. <a class="lien" href="/certificat-elevated-recovery.jpg" target="_blank" rel="noopener">Voir le certificat</a><br>J'ai témoigné dans la série «&nbsp;Dans ma tête&nbsp;» de France Télévisions. <a class="lien" href="/mon-histoire/">Lire mon histoire</a></p>
     <p class="note apparait"><span class="etoiles">★★★★★</span>4,6 sur 5 sur Trustpilot</p>
     </div>
     </div>
@@ -515,6 +518,7 @@
         <a href="/arreter-le-porno/">Arrêter le porno</a>
         <a href="/addiction-sexuelle/">Addiction sexuelle</a>
         <a href="/elle-a-decouvert/">Elle a découvert&nbsp;: que faire&nbsp;?</a>
+        <a href="/mon-histoire/">Mon histoire</a>
         <a href="https://www.youtube.com/@encontrolefr" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.instagram.com/encontrolefr/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://fr.trustpilot.com/review/encontrole.fr" target="_blank" rel="noopener">Trustpilot</a>

@@ -8,6 +8,7 @@
     if (/trustpilot\.com/.test(href)) return 'Trustpilot';
     if (/\/(test-addiction-porno|matrice-porno)\/?$/.test(href)) return 'Test suis-je accro';
     if (/\/qui-choisit\/?$/.test(href)) return 'Test qui choisit';
+    if (/\/mon-histoire\/?(#.*)?$/.test(href)) return 'Mon histoire';
     return null;
   }
   function endroit(a) {

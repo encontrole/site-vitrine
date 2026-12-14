@@ -1,0 +1,14 @@
+/* Bandeau du haut, commun aux pages de contenu : 3 pages et le bouton du Cercle.
+   Pas sur /appel/ (une seule action) ni sur /arreter-le-porno/ (page des pubs Google, jusqu'au bilan du 2027-01-04). */
+header.barre .menu { display:flex; align-items:center; gap:34px; }
+header.barre .menu a { font-family:'Inter', system-ui, sans-serif; font-size:13px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; text-decoration:none; color:var(--gris); text-shadow:0 1px 10px rgba(0,0,0,.7); transition:color .2s; }
+header.barre .menu a:hover, header.barre .menu a[aria-current="page"] { color:var(--blanc); }
+header.barre .menu a.cercle { margin-left:6px; padding:11px 18px; text-shadow:none; background:var(--blanc); border:2px solid var(--blanc); color:var(--noir); font-weight:600; letter-spacing:.08em; transition:background .2s, color .2s; }
+header.barre .menu a.cercle:hover { background:transparent; color:var(--blanc); }
+
+/* Téléphone : le logo et le bouton seulement, les autres pages restent dans le pied de page */
+@media (max-width:860px) {
+  header.barre .menu a:not(.cercle) { display:none; }
+  header.barre .menu a.cercle { padding:9px 14px; font-size:12px; letter-spacing:.06em; }
+  header.barre .menu .long { display:none; }
+}
