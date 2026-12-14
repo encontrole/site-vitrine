@@ -21,7 +21,7 @@
   }
   function marquer() {
     document.querySelectorAll('a[href]').forEach(function (a) {
-      var nom = cible(a.href);
+      var nom = a.classList.contains('vu-sur-lien') ? 'Interview France TV' : cible(a.href);
       if (!nom || a.hasAttribute('data-umami-event')) return;
       a.setAttribute('data-umami-event', nom);
       a.setAttribute('data-umami-event-endroit', endroit(a));
