@@ -397,6 +397,29 @@
     .scene { font-size:18px; }
     #qc.cadre { min-height:520px; padding:22px 18px 24px; }
   }
+  /* Qui je suis (2026-12-15) */
+  .qui { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:60px; align-items:center; }
+  .qui figure { margin:0; }
+  .qui figure img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; scale:-1 1; -webkit-mask-image:linear-gradient(to bottom, #000 78%, transparent 100%); mask-image:linear-gradient(to bottom, #000 78%, transparent 100%); }
+  .qui-texte { font-size:19px; line-height:1.6; color:var(--texte); max-width:640px; }
+  .qui-certif { margin-top:20px; font-size:16px; color:var(--gris); }
+  .qui-certif strong { color:var(--blanc); font-weight:600; }
+  .qui-certif .lien { margin-left:6px; white-space:nowrap; }
+  .qui-avis { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:44px; margin-top:72px; }
+  .qui-avis blockquote { margin:0; border-left:3px solid var(--blanc); padding:2px 0 2px 24px; }
+  .qui-avis q { display:block; quotes:"« " " »"; font-size:18px; line-height:1.55; color:var(--texte); }
+  .qui-avis cite { display:block; margin-top:16px; font-style:normal; font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gris); }
+  .qui-tous { margin-top:28px; }
+  .visionneuse { position:fixed; inset:0; margin:auto; padding:0; border:0; background:transparent; width:min(88vw, 620px); height:fit-content; max-width:none; overflow:visible; }
+  .visionneuse::backdrop { background:rgba(0,0,0,.88); }
+  .visionneuse img { display:block; width:100%; height:auto; max-height:80vh; object-fit:contain; }
+  .visionneuse .fermer { position:absolute; top:10px; right:10px; width:38px; height:38px; background:rgba(10,10,10,.8); color:var(--blanc); border:1px solid #555; font-size:24px; line-height:1; cursor:pointer; }
+  @media (max-width:860px) {
+    .qui { grid-template-columns:1fr; gap:36px; }
+    .qui figure img { aspect-ratio:1/1; object-position:50% 20%; }
+    .qui-texte { font-size:18px; }
+    .qui-avis { grid-template-columns:1fr; gap:34px; margin-top:52px; }
+  }
 </style>
 <style>
 
@@ -617,7 +640,28 @@ section.test { position:relative; padding:120px 0; }
 </section>
 
 
-<!-- 5. Questions -->
+<!-- 5. Qui je suis -->
+<section>
+  <div class="wrap">
+    <div class="qui">
+      <figure class="apparait"><img src="/theo-moreau-qui-je-suis.webp" width="640" height="800" loading="lazy" decoding="async" alt="Théo Moreau, en noir et blanc, le regard baissé."></figure>
+      <div>
+        <h2 class="apparait">Je suis passé par là, <span class="gris">et j'en suis sorti</span></h2>
+        <p class="qui-texte apparait">Je m'appelle Théo Moreau. Pendant des années, je ne choisissais plus ma sexualité. J'en suis sorti, c'est derrière moi, et depuis plus de 7 ans j'aide des hommes à en sortir. Avec moi, tu peux tout dire, et je ne te ferai pas la morale. <a class="lien" href="/mon-histoire/">Lire mon histoire</a></p>
+        <p class="qui-certif apparait"><strong>Coach certifié aux États-Unis</strong>, spécialisé dans l'addiction au sexe et au porno. <a class="lien" id="voir-certificat" href="/certificat-elevated-recovery.jpg">Voir le certificat</a></p>
+        <dialog class="visionneuse" id="certificat" aria-label="Certificat Elevated Recovery de Théo Moreau"><img src="/certificat-elevated-recovery.jpg" alt="Certificat Reboot Coach Certification Program d'Elevated Recovery, au nom de Théo Moreau, juin 2025" width="967" height="747" loading="lazy"><button class="fermer" type="button" aria-label="Fermer le certificat">×</button></dialog>
+      </div>
+    </div>
+    <div class="qui-avis">
+      <blockquote class="apparait"><q>J'ai été pendant des années sous addiction au porno sans vraiment en avoir conscience.</q><cite>Jacques</cite></blockquote>
+      <blockquote class="apparait"><q>… la capacité de Théo à être exempt de tout jugement, à me faire travailler dans un climat de confiance sur un sujet que je trouvais sensible.</q><cite>Côme</cite></blockquote>
+    </div>
+    <p class="qui-tous apparait"><a class="lien" href="https://fr.trustpilot.com/review/encontrole.fr" target="_blank" rel="noopener">Lire les 28 avis sur Trustpilot</a></p>
+  </div>
+</section>
+
+
+<!-- 6. Questions -->
 <section class="faq">
   <div class="wrap">
     <h2 class="apparait">Questions <span class="gris">fréquentes</span></h2>
@@ -833,5 +877,15 @@ section.test { position:relative; padding:120px 0; }
 })();
 </script>
 
+<script>
+  // Certificat : s'ouvre sur la page, se ferme avec la croix, un clic à côté ou Échap
+  (function () {
+    var voirCertif = document.getElementById('voir-certificat'), certif = document.getElementById('certificat');
+    if (voirCertif && certif && certif.showModal) {
+      voirCertif.addEventListener('click', function (e) { e.preventDefault(); certif.showModal(); });
+      certif.addEventListener('click', function (e) { if (e.target === certif || e.target.classList.contains('fermer')) certif.close(); });
+    }
+  })();
+</script>
 </body>
 </html>

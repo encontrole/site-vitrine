@@ -319,6 +319,12 @@
   /* Renvois vers les autres pages */
   .renvoi { margin-top:28px; font-size:15px; color:var(--gris); }
   .faq details p a { color:var(--blanc); }
+  .certif .lien { margin-left:6px; white-space:nowrap; }
+  .visionneuse { position:fixed; inset:0; margin:auto; padding:0; border:0; background:transparent; width:min(88vw, 620px); height:fit-content; max-width:none; overflow:visible; }
+  .visionneuse::backdrop { background:rgba(0,0,0,.88); }
+  .visionneuse img { display:block; width:100%; height:auto; max-height:80vh; max-width:none; margin:0; object-fit:contain; }
+  .visionneuse .fermer { position:absolute; top:10px; right:10px; width:38px; height:38px; background:rgba(10,10,10,.8); color:var(--blanc); border:1px solid #555; font-size:24px; line-height:1; cursor:pointer; }
+  .visionneuse .fermer:hover { border-color:var(--blanc); }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="54475980-299a-4263-b948-da50073b03c6" data-domains="www.encontrole.fr"></script>
 <script defer src="/mesure.js"></script>
@@ -483,12 +489,13 @@
       <div>
         <h2 class="apparait">J'en suis sorti. <span class="gris">Je sais ce que tu vis.</span></h2>
         <p class="texte-long apparait">Je m'appelle Théo Moreau. Pendant des années, j'ai arrêté le porno sans en sortir. J'en suis sorti, c'est derrière moi, et depuis plus de 7 ans j'aide des hommes à sortir de l'addiction au sexe et au porno, en couple ou célibataires. J'en ai accompagné des centaines, et je ne juge personne. <a class="lien" href="/mon-histoire/">Lire mon histoire</a></p>
-        <p class="certif apparait"><strong>Coach certifié aux États-Unis</strong>, spécialisé dans l'addiction au sexe et au porno.</p>
+        <p class="certif apparait"><strong>Coach certifié aux États-Unis</strong>, spécialisé dans l'addiction au sexe et au porno. <a class="lien" id="voir-certificat" href="/certificat-elevated-recovery.jpg">Voir le certificat</a></p>
+        <dialog class="visionneuse" id="certificat" aria-label="Certificat Elevated Recovery de Théo Moreau"><img src="/certificat-elevated-recovery.jpg" alt="Certificat Reboot Coach Certification Program d'Elevated Recovery, au nom de Théo Moreau, juin 2025" width="967" height="747" loading="lazy"><button class="fermer" type="button" aria-label="Fermer le certificat">×</button></dialog>
       </div>
     </div>
     <div class="citations">
       <blockquote class="citation apparait"><q>Il ne suffit pas d'arrêter le porno, mais d'être la nouvelle personne qui n'en a pas besoin.</q><cite>Bunyamin</cite></blockquote>
-      <blockquote class="citation apparait"><q>Hier, après 27 jours sans consommation, j'étais vraiment à deux doigts de rechuter. […] Aujourd'hui, cette envie est passée et me voilà reparti de plus belle&nbsp;!</q><cite>FF</cite></blockquote>
+      <blockquote class="citation apparait"><q>… mon esprit est si libre, je ne vis plus dans le brouillard mental comme avant.</q><cite>Max</cite></blockquote>
       <blockquote class="citation apparait"><q>Et depuis deux mois et 10 jours, j'ai complètement arrêté la masturbation sans rechute.</q><cite>Gabriel</cite></blockquote>
     </div>
     <p class="tous-avis apparait"><a class="lien" href="https://fr.trustpilot.com/review/encontrole.fr" target="_blank" rel="noopener">Lire les avis sur Trustpilot</a></p>
@@ -611,5 +618,15 @@
 })();
 </script>
 
+<script>
+  // Certificat : s'ouvre sur la page, se ferme avec la croix, un clic à côté ou Échap
+  (function () {
+    var voirCertif = document.getElementById('voir-certificat'), certif = document.getElementById('certificat');
+    if (voirCertif && certif && certif.showModal) {
+      voirCertif.addEventListener('click', function (e) { e.preventDefault(); certif.showModal(); });
+      certif.addEventListener('click', function (e) { if (e.target === certif || e.target.classList.contains('fermer')) certif.close(); });
+    }
+  })();
+</script>
 </body>
 </html>
