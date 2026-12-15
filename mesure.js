@@ -6,6 +6,7 @@
     if (/calendly\.com/.test(href) || /\/appel\/?$/.test(href)) return 'Appel';
     if (/ig\.me|instagram\.com/.test(href)) return 'Instagram';
     if (/youtube\.com|youtu\.be/.test(href)) return 'YouTube';
+    if (/facebook\.com/.test(href)) return 'Facebook';
     if (/trustpilot\.com/.test(href)) return 'Trustpilot';
     if (/\/(test-addiction-porno|matrice-porno)\/?$/.test(href)) return 'Test suis-je accro';
     if (/\/qui-choisit\/?$/.test(href)) return 'Test qui choisit';
