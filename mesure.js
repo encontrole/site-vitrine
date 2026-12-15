@@ -3,6 +3,7 @@
   function cible(href) {
     if (/skool\.com\/encontrole/.test(href)) return 'Cercle';
     if (/buy\.stripe\.com/.test(href)) return 'Paiement';
+    if (/calendly\.com\/theomoreau\/seance-conjointe/.test(href)) return 'Séance conjointe';
     if (/calendly\.com/.test(href) || /\/appel\/?$/.test(href)) return 'Appel';
     if (/ig\.me|instagram\.com/.test(href)) return 'Instagram';
     if (/youtube\.com|youtu\.be/.test(href)) return 'YouTube';
@@ -10,7 +11,7 @@
     if (/trustpilot\.com/.test(href)) return 'Trustpilot';
     if (/\/(test-addiction-porno|matrice-porno)\/?$/.test(href)) return 'Test suis-je accro';
     if (/\/qui-choisit\/?$/.test(href)) return 'Test qui choisit';
-    var g = href.match(/\/(arreter-le-porno|addiction-sexuelle|porno-et-erection|psy-sexologue-ou-coach|elle-a-decouvert)\/?$/);
+    var g = href.match(/\/(arreter-le-porno|addiction-sexuelle|porno-et-erection|psy-sexologue-ou-coach|elle-a-decouvert|mon-conjoint-regarde-du-porno)\/?$/);
     if (g) return 'Page : ' + g[1];
     if (/\/mon-histoire\/?(#.*)?$/.test(href)) return 'Mon histoire';
     return null;
