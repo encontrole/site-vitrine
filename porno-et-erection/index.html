@@ -345,9 +345,29 @@
     .face .tete { padding:14px 16px; font-size:12px; letter-spacing:.16em; }
     .face .case { padding:16px; font-size:16px; }
   }
+
+  /* Pied de page en groupes (2026-12-15) */
+  footer .pied-groupes { display:flex; gap:56px; flex-wrap:wrap; }
+  footer .pied-groupes > div { display:flex; flex-direction:column; align-items:flex-start; min-width:150px; }
+  footer .pied-groupes a { margin-right:0; padding:5px 0; }
+  footer .pied-titre { font-family:'Archivo', sans-serif; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--blanc); margin:0 0 8px; }
+  footer .pied-legal { flex-basis:100%; margin-top:18px; padding-top:22px; border-top:1px solid var(--trait); }
+  @media (pointer:coarse) { footer .pied-groupes a { padding:11px 0; } }
+  @media (max-width:860px) { footer .pied-groupes { flex-direction:column; gap:26px; } }
+
+  /* À lire aussi (2026-12-15) */
+  .lire-aussi { border-top:1px solid var(--trait); padding:84px 0 90px; }
+  .lire-aussi h2 { font-family:'Archivo', sans-serif; font-size:13px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--gris); margin:0 0 26px; }
+  .lire-aussi .cartes { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  .lire-aussi .carte { display:flex; flex-direction:column; gap:12px; padding:28px 26px 24px; border:1px solid #2A2A2A; color:var(--texte); text-decoration:none; transition:border-color .25s ease; }
+  .lire-aussi .carte:hover, .lire-aussi .carte:focus-visible { border-color:var(--gris); }
+  .lire-aussi .t { font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; font-size:32px; line-height:.95; text-transform:uppercase; color:var(--blanc); }
+  .lire-aussi .d { font-size:15px; line-height:1.55; color:var(--gris); flex:1; }
+  .lire-aussi .f { font-size:13px; letter-spacing:.08em; color:var(--blanc); }
+  @media (max-width:860px) { .lire-aussi { padding:64px 0 70px; } .lire-aussi .cartes { grid-template-columns:1fr; gap:12px; } }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="54475980-299a-4263-b948-da50073b03c6" data-domains="www.encontrole.fr"></script>
-<script defer src="/mesure.js"></script>
+<script defer src="/mesure.js?v=2"></script>
 </head>
 <body>
 
@@ -526,29 +546,51 @@
   </div>
 </section>
 
+<section class="lire-aussi" aria-labelledby="lire-aussi-titre">
+  <div class="wrap">
+    <h2 id="lire-aussi-titre">À lire aussi</h2>
+    <div class="cartes">
+      <a class="carte" href="/arreter-le-porno/"><span class="t">Arrêter le porno</span><span class="d">Tu as déjà arrêté plusieurs fois, et tu y es retourné&nbsp;? Pourquoi, et par où commencer.</span><span class="f" aria-hidden="true">Lire &rarr;</span></a>
+      <a class="carte" href="/elle-a-decouvert/"><span class="t">Elle a découvert</span><span class="d">Ta femme ou ta copine a découvert que tu regardes du porno&nbsp;? Quoi faire les premiers jours.</span><span class="f" aria-hidden="true">Lire &rarr;</span></a>
+      <a class="carte" href="/psy-sexologue-ou-coach/"><span class="t">Psy, sexologue ou coach</span><span class="d">Qui voir selon ce que tu vis, et comment savoir si un accompagnement te fait avancer.</span><span class="f" aria-hidden="true">Lire &rarr;</span></a>
+    </div>
+  </div>
+</section>
 </main>
 
 
 <footer>
   <div class="wrap">
-    <div>
+    <div class="pied-marque">
       EN CONTRÔLE™ · EURL REBOOT MASTERY<br>
-      Contact : <a href="mailto:theo@encontrole.fr">theo@encontrole.fr</a><br>
+      Contact : <a href="mailto:theo@encontrole.fr">theo@encontrole.fr</a>
       <div class="liens">
-        <a href="https://www.skool.com/encontrole" target="_blank" rel="noopener">Le Cercle</a>
-        <a href="/test-addiction-porno/">Le test&nbsp;: suis-je accro&nbsp;?</a>
-        <a href="/arreter-le-porno/">Arrêter le porno</a>
-        <a href="/addiction-sexuelle/">Addiction sexuelle</a>
-        <a href="/porno-et-erection/">Porno et érection</a>
-        <a href="/psy-sexologue-ou-coach/">Psy, sexologue ou coach</a>
-        <a href="/elle-a-decouvert/">Elle a découvert&nbsp;: que faire&nbsp;?</a>
-        <a href="/mon-histoire/">Mon histoire</a>
         <a href="https://www.youtube.com/@encontrolefr" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.instagram.com/encontrolefr/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://fr.trustpilot.com/review/encontrole.fr" target="_blank" rel="noopener">Trustpilot</a>
       </div>
     </div>
-    <div class="liens">
+    <nav class="pied-groupes" aria-label="Toutes les pages">
+      <div>
+        <p class="pied-titre">Comprendre</p>
+        <a href="/arreter-le-porno/">Arrêter le porno</a>
+        <a href="/addiction-sexuelle/">Addiction sexuelle</a>
+        <a href="/porno-et-erection/">Porno et érection</a>
+        <a href="/test-addiction-porno/">Le test&nbsp;: suis-je accro&nbsp;?</a>
+      </div>
+      <div>
+        <p class="pied-titre">En couple</p>
+        <a href="/elle-a-decouvert/">Elle a découvert&nbsp;: que faire&nbsp;?</a>
+      </div>
+      <div>
+        <p class="pied-titre">Se faire aider</p>
+        <a href="https://www.skool.com/encontrole" target="_blank" rel="noopener">Le Cercle, gratuit</a>
+        <a href="/psy-sexologue-ou-coach/">Psy, sexologue ou coach</a>
+        <a href="/appel/">L'appel gratuit</a>
+        <a href="/mon-histoire/">Mon histoire</a>
+      </div>
+    </nav>
+    <div class="liens pied-legal">
       <a href="https://www.encontrole.fr/mentions-legales">Mentions légales</a>
       <a href="https://www.encontrole.fr/cgue/">CGU</a>
       <a href="https://www.encontrole.fr/cgv">CGV</a>

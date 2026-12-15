@@ -2,12 +2,15 @@
 (function () {
   function cible(href) {
     if (/skool\.com\/encontrole/.test(href)) return 'Cercle';
+    if (/buy\.stripe\.com/.test(href)) return 'Paiement';
     if (/calendly\.com/.test(href) || /\/appel\/?$/.test(href)) return 'Appel';
     if (/ig\.me|instagram\.com/.test(href)) return 'Instagram';
     if (/youtube\.com|youtu\.be/.test(href)) return 'YouTube';
     if (/trustpilot\.com/.test(href)) return 'Trustpilot';
     if (/\/(test-addiction-porno|matrice-porno)\/?$/.test(href)) return 'Test suis-je accro';
     if (/\/qui-choisit\/?$/.test(href)) return 'Test qui choisit';
+    var g = href.match(/\/(arreter-le-porno|addiction-sexuelle|porno-et-erection|psy-sexologue-ou-coach|elle-a-decouvert)\/?$/);
+    if (g) return 'Page : ' + g[1];
     if (/\/mon-histoire\/?(#.*)?$/.test(href)) return 'Mon histoire';
     return null;
   }
@@ -15,6 +18,7 @@
     if (a.closest('#collant')) return 'Bouton collant (téléphone)';
     if (a.closest('header')) return 'En-tête';
     if (a.closest('footer')) return 'Pied de page';
+    if (a.closest('.lire-aussi')) return 'À lire aussi';
     var bloc = a.closest('section, main, article') || document.body;
     var t = bloc.querySelector('h1, h2, .titre');
     return t ? t.textContent.replace(/\s+/g, ' ').trim().slice(0, 60) : 'Page';
