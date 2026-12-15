@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Addiction au porno : psy, sexologue ou coach, qui consulter ? | EN CONTRÔLE™</title>
-<meta name="description" content="Psy, sexologue, addictologue ou coach : qui voir quand tu n'arrives pas à arrêter le porno ? Qui fait quoi, et par où commencer selon ta situation.">
+<meta name="description" content="Psy, sexologue, médecin ou coach : qui voir quand tu n'arrives pas à arrêter le porno, et les signes qu'un accompagnement te fait vraiment avancer.">
 <link rel="canonical" href="https://www.encontrole.fr/psy-sexologue-ou-coach/">
 <link rel="icon" href="../favicon.png?v=3" type="image/png" sizes="512x512">
 <link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml" sizes="any">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Tu veux en parler à quelqu'un. Mais à qui ?">
-<meta property="og:description" content="Psy, sexologue, addictologue ou coach : qui fait quoi, et par où commencer.">
+<meta property="og:description" content="Qui voir selon ce que tu vis, et les signes qu'un accompagnement te fait avancer.">
 <meta property="og:url" content="https://www.encontrole.fr/psy-sexologue-ou-coach/">
 <meta property="og:image" content="https://www.encontrole.fr/theo-moreau-coach.jpg">
 <link rel="preload" href="/polices/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -48,6 +48,14 @@
         },
         {
           "@type": "Question",
+          "name": "Faut-il voir un psy avant un coach ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non, sauf si tu te reconnais dans une des situations plus haut : des idées noires, une dépression, un trauma, ou des pannes qui peuvent avoir une cause physique. Sinon, tu peux commencer directement."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Le porno, c'est vraiment une addiction ?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -59,15 +67,15 @@
           "name": "Un professionnel m'a dit que ce n'était pas un problème.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tu as essayé d'arrêter et tu n'y arrives pas ? Alors c'est un problème pour toi, et tu as raison de t'en occuper. Tu peux demander un autre avis, ou en parler dans le Cercle."
+            "text": "Tu as essayé d'arrêter et tu n'y arrives pas ? Alors c'est un problème pour toi, et tu as raison de t'en occuper. Tu peux demander un autre avis, ou en parler pendant un appel avec moi."
           }
         },
         {
           "@type": "Question",
-          "name": "Je peux voir un psy et être dans le Cercle ?",
+          "name": "Je peux voir un psy et un coach en même temps ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Oui. Avec ton psy, tu travailles sur ton histoire. Dans le Cercle, tu travailles sur ce que tu vis au quotidien. Les deux vont bien ensemble."
+            "text": "Oui. Avec ton psy, tu travailles sur ton histoire. Avec moi, tu travailles sur ce que tu fais au quotidien. Les deux vont bien ensemble."
           }
         },
         {
@@ -88,10 +96,18 @@
         },
         {
           "@type": "Question",
+          "name": "Combien ça coûte ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'appel est gratuit, le Cercle aussi. Le reste, on en parle pendant l'appel, si tu en as besoin."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Je n'ose pas en parler en face.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Dans le Cercle, tu peux commencer par lire, sans rien écrire. Le jour où tu es prêt, tu écris ton premier message, et je te réponds."
+            "text": "Tu peux commencer par le Cercle, en lisant sans rien écrire. Le jour où tu es prêt, tu écris ton premier message, et je te réponds."
           }
         },
         {
@@ -99,7 +115,7 @@
           "name": "Est-ce que c'est discret ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tout se passe en ligne. Le Cercle est un groupe privé. Les personnes qui n'en font pas partie ne voient ni les membres ni les messages. À l'intérieur, les membres se voient entre eux."
+            "text": "Tout se passe en ligne, l'appel aussi. Le Cercle est un groupe privé. Les personnes qui n'en font pas partie ne voient ni les membres ni les messages. À l'intérieur, les membres se voient entre eux."
           }
         }
       ]
@@ -338,7 +354,48 @@
   .face.qui .ecran { color:var(--blanc); font-weight:600; }
   .face.qui .elle { color:var(--texte); font-weight:400; }
   .face.qui + .bandeau { margin-top:44px; }
+  .bandeau.alerte { margin:0 0 56px; }
+  .quand { border-top:1px solid var(--trait); }
+  .quand .ligne { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:56px; padding:42px 0; border-bottom:1px solid var(--trait); }
+  .quand .qui { margin:0; font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; text-transform:uppercase; font-size:clamp(28px, 3vw, 40px); line-height:.98; color:#CFCFCF; }
+  .quand .qui small { display:block; font-family:'Inter', sans-serif; font-stretch:100%; font-size:13px; font-weight:500; letter-spacing:.2em; color:var(--gris); margin-bottom:14px; }
+  .quand ul { list-style:none; }
+  .quand li { position:relative; padding-left:24px; font-size:18px; line-height:1.5; color:var(--gris); }
+  .quand li + li { margin-top:12px; }
+  .quand li::before { content:""; position:absolute; left:0; top:.78em; width:10px; height:1px; background:var(--gris); }
+  .quand li .lien { margin-left:4px; }
+  .quand .ligne.toi .qui { color:var(--blanc); }
+  .quand .ligne.toi li { color:var(--blanc); }
+  .quand .ligne.toi li::before { background:var(--blanc); }
+  .signes { display:grid; grid-template-columns:1fr 1fr; max-width:1040px; border:1px solid #2A2A2A; }
+  .signes .col { padding:34px 36px; }
+  .signes .col + .col { border-left:1px solid #2A2A2A; }
+  .signes .tete { font-size:13px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; margin-bottom:24px; }
+  .signes .oui .tete { color:var(--blanc); }
+  .signes .non .tete { color:var(--gris); }
+  .signes ul { list-style:none; }
+  .signes li { position:relative; padding-left:30px; font-size:17px; line-height:1.5; }
+  .signes li + li { margin-top:16px; }
+  .signes .oui li { color:var(--blanc); }
+  .signes .non li { color:#A6A6A6; }
+  .signes li::before { position:absolute; left:0; top:0; }
+  .signes .oui li::before { content:"✓"; color:var(--blanc); }
+  .signes .non li::before { content:"✕"; color:#6E6E6E; }
+  .vecu { margin-bottom:56px; }
+  .etapes { list-style:none; counter-reset:e; max-width:820px; border-top:1px solid var(--trait); margin-top:44px; }
+  .etapes li { counter-increment:e; display:grid; grid-template-columns:64px minmax(0,1fr); padding:24px 0; border-bottom:1px solid var(--trait); font-size:19px; line-height:1.5; color:var(--texte); }
+  .etapes li::before { content:counter(e, decimal-leading-zero); font-size:13px; letter-spacing:.2em; color:var(--gris); padding-top:5px; }
+  .appel-bloc { margin-top:56px; max-width:640px; }
+  .appel-bloc p { font-size:20px; line-height:1.55; color:var(--blanc); margin-bottom:30px; }
+  .appel-bloc p.second { margin:26px 0 0; font-size:16px; color:var(--gris); }
   @media (max-width:860px) {
+    .quand .ligne { grid-template-columns:1fr; gap:20px; padding:34px 0; }
+    .quand li { font-size:17px; }
+    .signes { grid-template-columns:1fr; }
+    .signes .col { padding:26px 20px; }
+    .signes .col + .col { border-left:0; border-top:1px solid #2A2A2A; }
+    .etapes li { grid-template-columns:48px minmax(0,1fr); font-size:17px; }
+    .appel-bloc p { font-size:18px; }
     .face .tete { padding:14px 16px; font-size:12px; letter-spacing:.16em; }
     .face .case { padding:16px; font-size:16px; }
   }
@@ -396,73 +453,138 @@
       </div>
       <div class="geste apparait">
         <div><span class="num">04</span><p class="voix acte">Tu ne sais pas à qui t'adresser.</p></div>
-        <div class="reponse"><p><strong>Médecin, psy, sexologue, addictologue&nbsp;: chacun a son rôle.</strong> Voici qui fait quoi pour toi.</p></div>
+        <div class="reponse"><p><strong>Médecin, psy, sexologue ou coach&nbsp;: chacun a son rôle.</strong> Voici lequel voir, selon ce que tu vis.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 3. Qui fait quoi -->
-<section>
+<!-- 3. Qui voir, selon ce que tu vis -->
+<section id="qui-voir">
   <div class="wrap">
-    <h2 class="apparait">Qui fait quoi <span class="gris">pour toi</span></h2>
-    <div class="face qui apparait">
-      <div class="tete">Qui voir</div>
-      <div class="tete">Ce qu'il fait pour toi</div>
-      <div class="case ecran">Ton médecin</div>
-      <div class="case elle">Il fait le point sur ta santé, ton sommeil et tes traitements, et il t'oriente vers la bonne personne.</div>
-      <div class="case ecran">Un psychologue ou un psychiatre</div>
-      <div class="case elle">Il t'aide à comprendre ton histoire et à traverser l'anxiété, la déprime ou un trauma. Le psychiatre, qui est médecin, peut aussi te prescrire un traitement.</div>
-      <div class="case ecran">Un sexologue</div>
-      <div class="case elle">Il travaille avec toi sur ta sexualité&nbsp;: le désir, l'érection, le couple.</div>
-      <div class="case ecran">Un centre d'addictologie</div>
-      <div class="case elle">En France, c'est gratuit et anonyme. Une équipe de soignants te reçoit, et dans beaucoup de centres, elle s'occupe aussi des addictions sans produit, comme le porno ou le jeu.</div>
-      <div class="case ecran">Quelqu'un qui l'a vécu</div>
-      <div class="case elle">Il t'aide au quotidien&nbsp;: les moments où tu craques, ce que tu fais après une rechute. C'est le Cercle, avec d'autres hommes dans ta situation.</div>
+    <h2 class="apparait">Qui voir, <span class="gris">selon ce que tu vis</span></h2>
+    <p class="bandeau alerte apparait">Tu vas très mal, tu as des idées noires&nbsp;? Appelle le 3114 aujourd'hui, ou ton médecin. C'est le numéro national de prévention du suicide, gratuit, jour et nuit.</p>
+    <div class="quand">
+      <div class="ligne apparait">
+        <p class="qui"><small>Va plutôt voir</small>Ton médecin</p>
+        <ul>
+          <li>si tu as des pannes même sans porno, ou plus d'érection au réveil. <a class="lien" href="/porno-et-erection/">Le lien entre le porno et l'érection</a></li>
+          <li>si tu prends un traitement qui peut jouer sur ton désir ou ton érection.</li>
+          <li>si tu es épuisé, ou si tu dors mal depuis des semaines.</li>
+        </ul>
+      </div>
+      <div class="ligne apparait">
+        <p class="qui"><small>Va plutôt voir</small>Un psychiatre ou un psychologue</p>
+        <ul>
+          <li>si tu es déprimé ou anxieux au point de ne plus avancer dans tes journées.</li>
+          <li>si un trauma ou des violences subies te reviennent.</li>
+          <li>si tu veux comprendre ton histoire en profondeur. Le psychiatre, qui est médecin, peut aussi te prescrire un traitement.</li>
+        </ul>
+      </div>
+      <div class="ligne apparait">
+        <p class="qui"><small>Va plutôt voir</small>Un sexologue</p>
+        <ul>
+          <li>si ta difficulté est dans ta sexualité elle-même, même loin de l'écran&nbsp;: un désir absent depuis toujours, une douleur, une éjaculation trop rapide.</li>
+          <li>si vous voulez travailler votre sexualité à deux, ta partenaire et toi.</li>
+        </ul>
+      </div>
+      <div class="ligne toi apparait">
+        <p class="qui"><small>Va plutôt voir</small>Un coach qui en est sorti</p>
+        <ul>
+          <li>si tu sens que tu ne choisis plus ce que tu regardes.</li>
+          <li>si tu as déjà essayé d'arrêter seul, ou avec un psy, sans que ça tienne.</li>
+          <li>si tu veux du concret pour les moments où tu craques.</li>
+          <li>si tu as besoin d'être suivi entre deux rendez-vous.</li>
+        </ul>
+      </div>
     </div>
-    <p class="bandeau apparait">Tu n'as pas à choisir. Tu peux voir un psy et être dans le Cercle.</p>
+    <p class="bandeau apparait">Tu ne te reconnais dans aucune des 3 premières lignes&nbsp;? Tu n'as pas besoin de passer par un psy ou un sexologue avant de commencer. Et si tu te reconnais dans plusieurs, tu peux les combiner.</p>
   </div>
 </section>
 
-<!-- 4. Ce que j'ai vécu -->
+<!-- 4. Les signes -->
 <section>
   <div class="wrap">
-    <h2 class="apparait">Ce que j'ai vécu <span class="gris">avant d'en sortir</span></h2>
-    <div class="texte-long apparait">
+    <h2 class="apparait">Les signes qu'un accompagnement <span class="gris">te fait avancer</span></h2>
+    <div class="signes apparait">
+      <div class="col oui">
+        <p class="tete">Bon signe</p>
+        <ul>
+          <li>Il te demande concrètement ce que tu regardes, quand, et combien de temps.</li>
+          <li>Tu repars de chaque rendez-vous avec quelque chose à faire.</li>
+          <li>Vous avez un plan écrit pour tes moments à risque.</li>
+          <li>Après une rechute, vous regardez ce qui s'est passé juste avant, sans te juger.</li>
+          <li>Tu peux écrire quand c'est dur, sans attendre le prochain rendez-vous.</li>
+          <li>Au bout de quelques semaines, tu vois une différence dans ta semaine.</li>
+        </ul>
+      </div>
+      <div class="col non">
+        <p class="tete">Méfie-toi</p>
+        <ul>
+          <li>Vous ne faites que parler, et tu ne repars jamais avec quelque chose à faire.</li>
+          <li>Il minimise&nbsp;: «&nbsp;tout le monde regarde&nbsp;», «&nbsp;fais-toi plaisir&nbsp;».</li>
+          <li>Il te conseille juste de réduire, ou de regarder «&nbsp;avec modération&nbsp;», alors que tu as déjà essayé.</li>
+          <li>Il te propose seulement un médicament, sans rien sur tes habitudes.</li>
+          <li>Tu ressors de chaque séance avec plus de honte qu'en entrant.</li>
+          <li>Il te promet une date où tout sera fini.</li>
+          <li>Des mois passent, et tu fais toujours la même chose.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="bandeau apparait">Ces signes valent pour tout le monde, moi compris. Tu en coches plusieurs dans «&nbsp;Méfie-toi&nbsp;»&nbsp;? Parles-en avec lui, ou change.</p>
+  </div>
+</section>
+
+<!-- 5. Pourquoi un coach qui en est sorti -->
+<section>
+  <div class="wrap">
+    <h2 class="apparait">Pourquoi un coach <span class="gris">qui en est sorti</span></h2>
+    <div class="texte-long vecu apparait">
       <p>J'ai vu plusieurs thérapeutes, et j'ai essayé l'hypnose. Ils me rassuraient au lieu de me confronter. Et moi, j'attendais qu'on me sauve.</p>
-      <p>J'ai compris beaucoup de choses sur mon histoire, et je retournais quand même devant l'écran. Il me manquait deux choses&nbsp;: savoir quoi faire dans les minutes où je craquais, et des hommes à qui écrire ces jours-là.</p>
-      <p>Je ne regrette pas ce travail sur mon histoire. Pour en sortir, j'ai aussi appris à repérer ce qui se passait en moi avant une rechute, et j'ai arrêté d'essayer seul.</p>
+      <p>J'ai compris beaucoup de choses sur mon histoire, et je retournais quand même devant l'écran. Il me manquait deux choses&nbsp;: savoir quoi faire dans les minutes où je craquais, et des hommes à qui écrire ces jours-là. J'ai arrêté d'essayer seul, et je l'ai appris petit à petit.</p>
     </div>
-  </div>
-</section>
-
-<!-- 5. Par où commencer -->
-<section id="commencer">
-  <div class="wrap">
-    <h2 class="apparait">Par où commencer, <span class="gris">selon ta situation</span></h2>
     <div class="gestes">
       <div class="geste apparait">
-        <div><span class="num">01</span><p class="voix acte">Tu vas très mal, tu as des idées noires.</p></div>
-        <div class="reponse"><p><strong>Appelle le 3114 aujourd'hui, ou ton médecin.</strong> C'est le numéro national de prévention du suicide, gratuit, jour et nuit. Occupe-toi de ça avant tout le reste.</p></div>
+        <div><span class="num">01</span><p class="voix"><span>«&nbsp;</span>J'ai compris plein de choses en thérapie, et rien n'a changé.<span>&nbsp;»</span></p></div>
+        <div class="reponse"><p><strong>Comprendre ne suffit pas.</strong> Avec moi, tu sais quoi faire au moment où tu vas craquer, et on vérifie ensemble que tu le fais.</p></div>
       </div>
       <div class="geste apparait">
-        <div><span class="num">02</span><p class="voix acte">Tu as des pannes au lit.</p></div>
-        <div class="reponse"><p><strong>Va voir ton médecin, puis un sexologue si besoin.</strong> Et regarde aussi ce que tu fais devant l'écran. <a class="lien" href="/porno-et-erection/">Le lien entre le porno et l'érection</a></p></div>
+        <div><span class="num">02</span><p class="voix"><span>«&nbsp;</span>Personne ne peut comprendre ce que je vis.<span>&nbsp;»</span></p></div>
+        <div class="reponse"><p><strong>Moi, je l'ai vécu.</strong> Tu n'as pas à tout m'expliquer&nbsp;: les onglets fermés en vitesse, les «&nbsp;à partir de lundi&nbsp;», la honte après. Je connais.</p></div>
       </div>
       <div class="geste apparait">
-        <div><span class="num">03</span><p class="voix acte">Ton histoire pèse lourd&nbsp;: ton enfance, un trauma, la déprime.</p></div>
-        <div class="reponse"><p><strong>Un psy peut t'aider à la porter.</strong> Entre deux séances, tu tiens avec les hommes du Cercle.</p></div>
+        <div><span class="num">03</span><p class="voix"><span>«&nbsp;</span>On va encore me rassurer.<span>&nbsp;»</span></p></div>
+        <div class="reponse"><p><strong>Je ne te juge pas, et je ne te laisse pas te raconter d'histoires non plus.</strong> Quand tu te trouves une excuse, je te le dis.</p></div>
       </div>
       <div class="geste apparait">
-        <div><span class="num">04</span><p class="voix acte">Tu sais d'où ça vient, et tu retombes à chaque fois.</p></div>
-        <div class="reponse"><p><strong>Commence par le Cercle.</strong> Tu y apprends quoi faire au moment où tu vas craquer, et des hommes te répondent les jours difficiles, moi compris.</p></div>
+        <div><span class="num">04</span><p class="voix"><span>«&nbsp;</span>Je vais encore lâcher au bout de 2 semaines.<span>&nbsp;»</span></p></div>
+        <div class="reponse"><p><strong>Entre deux rendez-vous, tu n'es pas seul.</strong> Des hommes dans ta situation te répondent dans le Cercle, et moi aussi.</p></div>
       </div>
     </div>
-    <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
   </div>
 </section>
 
-<!-- 6. Qui je suis -->
+<!-- 6. Ce qu'on fait ensemble -->
+<section id="ensemble">
+  <div class="wrap">
+    <h2 class="apparait">Ce qu'on fait <span class="gris">ensemble</span></h2>
+    <p class="texte-long apparait">Arrêter, tu l'as sûrement déjà fait seul, à la volonté. En sortir, c'est autre chose&nbsp;: tu repères les mécanismes derrière tes rechutes, tu les court-circuites, et tu as des hommes autour de toi pour tenir.</p>
+    <ol class="etapes apparait">
+      <li><span>On regarde à quels moments tu craques, et ce qui se passe juste avant.</span></li>
+      <li><span>Tu construis un plan écrit pour ces moments-là, et tu le testes dans ta semaine.</span></li>
+      <li><span>Après une rechute, on ajuste le plan, sans tout reprendre à zéro.</span></li>
+      <li><span>Tu vois où tu en es avec des repères concrets, pas à l'impression.</span></li>
+      <li><span>Et dans le Cercle, des hommes tiennent avec toi.</span></li>
+    </ol>
+    <div class="appel-bloc apparait">
+      <p>Le plus simple pour savoir si c'est pour toi, c'est d'en parler&nbsp;: une demi-heure, gratuite, pour regarder ta situation et voir comment je peux t'aider.</p>
+      <a class="bouton" href="/appel/">Je réserve mon appel gratuit</a>
+      <p class="second">Tu préfères commencer sans parler à personne&nbsp;? <a class="lien" href="https://www.skool.com/encontrole">Rejoins le Cercle, c'est gratuit</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Qui je suis -->
 <section>
   <div class="wrap">
     <div class="moi">
@@ -483,30 +605,32 @@
   </div>
 </section>
 
-<!-- 7. Questions -->
+<!-- 8. Questions -->
 <section class="faq">
   <div class="wrap">
     <h2 class="apparait">Les questions <span class="gris">qu'on me pose avant de commencer</span></h2>
     <div class="texte">
       <details><summary><span class="num">01</span><span>Un coach, c'est sérieux&nbsp;?</span></summary><p>Je ne suis ni psy ni médecin, et je ne remplace pas un suivi médical ou psychologique. J'ai vécu l'addiction pendant des années, je m'en suis sorti, et je suis certifié aux États-Unis comme coach, spécialisé dans l'addiction au sexe et au porno. Tu peux voir le certificat plus haut sur cette page.</p></details>
-      <details><summary><span class="num">02</span><span>Le porno, c'est vraiment une addiction&nbsp;?</span></summary><p>Les spécialistes en débattent encore. Peu importe le mot&nbsp;: si tu sens que tu ne choisis plus, ça vaut la peine de t'en occuper.</p></details>
-      <details><summary><span class="num">03</span><span>Un professionnel m'a dit que ce n'était pas un problème.</span></summary><p>Tu as essayé d'arrêter et tu n'y arrives pas&nbsp;? Alors c'est un problème pour toi, et tu as raison de t'en occuper. Tu peux demander un autre avis, ou en parler dans le Cercle.</p></details>
-      <details><summary><span class="num">04</span><span>Je peux voir un psy et être dans le Cercle&nbsp;?</span></summary><p>Oui. Avec ton psy, tu travailles sur ton histoire. Dans le Cercle, tu travailles sur ce que tu vis au quotidien. Les deux vont bien ensemble.</p></details>
-      <details><summary><span class="num">05</span><span>Le centre d'addictologie, c'est pour moi&nbsp;?</span></summary><p>S'il y en a un près de chez toi et que tu as envie d'y aller, vas-y. C'est gratuit, et tu peux y aller sans rien dire à personne. Tu peux rejoindre le Cercle en même temps.</p></details>
-      <details><summary><span class="num">06</span><span>Et les groupes d'entraide&nbsp;?</span></summary><p>Là-bas, tu n'es plus seul, et c'est déjà beaucoup. Dans le Cercle aussi, tu échanges avec d'autres hommes, en ligne et gratuitement.</p></details>
-      <details><summary><span class="num">07</span><span>Je n'ose pas en parler en face.</span></summary><p>Dans le Cercle, tu peux commencer par lire, sans rien écrire. Le jour où tu es prêt, tu écris ton premier message, et je te réponds.</p></details>
-      <details><summary><span class="num">08</span><span>Est-ce que c'est discret&nbsp;?</span></summary><p>Tout se passe en ligne. Le Cercle est un groupe privé. Les personnes qui n'en font pas partie ne voient ni les membres ni les messages. À l'intérieur, les membres se voient entre eux.</p></details>
+      <details><summary><span class="num">02</span><span>Faut-il voir un psy avant un coach&nbsp;?</span></summary><p>Non, sauf si tu te reconnais dans une des situations plus haut&nbsp;: des idées noires, une dépression, un trauma, ou des pannes qui peuvent avoir une cause physique. Sinon, tu peux commencer directement.</p></details>
+      <details><summary><span class="num">03</span><span>Le porno, c'est vraiment une addiction&nbsp;?</span></summary><p>Les spécialistes en débattent encore. Peu importe le mot&nbsp;: si tu sens que tu ne choisis plus, ça vaut la peine de t'en occuper.</p></details>
+      <details><summary><span class="num">04</span><span>Un professionnel m'a dit que ce n'était pas un problème.</span></summary><p>Tu as essayé d'arrêter et tu n'y arrives pas&nbsp;? Alors c'est un problème pour toi, et tu as raison de t'en occuper. Tu peux demander un autre avis, ou en parler pendant un appel avec moi.</p></details>
+      <details><summary><span class="num">05</span><span>Je peux voir un psy et un coach en même temps&nbsp;?</span></summary><p>Oui. Avec ton psy, tu travailles sur ton histoire. Avec moi, tu travailles sur ce que tu fais au quotidien. Les deux vont bien ensemble.</p></details>
+      <details><summary><span class="num">06</span><span>Le centre d'addictologie, c'est pour moi&nbsp;?</span></summary><p>S'il y en a un près de chez toi et que tu as envie d'y aller, vas-y. C'est gratuit, et tu peux y aller sans rien dire à personne. Tu peux rejoindre le Cercle en même temps.</p></details>
+      <details><summary><span class="num">07</span><span>Et les groupes d'entraide&nbsp;?</span></summary><p>Là-bas, tu n'es plus seul, et c'est déjà beaucoup. Dans le Cercle aussi, tu échanges avec d'autres hommes, en ligne et gratuitement.</p></details>
+      <details><summary><span class="num">08</span><span>Combien ça coûte&nbsp;?</span></summary><p>L'appel est gratuit, le Cercle aussi. Le reste, on en parle pendant l'appel, si tu en as besoin.</p></details>
+      <details><summary><span class="num">09</span><span>Je n'ose pas en parler en face.</span></summary><p>Tu peux commencer par le Cercle, en lisant sans rien écrire. Le jour où tu es prêt, tu écris ton premier message, et je te réponds.</p></details>
+      <details><summary><span class="num">10</span><span>Est-ce que c'est discret&nbsp;?</span></summary><p>Tout se passe en ligne, l'appel aussi. Le Cercle est un groupe privé. Les personnes qui n'en font pas partie ne voient ni les membres ni les messages. À l'intérieur, les membres se voient entre eux.</p></details>
     </div>
   </div>
 </section>
 
-<!-- 8. Appel final -->
+<!-- 9. Appel final -->
 <section class="fin">
   <div class="wrap">
     <h2 class="apparait">Tu n'as plus à garder ça <span class="gris">pour toi.</span></h2>
-    <p class="apparait">Dans le Cercle, tu commences par regarder ce qui se passe juste avant de craquer. Et tu n'es plus seul face à ça. C'est un groupe privé et gratuit, et je t'y accueille <span style="white-space:nowrap">moi-même</span>.</p>
-    <a class="bouton apparait" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a>
-    <p class="appel apparait">Tu préfères en parler de vive voix&nbsp;? <a class="lien" href="/appel/">Réserve un appel de 30 minutes avec moi</a>, gratuit, pour regarder ta situation.</p>
+    <p class="apparait">En une demi-heure, on regarde ta situation ensemble. Tu repars en sachant vers qui aller&nbsp;: vers moi, ou vers quelqu'un d'autre si c'est mieux pour toi.</p>
+    <a class="bouton apparait" href="/appel/">Je réserve mon appel gratuit</a>
+    <p class="appel apparait">Tu préfères commencer sans parler à personne&nbsp;? <a class="lien" href="https://www.skool.com/encontrole">Rejoins le Cercle</a>, un groupe privé et gratuit où je t'accueille <span style="white-space:nowrap">moi-même</span>.</p>
   </div>
 </section>
 
