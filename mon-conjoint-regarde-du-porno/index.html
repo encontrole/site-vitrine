@@ -199,10 +199,13 @@
   .tous-avis { margin-top:28px; }
 
   /* Par où commencer : la séance en premier et plus grande, la page pour lui à côté */
-  .voies { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:24px; align-items:stretch; }
-  .voie.principale { border-color:#4A4A4A; background:#111; }
-  .voie.principale h3 { font-size:clamp(32px, 3.4vw, 46px); }
-  .repart { list-style:none; margin:14px 0 22px; display:grid; gap:10px; }
+  .voies { display:grid; gap:24px; }
+  .voie.principale { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); grid-template-areas:"texte repart" "action repart"; column-gap:56px; align-items:center; border-color:#4A4A4A; background:#111; }
+  .seance-texte { grid-area:texte; align-self:end; }
+  .seance-repart { grid-area:repart; }
+  .voie.principale .action { grid-area:action; align-self:start; margin-top:0; padding-top:30px; }
+  .voie .repart-titre { font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--gris); }
+  .repart { list-style:none; margin:14px 0 0; display:grid; gap:10px; }
   .repart li { position:relative; padding:14px 18px 14px 22px; border-left:3px solid #4A4A4A; background:#161616; font-size:18px; line-height:1.5; color:var(--blanc); }
   .voie { display:flex; flex-direction:column; align-items:flex-start; padding:44px 40px 40px; border:1px solid #2A2A2A; }
   .voie h3 { font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; text-transform:uppercase; font-size:clamp(28px, 2.8vw, 36px); line-height:.98; color:var(--blanc); margin-bottom:22px; }
@@ -211,6 +214,9 @@
   .voie .detail { font-size:15px; letter-spacing:.04em; color:var(--gris); }
   .voie .action { margin-top:auto; padding-top:32px; }
   .voie .question { margin-top:18px; font-size:15px; color:var(--gris); }
+  .voie.lui { flex-direction:row; align-items:center; justify-content:space-between; gap:40px; padding:32px 40px; }
+  .voie.lui h3 { margin-bottom:10px; }
+  .voie.lui .action { margin:0; padding:0; flex-shrink:0; }
 
   /* FAQ */
   .faq .texte { max-width:820px; }
@@ -270,6 +276,9 @@
     .citation.une q { font-size:20px; }
     .voies { grid-template-columns:1fr; gap:16px; }
     .voie { padding:32px 22px 28px; }
+    .voie.principale { grid-template-columns:1fr; grid-template-areas:"texte" "repart" "action"; row-gap:28px; }
+    .voie.principale .action { padding-top:0; }
+    .voie.lui { flex-direction:column; align-items:flex-start; gap:18px; padding:28px 22px; }
     .voie .action { width:100%; }
     .faq summary { padding:20px 36px 20px 0; font-size:18px; }
     .faq summary .num { font-size:24px; flex-basis:40px; }
@@ -506,24 +515,30 @@
     <h2 class="apparait">Par où <span class="gris">commencer</span></h2>
     <div class="voies">
       <div class="voie principale apparait">
-        <h3>Vous tournez en rond, et vous voulez savoir où vous en êtes</h3>
-        <p>Vous me racontez ce qui se passe avec lui, sans rien enjoliver. Je vous dis ce que j'entends derrière ce qu'il fait et ce qu'il vous dit, avec le regard de quelqu'un qui l'a vécu de l'intérieur.</p>
-        <p>Vous repartez en sachant 3 choses.</p>
-        <ul class="repart">
-          <li>Ce que vous lui dites, et quand.</li>
-          <li>Ce que vous acceptez, et ce que vous n'acceptez plus.</li>
-          <li>À quoi vous verrez qu'il change pour de vrai.</li>
-        </ul>
-        <p>1 heure en visio. Vous n'avez pas besoin de son accord.</p>
-        <p class="detail">Google Meet · 150&nbsp;€, réglés à la réservation · pas une thérapie</p>
+        <div class="seance-texte">
+          <h3>Vous tournez en rond, et vous voulez savoir où vous en êtes</h3>
+          <p>Vous me racontez ce qui se passe avec lui, sans rien enjoliver. Je vous dis ce que j'entends derrière ce qu'il fait et ce qu'il vous dit, avec le regard de quelqu'un qui l'a vécu de l'intérieur.</p>
+          <p>Vous n'avez pas besoin de son accord pour réserver.</p>
+        </div>
         <div class="action">
-          <a class="bouton" href="https://calendly.com/theomoreau/seance-conjointe">Réserver la séance</a>
-          <p class="question">Une question avant&nbsp;? <a class="lien" href="mailto:theo@encontrole.fr?subject=S%C3%A9ance%20conjointe">Écrivez-moi</a>. Je vous réponds moi-même.</p>
+            <p class="detail">1 heure en visio · 150&nbsp;€, réglés à la réservation</p>
+            <p><a class="bouton" href="https://calendly.com/theomoreau/seance-conjointe">Réserver la séance</a></p>
+            <p class="question">Une question avant&nbsp;? <a class="lien" href="mailto:theo@encontrole.fr?subject=S%C3%A9ance%20conjointe">Écrivez-moi</a>. Je vous réponds <span style="white-space:nowrap">moi-même</span>.</p>
+        </div>
+        <div class="seance-repart">
+          <p class="repart-titre">Vous repartez au clair sur 3 choses</p>
+          <ul class="repart">
+            <li>Comment lui en parler, et à quel moment.</li>
+            <li>Ce que vous voulez lui demander, et jusqu'où vous êtes prête à attendre.</li>
+            <li>À quoi vous verrez qu'il change pour de vrai.</li>
+          </ul>
         </div>
       </div>
-      <div class="voie apparait">
-        <h3>Il est prêt à se faire aider</h3>
-        <p>Montrez-lui la page que j'ai écrite pour lui. Il y trouve ce qu'il peut faire, ce qu'il doit éviter, et un appel gratuit de 30 minutes avec moi. C'est à lui de le réserver.</p>
+      <div class="voie lui apparait">
+        <div>
+          <h3>Il est prêt à se faire aider</h3>
+          <p>Montrez-lui la page que j'ai écrite pour lui. Il y trouve ce qu'il peut faire, ce qu'il doit éviter, et un appel gratuit de 30 minutes avec moi. C'est à lui de le réserver.</p>
+        </div>
         <div class="action"><a class="lien" href="/elle-a-decouvert/">Lui montrer sa page →</a></div>
       </div>
     </div>
