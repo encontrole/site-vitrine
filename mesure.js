@@ -11,7 +11,7 @@
     if (/trustpilot\.com/.test(href)) return 'Trustpilot';
     if (/\/(test-addiction-porno|matrice-porno)\/?$/.test(href)) return 'Test suis-je accro';
     if (/\/qui-choisit\/?$/.test(href)) return 'Test qui choisit';
-    var g = href.match(/\/(arreter-le-porno|addiction-sexuelle|porno-et-erection|psy-sexologue-ou-coach|elle-a-decouvert|mon-conjoint-regarde-du-porno)\/?$/);
+    var g = href.match(/\/(arreter-le-porno|addiction-sexuelle|porno-et-erection|psy-sexologue-ou-coach|elle-a-decouvert|mon-conjoint-regarde-du-porno|addiction-onlyfans)\/?$/);
     if (g) return 'Page : ' + g[1];
     if (/\/mon-histoire\/?(#.*)?$/.test(href)) return 'Mon histoire';
     return null;
