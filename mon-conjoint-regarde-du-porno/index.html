@@ -35,10 +35,10 @@
       "@type": "FAQPage",
       "mainEntity": [
         {"@type": "Question", "name": "Est-ce que c'est de ma faute ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Il en regardait sans doute avant de vous connaître, et ce qu'il fait lui appartient. Vous pouvez lui dire ce que vous ressentez, vous n'avez pas à porter ce qu'il fait."}},
-        {"@type": "Question", "name": "Regarder du porno, c'est tromper ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous seule pouvez dire ce que vous vivez comme une trahison. Beaucoup de femmes qui m'écrivent le vivent comme ça, à cause des autres femmes à l'écran, et surtout à cause du secret."}},
+        {"@type": "Question", "name": "Regarder du porno, c'est tromper ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous seule pouvez dire ce que vous vivez comme une trahison. Beaucoup de femmes qui m'écrivent le vivent comme ça, à cause des autres femmes à l'écran, et, quand il le cache, à cause du secret."}},
         {"@type": "Question", "name": "Il ne me touche plus, mais il continue à se masturber. Pourquoi ?", "acceptedAnswer": {"@type": "Answer", "text": "Devant un écran, il n'a rien à donner, personne ne le regarde, et il ne risque pas d'échouer. Avec vous, il y a tout ça. Plus il s'habitue à cette facilité, plus il a du mal à revenir vers vous. Vous n'y êtes pour rien."}},
         {"@type": "Question", "name": "Dois-je installer un bloqueur ou surveiller son téléphone ?", "acceptedAnswer": {"@type": "Answer", "text": "Il peut installer un bloqueur lui-même, s'il le décide. Si c'est vous qui contrôlez, vous devenez sa police, vous vous épuisez, et le jour où vous ne regardez plus, il n'a rien construit pour tenir."}},
-        {"@type": "Question", "name": "Comment lui en parler sans dire comment je l'ai su ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous n'avez pas à vous justifier. Dites-lui que vous savez, et ce que ça vous fait. S'il ramène la discussion sur « tu as fouillé mon téléphone », ne le suivez pas : la question, c'est ce qu'il vous cache."}},
+        {"@type": "Question", "name": "Comment lui en parler sans dire comment je l'ai su ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous n'avez pas à vous justifier. Dites-lui que vous savez, et ce que ça vous fait. S'il ramène la discussion sur « tu as fouillé mon téléphone », ne le suivez pas : la question, c'est ce qu'il fait, et ce que ça vous fait."}},
         {"@type": "Question", "name": "Il dit qu'il n'a pas de problème. Que faire ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous ne pouvez pas le forcer à le voir. Vous pouvez lui dire ce que vous acceptez et ce que vous n'acceptez plus, et vous y tenir. Proposez-lui de ne pas en regarder pendant 1 mois. Si c'est facile pour lui, tant mieux. Sinon, il saura."}},
         {"@type": "Question", "name": "Il a des problèmes d'érection. C'est lié ?", "acceptedAnswer": {"@type": "Answer", "text": "Ça peut l'être, sans que ce soit forcément la seule explication. La peur de ne pas y arriver, la pression ou la fatigue comptent aussi. J'en parle sur la page Porno et érection, écrite pour les hommes."}},
         {"@type": "Question", "name": "Je peux lui montrer cette page ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Et s'il est prêt à en parler, montrez-lui aussi la page écrite pour lui."}},
@@ -113,6 +113,47 @@
   .signes li { display:grid; grid-template-columns:64px minmax(0,1fr); align-items:baseline; padding:22px 0; border-bottom:1px solid var(--trait); font-size:19px; line-height:1.55; color:var(--gris); }
   .signes .num { font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; font-size:34px; line-height:1; color:#3A3A3A; }
   .signes strong { color:var(--blanc); font-weight:600; }
+
+
+  /* Cartes de scènes (section 2) */
+  .scenes { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:18px; }
+  .scene { padding:30px 26px 32px; border:1px solid #2A2A2A; }
+  .scene .num { display:block; font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; font-size:40px; line-height:1; color:#3A3A3A; margin-bottom:22px; }
+  .scene .quand { margin:0 0 12px; font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--blanc); }
+  .scene p { margin:0; font-size:17px; line-height:1.55; color:var(--gris); }
+  /* Ce qu'elle ressent : de grands mots, l'un après l'autre */
+  .ressentis { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:30px; border-top:1px solid var(--trait); padding-top:34px; }
+  .ressenti .mot { margin:0 0 12px; font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; text-transform:uppercase; font-size:clamp(32px, 3.5vw, 48px); line-height:.95; color:var(--blanc); }
+  .ressenti p { margin:0; font-size:17px; line-height:1.5; color:var(--gris); }
+  /* Ce qu'elle a essayé : des étiquettes qui se barrent */
+  .essais { list-style:none; display:flex; flex-wrap:wrap; gap:12px; max-width:900px; }
+  .essais li { padding:12px 18px; border:1px solid #3A3A3A; font-size:17px; color:var(--texte); text-decoration:line-through 2px transparent; transition:text-decoration-color .6s ease, color .6s ease; }
+  .essais.vu li { text-decoration-color:#8A8A8A; color:#8A8A8A; }
+  .grande { max-width:900px; margin:56px 0 40px; font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; text-transform:uppercase; font-size:clamp(30px, 3.6vw, 48px); line-height:1; color:var(--blanc); }
+  .grande .gris { display:block; color:var(--gris); }
+  /* Apparition décalée des éléments d'un même bloc */
+  .scenes .scene, .ressentis .ressenti { opacity:0; transition:opacity .9s ease-out; }
+  .scenes.vu .scene, .ressentis.vu .ressenti { opacity:1; }
+  .scenes .scene:nth-child(2), .ressentis .ressenti:nth-child(2) { transition-delay:.35s; }
+  .scenes .scene:nth-child(3), .ressentis .ressenti:nth-child(3) { transition-delay:.7s; }
+  .scenes .scene:nth-child(4), .ressentis .ressenti:nth-child(4) { transition-delay:1.05s; }
+  .essais li:nth-child(1) { transition-delay:0.90s; }
+  .essais li:nth-child(2) { transition-delay:1.15s; }
+  .essais li:nth-child(3) { transition-delay:1.40s; }
+  .essais li:nth-child(4) { transition-delay:1.65s; }
+  .essais li:nth-child(5) { transition-delay:1.90s; }
+  .essais li:nth-child(6) { transition-delay:2.15s; }
+  @media (max-width:860px) {
+    .scenes { grid-template-columns:1fr 1fr; gap:12px; }
+    .scene { padding:22px 18px 24px; }
+    .scene .num { font-size:30px; margin-bottom:14px; }
+    .scene p { font-size:16px; }
+    .ressentis { grid-template-columns:1fr 1fr; gap:26px 18px; }
+    .essais li { font-size:15px; padding:10px 14px; }
+    .grande { margin:44px 0 32px; }
+  }
+  @media (max-width:520px) { .scenes { grid-template-columns:1fr; } .scene { padding:18px 18px 20px; } .scene .num { display:inline-block; font-size:22px; margin:0 10px 10px 0; } .scene .quand { display:inline-block; } }
+  @media (prefers-reduced-motion:reduce) { .scenes .scene, .ressentis .ressenti { opacity:1; } .essais li { text-decoration-color:#8A8A8A; color:#8A8A8A; } }
 
   /* Ses phrases : en grand, ce qu'il y a derrière et quoi en faire à côté */
   .gestes { border-top:1px solid var(--trait); }
@@ -274,8 +315,8 @@
 <section class="ouverture">
   <div class="fond" aria-hidden="true"><video muted loop playsinline preload="none" disablepictureinpicture></video></div>
   <div class="wrap">
-    <h1 class="titre">Il regarde du porno <span class="gris">et il vous le cache</span></h1>
-    <p class="promesse moments"><span class="actif">Vous avez vu son historique.</span><span>Il se couche de plus en plus tard.</span><span>Il ne vous touche presque plus.</span><span>Il vous avait promis d'arrêter.</span><span>Il vous dit que ça n'a rien à voir avec vous.</span></p>
+    <h1 class="titre">Il regarde du porno <span class="gris">et vous n'en dormez plus</span></h1>
+    <p class="promesse moments"><span class="actif">Il dit que tous les hommes en regardent.</span><span>Vous avez vu son historique.</span><span>Il se couche de plus en plus tard.</span><span>Il ne vous touche presque plus.</span><span>Il vous avait promis d'arrêter.</span><span>Il vous dit que ça n'a rien à voir avec vous.</span><span>Il ne s'en cache même plus.</span></p>
     <p class="chapeau">Vous vous demandez si vous exagérez, si c'est grave, et comment lui en parler sans finir encore en dispute.</p>
     <p class="chapeau">J'ai été cet homme-là. Je vous explique ce qui se passe dans sa tête, et ce que vous pouvez faire, vous.</p>
     <p class="rassure">Aucune image explicite sur cette page.</p>
@@ -286,12 +327,12 @@
 <!-- 2. Vous, en ce moment -->
 <section id="suite">
   <div class="wrap">
-    <h2 class="apparait">Vous surveillez, <span class="gris">et c'est vous qui ne vivez plus</span></h2>
-    <div class="texte-long apparait">
-      <p>Avant de savoir, vous aviez déjà senti qu'il s'éloignait. Il restait sur le canapé quand vous alliez vous coucher. Vous faisiez moins l'amour, et vous pensiez que c'était la fatigue.</p>
-      <p>Puis vous avez vu. Depuis, vous regardez l'historique. Vous retenez l'heure à laquelle il se couche. Vous y pensez dès qu'il ferme la porte de la salle de bain. Vous n'osez plus sortir faire une course, parce que vous savez ce qu'il fera dès que vous serez partie.</p>
-      <p>Vous lui avez dit ce que vous ressentiez. Il vous a répondu qu'il vous aime, que tous les hommes en regardent, que ça n'a rien à voir avec vous.</p>
-      <p>Et à côté de ça, vous vous entendez bien. Vous faites plein de choses ensemble. C'est pour ça que vous ne comprenez pas.</p>
+    <h2 class="apparait">Vous y pensez tout le temps, <span class="gris">et c'est vous qui ne vivez plus</span></h2>
+    <div class="scenes apparait">
+      <div class="scene"><span class="num">01</span><p class="quand">Au début</p><p>Il restait sur le canapé quand vous alliez vous coucher. Vous pensiez que c'était la fatigue.</p></div>
+      <div class="scene"><span class="num">02</span><p class="quand">Maintenant</p><p>Vous retenez l'heure à laquelle il se couche. Vous n'osez plus sortir faire une course.</p></div>
+      <div class="scene"><span class="num">03</span><p class="quand">Quand vous lui en parlez</p><p>Il vous dit qu'il vous aime, que tous les hommes en regardent, que vous n'y êtes pour rien.</p></div>
+      <div class="scene"><span class="num">04</span><p class="quand">Et pourtant</p><p>Vous vous entendez bien, vous faites plein de choses ensemble. C'est pour ça que vous ne comprenez pas.</p></div>
     </div>
   </div>
 </section>
@@ -300,10 +341,13 @@
 <section>
   <div class="wrap">
     <h2 class="apparait">Vous <span class="gris">n'exagérez pas</span></h2>
-    <div class="texte-long apparait">
-      <p>Trahie, même s'il n'a jamais touché une autre femme. Comparée à des corps que vous ne verrez jamais. Dégoûtée, parfois, et vous n'osez pas le lui dire. Vous dormez mal. Il vous arrive de pleurer après l'amour, sans savoir lui expliquer pourquoi. Et vous n'en parlez à personne, parce que vous avez honte pour lui, ou pour vous.</p>
-      <p>Il n'y a pas «&nbsp;que&nbsp;» des vidéos. Il y a ce qu'il regarde, et il y a tout ce qu'il vous a caché pour continuer à le regarder. Pour beaucoup de femmes qui m'écrivent, c'est le mensonge qui fait le plus mal.</p>
+    <div class="ressentis apparait">
+      <div class="ressenti"><p class="mot">Trahie</p><p>Même s'il n'a jamais touché une autre femme.</p></div>
+      <div class="ressenti"><p class="mot">Comparée</p><p>À des corps que vous ne verrez jamais.</p></div>
+      <div class="ressenti"><p class="mot">Dégoûtée</p><p>Parfois, sans oser le lui dire.</p></div>
+      <div class="ressenti"><p class="mot">Seule</p><p>Vous n'en parlez à personne, par honte pour lui, ou pour vous.</p></div>
     </div>
+    <p class="texte-long apparait" style="margin-top:48px">Et s'il vous l'a caché, il y a le mensonge en plus. Pour beaucoup de femmes qui m'écrivent, c'est ce qui fait le plus mal.</p>
     <p class="bandeau apparait">Ce n'est pas votre faute. Il ne regarde pas du porno parce que vous ne lui suffisez pas. Il en regardait sans doute bien avant de vous connaître.</p>
   </div>
 </section>
@@ -354,7 +398,7 @@
         <div><span class="num">04</span><p class="voix"><span>«&nbsp;</span>C'est toi qui es coincée.<span>&nbsp;»</span></p></div>
         <div class="reponse">
           <p><span class="etiquette">Ce qu'il y a derrière</span>Il se sent pris au piège, et il vous renvoie la faute. C'est plus facile pour lui que de reconnaître qu'il n'arrive plus à s'arrêter.</p>
-          <p class="place"><span class="etiquette">Ce que vous pouvez en faire</span><strong>Ne vous défendez pas sur ce terrain.</strong> Vous n'avez pas à prouver que vous êtes assez ouverte. Revenez à ce qu'il vous cache, et à ce que vous vivez.</p>
+          <p class="place"><span class="etiquette">Ce que vous pouvez en faire</span><strong>Ne vous défendez pas sur ce terrain.</strong> Vous n'avez pas à prouver que vous êtes assez ouverte. Revenez à ce que vous vivez, vous.</p>
         </div>
       </div>
       <div class="geste apparait">
@@ -379,12 +423,15 @@
 <section>
   <div class="wrap">
     <h2 class="apparait">Peut-il changer&nbsp;? <span class="gris">Oui, s'il le décide lui-même.</span></h2>
+    <p class="sous-titre apparait" style="margin-top:0">Vous avez peut-être déjà essayé</p>
+    <ul class="essais apparait">
+      <li>Le surveiller</li><li>Lui installer un bloqueur</li><li>Faire plus souvent l'amour</li><li>Regarder avec lui</li><li>Vous taire</li><li>Lui poser un ultimatum</li>
+    </ul>
+    <p class="texte-long apparait" style="margin-top:36px">Si rien n'a changé, ce n'est pas que vous vous y êtes mal prise. Il n'y retourne pas parce qu'il lui manque quelque chose avec vous. Et vous ne pouvez pas faire ce travail à sa place.</p>
+    <p class="grande apparait">La vraie question n'est pas de savoir s'il regrette. <span class="gris">C'est de savoir s'il accepte de se faire aider.</span></p>
     <div class="texte-long apparait">
-      <p>Vous avez peut-être déjà essayé de le surveiller, de lui installer un bloqueur, de faire plus souvent l'amour, de regarder avec lui, de vous taire ou de lui poser un ultimatum. Si rien n'a changé, ce n'est pas que vous vous y êtes mal prise. Il n'y retourne pas parce qu'il lui manque quelque chose avec vous.</p>
       <p>Un homme peut sortir du porno, et pour de bon. J'en suis sorti, et j'accompagne des hommes qui en sortent.</p>
-      <p>Mais vous ne pouvez pas faire ce travail à sa place. Vous n'avez pas à devenir responsable de sa guérison en le surveillant, ni à lui trouver de l'aide qu'il ne cherche pas.</p>
-      <p>La vraie question n'est pas de savoir s'il regrette. C'est de savoir s'il est prêt à reconnaître ce qui se passe sans le minimiser, et à se faire aider.</p>
-      <p><strong>Rester ou partir</strong>, je ne le déciderai pas à votre place. S'il refuse toute aide, continue de vous mentir ou répète les mêmes promesses, vous avez le droit de vous demander si cette relation vous respecte encore. Et vous n'êtes pas obligée de décider aujourd'hui.</p>
+      <p><strong>Rester ou partir</strong>, je ne le déciderai pas à votre place. S'il refuse toute aide ou répète les mêmes promesses, vous avez le droit de vous demander si cette relation vous respecte encore. Et vous n'êtes pas obligée de décider aujourd'hui.</p>
     </div>
     <p class="sous-titre apparait">Le jour où il en sort</p>
     <div class="duo apparait">
@@ -457,9 +504,8 @@
       </div>
       <div class="voie apparait">
         <h3>Vous avez besoin d'y voir clair, pour vous</h3>
-        <p>On prend 1 heure en visio, vous et moi. Vous me racontez ce que vous vivez, je vous explique ce qui se passe dans sa tête, et vous repartez en sachant quoi lui dire, ce que vous pouvez lui demander, et à quoi vous verrez qu'il change vraiment.</p>
-        <p>Cette heure n'est pas pour le soigner, elle est pour vous. Vous n'avez pas besoin de son accord, ni d'attendre qu'il fasse le premier pas. Ce n'est pas une thérapie, et je ne déciderai pas à votre place.</p>
-        <p class="detail">1 heure sur Google Meet · 150&nbsp;€, réglés à la réservation</p>
+        <p>1 heure en visio, vous et moi. Vous repartez en sachant quoi lui dire, ce que vous pouvez lui demander, et à quoi vous verrez qu'il change vraiment. Vous n'avez pas besoin de son accord.</p>
+        <p class="detail">Google Meet · 150&nbsp;€, réglés à la réservation · pas une thérapie</p>
         <div class="action">
           <a class="bouton" href="https://calendly.com/theomoreau/seance-conjointe">Réserver la séance</a>
           <p class="question">Une question avant&nbsp;? <a class="lien" href="mailto:theo@encontrole.fr?subject=S%C3%A9ance%20conjointe">Écrivez-moi</a>. Je vous réponds moi-même.</p>
@@ -475,10 +521,10 @@
     <h2 class="apparait">Les questions <span class="gris">que les femmes me posent</span></h2>
     <div class="texte">
       <details><summary><span class="num">01</span><span>Est-ce que c'est de ma faute&nbsp;?</span></summary><p>Non. Il en regardait sans doute avant de vous connaître, et ce qu'il fait lui appartient. Vous pouvez lui dire ce que vous ressentez, vous n'avez pas à porter ce qu'il fait.</p></details>
-      <details><summary><span class="num">02</span><span>Regarder du porno, c'est tromper&nbsp;?</span></summary><p>Vous seule pouvez dire ce que vous vivez comme une trahison. Beaucoup de femmes qui m'écrivent le vivent comme ça, à cause des autres femmes à l'écran, et surtout à cause du secret.</p></details>
+      <details><summary><span class="num">02</span><span>Regarder du porno, c'est tromper&nbsp;?</span></summary><p>Vous seule pouvez dire ce que vous vivez comme une trahison. Beaucoup de femmes qui m'écrivent le vivent comme ça, à cause des autres femmes à l'écran, et, quand il le cache, à cause du secret.</p></details>
       <details><summary><span class="num">03</span><span>Il ne me touche plus, mais il continue à se masturber. Pourquoi&nbsp;?</span></summary><p>Devant un écran, il n'a rien à donner, personne ne le regarde, et il ne risque pas d'échouer. Avec vous, il y a tout ça. Plus il s'habitue à cette facilité, plus il a du mal à revenir vers vous. Vous n'y êtes pour rien.</p></details>
       <details><summary><span class="num">04</span><span>Dois-je installer un bloqueur ou surveiller son téléphone&nbsp;?</span></summary><p>Il peut installer un bloqueur lui-même, s'il le décide. Si c'est vous qui contrôlez, vous devenez sa police, vous vous épuisez, et le jour où vous ne regardez plus, il n'a rien construit pour tenir.</p></details>
-      <details><summary><span class="num">05</span><span>Comment lui en parler sans dire comment je l'ai su&nbsp;?</span></summary><p>Vous n'avez pas à vous justifier. Dites-lui que vous savez, et ce que ça vous fait. S'il ramène la discussion sur «&nbsp;tu as fouillé mon téléphone&nbsp;», ne le suivez pas&nbsp;: la question, c'est ce qu'il vous cache.</p></details>
+      <details><summary><span class="num">05</span><span>Comment lui en parler sans dire comment je l'ai su&nbsp;?</span></summary><p>Vous n'avez pas à vous justifier. Dites-lui que vous savez, et ce que ça vous fait. S'il ramène la discussion sur «&nbsp;tu as fouillé mon téléphone&nbsp;», ne le suivez pas&nbsp;: la question, c'est ce qu'il fait, et ce que ça vous fait.</p></details>
       <details><summary><span class="num">06</span><span>Il dit qu'il n'a pas de problème. Que faire&nbsp;?</span></summary><p>Vous ne pouvez pas le forcer à le voir. Vous pouvez lui dire ce que vous acceptez et ce que vous n'acceptez plus, et vous y tenir. Proposez-lui de ne pas en regarder pendant 1 mois. Si c'est facile pour lui, tant mieux. Sinon, il saura.</p></details>
       <details><summary><span class="num">07</span><span>Il a des problèmes d'érection. C'est lié&nbsp;?</span></summary><p>Ça peut l'être, sans que ce soit forcément la seule explication. La peur de ne pas y arriver, la pression ou la fatigue comptent aussi. J'en parle sur la page <a class="lien" href="/porno-et-erection/">Porno et érection</a>, écrite pour les hommes.</p></details>
       <details><summary><span class="num">08</span><span>Je peux lui montrer cette page&nbsp;?</span></summary><p>Oui. Et s'il est prêt à en parler, montrez-lui aussi <a class="lien" href="/elle-a-decouvert/">la page écrite pour lui</a>.</p></details>
