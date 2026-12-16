@@ -162,11 +162,14 @@
   .moi .texte-long { font-size:19px; }
 
   /* Avis : texte sur noir, trait à gauche, jamais d'encadré blanc (réservé aux boutons) */
-  .citations { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:44px; margin-top:72px; }
-  .citation { border-left:3px solid var(--blanc); padding:2px 0 2px 24px; }
+  .citations { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:48px 44px; margin-top:72px; }
+  .citation { border-left:3px solid var(--blanc); padding:2px 0 2px 24px; display:flex; flex-direction:column; }
+  .citation cite { margin-top:auto; padding-top:16px; }
+  .citation.une { grid-column:1 / -1; max-width:860px; }
+  .citation.une q { font-size:24px; line-height:1.5; }
   .citation::before { content:"«"; display:block; font-family:'Archivo', sans-serif; font-weight:700; font-size:56px; line-height:.8; color:#3A3A3A; margin-bottom:10px; }
   .citation q { display:block; quotes:none; font-size:18px; line-height:1.55; color:var(--texte); }
-  .citation cite { display:block; margin-top:16px; font-style:normal; font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gris); }
+  .citation cite { display:block; font-style:normal; font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gris); }
   .citation cite small { display:block; margin-top:4px; font-size:12px; font-weight:400; letter-spacing:.04em; text-transform:none; color:#8A8A8A; }
   .tous-avis { margin-top:28px; }
 
@@ -233,6 +236,7 @@
     .ouverture .fond video { object-position:50% 35%; }
     .ouverture .fond::after { background:linear-gradient(180deg, rgba(10,10,10,.35) 0%, rgba(10,10,10,0) 25%, rgba(10,10,10,.55) 65%, var(--noir) 100%); }
     .citations { grid-template-columns:1fr; gap:34px; margin-top:52px; }
+    .citation.une q { font-size:20px; }
     .faq summary { padding:20px 36px 20px 0; font-size:18px; }
     .faq summary .num { font-size:24px; flex-basis:40px; }
     .faq details p { padding-left:40px; }
@@ -435,13 +439,13 @@
       <figure class="photo portrait apparait"><img src="theo-moreau-qui-je-suis.webp" width="640" height="800" loading="lazy" decoding="async" alt="Théo Moreau, en noir et blanc, le regard baissé."></figure>
       <div>
         <h2 class="apparait">Je ne fais que ça, <span class="gris">et j'ai tout entendu</span></h2>
-        <p class="texte-long apparait">Je m'appelle Théo Moreau. Pendant des années, je ne choisissais plus ma sexualité. J'en suis sorti, c'est derrière moi. Depuis plus de 7 ans, j'aide des hommes à sortir du porno. Avec moi, tu peux tout dire, même ce que tu n'as pas encore réussi à lui dire. <a class="lien" href="/mon-histoire/">Lire mon histoire</a></p>
+        <p class="texte-long apparait">Je m'appelle Théo Moreau. Pendant des années, j'ai été accro au porno. C'est derrière moi. Depuis plus de 7 ans, j'aide des hommes à en sortir. Avec moi, tu peux tout dire, même ce que tu n'as pas encore réussi à lui dire. <a class="lien" href="/mon-histoire/">Lire mon histoire</a></p>
       </div>
     </div>
     <div class="citations">
+      <blockquote class="citation une apparait"><q>… il n'y a rien de mieux qu'un ancien addict pour conseiller et comprendre les personnes et leur entourage qui traversent cette épreuve.</q><cite>Ismahane<small>compagne d'un homme accro</small></cite></blockquote>
       <blockquote class="citation apparait"><q>Théo est à l'écoute et il ne juge pas.</q><cite>Boris</cite></blockquote>
       <blockquote class="citation apparait"><q>Je me sens plus aligné avec la personne que je veux être, plus dans le moment présent, plus proche de ma famille.</q><cite>Victor</cite></blockquote>
-      <blockquote class="citation apparait"><q>… il n'y a rien de mieux qu'un ancien addict pour conseiller et comprendre les personnes et leur entourage qui traversent cette épreuve.</q><cite>Ismahane<small>compagne d'un homme accro</small></cite></blockquote>
     </div>
     <p class="tous-avis apparait"><a class="lien" href="https://fr.trustpilot.com/review/encontrole.fr" target="_blank" rel="noopener">Lire les avis sur Trustpilot</a></p>
   </div>

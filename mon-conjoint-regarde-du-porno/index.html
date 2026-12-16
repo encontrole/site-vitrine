@@ -186,17 +186,24 @@
   .moi .texte-long { font-size:19px; }
 
   /* Avis : texte sur noir, trait à gauche, jamais d'encadré blanc (réservé aux boutons) */
-  .citations { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:44px; margin-top:72px; }
-  .citation { border-left:3px solid var(--blanc); padding:2px 0 2px 24px; }
+  .citations { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:48px 44px; margin-top:72px; }
+  .citation { border-left:3px solid var(--blanc); padding:2px 0 2px 24px; display:flex; flex-direction:column; }
+  .citation cite { margin-top:auto; padding-top:16px; }
+  .citation.une { grid-column:1 / -1; max-width:860px; }
+  .citation.une q { font-size:24px; line-height:1.5; }
   .citation::before { content:"«"; display:block; font-family:'Archivo', sans-serif; font-weight:700; font-size:56px; line-height:.8; color:#3A3A3A; margin-bottom:10px; }
   .citation q { display:block; quotes:none; font-size:18px; line-height:1.55; color:var(--texte); }
   .citation q + q { margin-top:12px; }
-  .citation cite { display:block; margin-top:16px; font-style:normal; font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gris); }
+  .citation cite { display:block; font-style:normal; font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gris); }
   .citation cite small { display:block; margin-top:4px; font-size:12px; font-weight:400; letter-spacing:.04em; text-transform:none; color:#8A8A8A; }
   .tous-avis { margin-top:28px; }
 
-  /* Par où commencer : deux voies, même poids */
-  .voies { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px; }
+  /* Par où commencer : la séance en premier et plus grande, la page pour lui à côté */
+  .voies { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:24px; align-items:stretch; }
+  .voie.principale { border-color:#4A4A4A; background:#111; }
+  .voie.principale h3 { font-size:clamp(32px, 3.4vw, 46px); }
+  .repart { list-style:none; margin:14px 0 22px; display:grid; gap:10px; }
+  .repart li { position:relative; padding:14px 18px 14px 22px; border-left:3px solid #4A4A4A; background:#161616; font-size:18px; line-height:1.5; color:var(--blanc); }
   .voie { display:flex; flex-direction:column; align-items:flex-start; padding:44px 40px 40px; border:1px solid #2A2A2A; }
   .voie h3 { font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; text-transform:uppercase; font-size:clamp(28px, 2.8vw, 36px); line-height:.98; color:var(--blanc); margin-bottom:22px; }
   .voie p { font-size:18px; line-height:1.6; color:var(--texte); }
@@ -260,6 +267,7 @@
     .moi { grid-template-columns:1fr; gap:36px; }
     .moi .portrait img { aspect-ratio:1/1; object-position:50% 20%; }
     .citations { grid-template-columns:1fr; gap:34px; margin-top:52px; }
+    .citation.une q { font-size:20px; }
     .voies { grid-template-columns:1fr; gap:16px; }
     .voie { padding:32px 22px 28px; }
     .voie .action { width:100%; }
@@ -484,7 +492,7 @@
       </div>
     </div>
     <div class="citations">
-      <blockquote class="citation apparait"><q>… ça a été pour moi un immense soulagement dans cette tornade émotionnelle…</q><q>… il n'y a rien de mieux qu'un ancien addict pour conseiller et comprendre les personnes et leur entourage qui traversent cette épreuve.</q><cite>Ismahane<small>compagne d'un homme accro</small></cite></blockquote>
+      <blockquote class="citation une apparait"><q>… ça a été pour moi un immense soulagement dans cette tornade émotionnelle…</q><q>… il n'y a rien de mieux qu'un ancien addict pour conseiller et comprendre les personnes et leur entourage qui traversent cette épreuve.</q><cite>Ismahane<small>compagne d'un homme accro</small></cite></blockquote>
       <blockquote class="citation apparait"><q>Théo est à l'écoute et il ne juge pas.</q><cite>Boris</cite></blockquote>
       <blockquote class="citation apparait"><q>Je me sens plus aligné avec la personne que je veux être, plus dans le moment présent, plus proche de ma famille.</q><cite>Victor</cite></blockquote>
     </div>
@@ -497,19 +505,26 @@
   <div class="wrap">
     <h2 class="apparait">Par où <span class="gris">commencer</span></h2>
     <div class="voies">
-      <div class="voie apparait">
-        <h3>Il est prêt à se faire aider</h3>
-        <p>Montrez-lui la page que j'ai écrite pour lui. Il y trouve ce qu'il peut faire, ce qu'il doit éviter, et il peut réserver un appel gratuit de 30 minutes avec moi. Cet appel, c'est à lui de le réserver.</p>
-        <div class="action"><a class="lien" href="/elle-a-decouvert/">Lui montrer sa page →</a></div>
-      </div>
-      <div class="voie apparait">
-        <h3>Vous avez besoin d'y voir clair, pour vous</h3>
-        <p>1 heure en visio, vous et moi. Vous repartez en sachant quoi lui dire et à quoi vous verrez qu'il change. Vous n'avez pas besoin de son accord.</p>
+      <div class="voie principale apparait">
+        <h3>Vous tournez en rond, et vous voulez savoir où vous en êtes</h3>
+        <p>Vous me racontez ce qui se passe avec lui, sans rien enjoliver. Je vous dis ce que j'entends derrière ce qu'il fait et ce qu'il vous dit, avec le regard de quelqu'un qui l'a vécu de l'intérieur.</p>
+        <p>Vous repartez en sachant 3 choses.</p>
+        <ul class="repart">
+          <li>Ce que vous lui dites, et quand.</li>
+          <li>Ce que vous acceptez, et ce que vous n'acceptez plus.</li>
+          <li>À quoi vous verrez qu'il change pour de vrai.</li>
+        </ul>
+        <p>1 heure en visio. Vous n'avez pas besoin de son accord.</p>
         <p class="detail">Google Meet · 150&nbsp;€, réglés à la réservation · pas une thérapie</p>
         <div class="action">
           <a class="bouton" href="https://calendly.com/theomoreau/seance-conjointe">Réserver la séance</a>
           <p class="question">Une question avant&nbsp;? <a class="lien" href="mailto:theo@encontrole.fr?subject=S%C3%A9ance%20conjointe">Écrivez-moi</a>. Je vous réponds moi-même.</p>
         </div>
+      </div>
+      <div class="voie apparait">
+        <h3>Il est prêt à se faire aider</h3>
+        <p>Montrez-lui la page que j'ai écrite pour lui. Il y trouve ce qu'il peut faire, ce qu'il doit éviter, et un appel gratuit de 30 minutes avec moi. C'est à lui de le réserver.</p>
+        <div class="action"><a class="lien" href="/elle-a-decouvert/">Lui montrer sa page →</a></div>
       </div>
     </div>
   </div>
