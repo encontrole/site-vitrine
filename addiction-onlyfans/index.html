@@ -75,7 +75,7 @@
           "name": "Je suis célibataire, je ne fais de mal à personne.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Peut-être. Ce qui compte, c'est de savoir si tu le choisis encore, et ce que ça te prend, ton argent, ton temps, et l'envie d'aller vers de vraies femmes. Si une conversation payée te paraît plus simple qu'un rendez-vous, c'est un signe à prendre au sérieux."
+            "text": "Peut-être. Demande-toi si tu le choisis encore, et ce que tu y laisses : ton argent, ton temps, et l'envie d'aller vers de vraies femmes. Si une conversation payée te paraît plus simple qu'un rendez-vous, c'est un signe à prendre au sérieux."
           }
         },
         {
@@ -373,6 +373,39 @@
   .sommes .chute p + p { margin-top:22px; }
   @media (prefers-reduced-motion:reduce) { .mots p, .compteur li, .compteur .total, .compteur .an { opacity:1; } }
   @media (max-width:860px) { .cote.sommes { margin-top:72px; } .aveu { margin:44px 0 22px; } }
+  /* Coulisses : la page de la créatrice devant, l'agence derrière */
+  .coulisses { margin:0; }
+  .coulisses .scene { position:relative; display:grid; grid-template-columns:minmax(0,380px) minmax(0,1fr); gap:56px; align-items:center; max-width:1000px; }
+  .coulisses .etiq { margin:0 0 16px; font-size:13px; font-weight:500; letter-spacing:.28em; text-transform:uppercase; color:var(--gris); }
+  .coulisses .devant, .coulisses .derriere { grid-row:1; }
+  .coulisses .devant { grid-column:1; }
+  .coulisses .derriere { grid-column:2; }
+  .coulisses .devant { position:relative; z-index:2; transition:transform 1.1s cubic-bezier(.6,0,.2,1); }
+  .coulisses .derriere { position:relative; z-index:1; padding:30px 30px 14px; border:1px dashed #3A3A3A; background:#0E0E0E; transition:transform 1.1s cubic-bezier(.6,0,.2,1), opacity 1.1s ease, filter 1.1s ease; }
+  .coulisses .tel { padding:20px 20px 24px; border:1px solid #2A2A2A; border-radius:28px; background:#111; }
+  .coulisses .tete-tel { display:flex; align-items:center; gap:12px; padding-bottom:16px; margin-bottom:18px; border-bottom:1px solid var(--trait); font-size:15px; color:var(--blanc); }
+  .coulisses .avatar { width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg, #5A5A5A, #2A2A2A); flex:none; }
+  .coulisses .enligne { margin-left:auto; font-size:12px; color:var(--gris); }
+  .coulisses .enligne::before { content:''; display:inline-block; width:7px; height:7px; margin-right:6px; border-radius:50%; background:#8FBF8F; vertical-align:1px; }
+  .coulisses .bulle { width:fit-content; max-width:88%; margin:0 0 10px; padding:11px 16px; border-radius:18px 18px 18px 4px; background:#222; font-size:16px; line-height:1.4; color:var(--texte); opacity:0; transform:translateY(8px); transition:opacity .6s ease, transform .6s ease; }
+  .coulisses .prix { width:fit-content; margin:6px 0 0; padding:9px 16px; border:1px solid #4A4A4A; border-radius:18px; font-size:14px; letter-spacing:.04em; color:var(--gris); opacity:0; transition:opacity .6s ease; }
+  .coulisses .derriere ul { list-style:none; margin:0; padding:0; }
+  .coulisses .derriere li { padding:14px 0 16px; border-top:1px solid var(--trait); font-size:17px; line-height:1.5; color:var(--gris); opacity:0; transform:translateX(-10px); transition:opacity .6s ease, transform .6s ease; }
+  .coulisses .derriere li b { color:var(--blanc); font-weight:600; }
+  .coulisses .bulle.vu, .coulisses .prix.vu, .coulisses .derriere li.vu { opacity:1; transform:none; }
+  .coulisses .scene.ferme .devant { transform:translateX(var(--dx, 0px)); }
+  .coulisses .scene.ferme .derriere { transform:translateX(var(--dx2, 0px)) scale(.9); opacity:.18; filter:blur(3px); }
+  .apres-coulisses { margin-top:56px; }
+  @media (max-width:860px) {
+    .coulisses .scene { grid-template-columns:1fr; gap:28px; }
+    .coulisses .devant { grid-column:1; grid-row:1; }
+    .coulisses .derriere { grid-column:1; grid-row:2; }
+    .coulisses .scene.ferme .devant { transform:none; }
+    .coulisses .scene.ferme .derriere { transform:translateY(-24px); opacity:0; filter:none; }
+    .coulisses .derriere { padding:24px 22px 10px; }
+    .apres-coulisses { margin-top:44px; }
+  }
+  @media (prefers-reduced-motion:reduce) { .coulisses .bulle, .coulisses .prix, .coulisses .derriere li { opacity:1; transform:none; } }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="54475980-299a-4263-b948-da50073b03c6" data-domains="www.encontrole.fr"></script>
 <script defer src="/mesure.js?v=5"></script>
@@ -402,7 +435,7 @@
   <div class="wrap">
     <p class="titre">Elle te répond à toi. <span class="gris">Comme à des milliers d'autres.</span></p>
     <h1 class="google">Addiction à OnlyFans&nbsp;: comment en sortir</h1>
-    <p class="promesse moments"><span class="actif">Un abonnement de plus, «&nbsp;juste pour voir&nbsp;».</span><span>Une vidéo débloquée en message privé.</span><span>Un pourboire pour qu'elle te remarque.</span><span>Tu attends sa réponse comme celle d'une amie.</span><span>Tu n'ouvres plus ton relevé de compte.</span><span>«&nbsp;Elle, c'est différent.&nbsp;»</span></p>
+    <p class="promesse moments"><span class="actif">Un abonnement de plus, «&nbsp;juste pour voir&nbsp;».</span><span>Une vidéo débloquée en message privé.</span><span>Un pourboire pour qu'elle te remarque.</span><span>Tu attends sa réponse comme celle d'une amie.</span><span>Tu paies pour qu'elle te réponde plus vite.</span><span>«&nbsp;Elle, c'est différent.&nbsp;»</span></p>
     <p class="rassure">Aucune image explicite sur cette page.</p>
   </div>
   <a class="descendre" href="#suite"><span>Lis la suite</span><span class="fleche" aria-hidden="true">↓</span></a>
@@ -443,32 +476,49 @@
 <section>
   <div class="wrap">
     <h2 class="apparait">Pourquoi <span class="gris">tu y retournes</span></h2>
-    <div class="mots apparait">
-      <p>«&nbsp;Elle te répond.&nbsp;»</p>
-      <p>«&nbsp;Elle se souvient de ton prénom.&nbsp;»</p>
-      <p>«&nbsp;Elle te dit que tu lui as manqué.&nbsp;»</p>
-    </div>
-    <p class="texte-long apparait apres-mots">Sur beaucoup de gros comptes, des employés d'agence écrivent à sa place, parfois avec des logiciels. Les agences les paient pour que tu reviennes, et pour que tu achètes la vidéo d'après.</p>
-    <p class="aveu apparait">Et elle le sait.</p>
-    <p class="texte-long apparait">Répondre à des milliers d'hommes comme si chacun était le seul, c'est son métier. Tu reviens parce que quelqu'un te répond, et ceux qui t'écrivent le savent mieux que toi.</p>
+    <p class="texte-long apparait" style="margin:-14px 0 56px">Tu reviens parce que quelqu'un te répond. Sur beaucoup de gros comptes, ce n'est pas elle qui t'écrit.</p>
+    <figure class="coulisses" aria-label="Ce que tu vois : sa page, et ses messages. Tu m'as manqué aujourd'hui. J'ai pensé à toi ce matin. J'ai une vidéo rien que pour toi, à débloquer pour 25 euros. Ce qu'il y a derrière : un employé d'agence écrit à sa place, à tour de rôle avec d'autres. Il a une fiche sur toi, avec ton prénom, ce que tu aimes et ce que tu as déjà payé. Il touche une part de chaque vidéo que tu achètes. Parfois, il fait écrire les messages par une IA.">
+      <div class="scene" aria-hidden="true">
+        <div class="derriere">
+          <p class="etiq">Ce qu'il y a derrière</p>
+          <ul>
+            <li><b>Un employé d'agence</b> écrit à sa place, à tour de rôle avec d'autres.</li>
+            <li><b>Une fiche sur toi</b>&nbsp;: ton prénom, ce que tu aimes, ce que tu as déjà payé.</li>
+            <li><b>Une part pour lui</b> sur chaque vidéo que tu achètes.</li>
+            <li><b>Parfois, une IA</b>&nbsp;: il lui fait écrire les messages.</li>
+          </ul>
+        </div>
+        <div class="devant">
+          <p class="etiq">Ce que tu vois</p>
+          <div class="tel">
+            <div class="tete-tel"><span class="avatar"></span><span class="nom">Sa page</span><span class="enligne">en ligne</span></div>
+            <p class="bulle">Coucou, tu m'as manqué aujourd'hui.</p>
+            <p class="bulle">J'ai pensé à toi ce matin.</p>
+            <p class="bulle">J'ai une vidéo rien que pour toi.</p>
+            <p class="prix">Débloquer · 25&nbsp;€</p>
+          </div>
+        </div>
+      </div>
+    </figure>
+    <p class="texte-long apparait apres-coulisses">Et elle le sait. Répondre à des milliers d'hommes comme si chacun était le seul, c'est son métier.</p>
     <div class="cote sommes">
-      <figure class="compteur" aria-label="Exemple d'un mois : 3 abonnements, 2 vidéos débloquées, un pourboire et un live, soit 121,98 euros, et 1 463,76 euros sur 1 an.">
-        <figcaption>Exemple d'un mois</figcaption>
+      <figure class="compteur" aria-label="Un mois, paiement par paiement : 3 abonnements à 3 créatrices, 2 vidéos débloquées en message privé, un pourboire et un live privé, soit 121,98 euros, et 1 463,76 euros sur 1 an.">
+        <figcaption>Un mois, paiement par paiement</figcaption>
         <ol aria-hidden="true">
-          <li><span>Abonnement</span><b>9,99&nbsp;€</b></li>
-          <li><span>Abonnement</span><b>14,99&nbsp;€</b></li>
-          <li><span>Vidéo débloquée</span><b>25&nbsp;€</b></li>
+          <li><span>Abonnement à sa page</span><b>9,99&nbsp;€</b></li>
+          <li><span>Abonnement à une 2<sup>e</sup> créatrice</span><b>14,99&nbsp;€</b></li>
+          <li><span>Vidéo débloquée en message privé</span><b>25&nbsp;€</b></li>
           <li><span>Pourboire</span><b>10&nbsp;€</b></li>
-          <li><span>Vidéo débloquée</span><b>30&nbsp;€</b></li>
-          <li><span>Live</span><b>20&nbsp;€</b></li>
-          <li><span>Abonnement</span><b>12&nbsp;€</b></li>
+          <li><span>Vidéo débloquée en message privé</span><b>30&nbsp;€</b></li>
+          <li><span>Live privé</span><b>20&nbsp;€</b></li>
+          <li><span>Abonnement à une 3<sup>e</sup> créatrice</span><b>12&nbsp;€</b></li>
         </ol>
         <p class="total" aria-hidden="true"><span>Total du mois</span><b data-fin="121.98">121,98&nbsp;€</b></p>
         <p class="an" aria-hidden="true">Sur 1 an&nbsp;: <b>1&nbsp;463,76&nbsp;€</b></p>
       </figure>
       <div class="texte-long chute apparait">
-        <p>Rien ne coûte cher d'un coup.</p>
-        <p>C'est comme ça que tu paies sans l'avoir décidé.</p>
+        <p>Jamais plus de 30&nbsp;€ d'un coup.</p>
+        <p>C'est pour ça que tu ne fais pas le total.</p>
       </div>
     </div>
   </div>
@@ -480,8 +530,7 @@
     <h2 class="apparait">Tout résilier <span class="gris">ne suffit pas</span></h2>
     <div class="cote">
       <div class="texte-long apparait">
-        <p>Tu as déjà tout résilié, et tu t'es réabonné. Ce qui t'a manqué, c'est un système pour en sortir.</p>
-        <p>Derrière tes rechutes, il y a des mécanismes, toujours les mêmes. Si tu résilies sans y toucher, tu vas chercher la même chose ailleurs, sur une autre page, sur un live ou sur un site gratuit.</p>
+        <p>Tu as déjà tout résilié, et tu t'es réabonné. Si tu résilies sans comprendre à quels moments tu craques, tu iras chercher la même chose ailleurs, sur une autre page, sur un live ou sur un site gratuit.</p>
       </div>
       <figure class="boucle apparait" aria-label="Un mécanisme qu'on retrouve souvent, en boucle : la fatigue et le stress, tu te sens seul, le téléphone en main, OnlyFans ou un live ou un message privé, la honte et la promesse d'arrêter. Et tu recommences.">
         <figcaption>Un mécanisme qu'on retrouve souvent</figcaption>
@@ -519,7 +568,7 @@
       </div>
       <div class="geste apparait">
         <div><span class="num">04</span><p class="voix"><span>«&nbsp;</span>Je gère ça seul.<span>&nbsp;»</span></p></div>
-        <div class="reponse"><p class="place"><span class="etiquette">À la place</span><strong>Ce que tu allais chercher là-bas, quelqu'un qui te répond, tu peux le trouver chez de vraies personnes.</strong> Dans le Cercle, des hommes qui vivent la même chose te répondent, moi compris, et personne ne te demande de payer.</p></div>
+        <div class="reponse"><p class="place"><span class="etiquette">À la place</span><strong>Cherche des réponses chez de vraies personnes.</strong> Dans le Cercle, des hommes qui vivent la même chose te répondent, moi compris, et personne ne te demande de payer.</p></div>
       </div>
     </div>
     <p class="renvoi apparait">Si c'est surtout le porno et la masturbation, lis aussi <a class="lien dans-texte" href="/arreter-le-porno/">Comment arrêter le porno</a></p>
@@ -544,7 +593,7 @@
       <div class="case avant">Tu te promets que c'est le dernier mois.</div>
       <div class="case apres">Tu n'as plus besoin de te le promettre.</div>
     </div>
-    <p class="bandeau apparait">Je ne te promets aucune date. Ce qui compte, c'est ce que tu mets en place, jusqu'au jour où tu n'en as plus besoin pour tenir.</p>
+    <p class="bandeau apparait">Je ne te promets aucune date. Tu avances à ton rythme, jusqu'au jour où tu n'as plus besoin de tenir.</p>
     <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
   </div>
 </section>
@@ -555,8 +604,8 @@
     <div class="moi">
       <figure class="photo portrait apparait"><img src="theo-moreau-qui-je-suis.webp" width="640" height="800" loading="lazy" decoding="async" alt="Théo Moreau, en noir et blanc, le regard baissé."></figure>
       <div>
-        <h2 class="apparait">J'en suis sorti. <span class="gris">Je sais ce que tu vis.</span></h2>
-        <p class="texte-long apparait">Je m'appelle Théo Moreau. Pendant des années, j'ai arrêté le porno sans en sortir. J'en suis sorti, c'est derrière moi, et depuis plus de 7 ans j'aide des hommes à sortir de l'addiction au sexe et au porno, en couple ou célibataires. J'en ai accompagné des centaines, et je ne juge personne. <a class="lien" href="/mon-histoire/">Lire mon histoire</a></p>
+        <h2 class="apparait">J'ai été accro au porno. <span class="gris">C'est derrière moi.</span></h2>
+        <p class="texte-long apparait">Je m'appelle Théo Moreau. Pendant des années, j'ai arrêté le porno sans en sortir, en essayant seul. Depuis plus de 7 ans, j'aide des hommes à sortir de l'addiction au sexe et au porno, OnlyFans compris, en couple ou célibataires. J'en ai accompagné des centaines, et je ne juge personne. <a class="lien" href="/mon-histoire/">Lire mon histoire</a></p>
         <p class="certif apparait"><strong>Coach certifié aux États-Unis</strong>, spécialisé dans l'addiction au sexe et au porno. <a class="lien" id="voir-certificat" href="/certificat-elevated-recovery.jpg">Voir le certificat</a></p>
         <dialog class="visionneuse" id="certificat" aria-label="Certificat Elevated Recovery de Théo Moreau"><img src="/certificat-elevated-recovery.jpg" alt="Certificat Reboot Coach Certification Program d'Elevated Recovery, au nom de Théo Moreau, juin 2025" width="967" height="747" loading="lazy"><button class="fermer" type="button" aria-label="Fermer le certificat">×</button></dialog>
       </div>
@@ -579,7 +628,7 @@
       <details><summary><span class="num">02</span><span>Je discute surtout avec elle, je regarde à peine. C'est un problème&nbsp;?</span></summary><p>Si tu paies pour ces conversations, que tu attends ses réponses et que tu n'arrives pas à t'en passer, oui. Beaucoup d'hommes reviennent pour les conversations, plus que pour les vidéos. Et sur beaucoup de gros comptes, la personne qui te répond est payée pour que la conversation dure.</p></details>
       <details><summary><span class="num">03</span><span>Je crois que je suis amoureux d'une créatrice.</span></summary><p>Ce que tu ressens est réel. Ce qu'elle te montre fait partie de son travail, et tu ne sais pas qui t'écrit vraiment. Demande-toi ce que tu trouves dans ces messages et pas ailleurs. C'est ça que tu vas devoir aller chercher chez de vraies personnes.</p></details>
       <details><summary><span class="num">04</span><span>J'ai dépensé beaucoup trop. Je fais quoi&nbsp;?</span></summary><p>Commence par arrêter de payer. Désabonne-toi, retire ta carte, et fais le total une fois. Si tu as des dettes, parles-en à ta banque sans attendre. Et ne garde pas ça pour toi. Seul avec ta honte, tu as plus de chances d'y retourner.</p></details>
-      <details><summary><span class="num">05</span><span>Je suis célibataire, je ne fais de mal à personne.</span></summary><p>Peut-être. Ce qui compte, c'est de savoir si tu le choisis encore, et ce que ça te prend, ton argent, ton temps, et l'envie d'aller vers de vraies femmes. Si une conversation payée te paraît plus simple qu'un rendez-vous, c'est un signe à prendre au sérieux.</p></details>
+      <details><summary><span class="num">05</span><span>Je suis célibataire, je ne fais de mal à personne.</span></summary><p>Peut-être. Demande-toi si tu le choisis encore, et ce que tu y laisses&nbsp;: ton argent, ton temps, et l'envie d'aller vers de vraies femmes. Si une conversation payée te paraît plus simple qu'un rendez-vous, c'est un signe à prendre au sérieux.</p></details>
       <details><summary><span class="num">06</span><span>Ma femme a découvert mes abonnements. Je fais quoi&nbsp;?</span></summary><p>J'ai écrit <a href="/elle-a-decouvert/">une page pour ce moment-là</a>. J'y explique quoi faire dans les premiers jours, et ce qu'il vaut mieux éviter.</p></details>
       <details><summary><span class="num">07</span><span>C'est une addiction sexuelle&nbsp;?</span></summary><p>Ça peut en faire partie. OnlyFans est une des formes que prend l'addiction au sexe et au porno, avec les cams, les escorts ou les applis de rencontre. J'en parle sur <a href="/addiction-sexuelle/">la page Addiction sexuelle</a>.</p></details>
       <details><summary><span class="num">08</span><span>Est-ce que c'est discret&nbsp;?</span></summary><p>Tout se passe en ligne. Le Cercle est un groupe privé. Les personnes qui n'en font pas partie ne voient ni les membres ni les messages. À l'intérieur, les membres se voient entre eux.</p></details>
@@ -590,8 +639,8 @@
 <!-- 9. Appel final -->
 <section class="fin">
   <div class="wrap">
-    <h2 class="apparait">Ici, personne n'est payé <span class="gris">pour te répondre.</span></h2>
-    <p class="apparait">Dans le Cercle, tu commences par regarder à quels moments tu craques, et ce qui se passe juste avant. Des hommes qui vivent la même chose te répondent, et je t'y accueille <span style="white-space:nowrap">moi-même</span>. C'est un groupe privé et gratuit.</p>
+    <h2 class="apparait">Ici, ceux qui te répondent <span class="gris">vivent la même chose que toi.</span></h2>
+    <p class="apparait">Dans le Cercle, tu commences par regarder à quels moments tu craques, et ce qui se passe juste avant. Et je t'y accueille <span style="white-space:nowrap">moi-même</span>. C'est un groupe privé et gratuit.</p>
     <a class="bouton apparait" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a>
     <p class="appel apparait">Tu préfères en parler de vive voix ? <a class="lien" href="/appel/">Réserve un appel de 30 minutes avec moi</a>, gratuit, pour regarder ta situation.</p>
   </div>
@@ -696,6 +745,33 @@
       lance = true; obs2.disconnect(); setTimeout(suivant, 1300);
     }, { threshold: 0.4 });
     obs2.observe(document.querySelector('.boucle'));
+  })();
+  // Coulisses : les messages arrivent un à un, puis sa page s'écarte et l'agence apparaît derrière
+  (function () {
+    var fig = document.querySelector('.coulisses');
+    if (!fig) return;
+    var scene = fig.querySelector('.scene'), devant = fig.querySelector('.devant'), derriere = fig.querySelector('.derriere');
+    var morceaux = fig.querySelectorAll('.bulle, .prix'), lignes = fig.querySelectorAll('.derriere li');
+    var tout = function () { morceaux.forEach(function (m) { m.classList.add('vu'); }); lignes.forEach(function (l) { l.classList.add('vu'); }); };
+    if (calme || !('IntersectionObserver' in window)) { tout(); return; }
+    var mesurer = function () {
+      var milieu = scene.offsetWidth / 2;
+      scene.style.setProperty('--dx', (milieu - devant.offsetLeft - devant.offsetWidth / 2) + 'px');
+      scene.style.setProperty('--dx2', (milieu - derriere.offsetLeft - derriere.offsetWidth / 2) + 'px');
+    };
+    mesurer(); scene.classList.add('ferme');
+    window.addEventListener('resize', mesurer);
+    var lancer = function () {
+      morceaux.forEach(function (m, i) { setTimeout(function () { m.classList.add('vu'); }, 300 + i * 900); });
+      var ouverture = 300 + morceaux.length * 900 + 900;
+      setTimeout(function () { scene.classList.remove('ferme'); }, ouverture);
+      lignes.forEach(function (l, i) { setTimeout(function () { l.classList.add('vu'); }, ouverture + 900 + i * 700); });
+    };
+    var o = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      o.disconnect(); lancer();
+    }, { threshold: 0.45 });
+    o.observe(fig);
   })();
   // Compteur : les petites sommes tombent une à une, puis le total monte jusqu'à son montant
   (function () {
