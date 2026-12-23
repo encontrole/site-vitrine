@@ -506,7 +506,7 @@
     .collant { display:block; position:fixed; left:0; right:0; bottom:0; z-index:20; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:rgba(10,10,10,.94); border-top:1px solid var(--trait); transform:translateY(110%); transition:transform .4s ease-out; }
     .collant.visible { transform:none; }
     footer { padding-bottom:110px; } footer .liens a { display:inline-block; padding:15px 0; }
-    .bouton { display:block; text-align:center; padding:18px 20px; }
+    .bouton { display:block; text-align:center; padding:18px 12px; letter-spacing:.04em; }
     .duo { grid-template-columns:1fr; }
     .duo .tete { display:none; }
     .duo .case { padding:0 18px; }
@@ -599,7 +599,7 @@
       <p class="titre">Sors de la matrice <span class="gris">porno</span></p>
       <p class="accroche">Ils l'ont construite pour t'enfermer. J'ai construit le système pour t'en sortir.</p>
       <h1 class="quoi">Coaching en ligne pour arrêter le porno, avec Théo Moreau. J'en suis sorti, et j'ai accompagné des centaines d'hommes.</h1>
-      <a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a>
+      <a class="bouton" href="https://www.skool.com/encontrole">Je rejoins le Cercle gratuit</a>
       <p class="rassure">Un groupe privé et gratuit, entre hommes qui vivent la même chose. Je t'y accueille moi-même.</p>
       <p class="pour-elle"><a class="lien" href="/mon-conjoint-regarde-du-porno/">Vous êtes sa compagne&nbsp;? Cette page est pour vous</a></p>
     </div>
@@ -618,7 +618,7 @@
 <!-- 1 bis. Chiffres -->
 <section class="chiffres-bande">
   <div class="wrap">
-    <div class="c"><span class="gros"><span class="compteur" data-fin="7">7</span>+ ans</span><small>à sortir des hommes du porno</small></div>
+    <div class="c"><span class="gros"><span class="compteur" data-fin="7">7</span>+ ans</span><small>à accompagner des hommes</small></div>
     <div class="c"><span class="gros"><span class="compteur" data-fin="32.4" data-virgule="1">32,4</span> K</span><small>abonnés YouTube</small></div>
     <div class="c"><span class="gros"><span class="compteur" data-debut="4" data-fin="4.6" data-virgule="1">4,6</span>/5</span><span class="etoiles" role="img" aria-label="4,6 étoiles sur 5"><span class="vides"><svg viewBox="0 0 24 24" style="left:0px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:22px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:44px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:66px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:88px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg></span><span class="pleines"><svg viewBox="0 0 24 24" style="left:0px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:22px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:44px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:66px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg viewBox="0 0 24 24" style="left:88px"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 16.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg></span></span><small>Excellent sur Trustpilot</small></div>
     <a class="c vu-sur-lien" href="/mon-histoire/#interview" aria-label="Voir mon témoignage dans la série Dans ma tête"><span class="vu-sur">Vu sur</span><span class="gros mot">France Télévisions</span><small>série «&nbsp;Dans&nbsp;ma&nbsp;tête&nbsp;» · <u>voir</u></small></a>
@@ -681,7 +681,7 @@
       <div class="methode"><svg class="ico bulle" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 4 H56 a5 5 0 0 1 5 5 V29 a5 5 0 0 1 -5 5 H26 L14 44 V34 H8 a5 5 0 0 1 -5 -5 V9 a5 5 0 0 1 5 -5 Z"/><circle cx="21" cy="19" r="3"/><circle cx="32" cy="19" r="3"/><circle cx="43" cy="19" r="3"/></svg><h3>Le psy ou le sexologue</h3><p>1 heure par semaine, tu comprends d'où ça vient. Les 6 autres jours, tu es seul face à l'envie.</p></div>
     </div>
     <p class="pont apparait">Ici, tu ne tiens plus à la force de la volonté. <span>Et le jour où tu es à deux doigts d'y retourner, tu n'es plus seul.</span></p>
-    <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
+    <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je rejoins le Cercle gratuit</a></div>
   </div>
 </section>
 
@@ -714,7 +714,7 @@
         <h2 class="apparait">Des vidéos pour arrêter le porno, <span class="gris">tu en trouves partout</span></h2>
         <p class="intro apparait">Tu en as sûrement regardé des dizaines. Tu t'es reconnu dans chacune. Et le lendemain, tu y es retourné quand même.</p>
         <p class="intro apparait">Tu sais déjà ce qu'il faudrait faire. Dans le Cercle, tu commences enfin à le faire, avec des hommes qui vivent la même chose que toi.</p>
-        <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
+        <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je rejoins le Cercle gratuit</a></div>
       </div>
       <figure class="cercle-vu apparait">
         <div class="court telephone"><video id="court" src="cercle-en-controle.mp4" poster="cercle-en-controle.jpg" muted loop playsinline preload="none" aria-label="Le fil du Cercle EN CONTRÔLE™ qui défile, noms et messages des membres floutés"></video></div>
@@ -748,7 +748,7 @@
       <div class="pas apparait"><figure class="tel"><img src="parcours-2.webp" alt="La leçon « Ce que le porno t'apporte encore » ouverte sur téléphone, avec sa vidéo et son exercice" width="480" height="853" loading="lazy"></figure><div class="num">02</div><h3>Tu vois ce que tu y cherches</h3><p>Tout le monde te dit d'arrêter. Ici, tu commences par regarder ce que tu vas chercher dans le porno, et ce que tu en retires vraiment. Tant que tu ne le sais pas, tu y retournes.</p></div>
       <div class="pas apparait"><figure class="tel"><img src="parcours-3.webp" alt="La page de réservation de l'appel « Échange avec Théo », 30 minutes" width="480" height="853" loading="lazy"></figure><div class="num">03</div><h3>On fait le point</h3><p>Si tu veux, on prend un moment en appel pour regarder ta situation et voir comment je peux t'aider. Si ce n'est pas moi, je te dis vers qui aller.</p></div>
     </div>
-    <div class="parcours-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
+    <div class="parcours-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je rejoins le Cercle gratuit</a></div>
   </div>
 </section>
 
@@ -817,7 +817,7 @@
       <div class="excuse apparait"><p class="voix"><span>«&nbsp;</span>J'y arriverai tout seul.<span>&nbsp;»</span></p><p class="reponse">Seul, tu as déjà essayé. <strong>Dans le Cercle, tu avances avec des hommes qui vivent la même chose, et je te réponds moi-même.</strong></p></div>
       <div class="excuse apparait"><p class="voix"><span>«&nbsp;</span>J'ai pas le temps en ce moment.<span>&nbsp;»</span></p><p class="reponse"><strong>Le temps que tu passes à regarder, tu l'as déjà.</strong> Tu avances depuis ton téléphone, quand tu as 5 minutes.</p></div>
     </div>
-    <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
+    <div class="apres-cta apparait"><a class="bouton" href="https://www.skool.com/encontrole">Je rejoins le Cercle gratuit</a></div>
   </div>
 </section>
 
@@ -859,7 +859,7 @@
   <div class="wrap">
     <h2 class="apparait">Ils ont écrit le code. <span class="gris">À toi d'écrire <span style="white-space:nowrap">la suite.<span class="curseur" aria-hidden="true"></span></span></span></h2>
     <p class="apparait">Le Cercle est un groupe privé et gratuit. Tu y comprends pourquoi tu rechutes, et je t'y accueille <span style="white-space:nowrap">moi-même</span>.</p>
-    <a class="bouton apparait" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a>
+    <a class="bouton apparait" href="https://www.skool.com/encontrole">Je rejoins le Cercle gratuit</a>
     <p class="appel apparait">Tu préfères en parler directement ? <a class="lien" href="/appel/">Réserve un appel</a></p>
   </div>
 </section>
@@ -921,7 +921,7 @@
   </div>
 </footer>
 
-<div class="collant" id="collant"><a class="bouton" href="https://www.skool.com/encontrole">Je commence, c'est gratuit</a></div>
+<div class="collant" id="collant"><a class="bouton" href="https://www.skool.com/encontrole">Je rejoins le Cercle gratuit</a></div>
 
 <script>
 (function () {
