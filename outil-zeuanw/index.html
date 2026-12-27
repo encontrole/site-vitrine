@@ -267,7 +267,7 @@ function sauver(){try{localStorage.setItem(CLE,JSON.stringify(carnet));garde=tru
 const UA=navigator.userAgent,DANSCLAUDE=!!window.claude,IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,ANDROID=/Android/i.test(UA);
 const POSE=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 const aPoser=()=>!DANSCLAUDE&&(IOS||ANDROID)&&!POSE();
-let plusTard=!aPoser();
+let plusTard=!aPoser();try{if(localStorage.getItem('carnet-de-bord-sans-icone'))plusTard=true}catch{}
 if(!DANSCLAUDE)try{navigator.storage?.persist?.().catch(()=>{})}catch{}
 addEventListener('storage',e=>{if(e.key===CLP){photo=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(e.newValue||'')?e.newValue:''}if(e.key===CLE||e.key===CLP){carnet=lire()||vide();if(!id&&!flux)voir()}});
 
@@ -787,7 +787,7 @@ const actes={
   per(b){per=b.dataset.v},
   vider(){if(sur!=='vider'){sur='vider';return'garde'}carnet=vide();photo='';rep=null;try{localStorage.removeItem(CLP)}catch{}id=null;ouverts.clear();document.querySelectorAll('details').forEach(x=>x.open=false);return'haut'},
   toutcopier(){copier(JSON.stringify(carnet),'Sauvegarde copiée. Garde-la dans un endroit privé.',$('retour'),'sauve');return'rien'},
-  plustard(){plusTard=true;return'haut'},
+  plustard(){plusTard=true;try{localStorage.setItem('carnet-de-bord-sans-icone','1')}catch{}return'haut'},
   fichier(){garderCopie();return'rien'},
   ouvrir(){$('copie').click();return'rien'},
   restaurer(){return remettre($('retour').value)?'':(dire('sauve','Ce texte n\'est pas une sauvegarde complète. Copie-la de nouveau en entier.'),'rien')}
