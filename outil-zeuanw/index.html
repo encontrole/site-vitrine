@@ -57,6 +57,7 @@ button:disabled{cursor:default}
 .jour h2{font-size:18px}
 .jour .b{min-height:50px;border-radius:13px;padding:6px 18px}
 .jour .lien{padding:0 10px}
+.defaire{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;color:var(--gris);font-size:15px}
 .jour.long{display:block;padding:16px}
 .puces{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin:12px 0}
 .puces button{border-radius:12px;background:var(--plan2);font-size:16px}
@@ -189,6 +190,10 @@ const vide=()=>({v:1,debut:Date.now(),depart:'',jours:{},e:[]});
 function lire(){try{return propre(JSON.parse(localStorage.getItem(CLE)))}catch{return null}}
 let garde=true;try{localStorage.setItem(CLE+'-essai','1');localStorage.removeItem(CLE+'-essai')}catch{garde=false}
 let C=lire()||vide(),vue='accueil',fait=null,coches=null,sur='',sel='',mois='',date0=false,info='';
+// La dernière chose qu'il a faite reste annulable pendant 2 jours, même après avoir fermé l'outil
+const FAITS={partir:'Compteur lancé',datee:'Compteur lancé',oui:'Sans rechute, noté',non:'Rechute notée',valider:'Rechute notée',rechute:'Rechute notée',passee:'Envie passée, notée',met:'Jour corrigé',suppr:'Note supprimée'};
+let dernier=null;try{const x=JSON.parse(localStorage.getItem(CLE+'-annuler'));if(x&&Date.now()-x.a<48*H&&FAITS[x.q]&&propre(JSON.parse(x.avant)))dernier=x}catch{}
+function retenir(x){dernier=x;try{x?localStorage.setItem(CLE+'-annuler',JSON.stringify(x)):localStorage.removeItem(CLE+'-annuler')}catch{}}
 function sauver(){try{localStorage.setItem(CLE,JSON.stringify(C));garde=true}catch{garde=false}}
 // Sur iPhone, Safari peut effacer les notes après 7 jours sans visite. Une page ajoutée à l'écran d'accueil y échappe (webkit.org)
 const UA=navigator.userAgent,DANSCLAUDE=!!window.claude,IOS=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,ANDROID=/Android/i.test(UA);
@@ -237,9 +242,10 @@ function phrase(S,R){
   const but=L>=n&&L+1<=e?L+1:e,r=but-n;
   return but===L+1&&L>=n?`Encore ${pl(r,'jour')} et tu bats ta plus longue série.`:`${n>L&&L?'C\'est ta plus longue série. ':''}Encore ${pl(r,'jour')} pour une série de ${but}.`;
 }
+const defaire=()=>fait||coches||!dernier||Date.now()-dernier.a>48*H?'':`<p class="defaire"><span>${FAITS[dernier.q]} ${nomJour(cle(dernier.a))} à ${heure(dernier.a)}</span><button class="lien" data-a="annuler">Annuler</button></p>`;
 function bandeau(){
   if(coches){const a=attente().slice(-14);return`<div class="jour long"><h2>Quels jours as-tu rechuté&nbsp;?</h2><div class="puces">${a.map(k=>`<button data-a="puce" data-v="${k}" aria-pressed="${coches.has(k)}">${date(k,{weekday:'short',day:'numeric'})}</button>`).join('')}</div><div class="deux"><button class="b" data-a="retour">Retour</button><button class="b fort" data-a="valider"${coches.size?'':' disabled'}>Valider</button></div></div>`}
-  if(fait)return`<div class="jour"><p><b>${esc(fait.dit)}</b></p>${fait.avant?'<button class="lien" data-a="annuler">Annuler</button>':''}</div>`;
+  if(fait)return`<div class="jour"><p><b>${esc(fait.dit)}</b></p>${dernier?'<button class="lien" data-a="annuler">Annuler</button>':''}</div>`;
   const c=cours();if(c&&!vive(c))return`<div class="jour"><h2>Ton envie ${ecart(cle(c.t))?'d\'hier':'de'} ${ecart(cle(c.t))?'à ':''}${heure(c.t)} est passée&nbsp;?</h2><button class="b fort" data-a="passee">Oui</button><button class="b" data-a="rechute">Non</button></div>`;
   const a=attente();if(a.length)return`<div class="jour"><h2>${a.length===1?'Hier':'Depuis '+nomJour(a[0])}, sans rechute&nbsp;?</h2><button class="b fort" data-a="oui">${ic('coche')}Oui</button><button class="b" data-a="non">Non</button></div>`;
   return garde?'':'<div class="jour"><p><b>Ce navigateur bloque l\'enregistrement.</b> Tu perdras tes notes en fermant la page.</p></div>';
@@ -263,7 +269,7 @@ function envies(){
 const frais=()=>fait&&Date.now()-fait.a<900;
 function accueil(){
   const S=series(),R=rechutes(),n=gagnes(R).length,c=cours();
-  return`${tete(`<button class="rond" data-a="calendrier" aria-label="Ouvrir le calendrier">${ic('cal')}</button>`)}<div class="bord"><div><h1 class="total"><strong${frais()&&fait.plus?' class="monte"':''}>${n}</strong><span>jour${n>1?'s':''}<br>gagné${n>1?'s':''}</span></h1><p class="but">${phrase(S,R)}</p>${bandeau()}
+  return`${tete(`<button class="rond" data-a="calendrier" aria-label="Ouvrir le calendrier">${ic('cal')}</button>`)}<div class="bord"><div><h1 class="total"><strong${frais()&&fait.plus?' class="monte"':''}>${n}</strong><span>jour${n>1?'s':''}<br>gagné${n>1?'s':''}</span></h1><p class="but">${phrase(S,R)}</p>${bandeau()}${defaire()}
   <div class="dock"><button class="b" data-a="rechute">J'ai rechuté</button><button class="b fort" data-a="envie">${vive(c)?`Envie en cours <span data-chrono="${c.t}">${horloge(Date.now()-c.t)}</span>`:'J\'ai une envie'}</button></div></div><div class="droite">${rangs(S,R)}${envies()}</div></div>`;
 }
 // Pendant l'envie : le temps qui passe, à côté du temps que ses envies prennent d'habitude
@@ -281,8 +287,8 @@ function calendrier(){
   const et=k=>R.has(k)?'r':C.jours[k]?'o':'',l=C.e.filter(x=>cle(x.t)===sel).sort((x,y)=>x.t-y.t);
   const quoi=x=>rech(x)?`Rechute${x.sh?'':' à '+heure(x.t)}`:x.s==='cours'?`Envie en cours depuis ${heure(x.t)}`:x.s==='oubli'?`Envie à ${heure(x.t)}`:`Envie à ${heure(x.t)}, passée${x.f&&x.f-x.t>=6e4&&x.f-x.t<=2*H?` en ${Math.round((x.f-x.t)/6e4)} min`:''}`;
   return`${fermer('Fermer le calendrier')}<div class="mois"><button class="rond" data-a="mois" data-v="-1" aria-label="Mois d'avant">${ic('g')}</button><div><h2>${midi(p).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</h2><p class="g s">${g||r?`${pl(g,'jour')} gagné${g>1?'s':''}${r?`, ${pl(r,'jour')} avec rechute`:''}`:'Rien de noté'}</p></div><button class="rond" data-a="mois" data-v="1" aria-label="Mois d'après"${mois>=a.slice(0,7)?' disabled style="opacity:.25"':''}>${ic('d')}</button></div>
-  <div class="sem" aria-hidden="true">${[...'LMMJVSD'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cal">${K.map((k,i)=>{const s=i?'':` style="grid-column:${dec+1}"`;return k>a?`<span class="f"${s}>${i+1}</span>`:`<button class="${et(k)}"${s} data-a="sel" data-v="${k}" aria-pressed="${k===sel}" aria-label="${date(k,{day:'numeric',month:'long'})}, ${{r:'rechute',o:'gagné'}[et(k)]||'vide'}">${i+1}</button>`}).join('')}</div><div class="leg"><span>Gagné</span><span class="r">Rechute</span></div>
-  ${sel.startsWith(mois)?`<div class="fiche"><h2>${date(sel,{weekday:'long',day:'numeric',month:'long'})}</h2><div class="choix">${[['o','Gagné'],['r','Rechute'],['','Vide']].filter(x=>sel<a||x[0]!=='o').map(([v,t])=>`<button data-a="met" data-v="${v}" aria-pressed="${et(sel)===v}">${t}</button>`).join('')}</div>${l.map(x=>`<div class="ev"><span>${quoi(x)}${x.note?`<small>${esc(x.note)}</small>`:''}</span><button class="lien" data-a="suppr" data-v="${x.id}">${sur===x.id?'Confirmer':'Supprimer'}</button></div>`).join('')}</div>`:''}
+  <div class="sem" aria-hidden="true">${[...'LMMJVSD'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cal">${K.map((k,i)=>{const s=i?'':` style="grid-column:${dec+1}"`;return k>a?`<span class="f"${s}>${i+1}</span>`:`<button class="${et(k)}"${s} data-a="sel" data-v="${k}" aria-pressed="${k===sel}" aria-label="${date(k,{day:'numeric',month:'long'})}, ${{r:'rechute',o:'gagné'}[et(k)]||'vide'}">${i+1}</button>`}).join('')}</div><div class="leg"><span>Gagné</span><span class="r">Rechute</span></div><p class="g s" style="margin-top:10px">Touche un jour pour le corriger.</p>
+  ${sel.startsWith(mois)?`<div class="fiche"><h2>${date(sel,{weekday:'long',day:'numeric',month:'long'})}</h2><div class="choix">${[['o','Gagné'],['r','Rechute'],['',sel===a?'Pas de rechute':'Rien noté']].filter(x=>sel<a||x[0]!=='o').map(([v,t])=>`<button data-a="met" data-v="${v}" aria-pressed="${et(sel)===v}">${t}</button>`).join('')}</div>${l.map(x=>`<div class="ev"><span>${quoi(x)}${x.note?`<small>${esc(x.note)}</small>`:''}</span><button class="lien" data-a="suppr" data-v="${x.id}">${sur===x.id?'Confirmer':'Supprimer'}</button></div>`).join('')}</div>`:''}
   <details id="v"${ouvert?' open':''}><summary>Sauvegarder mes données</summary><div class="dedans"><p>Tes notes restent sur cet appareil. Théo ne les reçoit pas.${aPoser()&&IOS?' Ton iPhone peut les effacer si tu passes une semaine sans ouvrir l\'outil. Mets-le sur ton écran d\'accueil.':''}</p>${aPoser()&&IOS?etapesPose():''}
   <div class="pile" style="margin-top:14px">${DANSCLAUDE?`<button class="b" data-a="copier">Copier ma sauvegarde</button><div><label for="retour" class="g s">Coller une sauvegarde</label><textarea id="retour" rows="1"></textarea></div><button class="b" data-a="restaurer">Remettre mes notes</button>`:`<button class="b" data-a="fichier">Garder une copie</button><button class="b" data-a="ouvrir">Remettre une copie</button><input type="file" id="copie" accept=".txt,text/plain" hidden>`}</div><p class="s g" data-i="sauve" style="margin-top:12px"></p><button class="lien" data-a="vider" style="margin-top:8px">${sur==='vider'?'Toucher encore pour tout effacer':'Tout effacer'}</button></div></details>`;
 }
@@ -313,9 +319,9 @@ function lancer(k){ // k : le jour de sa dernière rechute
   C.depart=plus(k,1);for(let j=C.depart;j<auj();j=plus(j,1))C.jours[j]=1;
   vue='accueil';date0=false;const n=total();fait=n?{a:Date.now(),dit:`Tu as déjà ${pl(n,'jour')} gagné${n>1?'s':''}.`,plus:Math.min(n,14)}:null;return'haut';
 }
-function gagner(l,avant){
+function gagner(l){
   const L=Math.max(0,...series().avant),s0=series().now;l.forEach(k=>C.jours[k]=1);const s=series().now,E=ETAPES.filter(x=>x>s0&&x<=s).pop();
-  navigator.vibrate?.(18);fait={a:Date.now(),avant,plus:Math.min(l.length,14),dit:L&&s0<=L&&s>L?'Tu viens de battre ta plus longue série.':E?`${E} jours d'affilée.`:l.length>1?`${l.length} jours gagnés de plus.`:'Un jour gagné de plus.'};
+  navigator.vibrate?.(18);fait={a:Date.now(),plus:Math.min(l.length,14),dit:L&&s0<=L&&s>L?'Tu viens de battre ta plus longue série.':E?`${E} jours d'affilée.`:l.length>1?`${l.length} jours gagnés de plus.`:'Un jour gagné de plus.'};
 }
 const actes={
   accueil(){vue='accueil';fait=null;coches=null;return'haut'},
@@ -323,18 +329,18 @@ const actes={
   partir(b){return lancer(plus(auj(),-b.dataset.v))},
   dateoui(){date0=true},datenon(){date0=false},
   datee(){const v=$('dd').value;if(!/^\d{4}-\d\d-\d\d$/.test(v)||v>auj()||ecart(v)>7300){info=['depart','Choisis un jour déjà passé.'];return'rien'}return lancer(v)},
-  oui(){if(frais())return'rien';gagner(attente(),photo())},
-  non(){if(frais())return'rien';const a=attente();if(a.length>1){coches=new Set;return}noterJours(a,photo())},
+  oui(){if(frais())return'rien';gagner(attente())},
+  non(){if(frais())return'rien';const a=attente();if(a.length>1){coches=new Set;return}noterJours(a)},
   puce(b){const k=b.dataset.v;coches.has(k)?coches.delete(k):coches.add(k)},
   retour(){coches=null},
-  valider(){const p=photo();for(const k of attente().slice(-14))if(!coches.has(k))C.jours[k]=1;noterJours([...coches],p);coches=null},
+  valider(){for(const k of attente().slice(-14))if(!coches.has(k))C.jours[k]=1;noterJours([...coches]);coches=null},
   envie(){const c=cours();if(!vive(c)){if(c)c.s='oubli';C.e.push({id:uid(),t:Date.now(),k:'envie',s:'cours',note:''})}fait=null;coches=null;vue='envie';return'haut'},
-  passee(){const c=cours();if(!c)return;const p=photo(),v=vive(c);c.s='passee';if(v)c.f=Date.now();const d=v?c.f-c.t:0,n=C.e.filter(passe).length;
-    vue='accueil';fait={a:0,avant:p,dit:`${d>=6e4&&d<=2*H?`Passée en ${Math.round(d/6e4)} min.`:'C\'est noté.'} ${n>1?`Tu as laissé passer ${n} envies.`:'C\'est la première que tu laisses passer ici.'}`};return'haut'},
-  rechute(){if(fait?.r&&Date.now()-fait.a<2500)return'rien';const p=photo(),c=cours();if(c){c.s='rechute';if(vive(c))c.t2=Date.now()}else C.e.push({id:uid(),t:Date.now(),k:'rechute',s:'',note:''});
-    vue='accueil';coches=null;fait={r:1,a:Date.now(),avant:p,dit:'C\'est noté.'+restent()};return'haut'},
+  passee(){const c=cours();if(!c)return;const v=vive(c);c.s='passee';if(v)c.f=Date.now();const d=v?c.f-c.t:0,n=C.e.filter(passe).length;
+    vue='accueil';fait={a:0,dit:`${d>=6e4&&d<=2*H?`Passée en ${Math.round(d/6e4)} min.`:'C\'est noté.'} ${n>1?`Tu as laissé passer ${n} envies.`:'C\'est la première que tu laisses passer ici.'}`};return'haut'},
+  rechute(){if(fait?.r&&Date.now()-fait.a<2500)return'rien';const c=cours();if(c){c.s='rechute';if(vive(c))c.t2=Date.now()}else C.e.push({id:uid(),t:Date.now(),k:'rechute',s:'',note:''});
+    vue='accueil';coches=null;fait={r:1,a:Date.now(),dit:'C\'est noté.'+restent()};return'haut'},
   erreur(){const c=cours();if(c)C.e=C.e.filter(x=>x!==c);vue='accueil';return'haut'},
-  annuler(){C=propre(JSON.parse(fait.avant));fait=null},
+  annuler(){if(!dernier)return'rien';C=propre(JSON.parse(dernier.avant));fait={a:0,dit:'C\'est annulé.'}},
   mois(b){const x=midi(mois+'-01');x.setMonth(x.getMonth()+ +b.dataset.v);mois=cle(+x).slice(0,7);sel=mois===auj().slice(0,7)?auj():' '},
   sel(b){sel=b.dataset.v},
   met(b){const v=b.dataset.v,R=rechutes();if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee'}]:[]);delete C.jours[sel];
@@ -347,7 +353,7 @@ const actes={
   fichier(){garderCopie();return'rien'},
   ouvrir(){$('copie').click();return'rien'}
 };
-function noterJours(l,avant){for(const k of l)C.e.push({id:uid(),t:+midi(k),k:'rechute',s:'',note:'',sh:true});fait={a:Date.now(),avant,dit:'C\'est noté.'+restent()}}
+function noterJours(l){for(const k of l)C.e.push({id:uid(),t:+midi(k),k:'rechute',s:'',note:'',sh:true});fait={a:Date.now(),dit:'C\'est noté.'+restent()}}
 // La copie part dans un fichier texte : partage du téléphone, sinon téléchargement
 async function garderCopie(){
   const n=`mes-notes-${auj()}.txt`,f=new File([photo()],n,{type:'text/plain'});
@@ -362,7 +368,8 @@ function remettre(t){
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;const{a,v}=b.dataset;if(!actes[a])return;
-  info='';const y=scrollY,r=actes[a](b);
+  info='';const y=scrollY,av=photo(),r=actes[a](b),ap=photo();
+  if(av!==ap)retenir(FAITS[a]?{a:Date.now(),q:a,avant:av}:null);
   if(r!=='rien'){
     if(r!=='garde')sur='';sauver();voir();scrollTo(0,r==='haut'?0:y);
     if(fait)$('dit').textContent=fait.dit;
