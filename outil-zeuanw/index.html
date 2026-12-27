@@ -163,6 +163,13 @@ body[data-e=bilan]{background:radial-gradient(90% 60% at 50% 34%,rgb(88 180 255/
 .jauge{position:relative;height:10px;margin:22px 0 14px;border-radius:5px;background:var(--plan2);overflow:hidden}
 .jauge u{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--bleu)}
 
+.geste{justify-content:space-between;min-height:66px;text-align:left}
+.geste small{display:block;margin-top:3px;color:var(--gris);font-size:15px;font-weight:400}
+.geste .ic{opacity:0}
+.geste[aria-pressed=true]{background:#e6e7ea;color:#0b0b0d}
+.geste[aria-pressed=true] small{color:#4a4d55}
+.geste[aria-pressed=true] .ic{opacity:1}
+
 /* Calendrier */
 .mois{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;margin-top:14px}
 .mois h2{font-size:19px}
@@ -183,6 +190,12 @@ body[data-e=bilan]{background:radial-gradient(90% 60% at 50% 34%,rgb(88 180 255/
 .choix{display:flex;gap:8px;margin-top:12px}
 .choix button{flex:1;border-radius:12px;background:var(--plan2)}
 .choix [aria-pressed=true]{background:#fff;color:#0b0b0d;font-weight:600}
+.quatre{flex-wrap:wrap;margin-top:4px}
+.quatre button{flex:1 1 40%;min-height:44px;font-size:15.5px}
+.gestes{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:11px;font-size:16px}
+.gestes li{display:grid;grid-template-columns:1fr auto;gap:5px 12px}
+.gestes i{grid-column:1/-1;height:8px;border-radius:4px;background:#2a2c32}
+.gestes u{display:block;height:100%;min-width:6px;border-radius:4px;background:#a3a6ad}
 .ev{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding-top:8px;border-top:1px solid var(--trait);font-size:16px}
 .ev small{display:block;color:var(--gris);font-size:15px;overflow-wrap:anywhere;white-space:pre-line}
 details{margin-top:22px;border-top:1px solid var(--trait)}
@@ -243,11 +256,15 @@ const nomJour=k=>{const n=ecart(k);return n===0?'aujourd\'hui':n===1?'hier':n<7?
 const maj=s=>s[0].toUpperCase()+s.slice(1);
 const heure=t=>{const x=new Date(t);return x.getHours()+'\u00a0h\u00a0'+deux(x.getMinutes())};
 
+// Une rechute, c'est au moins un de ces 4 gestes, fait pour s'exciter. Les mêmes mots servent à la règle, à la question et au calendrier
+// Les 4 comptent pareil partout : c'est un détail, jamais un degré de gravité
+const GESTES={p:['Porno','Vidéos, OnlyFans, webcam, récits, audios'],i:['Images ou profils','Instagram, photos, films, applis de rencontre, messages'],m:['Masturbation','Ou caresses, même sans orgasme'],e:['Escort','Ou massage érotique, strip-tease']};
+const range=g=>[...'pime'].filter(k=>g.includes(k)).join('')||undefined;
 // Les notes des versions d'avant restent gardées telles quelles, même si l'outil ne les demande plus
 function propre(d){
   if(!d||!Array.isArray(d.e))return null;
   const e=d.e.filter(x=>x&&['envie','rechute','victoire'].includes(x.k)&&Number.isFinite(x.t)).map(x=>({...x,
-    id:/^[a-z0-9]{4,30}$/.test(x.id)?x.id:uid(),s:x.k==='envie'?(['passee','rechute','cours'].includes(x.s)?x.s:'oubli'):'',note:typeof x.note==='string'?x.note.slice(0,2000):''}));
+    id:/^[a-z0-9]{4,30}$/.test(x.id)?x.id:uid(),s:x.k==='envie'?(['passee','rechute','cours'].includes(x.s)?x.s:'oubli'):'',g:/^(?=.)p?i?m?e?$/.test(x.g)?x.g:undefined,q:Number.isFinite(x.q)?x.q:undefined,note:typeof x.note==='string'?x.note.slice(0,2000):''}));
   const K=/^\d{4}-\d\d-\d\d$/,j=d.jours&&typeof d.jours==='object'?d.jours:{},a=auj(),jours=Object.fromEntries(Object.keys(j).filter(k=>K.test(k)&&k<a&&j[k]&&Number.isFinite(+midi(k))).map(k=>[k,1]));
   const t=[...Object.keys(jours),...e.map(x=>cle(x.t))].sort()[0],depart=K.test(d.depart)&&Number.isFinite(+midi(d.depart))?d.depart:Object.keys(jours).length?t:'';
   return{...d,v:1,record:Number.isInteger(d.record)&&d.record>=0&&d.record<=7300?d.record:undefined,debut:Number.isFinite(d.debut)?d.debut:Date.now(),depart,jours,e};
@@ -258,7 +275,7 @@ let garde=true;try{localStorage.setItem(CLE+'-essai','1');localStorage.removeIte
 let demo=null,pas=0,duMois='',compter=false;
 let C=lire()||vide(),vue='accueil',fait=null,coches=null,sur='',sel='',mois='',date0=false,info='',premier=false;
 // La dernière chose qu'il a faite reste annulable pendant 2 jours, même après avoir fermé l'outil
-const FAITS={partir:'C\'est parti',datee:'C\'est parti',oui:'Sans rechute, noté',non:'Rechute notée',valider:'Rechute notée',rechute:'Rechute notée',passee:'Envie passée, notée',met:'Jour corrigé',noterecord:'Record noté',sansrecord:'Record laissé vide',suppr:'C\'est supprimé',vider:'Tout est effacé'};
+const FAITS={partir:'C\'est parti',datee:'C\'est parti',oui:'Sans rechute, noté',non:'Rechute notée',valider:'Rechute notée',rechute:'Rechute notée',passee:'Envie passée, notée',met:'Jour corrigé',noterecord:'Record noté',sansrecord:'Record laissé vide',suppr:'C\'est supprimé',detail:'Détail changé',vider:'Tout est effacé'};
 let dernier=null;try{const x=JSON.parse(localStorage.getItem(CLE+'-annuler'));if(x&&Date.now()-x.a<48*H&&FAITS[x.q]&&propre(JSON.parse(x.avant)))dernier=x;else localStorage.removeItem(CLE+'-annuler')}catch{}
 function retenir(x){if(demo)return;dernier=x;try{x?localStorage.setItem(CLE+'-annuler',JSON.stringify(x)):localStorage.removeItem(CLE+'-annuler')}catch{}}
 function sauver(){if(demo)return;try{localStorage.setItem(CLE,JSON.stringify(C));garde=true}catch{garde=false}}
@@ -273,6 +290,13 @@ if(!DANSCLAUDE)try{navigator.storage?.persist?.().catch(()=>{})}catch{}
 const rech=x=>x.k==='rechute'||x.s==='rechute',passe=x=>x.k==='victoire'||x.s==='passee';
 const rechutes=()=>new Set(C.e.filter(rech).map(x=>cle(x.t)));
 const gagnes=(R=rechutes())=>Object.keys(C.jours).filter(k=>!R.has(k)).sort();
+// Les rechutes notées il y a moins de 2 jours et dont il n'a pas encore dit ce qui s'est passé. Notées ensemble, elles ont la même question
+const aDire=()=>{const l=C.e.filter(x=>rech(x)&&x.q&&Date.now()-x.q<48*H),m=Math.max(...l.map(x=>x.q));return l.filter(x=>x.q===m)};
+// Un jour compte une fois par geste : du porno le matin et une masturbation le soir donnent un jour dans chaque ligne
+function detailMois(M){
+  const J={};for(const x of C.e)if(rech(x)&&cle(x.t).startsWith(M))J[cle(x.t)]=(J[cle(x.t)]||'')+(x.g||'');
+  const l=Object.values(J);return{t:l.length,n:Object.keys(GESTES).map(k=>l.filter(g=>g.includes(k)).length),rien:l.filter(g=>!g).length,images:l.filter(g=>range(g)==='i').length};
+}
 // Une série s'arrête à une rechute. Un jour jamais rempli ne compte pas et ne l'arrête pas
 // Le record qu'il avait avant l'outil compte comme une série passée. Il n'entre ni dans le total ni dans les moyennes
 function series(){
@@ -299,9 +323,9 @@ const tete=(b='')=>`<div class="marque"><button class="logo" data-a="accueil" ar
 const fermer=t=>tete(`<button class="rond" data-a="accueil" aria-label="${t}">${ic('croix')}</button>`);
 
 // Ce qui compte comme une rechute : la règle du jour 1 des 30 JOURS, en situations
-const OUI=['Tu vas sur un site porno, sur OnlyFans ou sur une webcam.','Tu cherches du contenu soft, érotique ou suggestif pour t\'exciter, sur Instagram aussi.','Une image apparaît et tu restes dessus pour t\'exciter.','Tu te masturbes, même sans orgasme et sans écran.','Tu te caresses pour t\'exciter.','Tu vois une escort.'],
-NON=['Une image apparaît et tu passes.','Tu touches ton sexe sans chercher à t\'exciter, sous la douche par exemple.','Tu penses à du porno sans rien regarder ni te caresser. Note une envie et fais ton geste.','Tu as une érection au réveil, ou tu éjacules en dormant.','Tu fais l\'amour avec ta partenaire parce que tu as envie d\'elle.'];
-const regle=()=>`<details id="q"${ouverts.has('q')?' open':''}><summary>Qu'est-ce qui compte comme une rechute&nbsp;?</summary><div class="dedans"><p>Demande-toi si tu l'as cherché, ou si tu es resté dessus, pour t'exciter. Si c'est oui, c'est une rechute.</p><h2 class="cas">C'est une rechute</h2><ul class="cas">${OUI.map(x=>`<li>${x}</li>`).join('')}</ul><h2 class="cas">Ce n'est pas une rechute</h2><ul class="cas">${NON.map(x=>`<li>${x}</li>`).join('')}</ul><h2 class="cas">Tu as cherché, puis tu t'es arrêté&nbsp;?</h2><p>Ça compte comme une rechute, et tu as bien fait de t'arrêter. Aller jusqu'au bout parce que c'est déjà noté, c'est donner encore plus à la matrice porno.</p></div></details>`;
+const OUI=[['Porno','Une vidéo, OnlyFans, une webcam, un dessin, un récit ou un audio érotique, même quelques secondes.'],['Images ou profils','Tu cherches de quoi t\'exciter sur Instagram ou ailleurs, dans des photos, un film, une appli de rencontre ou des messages, même avec une IA. Ouvrir le profil d\'une fille parce qu\'elle t\'attire compte, même pour une seule photo. Si une image apparaît et que tu restes dessus, ça compte aussi.'],['Masturbation','Tu te masturbes ou tu te caresses, même sans orgasme et sans écran.'],['Escort','Une escort, un massage érotique, un strip-tease ou tout autre service sexuel payé.']],
+NON=['Une image apparaît et tu passes.','Tu touches ton sexe sans chercher à t\'exciter, sous la douche par exemple.','Tu penses à du porno sans rien regarder ni te caresser. Note une envie et fais ton geste.','Tu regardes une femme dans la rue. Si ça te donne envie, note une envie.','Tu as une érection au réveil, ou tu éjacules en dormant.','Tu fais l\'amour avec ta partenaire, ou vous vous écrivez, parce que tu as envie d\'elle.'];
+const regle=()=>`<details id="q"${ouverts.has('q')?' open':''}><summary>Qu'est-ce qui compte comme une rechute&nbsp;?</summary><div class="dedans"><p>Demande-toi si tu as fait une de ces 4 choses pour t'exciter. Si c'est oui, c'est une rechute.</p><h2 class="cas">C'est une rechute</h2><ul class="cas">${OUI.map(([t,x])=>`<li><b>${t}</b><br>${x}</li>`).join('')}</ul><h2 class="cas">Ce n'est pas une rechute</h2><ul class="cas">${NON.map(x=>`<li>${x}</li>`).join('')}</ul><h2 class="cas">Tu as cherché, puis tu t'es arrêté&nbsp;?</h2><p>Ça compte comme une rechute, et tu as bien fait de t'arrêter. Aller jusqu'au bout parce que c'est déjà noté, c'est donner encore plus à la matrice porno.</p></div></details>`;
 // Première ouverture : une question, et le compteur démarre avec les jours qu'il a déjà
 const departV=()=>`${tete()}<div class="pendant"><h1>Ta dernière rechute, c'était quand&nbsp;?</h1><p class="g" style="margin:12px 0 24px">Ton total part de là.</p>
   <div class="pile">${date0?`<div><label for="dd" class="g s">Le jour de ta dernière rechute</label><input id="dd" type="date" max="${auj()}"></div><button class="b fort" data-a="datee">Commencer</button><button class="lien" data-a="datenon">Retour</button>`:`${['Aujourd\'hui','Hier','Avant-hier'].map((t,i)=>`<button class="b" data-a="partir" data-v="${i}">${t}</button>`).join('')}<button class="b" data-a="dateoui">Avant ça</button>`}</div><p class="s g" data-i="depart" style="margin-top:12px"></p></div>${dernier?.q==='vider'?defaire():''}${regle()}<p class="s g">Tes chiffres restent sur cet appareil. Théo ne les reçoit pas.</p>`;
@@ -349,9 +373,16 @@ function lecture(S,R,X){
   return l[Math.round(midi(auj())/864e5)%l.length];
 }
 const defaire=()=>!dernier||Date.now()-dernier.a>48*H?'':`<p class="defaire"><span>${FAITS[dernier.q]} ${nomJour(cle(dernier.a))} à ${heure(dernier.a)}</span><button class="lien" data-a="annuler">Annuler</button></p>`;
+const titreDire=l=>{const k=cle(l[0].t);return l.length>1?`Ces ${l.length} jours, qu'est-ce qui s'est passé`:k!==auj()?`${maj(nomJour(k))}, qu'est-ce qui s'est passé`:'Qu\'est-ce qui s\'est passé'};
+let gestes='';
+const cause=()=>{const l=aDire();return`${fermer('Revenir à l\'accueil, répondre plus tard')}<div class="pendant"><p class="g">C'est noté.${restent()}</p><h1 style="margin:10px 0 6px">${titreDire(l)}&nbsp;?</h1><p class="g" style="margin-bottom:20px">Touche tout ce qui correspond.</p>
+  <div class="pile">${Object.entries(GESTES).map(([k,[t,x]])=>`<button class="b geste" data-a="geste" data-v="${k}" aria-pressed="${gestes.includes(k)}"><span>${t}<small>${x}</small></span>${ic('coche')}</button>`).join('')}</div>
+  ${l.length>1?'<p class="g s" style="margin-top:14px">Si c\'était différent selon les jours, change-le dans le calendrier.</p>':''}</div>
+  <div class="pile"><button class="b fort" data-a="cause"${gestes?'':' disabled'}>Valider</button><button class="lien" data-a="passer">Passer</button></div>`};
 function bandeau(){
   if(coches){const a=attente().slice(-14);return`<div class="jour long"><h2>Quels jours as-tu rechuté&nbsp;?</h2><div class="puces">${a.map(k=>`<button data-a="puce" data-v="${k}" aria-pressed="${coches.has(k)}">${date(k,{weekday:'short',day:'numeric'})}</button>`).join('')}</div><div class="deux"><button class="b" data-a="retour">Retour</button><button class="b fort" data-a="valider"${coches.size?'':' disabled'}>Valider</button></div></div>`}
   if(fait)return`<div class="jour"><p><b>${esc(fait.dit)}</b></p></div>`;
+  const l=aDire();if(l.length)return`<div class="jour"><h2>${titreDire(l)}&nbsp;?</h2><button class="b fort" data-a="repondre">Répondre</button></div>`;
   const c=cours();if(c&&!vive(c))return`<div class="jour"><h2>Ton envie ${ecart(cle(c.t))?'d\'hier':'de'} ${ecart(cle(c.t))?'à ':''}${heure(c.t)} est passée&nbsp;?</h2><button class="b fort" data-a="passee">Oui</button><button class="b" data-a="rechute">Non</button></div>`;
   const a=attente();if(a.length)return`<div class="jour"><h2>${a.length===1?'Hier':'Depuis '+nomJour(a[0])}, sans rechute&nbsp;?</h2><button class="b fort" data-a="oui">Oui</button><button class="b" data-a="non">Non</button></div>`;
   return garde?'':'<div class="jour"><p><b>Ce navigateur bloque l\'enregistrement.</b> Tu perdras tes chiffres en fermant la page.</p></div>';
@@ -440,6 +471,11 @@ async function dessiner(){
 }
 function enregistrer(){const l=document.createElement('a');l.href=image.u;l.download='ma-progression.png';l.click();dire('image','Image enregistrée. Ajoute-la à ton post dans le groupe.')}
 
+// Le détail du mois affiché, dès qu'il a répondu au moins une fois
+function rechutesDuMois(M){
+  const{t,n,rien,images}=detailMois(M);if(t===rien)return'';
+  return`<section class="t" style="margin-top:18px"><h2>Tes rechutes en ${nomMois(M)}</h2><p class="n"><strong>${t}</strong>${t>1?'jours':'jour'} avec rechute</p><ul class="gestes">${[...Object.values(GESTES).map(([x],i)=>[n[i],x]),[rien,'Sans détail']].filter(x=>x[0]).map(([v,x])=>`<li><span>${x}</span><b>${pl(v,'jour')}</b><i><u style="width:${100*v/t}%"></u></i></li>`).join('')}</ul>${images?`<p class="p">Dont ${pl(images,'jour')} avec seulement des images ou des profils.</p>`:''}${n.reduce((a,b)=>a+b,0)>t-rien?'<p class="p">Un même jour peut compter dans plusieurs lignes.</p>':''}</section>`;
+}
 function calendrier(){
   const a=auj(),R=rechutes();mois||=a.slice(0,7);sel||=a;
   const p=mois+'-01',nb=new Date(+mois.slice(0,4),+mois.slice(5),0).getDate(),dec=(midi(p).getDay()+6)%7,K=Array.from({length:nb},(_,i)=>`${mois}-${deux(i+1)}`),g=K.filter(k=>C.jours[k]&&!R.has(k)).length,r=K.filter(k=>R.has(k)).length;
@@ -447,8 +483,9 @@ function calendrier(){
   const quoi=x=>rech(x)?`Rechute${x.sh?'':' à '+heure(x.t)}`:x.s==='cours'?`Envie en cours depuis ${heure(x.t)}`:x.s==='oubli'?`Envie à ${heure(x.t)}`:`Envie à ${heure(x.t)}, passée${x.f&&x.f-x.t>=6e4&&x.f-x.t<=2*H?` en ${Math.round((x.f-x.t)/6e4)} min`:''}`;
   return`${fermer('Fermer le calendrier')}<div class="mois"><button class="rond" data-a="mois" data-v="-1" aria-label="Mois d'avant">${ic('g')}</button><div><h2>${midi(p).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</h2><p class="g s">${g||r?`${pl(g,'jour')} sans rechute${r?`, ${r} avec`:''}`:'Rien de noté'}</p></div><button class="rond" data-a="mois" data-v="1" aria-label="Mois d'après"${mois>=a.slice(0,7)?' disabled style="opacity:.25"':''}>${ic('d')}</button></div>
   <div class="sem" aria-hidden="true">${[...'LMMJVSD'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cal">${K.map((k,i)=>{const s=i?'':` style="grid-column:${dec+1}"`;return k>a?`<span class="f"${s}>${i+1}</span>`:`<button class="${et(k)}"${s} data-a="sel" data-v="${k}" aria-pressed="${k===sel}" aria-label="${date(k,{day:'numeric',month:'long'})}, ${{r:'rechute',o:'sans rechute'}[et(k)]||'vide'}">${i+1}</button>`}).join('')}</div><div class="leg"><span>Sans rechute</span><span class="r">Rechute</span></div><p class="g s" style="margin-top:10px">Touche un jour pour le corriger.</p>${defaire()}<p class="g s" data-i="annule"></p>${racontable(mois,R)?`<button class="carte" data-a="mois1" data-v="${mois}">Revoir ton mois ${deMois(mois)}${ic('d')}</button>`:''}
-  ${sel.startsWith(mois)?`<div class="fiche"><h2>${date(sel,{weekday:'long',day:'numeric',month:'long'})}</h2><div class="choix">${[['o','Sans rechute'],['r','Rechute'],['',sel===a?'Pas de rechute':'Rien noté']].filter(x=>sel<a||x[0]!=='o').map(([v,t])=>`<button data-a="met" data-v="${v}" aria-pressed="${et(sel)===v}">${t}</button>`).join('')}</div>${l.map(x=>`<div class="ev"><span>${quoi(x)}${x.note?`<small>${esc(x.note)}</small>`:''}</span><button class="lien" data-a="suppr" data-v="${x.id}">${sur===x.id?'Confirmer':'Supprimer'}</button></div>`).join('')}</div>`:''}
+  ${sel.startsWith(mois)?`<div class="fiche"><h2>${date(sel,{weekday:'long',day:'numeric',month:'long'})}</h2><div class="choix">${[['o','Sans rechute'],['r','Rechute'],['',sel===a?'Pas de rechute':'Rien noté']].filter(x=>sel<a||x[0]!=='o').map(([v,t])=>`<button data-a="met" data-v="${v}" aria-pressed="${et(sel)===v}">${t}</button>`).join('')}</div>${l.map(x=>`<div class="ev"><span>${quoi(x)}${x.note?`<small>${esc(x.note)}</small>`:''}</span><button class="lien" data-a="suppr" data-v="${x.id}">${sur===x.id?'Confirmer':'Supprimer'}</button></div>${rech(x)?`<div class="choix quatre" role="group" aria-label="Ce qui s'est passé">${Object.entries(GESTES).map(([g,[t]])=>`<button data-a="detail" data-v="${x.id}:${g}" aria-pressed="${(x.g||'').includes(g)}">${t}</button>`).join('')}</div>`:''}`).join('')}</div>`:''}
   <p class="g s" style="margin-top:18px">${C.record?`Ton record avant cet outil est de ${pl(C.record,'jour')}.`:'Ton record avant cet outil n\'est pas noté.'} <button class="lien" data-a="record">${C.record?'Modifier':'Ajouter'}</button></p>
+  ${rechutesDuMois(mois)}
   ${regle()}
   <details id="v"${ouverts.has('v')?' open':''}><summary>Sauvegarder mes données</summary><div class="dedans"><p>Tes chiffres restent sur cet appareil. Théo ne les reçoit pas.${aPoser()&&IOS?' Ton iPhone peut les effacer si tu passes une semaine sans ouvrir l\'outil. Mets-le sur ton écran d\'accueil.':''}</p>${aPoser()&&IOS?etapesPose():''}
   <div class="pile" style="margin-top:14px">${DANSCLAUDE?`<button class="b" data-a="copier">Copier ma sauvegarde</button><div><label for="retour" class="g s">Coller une sauvegarde</label><textarea id="retour" rows="1"></textarea></div><button class="b" data-a="restaurer">Remettre mes chiffres</button>`:`<button class="b" data-a="fichier">Garder une copie</button><button class="b" data-a="ouvrir">Remettre une copie</button><input type="file" id="copie" accept=".txt,text/plain" hidden>`}</div><p class="s g" data-i="sauve" style="margin-top:12px"></p></div></details>
@@ -511,9 +548,9 @@ function exemple(dur){
 const ouverts=new Set;
 function voir(){
   for(const i of ['q','v','z','s'])if($(i))$(i).open?ouverts.add(i):ouverts.delete(i);
-  if(vue==='envie'&&!vive(cours()))vue='accueil';
+  if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';
   const e=!plusTard?'poser':!C.depart?'depart':vue;
-  app.innerHTML={poser,depart:departV,record:recordV,accueil,envie:pendant,calendrier,partage,bilan}[e]();
+  app.innerHTML={poser,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan}[e]();
   app.className=e==='accueil'?'large':e==='calendrier'||e==='partage'?'':'plein';
   if($('im'))dessiner();
   document.body.dataset.e=e;
@@ -559,20 +596,26 @@ const actes={
   noterecord(){const v=$('rec').value.trim();if(!/^\d{1,4}$/.test(v)||+v>7300){info=['record','Écris un nombre de jours, par exemple 12.'];return'rien'}return finRecord(+v)},
   sansrecord(){return finRecord(0)},
   oui(){if(frais())return'rien';gagner(attente());const M=aVoir();if(M>vuMois())ouvrirMois(M)},
-  non(){if(frais())return'rien';const a=attente();if(a.length>1){coches=new Set;return}noterJours(a)},
+  non(){if(frais())return'rien';const a=attente();if(a.length>1){coches=new Set;return}noterJours(a);return'haut'},
   puce(b){const k=b.dataset.v;coches.has(k)?coches.delete(k):coches.add(k)},
   retour(){coches=null},
-  valider(){for(const k of attente().slice(-14))if(!coches.has(k))C.jours[k]=1;noterJours([...coches]);coches=null},
+  valider(){for(const k of attente().slice(-14))if(!coches.has(k))C.jours[k]=1;noterJours([...coches]);coches=null;return'haut'},
   envie(){const c=cours();if(!vive(c)){if(c)c.s='oubli';C.e.push({id:uid(),t:Date.now(),k:'envie',s:'cours',note:''})}fait=null;coches=null;vue='envie';return'haut'},
   passee(){const c=cours();if(!c)return;const v=vive(c);c.s='passee';if(v)c.f=Date.now();const d=v?c.f-c.t:0,n=C.e.filter(passe).length;
     vue='accueil';fait={a:0,dit:`${d>=6e4&&d<=2*H?`Passée en ${Math.round(d/6e4)} min.`:'C\'est noté.'} ${n>1?`Tu as laissé passer ${n} envies.`:'C\'est la première que tu laisses passer ici.'}`};return'haut'},
-  rechute(){if(fait?.r&&Date.now()-fait.a<2500)return'rien';const c=cours();if(c){c.s='rechute';if(vive(c))c.t2=Date.now()}else C.e.push({id:uid(),t:Date.now(),k:'rechute',s:'',note:''});
-    vue='accueil';coches=null;fait={r:1,a:Date.now(),dit:'C\'est noté.'+restent()};return'haut'},
+  rechute(){if(fait?.r&&Date.now()-fait.a<2500)return'rien';const c=cours();if(c){c.s='rechute';c.q=Date.now();if(vive(c))c.t2=Date.now()}else C.e.push({id:uid(),t:Date.now(),k:'rechute',s:'',note:'',q:Date.now()});
+    vue='cause';gestes='';coches=null;fait={r:1,a:Date.now(),dit:'C\'est noté.'+restent()};return'haut'},
+  // Un double appui sur « J'ai rechuté » ou « Non » ne répond pas à sa place
+  geste(b){if(frais())return'rien';const k=b.dataset.v;gestes=range(gestes.includes(k)?gestes.replace(k,''):gestes+k)||''},
+  cause(){return repondu(gestes)},
+  passer(){return repondu()},
+  repondre(){fait=null;gestes='';vue='cause';return'haut'},
+  detail(b){const[i,k]=b.dataset.v.split(':'),x=C.e.find(x=>x.id===i);if(!x)return'rien';delete x.q;const g=x.g||'';x.g=range(g.includes(k)?g.replace(k,''):g+k)},
   erreur(){const c=cours();if(c)C.e=C.e.filter(x=>x!==c);vue='accueil';return'haut'},
   annuler(){if(!dernier)return'rien';C=propre(JSON.parse(dernier.avant));fait=null;info=['annule','C\'est annulé.']},
   mois(b){const x=midi(mois+'-01');x.setMonth(x.getMonth()+ +b.dataset.v);mois=cle(+x).slice(0,7);sel=mois===auj().slice(0,7)?auj():' '},
   sel(b){sel=b.dataset.v},
-  met(b){const v=b.dataset.v,R=rechutes();if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee'}]:[]);delete C.jours[sel];
+  met(b){const v=b.dataset.v,R=rechutes();if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee',g:undefined,q:undefined}]:[]);delete C.jours[sel];
     if(v==='o')C.jours[sel]=1;if(v==='r'&&!R.has(sel))C.e.push({id:uid(),t:+midi(sel),k:'rechute',s:'',note:'',sh:true});if(v&&sel<C.depart)C.depart=sel},
   suppr(b){const i=b.dataset.v;if(sur!==i){sur=i;return'garde'}C.e=C.e.filter(x=>x.id!==i)},
   vider(){if(sur!=='vider'){sur='vider';return'garde'}C=vide();vue='accueil';for(const i of ['q','v','z','s'])if($(i))$(i).open=false;return'haut'},
@@ -592,7 +635,8 @@ const actes={
   fichier(){garderCopie();return'rien'},
   ouvrir(){$('copie').click();return'rien'}
 };
-function noterJours(l){for(const k of l)C.e.push({id:uid(),t:+midi(k),k:'rechute',s:'',note:'',sh:true});fait={a:Date.now(),dit:'C\'est noté.'+restent()}}
+function repondu(g){if(frais())return'rien';for(const x of aDire()){delete x.q;if(g)x.g=g}vue='accueil';fait={a:0,dit:'C\'est noté.'+restent()};return'haut'}
+function noterJours(l){gestes='';const q=Date.now();for(const k of l)C.e.push({id:uid(),t:+midi(k),k:'rechute',s:'',note:'',sh:true,q});vue='cause';fait={a:Date.now(),dit:'C\'est noté.'+restent()}}
 // La copie part dans un fichier texte : partage du téléphone, sinon téléchargement
 async function garderCopie(){
   const n=`mes-notes-${auj()}.txt`,f=new File([photo()],n,{type:'text/plain'});
@@ -608,7 +652,7 @@ function remettre(t){
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-a]');if(!b||b.disabled)return;const{a,v}=b.dataset;if(!actes[a])return;
   info='';const y=scrollY,av=photo(),suite=premier,r=actes[a](b),ap=photo();
-  if(av!==ap&&!demo&&a!=='exemple'&&a!=='accueil'&&!(suite&&/record$/.test(a)))retenir(FAITS[a]?{a:Date.now(),q:a,avant:av}:null);
+  if(av!==ap&&!demo&&a!=='exemple'&&a!=='accueil'&&!['cause','passer'].includes(a)&&!(suite&&/record$/.test(a)))retenir(FAITS[a]?{a:Date.now(),q:a,avant:av}:null);
   if(r!=='rien'){
     if(r!=='garde')sur='';sauver();voir();scrollTo(0,r==='haut'?0:y);
     if(compter){compter=false;ouvrir()}
