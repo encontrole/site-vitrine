@@ -43,7 +43,8 @@ button:disabled{cursor:default}
 .pile{display:grid;gap:10px}
 .marque{display:flex;justify-content:space-between;align-items:center;margin:0 -10px}
 .logo{padding:0 10px;color:#fff;font-size:19px;font-weight:700;font-stretch:80%}
-.logo i{font-style:normal;color:#8d9097}
+.logo small{display:block;margin-bottom:2px;color:var(--gris);font-size:13px;font-weight:500;font-stretch:100%;line-height:1.1}
+.logo{line-height:1.1;text-align:left}
 .rond{display:grid;place-items:center;width:48px;border-radius:50%;color:#fff}
 @media(hover:hover){.rond:hover{background:var(--plan2)}.lien:hover{color:#fff}}
 
@@ -190,6 +191,9 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:9px;height:9px;border:solid #a3a6ad;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 5px 0}
 [open]>summary::after{transform:rotate(225deg);margin-top:4px}
 .dedans{padding-bottom:20px}
+h2.cas{margin:18px 0 8px}
+ul.cas{margin:0;padding:0;list-style:none}
+ul.cas li{padding:9px 0;border-top:1px solid var(--trait)}
 textarea,input{width:100%;margin-top:8px;background:var(--plan2);border:1px solid #4a4d55;border-radius:13px;padding:12px 14px;min-height:52px;color:#fff;font-size:17px}
 textarea{resize:none}
 ol.faire{list-style:none;counter-reset:n;margin:24px 0 0;padding:0;display:grid;gap:10px}
@@ -246,16 +250,16 @@ function propre(d){
     id:/^[a-z0-9]{4,30}$/.test(x.id)?x.id:uid(),s:x.k==='envie'?(['passee','rechute','cours'].includes(x.s)?x.s:'oubli'):'',note:typeof x.note==='string'?x.note.slice(0,2000):''}));
   const K=/^\d{4}-\d\d-\d\d$/,j=d.jours&&typeof d.jours==='object'?d.jours:{},a=auj(),jours=Object.fromEntries(Object.keys(j).filter(k=>K.test(k)&&k<a&&j[k]&&Number.isFinite(+midi(k))).map(k=>[k,1]));
   const t=[...Object.keys(jours),...e.map(x=>cle(x.t))].sort()[0],depart=K.test(d.depart)&&Number.isFinite(+midi(d.depart))?d.depart:Object.keys(jours).length?t:'';
-  return{...d,v:1,debut:Number.isFinite(d.debut)?d.debut:Date.now(),depart,jours,e};
+  return{...d,v:1,record:Number.isInteger(d.record)&&d.record>=0&&d.record<=7300?d.record:undefined,debut:Number.isFinite(d.debut)?d.debut:Date.now(),depart,jours,e};
 }
 const vide=()=>({v:1,debut:Date.now(),depart:'',jours:{},e:[]});
 function lire(){try{return propre(JSON.parse(localStorage.getItem(CLE)))}catch{return null}}
 let garde=true;try{localStorage.setItem(CLE+'-essai','1');localStorage.removeItem(CLE+'-essai')}catch{garde=false}
 let demo=null,pas=0,duMois='',compter=false;
-let C=lire()||vide(),vue='accueil',fait=null,coches=null,sur='',sel='',mois='',date0=false,info='';
+let C=lire()||vide(),vue='accueil',fait=null,coches=null,sur='',sel='',mois='',date0=false,info='',premier=false;
 // La dernière chose qu'il a faite reste annulable pendant 2 jours, même après avoir fermé l'outil
-const FAITS={partir:'Compteur lancé',datee:'Compteur lancé',oui:'Sans rechute, noté',non:'Rechute notée',valider:'Rechute notée',rechute:'Rechute notée',passee:'Envie passée, notée',met:'Jour corrigé',suppr:'Note supprimée'};
-let dernier=null;try{const x=JSON.parse(localStorage.getItem(CLE+'-annuler'));if(x&&Date.now()-x.a<48*H&&FAITS[x.q]&&propre(JSON.parse(x.avant)))dernier=x}catch{}
+const FAITS={partir:'C\'est parti',datee:'C\'est parti',oui:'Sans rechute, noté',non:'Rechute notée',valider:'Rechute notée',rechute:'Rechute notée',passee:'Envie passée, notée',met:'Jour corrigé',noterecord:'Record noté',sansrecord:'Record laissé vide',suppr:'C\'est supprimé',vider:'Tout est effacé'};
+let dernier=null;try{const x=JSON.parse(localStorage.getItem(CLE+'-annuler'));if(x&&Date.now()-x.a<48*H&&FAITS[x.q]&&propre(JSON.parse(x.avant)))dernier=x;else localStorage.removeItem(CLE+'-annuler')}catch{}
 function retenir(x){if(demo)return;dernier=x;try{x?localStorage.setItem(CLE+'-annuler',JSON.stringify(x)):localStorage.removeItem(CLE+'-annuler')}catch{}}
 function sauver(){if(demo)return;try{localStorage.setItem(CLE,JSON.stringify(C));garde=true}catch{garde=false}}
 // Sur iPhone, Safari peut effacer les notes après 7 jours sans visite. Une page ajoutée à l'écran d'accueil y échappe (webkit.org)
@@ -270,10 +274,11 @@ const rech=x=>x.k==='rechute'||x.s==='rechute',passe=x=>x.k==='victoire'||x.s===
 const rechutes=()=>new Set(C.e.filter(rech).map(x=>cle(x.t)));
 const gagnes=(R=rechutes())=>Object.keys(C.jours).filter(k=>!R.has(k)).sort();
 // Une série s'arrête à une rechute. Un jour jamais rempli ne compte pas et ne l'arrête pas
+// Le record qu'il avait avant l'outil compte comme une série passée. Il n'entre ni dans le total ni dans les moyennes
 function series(){
   const R=rechutes(),l=[];let n=0;
   for(const k of[...new Set([...gagnes(R),...R])].sort())if(R.has(k)){if(n)l.push(n);n=0}else n++;
-  return{avant:l,now:n};
+  return{avant:C.record?[C.record,...l]:l,now:n};
 }
 // Les jours finis dont il n'a encore rien dit, d'affilée jusqu'à hier
 function attente(){
@@ -290,12 +295,20 @@ const durees=()=>C.e.filter(x=>x.s==='passee'&&x.f&&x.f-x.t>=6e4&&x.f-x.t<=2*H).
 const habitude=()=>{const l=durees().sort((a,b)=>a-b);return l.length<3?0:Math.max(1,Math.round(l[l.length>>1]/6e4))};
 const horloge=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600);return(h?h+':'+deux(Math.floor(s/60)%60):Math.floor(s/60))+':'+deux(s%60)};
 
-const tete=(b='')=>`<div class="marque"><button class="logo" data-a="accueil" aria-label="Revenir à l'accueil">MON OUTIL</button>${b}</div>`;
+const tete=(b='')=>`<div class="marque"><button class="logo" data-a="accueil" aria-label="Tableau de bord EN CONTRÔLE, revenir à l'accueil"><small>Tableau de bord</small>EN CONTRÔLE</button>${b}</div>`;
 const fermer=t=>tete(`<button class="rond" data-a="accueil" aria-label="${t}">${ic('croix')}</button>`);
 
+// Ce qui compte comme une rechute : la règle du jour 1 des 30 JOURS, en situations
+const OUI=['Tu vas sur un site porno, sur OnlyFans ou sur une webcam.','Tu cherches du contenu soft, érotique ou suggestif pour t\'exciter, sur Instagram aussi.','Une image apparaît et tu restes dessus pour t\'exciter.','Tu te masturbes, même sans orgasme et sans écran.','Tu te caresses pour t\'exciter.','Tu vois une escort.'],
+NON=['Une image apparaît et tu passes.','Tu touches ton sexe sans chercher à t\'exciter, sous la douche par exemple.','Tu penses à du porno sans rien regarder ni te caresser. Note une envie et fais ton geste.','Tu as une érection au réveil, ou tu éjacules en dormant.','Tu fais l\'amour avec ta partenaire parce que tu as envie d\'elle.'];
+const regle=()=>`<details id="q"${ouverts.has('q')?' open':''}><summary>Qu'est-ce qui compte comme une rechute&nbsp;?</summary><div class="dedans"><p>Demande-toi si tu l'as cherché, ou si tu es resté dessus, pour t'exciter. Si c'est oui, c'est une rechute.</p><h2 class="cas">C'est une rechute</h2><ul class="cas">${OUI.map(x=>`<li>${x}</li>`).join('')}</ul><h2 class="cas">Ce n'est pas une rechute</h2><ul class="cas">${NON.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`;
 // Première ouverture : une question, et le compteur démarre avec les jours qu'il a déjà
-const departV=()=>`${tete()}<div class="pendant"><h1>Ta dernière rechute, c'était quand&nbsp;?</h1><p class="g" style="margin:12px 0 24px">Ton compteur part de là.</p>
-  <div class="pile">${date0?`<div><label for="dd" class="g s">Le jour de ta dernière rechute</label><input id="dd" type="date" max="${auj()}"></div><button class="b fort" data-a="datee">Lancer mon compteur</button><button class="lien" data-a="datenon">Retour</button>`:`${['Aujourd\'hui','Hier','Avant-hier'].map((t,i)=>`<button class="b" data-a="partir" data-v="${i}">${t}</button>`).join('')}<button class="b" data-a="dateoui">Avant ça</button>`}</div><p class="s g" data-i="depart" style="margin-top:12px"></p></div><p class="s g">Tes notes restent sur cet appareil. Théo ne les reçoit pas.</p>`;
+const departV=()=>`${tete()}<div class="pendant"><h1>Ta dernière rechute, c'était quand&nbsp;?</h1><p class="g" style="margin:12px 0 24px">Ton total part de là.</p>
+  <div class="pile">${date0?`<div><label for="dd" class="g s">Le jour de ta dernière rechute</label><input id="dd" type="date" max="${auj()}"></div><button class="b fort" data-a="datee">Commencer</button><button class="lien" data-a="datenon">Retour</button>`:`${['Aujourd\'hui','Hier','Avant-hier'].map((t,i)=>`<button class="b" data-a="partir" data-v="${i}">${t}</button>`).join('')}<button class="b" data-a="dateoui">Avant ça</button>`}</div><p class="s g" data-i="depart" style="margin-top:12px"></p></div>${dernier?.q==='vider'?defaire():''}${regle()}<p class="s g">Tes chiffres restent sur cet appareil. Théo ne les reçoit pas.</p>`;
+
+// Son record d'avant l'outil : juste après le lancement, ou plus tard depuis l'accueil et le calendrier
+const recordV=()=>`${premier?tete():fermer('Revenir à l\'accueil')}<div class="pendant"><h1>Et ton record, c'est combien de jours&nbsp;?</h1><p class="g" style="margin:12px 0 24px">Le plus longtemps que tu as tenu sans rechute, avant cet outil.</p>
+  <div class="pile"><div><label for="rec" class="g s">Nombre de jours</label><input id="rec" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="4" value="${C.record||''}"></div><button class="b fort" data-a="noterecord">Garder ce record</button><button class="b" data-a="sansrecord">Je ne sais pas</button>${premier?'<button class="lien" data-a="annuler">Retour</button>':''}</div><p class="s g" data-i="record" style="margin-top:12px"></p></div><p class="s g">À peu près, ça suffit. Tu peux le changer plus tard.</p>`;
 
 function phrase(S,R){
   const n=S.now,L=Math.max(0,...S.avant),e=etape(n);
@@ -335,13 +348,13 @@ function lecture(S,R,X){
   if(X.h)l.push(`Quand une envie arrive, elle passe en ${X.h} min.`);
   return l[Math.round(midi(auj())/864e5)%l.length];
 }
-const defaire=()=>fait||coches||!dernier||Date.now()-dernier.a>48*H?'':`<p class="defaire"><span>${FAITS[dernier.q]} ${nomJour(cle(dernier.a))} à ${heure(dernier.a)}</span><button class="lien" data-a="annuler">Annuler</button></p>`;
+const defaire=()=>!dernier||Date.now()-dernier.a>48*H?'':`<p class="defaire"><span>${FAITS[dernier.q]} ${nomJour(cle(dernier.a))} à ${heure(dernier.a)}</span><button class="lien" data-a="annuler">Annuler</button></p>`;
 function bandeau(){
   if(coches){const a=attente().slice(-14);return`<div class="jour long"><h2>Quels jours as-tu rechuté&nbsp;?</h2><div class="puces">${a.map(k=>`<button data-a="puce" data-v="${k}" aria-pressed="${coches.has(k)}">${date(k,{weekday:'short',day:'numeric'})}</button>`).join('')}</div><div class="deux"><button class="b" data-a="retour">Retour</button><button class="b fort" data-a="valider"${coches.size?'':' disabled'}>Valider</button></div></div>`}
-  if(fait)return`<div class="jour"><p><b>${esc(fait.dit)}</b></p>${dernier?'<button class="lien" data-a="annuler">Annuler</button>':''}</div>`;
+  if(fait)return`<div class="jour"><p><b>${esc(fait.dit)}</b></p></div>`;
   const c=cours();if(c&&!vive(c))return`<div class="jour"><h2>Ton envie ${ecart(cle(c.t))?'d\'hier':'de'} ${ecart(cle(c.t))?'à ':''}${heure(c.t)} est passée&nbsp;?</h2><button class="b fort" data-a="passee">Oui</button><button class="b" data-a="rechute">Non</button></div>`;
   const a=attente();if(a.length)return`<div class="jour"><h2>${a.length===1?'Hier':'Depuis '+nomJour(a[0])}, sans rechute&nbsp;?</h2><button class="b fort" data-a="oui">Oui</button><button class="b" data-a="non">Non</button></div>`;
-  return garde?'':'<div class="jour"><p><b>Ce navigateur bloque l\'enregistrement.</b> Tu perdras tes notes en fermant la page.</p></div>';
+  return garde?'':'<div class="jour"><p><b>Ce navigateur bloque l\'enregistrement.</b> Tu perdras tes chiffres en fermant la page.</p></div>';
 }
 const frais=()=>fait&&Date.now()-fait.a<900;
 // Le cadran : un trait par jour, sur 30 jours. Au centre, son total, qui ne redescend jamais
@@ -350,12 +363,14 @@ function cadran(R){
   const t=K.map((k,i)=>{const w=(140+260*i/29)*Math.PI/180,c=R.has(k)?'r':C.jours[k]?'o':k===a||T.includes(k)?'a':'',q=neufs.indexOf(k),x=r=>(160+r*Math.cos(w)).toFixed(1)+' '+(146+r*Math.sin(w)).toFixed(1);return`<path class="tr${c?' '+c:''}${q>=0?' pop':''}" style="--i:${i};--p:${q}" d="M${x(116)}L${x(136)}"/>`}).join('');
   return`<div class="cadran"><svg viewBox="0 0 320 262" role="img" aria-label="${debut?'Tes 30 premiers jours':'Tes 30 derniers jours'}, ${o.length} sans rechute">${t}</svg><h1 class="coeur"><strong class="${n>999?'gros':''}${neufs.length?' monte':''}" data-n="${n}">${n}</strong>jour${n>1?'s':''} sans rechute</h1><p class="bouts"><span>${debut?'Jour 1':'Il y a 30 jours'}</span><b>${debut?'':`${o.length} sur 30`}</b><span>${debut?'Jour 30':f===a?'Aujourd\'hui':'Hier'}</span></p></div>`;
 }
-const tuile=(t,n,u,v,p='',w='')=>`<section class="t${w}"><h2>${t}</h2><p class="n"><strong${/^\d+$/.test(n)?` data-n="${n}"`:''}>${n}</strong>${u}</p>${v}${p?`<p class="p">${p}</p>`:''}</section>`;
+// Les 3 premiers jours, sa série s'affiche en heures : le chiffre monte dès la première. Il faut l'heure exacte de la rechute
+const heures=S=>{const l=C.e.filter(rech).sort((a,b)=>b.t-a.t)[0];if(!l||l.sh||S.now>2)return-1;const h=Math.floor((Date.now()-(l.t2||l.t))/H);return h<96?h:-1};
+const tuile=(t,n,u,v,p='',plus='')=>`<section class="t"><h2>${t}</h2><p class="n"><strong${/^\d+$/.test(n)?` data-n="${n}"`:''}>${n}</strong>${u}</p>${v}${p?`<p class="p">${p}</p>`:''}${plus}</section>`;
 const barres=(l,x)=>{const m=Math.max(1,...l);return`<div class="v" aria-hidden="true">${l.map((n,i)=>`<i${i===x?' class="x"':''} style="height:${Math.round(100*n/m)}%"></i>`).join('')}</div>`};
 function tuiles(S,R,X){
   const L=Math.max(0,...S.avant),b=objectif(S),E=X.E,v=E.slice(-7),k=E.length>>1,d0=E.length>3?Math.round(moy(E.slice(0,k))):0,m=E.length?Math.round(moy(E.slice(-5))):0,D=X.d.slice(-9),t0=X.d.length>5?moitie(X.d.slice(0,3)):0;
-  const serie=tuile('Série en cours',S.now,S.now>1?'jours':'jour',b<15?`<div class="v k" aria-hidden="true">${Array.from({length:b},(_,i)=>`<i${i<S.now?' class="x"':''}></i>`).join('')}</div>`:`<div class="v k plein" aria-hidden="true"><i><u style="width:${100*S.now/b}%"></u></i></div>`,S.now>L||!L?L?`Record battu, il était de ${L}`:`Prochain palier à ${b} jours`:`Record de ${pl(L,'jour')}`);
-  const entre=E.length?tuile('Entre 2 rechutes',m,m>1?'jours':'jour',barres([...v,S.now],v.length),d0&&m>d0?`C'était ${pl(d0,'jour')} au début`:'En moyenne'):tuile('Rechutes',0,'','','Depuis que tu as lancé ton compteur');
+  const he=heures(S),serie=tuile('Série en cours',he<0?S.now:he||'1<small style="font-size:.45em">re</small>',he<0?S.now>1?'jours':'jour':he>1?'heures':'heure',b<15?`<div class="v k" aria-hidden="true">${Array.from({length:b},(_,i)=>`<i${i<S.now?' class="x"':''}></i>`).join('')}</div>`:`<div class="v k plein" aria-hidden="true"><i><u style="width:${100*S.now/b}%"></u></i></div>`,S.now>L||!L?L?`Record battu, il était de ${L}`:`Prochain palier à ${b} jours`:`Record de ${pl(L,'jour')}`,C.record===undefined?'<button class="lien" data-a="record" style="padding:0;font-size:15px;line-height:1.3;text-align:left">Ajouter mon record d\'avant</button>':'');
+  const entre=E.length?tuile('Entre 2 rechutes',m,m>1?'jours':'jour',barres([...v,S.now],v.length),d0&&m>d0?`C'était ${pl(d0,'jour')} au début`:'En moyenne'):tuile('Rechutes',0,'','','Depuis que tu as commencé');
   const moments=`<ul class="mom">${MOMENTS.map((q,i)=>`<li${X.n[i]===X.m&&X.m?' class="m"':''}><i><u style="height:${X.m?100*X.n[i]/X.m:0}%"></u></i><b style="color:inherit">${X.N?Math.round(100*X.n[i]/X.N):0} %</b><br>${q[0]}</li>`).join('')}</ul>`;
   const envies=X.ok?tuile('Laissées passer',X.dix,'envies sur 10',`<div class="v k" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i${i<X.dix?' class="x"':''}></i>`).join('')}</div>`)
     +(X.h?tuile('Durée d\'une envie',X.h,'min',barres(D,D.length-1),t0>X.h?`C'était ${t0} min au début`:''):`<section class="t"><h2>Durée d'une envie</h2><p class="p" style="color:var(--doux);font-size:15px">${X.d.length?`Encore ${pl(3-X.d.length,'envie')} avec le chrono pour la calculer.`:'Lance le chrono à chaque envie pour la calculer.'}</p></section>`)
@@ -369,10 +384,10 @@ function courbe(W){
   for(let i=1;i<=n;i++){const m=(px(i-1)+px(i))/2;c+=`C${m} ${py(W[i-1].v)} ${m} ${py(W[i].v)} ${px(i)} ${py(W[i].v)}`}
   return`<section class="t w"><h2>Jours sans rechute par semaine</h2><p class="n"><strong data-n="${z.v}">${z.v}</strong>sur 7 cette semaine</p><div class="courbe" role="img" aria-label="${W.map(x=>x.v).join(', ')} jours sur 7"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#58b4ff" stop-opacity=".38"/><stop offset="1" stop-color="#58b4ff" stop-opacity="0"/></linearGradient></defs><path d="M0 0H100M0 100H100" stroke="#2c2e33"/><path d="${c}V100H0Z" fill="url(#gd)"/><path d="${c}" fill="none" stroke="#58b4ff" stroke-width="3" stroke-linecap="round"/></svg><span class="d" style="left:0;top:${py(a.v)}%"></span><span style="left:100%;top:${py(z.v)}%"></span></div><p class="axe"><span>${a.v} sur 7 il y a ${a.i} semaines</span><span>Cette semaine</span></p></section>`;
 }
-const carteMois=()=>{const M=+auj().slice(8)<8&&aVoir();return(M?`<button class="carte" data-a="mois1" data-v="${M}">Ton mois ${deMois(M)}${ic('d')}</button>`:'')+(DANSCLAUDE?`<p class="g s" style="margin-top:14px">« Ton mois », avec des chiffres d'exemple</p><div class="choix" style="margin-top:8px"><button data-a="exemple" data-v="">Un bon mois</button><button data-a="exemple" data-v="1">Un mois difficile</button></div>`:'')};
+const carteMois=()=>{const M=+auj().slice(8)<8&&aVoir();return(M?`<button class="carte" data-a="mois1" data-v="${M}">Ton mois ${deMois(M)}${ic('d')}</button>`:'')};
 function accueil(){
   const S=series(),R=rechutes(),X=calculs(R),c=cours();
-  return`${tete(`<span class="outils">${total()?`<button class="rond" data-a="partage" aria-label="Partager ma progression">${ic('partage')}</button>`:''}<button class="rond" data-a="calendrier" aria-label="Ouvrir le calendrier">${ic('cal')}</button></span>`)}<div class="bord"><div>${cadran(R)}<p class="but">${lecture(S,R,X)}</p>${bandeau()}${carteMois()}${defaire()}
+  return`${tete(`<span class="outils">${total()?`<button class="rond" data-a="partage" aria-label="Partager ma progression">${ic('partage')}</button>`:''}<button class="rond" data-a="calendrier" aria-label="Ouvrir le calendrier">${ic('cal')}</button></span>`)}<div class="bord"><div>${cadran(R)}<p class="but">${lecture(S,R,X)}</p>${bandeau()}${carteMois()}
   <div class="dock"><button class="b" data-a="rechute">J'ai rechuté</button><button class="b fort" data-a="envie">${vive(c)?`Envie en cours <span data-chrono="${c.t}">${horloge(Date.now()-c.t)}</span>`:'J\'ai une envie'}</button></div></div>${tuiles(S,R,X)}</div>`;
 }
 // À l'ouverture, les chiffres se calculent sous ses yeux, une seule fois
@@ -412,7 +427,7 @@ async function dessiner(){
   const t=(s,X,Y,f,k='#fff',w=900)=>{x.font=f+' Archivo,system-ui,sans-serif';x.fillStyle=k;x.fillText(s,X,Y,w)};
   x.fillStyle='#0b0b0d';x.fillRect(0,0,1080,1080);
   for(const[X,Y,r,k]of[[540,0,760,'rgba(60,64,74,.55)'],[540,480,430,'rgba(88,180,255,.2)']]){const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,k);g.addColorStop(1,k.replace(/[\d.]+\)$/,'0)'));x.fillStyle=g;x.fillRect(0,0,1080,1080)}
-  x.textAlign='center';const y=l.length?0:70;t(mm?'Mon mois '+deMois(B.M):'Je reprends le contrôle',540,96+y,'600 46px');
+  x.textAlign='center';const y=l.length?0:70;if(mm){t('EN CONTRÔLE',540,62+y,'700 condensed 34px','#a3a6ad');t('Mon mois '+deMois(B.M),540,118+y,'600 44px')}else t('EN CONTRÔLE',540,100+y,'700 condensed 56px');
   const cy=490+y,T=mm?B.nb:30,p=mm?n:Math.max(1,Math.round(30*n/b));x.lineWidth=25;x.lineCap='round';
   for(let i=0;i<T;i++){const w=(140+260*i/(T-1))*Math.PI/180;x.strokeStyle=i<p?'#58b4ff':'#2a2c32';x.beginPath();x.moveTo(540+284*Math.cos(w),cy+284*Math.sin(w));x.lineTo(540+334*Math.cos(w),cy+334*Math.sin(w));x.stroke()}
   t(String(n),540,cy+58,'700 condensed 290px','#fff',470);t(n>1?'jours sans rechute':'jour sans rechute',540,cy+128,'600 46px');
@@ -431,13 +446,17 @@ function calendrier(){
   const et=k=>R.has(k)?'r':C.jours[k]?'o':'',l=C.e.filter(x=>cle(x.t)===sel).sort((x,y)=>x.t-y.t);
   const quoi=x=>rech(x)?`Rechute${x.sh?'':' à '+heure(x.t)}`:x.s==='cours'?`Envie en cours depuis ${heure(x.t)}`:x.s==='oubli'?`Envie à ${heure(x.t)}`:`Envie à ${heure(x.t)}, passée${x.f&&x.f-x.t>=6e4&&x.f-x.t<=2*H?` en ${Math.round((x.f-x.t)/6e4)} min`:''}`;
   return`${fermer('Fermer le calendrier')}<div class="mois"><button class="rond" data-a="mois" data-v="-1" aria-label="Mois d'avant">${ic('g')}</button><div><h2>${midi(p).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</h2><p class="g s">${g||r?`${pl(g,'jour')} sans rechute${r?`, ${r} avec`:''}`:'Rien de noté'}</p></div><button class="rond" data-a="mois" data-v="1" aria-label="Mois d'après"${mois>=a.slice(0,7)?' disabled style="opacity:.25"':''}>${ic('d')}</button></div>
-  <div class="sem" aria-hidden="true">${[...'LMMJVSD'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cal">${K.map((k,i)=>{const s=i?'':` style="grid-column:${dec+1}"`;return k>a?`<span class="f"${s}>${i+1}</span>`:`<button class="${et(k)}"${s} data-a="sel" data-v="${k}" aria-pressed="${k===sel}" aria-label="${date(k,{day:'numeric',month:'long'})}, ${{r:'rechute',o:'sans rechute'}[et(k)]||'vide'}">${i+1}</button>`}).join('')}</div><div class="leg"><span>Sans rechute</span><span class="r">Rechute</span></div><p class="g s" style="margin-top:10px">Touche un jour pour le corriger.</p>${racontable(mois,R)?`<button class="carte" data-a="mois1" data-v="${mois}">Revoir ton mois ${deMois(mois)}${ic('d')}</button>`:''}
+  <div class="sem" aria-hidden="true">${[...'LMMJVSD'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cal">${K.map((k,i)=>{const s=i?'':` style="grid-column:${dec+1}"`;return k>a?`<span class="f"${s}>${i+1}</span>`:`<button class="${et(k)}"${s} data-a="sel" data-v="${k}" aria-pressed="${k===sel}" aria-label="${date(k,{day:'numeric',month:'long'})}, ${{r:'rechute',o:'sans rechute'}[et(k)]||'vide'}">${i+1}</button>`}).join('')}</div><div class="leg"><span>Sans rechute</span><span class="r">Rechute</span></div><p class="g s" style="margin-top:10px">Touche un jour pour le corriger.</p>${defaire()}<p class="g s" data-i="annule"></p>${racontable(mois,R)?`<button class="carte" data-a="mois1" data-v="${mois}">Revoir ton mois ${deMois(mois)}${ic('d')}</button>`:''}
   ${sel.startsWith(mois)?`<div class="fiche"><h2>${date(sel,{weekday:'long',day:'numeric',month:'long'})}</h2><div class="choix">${[['o','Sans rechute'],['r','Rechute'],['',sel===a?'Pas de rechute':'Rien noté']].filter(x=>sel<a||x[0]!=='o').map(([v,t])=>`<button data-a="met" data-v="${v}" aria-pressed="${et(sel)===v}">${t}</button>`).join('')}</div>${l.map(x=>`<div class="ev"><span>${quoi(x)}${x.note?`<small>${esc(x.note)}</small>`:''}</span><button class="lien" data-a="suppr" data-v="${x.id}">${sur===x.id?'Confirmer':'Supprimer'}</button></div>`).join('')}</div>`:''}
-  <details id="v"${ouvert?' open':''}><summary>Sauvegarder mes données</summary><div class="dedans"><p>Tes notes restent sur cet appareil. Théo ne les reçoit pas.${aPoser()&&IOS?' Ton iPhone peut les effacer si tu passes une semaine sans ouvrir l\'outil. Mets-le sur ton écran d\'accueil.':''}</p>${aPoser()&&IOS?etapesPose():''}
-  <div class="pile" style="margin-top:14px">${DANSCLAUDE?`<button class="b" data-a="copier">Copier ma sauvegarde</button><div><label for="retour" class="g s">Coller une sauvegarde</label><textarea id="retour" rows="1"></textarea></div><button class="b" data-a="restaurer">Remettre mes notes</button>`:`<button class="b" data-a="fichier">Garder une copie</button><button class="b" data-a="ouvrir">Remettre une copie</button><input type="file" id="copie" accept=".txt,text/plain" hidden>`}</div><p class="s g" data-i="sauve" style="margin-top:12px"></p><button class="lien" data-a="vider" style="margin-top:8px">${sur==='vider'?'Toucher encore pour tout effacer':'Tout effacer'}</button></div></details>`;
+  <p class="g s" style="margin-top:18px">${C.record?`Ton record avant cet outil est de ${pl(C.record,'jour')}.`:'Ton record avant cet outil n\'est pas noté.'} <button class="lien" data-a="record">${C.record?'Modifier':'Ajouter'}</button></p>
+  ${regle()}
+  <details id="v"${ouverts.has('v')?' open':''}><summary>Sauvegarder mes données</summary><div class="dedans"><p>Tes chiffres restent sur cet appareil. Théo ne les reçoit pas.${aPoser()&&IOS?' Ton iPhone peut les effacer si tu passes une semaine sans ouvrir l\'outil. Mets-le sur ton écran d\'accueil.':''}</p>${aPoser()&&IOS?etapesPose():''}
+  <div class="pile" style="margin-top:14px">${DANSCLAUDE?`<button class="b" data-a="copier">Copier ma sauvegarde</button><div><label for="retour" class="g s">Coller une sauvegarde</label><textarea id="retour" rows="1"></textarea></div><button class="b" data-a="restaurer">Remettre mes chiffres</button>`:`<button class="b" data-a="fichier">Garder une copie</button><button class="b" data-a="ouvrir">Remettre une copie</button><input type="file" id="copie" accept=".txt,text/plain" hidden>`}</div><p class="s g" data-i="sauve" style="margin-top:12px"></p></div></details>
+  <details id="z"${ouverts.has('z')?' open':''}><summary>Tout réinitialiser</summary><div class="dedans"><p>Tes jours, tes envies, tes rechutes et ton record sont effacés, et tu repars d'un tableau de bord vide. Garde une copie avant si tu veux pouvoir les remettre.</p><p class="g s" style="margin-top:10px">Si tu viens de craquer, n'efface rien. Note ta rechute, et ton total reste.</p><button class="b" data-a="vider" style="margin-top:14px;width:100%">${sur==='vider'?'Toucher encore pour tout effacer':'Tout réinitialiser'}</button></div></details>
+  <details id="s"${ouverts.has('s')?' open':''}><summary>Signaler un bug ou une idée</summary><div class="dedans"><label for="avis">Écris ce qui ne marche pas, ou ce que tu aimerais avoir.</label><textarea id="avis" rows="4" style="margin-top:10px"></textarea><button class="b" data-a="signaler" style="margin-top:10px;width:100%">Envoyer à Théo</button><p class="g s" data-i="avis" style="margin-top:12px">Théo reçoit ton message, sans ton nom et sans tes chiffres. Si tu veux une réponse, écris ton prénom.</p></div></details>${DANSCLAUDE?'<p style="margin-top:14px"><button class="lien" data-a="exemple" data-v="">Voir un résumé du mois, avec des chiffres d\'exemple</button></p>':''}`;
 }
 const etapesPose=()=>`<ol class="faire">${IOS?`<li><span>Touche le bouton Partager ${ic('partage')} de Safari.</span></li><li><span>Choisis « Sur l'écran d'accueil ».</span></li>`:`<li><span>Touche les 3 points en haut de Chrome.</span></li><li><span>Choisis « Ajouter à l'écran d'accueil ».</span></li>`}<li><span>Ferme cette page et ouvre l'outil avec sa nouvelle icône.</span></li></ol>`;
-const poser=()=>`${tete()}<div class="pendant"><h1>D'abord, mets l'outil sur ton écran d'accueil.</h1><p class="g" style="margin-top:12px">Tu l'ouvres en un geste quand une envie arrive.${IOS?' Sans ça, ton iPhone peut effacer tes notes si tu passes une semaine sans l\'ouvrir. Si tu ne vois pas ces choix, ouvre cette page dans Safari.':''}</p>${etapesPose()}</div><button class="lien" data-a="plustard">Continuer sans l'icône</button>`;
+const poser=()=>`${tete()}<div class="pendant"><h1>D'abord, mets l'outil sur ton écran d'accueil.</h1><p class="g" style="margin-top:12px">Tu l'ouvres en un geste quand une envie arrive.${IOS?' Sans ça, ton iPhone peut effacer tes chiffres si tu passes une semaine sans l\'ouvrir. Si tu ne vois pas ces choix, ouvre cette page dans Safari.':''}</p>${etapesPose()}${IOS?'<p class="g" style="margin-top:14px">Tu as bloqué Safari ? Laisse-le bloqué. Mets cette page en favori dans le navigateur que tu utilises, et ouvre-la toujours là.</p>':''}</div><button class="lien" data-a="plustard">Continuer sans l'icône</button>`;
 
 // Ton mois : 3 chiffres du mois fini, puis une image. Si les jours ont baissé, le chiffre qui a progressé passe en premier
 const nomMois=M=>midi(M+'-01').toLocaleDateString('fr-FR',{month:'long'}),deMois=M=>(/^[aâo]/.test(nomMois(M))?'d\'':'de ')+nomMois(M);
@@ -455,7 +474,7 @@ function leMois(){
   const M=duMois,P=avantM(M),R=rechutes(),a=compteM(M,R),b=compteM(P,R),nb=nbJours(M),m=nomMois(M),mp=nomMois(P);
   const comp=a.o+a.r>24&&b.o+b.r>24,moins=comp&&a.o/(a.o+a.r)<b.o/(b.o+b.r),dif=comp?a.o-b.o:0;
   // Une série déjà en route le mois d'avant ne bat pas un record : elle le prolonge
-  let n=0,serie=0,avant=0,pont=0,suit=true,longue=false;for(const k of[...new Set([...gagnes(R),...R])].sort()){n=R.has(k)?0:n+1;if(k.startsWith(M)){if(!n)suit=false;if(n>serie){serie=n;longue=suit}}else if(k<M){avant=Math.max(avant,n);pont=n}}
+  let n=0,serie=0,avant=C.record||0,pont=0,suit=true,longue=false;for(const k of[...new Set([...gagnes(R),...R])].sort()){n=R.has(k)?0:n+1;if(k.startsWith(M)){if(!n)suit=false;if(n>serie){serie=n;longue=suit}}else if(k<M){avant=Math.max(avant,n);pont=n}}
   const prolonge=longue&&pont===avant&&avant>0,ronds=n=>`<div class="points" style="--c:${n<16?34:n<41?21:n<121?12:7}px">${Array.from({length:Math.min(n,400)},(_,i)=>`<i style="--i:${n<41?i:i*40/n}"></i>`).join('')}</div>`;
   const tot=gagnes(R).filter(k=>k.slice(0,7)<=M).length,E=C.e.filter(x=>passe(x)&&cle(x.t).startsWith(M)).length;
   const D=C.e.filter(x=>x.s==='passee'&&x.f&&x.f-x.t>=6e4&&x.f-x.t<=2*H&&cle(x.t).slice(0,7)<=M).sort((x,y)=>x.t-y.t).map(x=>[cle(x.t).slice(0,7),Math.max(1,Math.round((x.f-x.t)/6e4))]),dm=D.filter(x=>x[0]===M).map(x=>x[1]),duree=dm.length>2?moitie(dm):0,d0=D.length>5&&duree?moitie(D.slice(0,3).map(x=>x[1])):0;
@@ -489,12 +508,12 @@ function exemple(dur){
   return{v:1,debut:+midi(Q+'-01'),depart:Q+'-01',jours:j,e};
 }
 
-let ouvert=false;
+const ouverts=new Set;
 function voir(){
-  const v=$('v');if(v)ouvert=v.open;
+  for(const i of ['q','v','z','s'])if($(i))$(i).open?ouverts.add(i):ouverts.delete(i);
   if(vue==='envie'&&!vive(cours()))vue='accueil';
   const e=!plusTard?'poser':!C.depart?'depart':vue;
-  app.innerHTML={poser,depart:departV,accueil,envie:pendant,calendrier,partage,bilan}[e]();
+  app.innerHTML={poser,depart:departV,record:recordV,accueil,envie:pendant,calendrier,partage,bilan}[e]();
   app.className=e==='accueil'?'large':e==='calendrier'||e==='partage'?'':'plein';
   if($('im'))dessiner();
   document.body.dataset.e=e;
@@ -512,14 +531,17 @@ const restent=()=>{const n=total();return n?` ${n>1?`Tes ${n} jours restent comp
 function lancer(k){ // k : le jour de sa dernière rechute
   if(!rechutes().has(k))C.e.push({id:uid(),t:+midi(k),k:'rechute',s:'',note:'',sh:true});
   C.depart=plus(k,1);for(let j=C.depart;j<auj();j=plus(j,1))C.jours[j]=1;
-  vue='accueil';date0=false;const n=total();fait=n?{a:Date.now(),dit:`Tu as déjà ${pl(n,'jour')} sans rechute.`,plus:Math.min(n,30)}:null;return'haut';
+  vue='record';premier=true;date0=false;const n=total();fait=n?{a:Date.now(),dit:`Tu as déjà ${pl(n,'jour')} sans rechute.`,plus:Math.min(n,30)}:null;return'haut';
+}
+function finRecord(v){
+  C.record=v;vue='accueil';if(premier){premier=false;if(fait)fait.a=Date.now()}else fait={a:0,dit:'C\'est noté.'};return'haut';
 }
 function gagner(l){
   const L=Math.max(0,...series().avant),s0=series().now;l.forEach(k=>C.jours[k]=1);const s=series().now,E=ETAPES.filter(x=>x>s0&&x<=s).pop();
   navigator.vibrate?.(18);fait={a:Date.now(),plus:Math.min(l.length,30),dit:L&&s0<=L&&s>L?'Tu viens de battre ton record.':E?`${E} jours d'affilée.`:`${pl(l.length,'jour')} de plus.`};
 }
 const actes={
-  accueil(){if(demo){C=demo;demo=null}vue='accueil';fait=null;coches=null;return'haut'},
+  accueil(){premier=false;if(demo){C=demo;demo=null}vue='accueil';fait=null;coches=null;return'haut'},
   calendrier(){vue='calendrier';fait=null;coches=null;mois=sel='';return'haut'},
   mois1(b){ouvrirMois(b.dataset.v);return'haut'},
   exemple(b){demo=C;C=exemple(b.dataset.v);ouvrirMois(avantM(auj().slice(0,7)));return'haut'},
@@ -533,6 +555,9 @@ const actes={
   partir(b){return lancer(plus(auj(),-b.dataset.v))},
   dateoui(){date0=true},datenon(){date0=false},
   datee(){const v=$('dd').value;if(!/^\d{4}-\d\d-\d\d$/.test(v)||v>auj()||ecart(v)>7300){info=['depart','Choisis un jour déjà passé.'];return'rien'}return lancer(v)},
+  record(){vue='record';premier=false;fait=null;coches=null;return'haut'},
+  noterecord(){const v=$('rec').value.trim();if(!/^\d{1,4}$/.test(v)||+v>7300){info=['record','Écris un nombre de jours, par exemple 12.'];return'rien'}return finRecord(+v)},
+  sansrecord(){return finRecord(0)},
   oui(){if(frais())return'rien';gagner(attente());const M=aVoir();if(M>vuMois())ouvrirMois(M)},
   non(){if(frais())return'rien';const a=attente();if(a.length>1){coches=new Set;return}noterJours(a)},
   puce(b){const k=b.dataset.v;coches.has(k)?coches.delete(k):coches.add(k)},
@@ -544,13 +569,23 @@ const actes={
   rechute(){if(fait?.r&&Date.now()-fait.a<2500)return'rien';const c=cours();if(c){c.s='rechute';if(vive(c))c.t2=Date.now()}else C.e.push({id:uid(),t:Date.now(),k:'rechute',s:'',note:''});
     vue='accueil';coches=null;fait={r:1,a:Date.now(),dit:'C\'est noté.'+restent()};return'haut'},
   erreur(){const c=cours();if(c)C.e=C.e.filter(x=>x!==c);vue='accueil';return'haut'},
-  annuler(){if(!dernier)return'rien';C=propre(JSON.parse(dernier.avant));fait={a:0,dit:'C\'est annulé.'}},
+  annuler(){if(!dernier)return'rien';C=propre(JSON.parse(dernier.avant));fait=null;info=['annule','C\'est annulé.']},
   mois(b){const x=midi(mois+'-01');x.setMonth(x.getMonth()+ +b.dataset.v);mois=cle(+x).slice(0,7);sel=mois===auj().slice(0,7)?auj():' '},
   sel(b){sel=b.dataset.v},
   met(b){const v=b.dataset.v,R=rechutes();if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee'}]:[]);delete C.jours[sel];
     if(v==='o')C.jours[sel]=1;if(v==='r'&&!R.has(sel))C.e.push({id:uid(),t:+midi(sel),k:'rechute',s:'',note:'',sh:true});if(v&&sel<C.depart)C.depart=sel},
   suppr(b){const i=b.dataset.v;if(sur!==i){sur=i;return'garde'}C.e=C.e.filter(x=>x.id!==i)},
-  vider(){if(sur!=='vider'){sur='vider';return'garde'}C=vide();vue='accueil';ouvert=false;if($('v'))$('v').open=false;return'haut'},
+  vider(){if(sur!=='vider'){sur='vider';return'garde'}C=vide();vue='accueil';for(const i of ['q','v','z','s'])if($(i))$(i).open=false;return'haut'},
+  // Le message part vers un formulaire Google de Théo. S'il ne part pas (hors ligne, page bloquée), il est copié
+  signaler(b){const z=$('avis'),t=z.value.trim();if(!t){info=['avis','Écris d\'abord ton message.'];return'rien'}
+    if(b)b.disabled=true;dire('avis','Envoi en cours…');
+    const m=`${t}\n\n(Écrit depuis l'outil, sur ${IOS?'iPhone ou iPad':ANDROID?'Android':'ordinateur'})`,
+      non=()=>{z.focus();z.select();dire('avis','Ton message n\'est pas parti. Copie le texte sélectionné et colle-le dans un message privé à Théo, sur Skool.')};
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLScI97BH1RpT49h6ky4Kk14Eibl5UyStDNpkHkcHjdgF9RqtJw/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.678489134':m})})
+      .then(()=>{z.value='';dire('avis','Merci, ton message est parti.')})
+      .catch(async()=>{try{await navigator.clipboard.writeText(m);dire('avis','Ton message n\'est pas parti, mais il est copié. Colle-le dans un message privé à Théo, sur Skool.')}catch{non()}})
+      .finally(()=>{if(b)b.disabled=false});
+    return'rien'},
   plustard(){plusTard=true;try{localStorage.setItem('carnet-de-bord-sans-icone','1')}catch{}return'haut'},
   copier(){const t=photo(),z=$('retour');navigator.clipboard.writeText(t).then(()=>dire('sauve','Sauvegarde copiée. Garde-la dans un endroit privé.')).catch(()=>{z.value=t;z.focus();z.select();dire('sauve','La copie est bloquée ici. Copie le texte sélectionné à la main.')});return'rien'},
   restaurer(){if(!remettre($('retour').value)){info=['sauve','Ce texte n\'est pas une sauvegarde complète. Copie-la de nouveau en entier.'];return'rien'}},
@@ -566,14 +601,14 @@ async function garderCopie(){
 }
 function remettre(t){
   let r=null;try{r=propre(JSON.parse(t))}catch{}if(!r)return false;
-  const a=new Set(C.e.map(x=>x.id)),dep=[C.depart,r.depart].filter(Boolean).sort()[0]||'';
-  C={...r,...C,depart:dep,jours:{...r.jours,...C.jours},debut:Math.min(C.debut,r.debut),plan:C.plan||r.plan||null,e:[...C.e,...r.e.filter(x=>!a.has(x.id))]};
+  const a=new Set(C.e.map(x=>x.id)),q=[C.record,r.record].filter(Number.isInteger),dep=[C.depart,r.depart].filter(Boolean).sort()[0]||'';
+  C={...r,...C,depart:dep,jours:{...r.jours,...C.jours},debut:Math.min(C.debut,r.debut),record:q.length?Math.max(...q):undefined,plan:C.plan||r.plan||null,e:[...C.e,...r.e.filter(x=>!a.has(x.id))]};
   info=['sauve','Tes notes et tes jours sont en place.'];return true;
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-a]');if(!b||b.disabled)return;const{a,v}=b.dataset;if(!actes[a])return;
-  info='';const y=scrollY,av=photo(),r=actes[a](b),ap=photo();
-  if(av!==ap&&!demo&&a!=='exemple'&&!(a==='accueil'))retenir(FAITS[a]?{a:Date.now(),q:a,avant:av}:null);
+  info='';const y=scrollY,av=photo(),suite=premier,r=actes[a](b),ap=photo();
+  if(av!==ap&&!demo&&a!=='exemple'&&a!=='accueil'&&!(suite&&/record$/.test(a)))retenir(FAITS[a]?{a:Date.now(),q:a,avant:av}:null);
   if(r!=='rien'){
     if(r!=='garde')sur='';sauver();voir();scrollTo(0,r==='haut'?0:y);
     if(compter){compter=false;ouvrir()}
@@ -583,12 +618,13 @@ document.addEventListener('click',e=>{
   }
   if(info)dire(...info);
 });
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rec')document.querySelector('[data-a="noterecord"]').click()});
 document.addEventListener('change',async e=>{
   if(e.target.id!=='copie'||!e.target.files[0])return;let t='';try{t=await e.target.files[0].text()}catch{}
-  if(!remettre(t))return dire('sauve','Ce fichier n\'est pas une copie de tes notes.');sauver();const y=scrollY;voir();scrollTo(0,y);dire(...info);
+  if(!remettre(t))return dire('sauve','Ce fichier n\'est pas une copie de tes chiffres.');sauver();const y=scrollY;voir();scrollTo(0,y);dire(...info);
 });
 // Il revient dans l'outil : une envie en cours s'ouvre tout de suite sur son chrono
-const revenir=()=>{if(vue==='bilan')return;fait=null;coches=null;if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());voir();ouvrir()};
+const revenir=()=>{if(vue==='bilan'||$('rec')?.value)return;fait=null;coches=null;if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());voir();ouvrir()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.activeElement?.matches('textarea,input'))revenir()});
 addEventListener('storage',e=>{if(e.key===CLE&&!demo){C=lire()||vide();voir()}});
 
