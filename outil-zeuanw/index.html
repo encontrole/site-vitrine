@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="2203226f22">
+<meta name="version" content="103eee82d4">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -68,6 +68,12 @@ button:disabled{cursor:default}
 .scene .cadran svg{filter:drop-shadow(0 0 9px rgb(88 180 255/.38))}
 .hud{fill:none;stroke:#58b4ff;stroke-opacity:.3;stroke-width:1.4}
 .hud.p{stroke-width:5;stroke-dasharray:1 7.2;stroke-opacity:.34}
+/* La trotteuse : 60 traits, un par seconde. À la minute pleine, une onde parcourt l'arc */
+.sec path{stroke:#58b4ff;stroke-opacity:.26;stroke-width:1.6;stroke-linecap:round;transition:stroke .5s,stroke-opacity .5s,stroke-width .5s}
+.sec .o{stroke-opacity:.95;stroke-width:2.4}
+.sec .t{stroke:#fff;stroke-opacity:1;stroke-width:4.4}
+.minute .tr.o{animation:onde .7s ease-in-out backwards;animation-delay:calc(var(--i)*32ms)}
+@keyframes onde{40%{stroke:#fff;stroke-width:12}}
 .hud.b{stroke-opacity:.95;stroke-width:2;stroke-linecap:round;stroke-dasharray:46 2000;animation:tourne 7s linear infinite}
 @keyframes tourne{from{stroke-dashoffset:46}to{stroke-dashoffset:-670}}
 .cadran{position:relative;width:min(100%,336px);margin:0 auto;container-type:inline-size;background:radial-gradient(closest-side at 50% 56%,rgb(88 180 255/.13),transparent)}
@@ -103,7 +109,7 @@ button:disabled{cursor:default}
 .puces button{border-radius:12px;background:#e3e4e8;color:#0b0b0d;font-size:16px}
 .puces [aria-pressed=true]{background:#0b0b0d;color:#fff;font-weight:600}
 .deux{display:grid;grid-template-columns:auto 1fr;gap:8px}
-.tuiles{flex:none;display:grid;grid-auto-rows:1fr;height:calc(2*clamp(80px,14.2vh,124px) + 8px);margin-top:10px;padding:5px 15px;border-radius:19px;background:linear-gradient(#1b1d22,#121316);box-shadow:inset 0 0 0 1px rgb(88 180 255/.13),inset 0 1px rgb(255 255 255/.07);color:var(--gris);font-size:14px;line-height:1.15;overflow:hidden}
+.tuiles{position:relative;flex:none;display:grid;grid-auto-rows:1fr;height:calc(2*clamp(80px,14.2vh,124px) + 8px);margin-top:10px;padding:5px 15px;border-radius:19px;background:linear-gradient(#1b1d22,#121316);box-shadow:inset 0 0 0 1px rgb(88 180 255/.13),inset 0 1px rgb(255 255 255/.07);color:var(--gris);font-size:14px;line-height:1.15;overflow:hidden}
 .l{display:grid;grid-template-columns:102px 1fr 88px;align-items:center;gap:12px;min-height:0;white-space:nowrap}
 .l+.l{border-top:1px solid #24262c}
 .l.sept{grid-template-columns:102px 1fr}
@@ -133,6 +139,38 @@ button:disabled{cursor:default}
 .pts .x{background:#fff}
 .vire .o,.vire .a{animation:tr .3s backwards;animation-delay:calc(var(--i)*9ms)}
 .vire .coeur{animation:monte .3s cubic-bezier(.2,.8,.2,1)}
+.ouvrebas{position:absolute;inset:0;width:100%;border-radius:inherit}
+.k-cases{grid-template-columns:repeat(6,1fr);gap:8px;padding:0;border-radius:17px;background:none;box-shadow:none}
+.c{grid-column:span 2;display:flex;flex-direction:column;min-height:0;padding:10px 11px 11px;border-radius:17px;background:linear-gradient(#1b1d22,#121316);box-shadow:inset 0 0 0 1px rgb(88 180 255/.13),inset 0 1px rgb(255 255 255/.07);overflow:hidden}
+.c.demi{grid-column:span 3}
+.c h2{font-size:13.5px;line-height:1.15;font-weight:500;color:var(--gris);white-space:nowrap}
+.c .n{margin-top:5px;font-size:14.5px;white-space:nowrap}
+.c .n strong{margin-right:4px;font-size:clamp(30px,5vh,42px)}
+.c>.viz{flex:none;margin-top:auto}
+.c>.viz.vingt{height:clamp(9px,1.9vh,17px);margin-top:5px}
+.c>.viz.vingt i{background:var(--k)}
+.c>.viz.jrs{flex:1;min-height:0;max-height:52px;margin-top:9px;gap:4px}
+.c.vide>.viz.hautes{height:13px}
+.c .p{margin-top:3px;font-size:13.5px;line-height:1.15;white-space:nowrap}
+.c.vide .n,.c .vide{color:#6d7078}
+.c .ligne{display:flex;justify-content:space-between;align-items:baseline;gap:6px;color:#fff;font-size:14px;font-weight:600;line-height:1.15;white-space:nowrap}
+.c .viz+.ligne{margin-top:auto}
+.tuiles svg{flex:1;min-height:0;width:100%;margin-top:7px;overflow:visible}
+.tuiles svg path{vector-effect:non-scaling-stroke}
+.k-journee{display:flex;flex-direction:column;padding:12px 15px 11px}
+.hd{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}.hd b{color:#fff;font-size:14.5px}
+.ax{position:relative;flex:none;height:14px;margin-top:3px;font-size:12.5px;line-height:1}.ax>*{position:absolute;transform:translateX(-50%)}.ax b{color:#fff;font-weight:600}
+.trois{display:flex;justify-content:space-between;gap:10px;margin-top:9px;padding-top:9px;border-top:1px solid #24262c;font-size:13px;white-space:nowrap}
+.trois span{display:block;margin-top:3px;color:#fff;font-size:13.5px;font-weight:600}
+.trois strong,.co strong{font-size:27px;line-height:.95;font-weight:700;font-stretch:75%;font-variant-numeric:tabular-nums}
+.tuiles em{color:var(--gris);font-style:normal;font-weight:500}
+.k-semaines{grid-template-columns:1.45fr 1fr;gap:18px;padding:12px 15px}
+.gr{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto;grid-auto-rows:1fr;gap:5px;min-height:0;font-size:12px;line-height:1.1;text-align:center}
+.gr i{min-height:0;border-radius:6px;background:#22242a}.gr .x{background:var(--bleu)}.gr .f{background:none;box-shadow:inset 0 0 0 1px #24262c}.gr .r{background:none;box-shadow:inset 0 0 0 1.5px #8b8e96}.gr .a{background:linear-gradient(to top,var(--bleu2) var(--f),#22242a 0);box-shadow:inset 0 0 0 1.5px var(--bleu)}.gr .ce{color:#fff;font-weight:700}
+.co{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:0;font-size:13px;line-height:1.1;white-space:nowrap}
+.co p{margin-top:2px;color:#fff;font-size:13px;font-weight:600;line-height:1}.co .viz{height:7px;margin-top:4px}.co .viz.hautes{height:11px}
+.titre{margin:14px 0 0}.modeles>section{margin-top:18px}.modeles>section>h2{display:flex;align-items:center;gap:6px;min-height:26px;color:var(--gris);font-size:17px;font-weight:600}.modeles>.x>h2{color:#fff}.modeles .ic{width:22px;height:22px;color:var(--bleu)}.modeles .tuiles{margin-top:6px}.modeles>.x>.tuiles{outline:2px solid var(--bleu);outline-offset:3px}
+.rangee{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;margin-top:14px;color:#fff;font-size:17px;text-align:left}
 .t{display:flex;flex-direction:column;padding:14px 15px 13px;border-radius:20px;background:linear-gradient(#1c1d22,#131417);box-shadow:inset 0 1px rgb(255 255 255/.07)}
 .t h2{font-size:15px;font-weight:500;color:var(--gris)}
 .n{color:#fff;font-size:17px;font-weight:600;line-height:1}
@@ -303,15 +341,17 @@ ol.faire li{counter-increment:n;display:flex;gap:14px;padding:12px 16px;border-r
 ol.faire li::before{content:counter(n);color:var(--gris);font-weight:600}
 ol.faire .ic{width:21px;height:21px;vertical-align:-4px}
 
-@media(max-height:700px){.but{font-size:16px}.scene{margin-top:0}.dock{margin:8px 0}.tuiles{margin-top:8px}.viz.hautes{height:19px}}
+@media(max-height:700px){.but{font-size:16px}.scene{margin-top:0}.dock{margin:8px 0}.tuiles{margin-top:8px}.viz.hautes{height:19px}.k-cases{gap:7px}.c{padding:8px 10px 9px}.c>.viz.hautes{height:16px}.c:not(.vide) .p{display:none}.k-journee,.k-semaines{padding-block:9px}.trois{margin-top:6px;padding-top:6px}.gr{gap:4px}.trois strong,.co strong{font-size:23px}}
 /* Petit téléphone encore dans Safari : 3 lignes, le reste revient avec l'icône */
-@media(max-height:610px){.but{font-size:15px;margin-top:6px}.plus,.l.fin{display:none}.tuiles{height:98px}.pts{margin-top:5px}.nav button{min-height:50px}[data-fige][data-nav] main{padding-bottom:calc(56px + env(safe-area-inset-bottom))}}
+@media(max-height:610px){.but{font-size:15px;margin-top:6px}.plus,.l.fin,.k-cases .demi,.k-journee svg,.ax,.gr i:nth-of-type(-n+14),.co>:last-child,.co .viz{display:none}.tuiles{height:98px}.pts{margin-top:5px}.nav button{min-height:50px}[data-fige][data-nav] main{padding-bottom:calc(56px + env(safe-area-inset-bottom))}}
 @media(max-height:760px){.sommet{width:min(100%,43vh);margin-top:4px}.sommet h1{font-size:16px}.but1 .dit{font-size:17.5px}.route{margin:14px 0 7px}.route li{width:40px;height:40px;font-size:15px}.ecran h1{font-size:23px}.ecran h1 strong{font-size:min(40vw,24vh)}.ecran h1 strong.gros{font-size:min(32vw,19vh)}.ecran .dit{margin-top:8px;font-size:18px}.vue{margin-bottom:22px}.jours{width:min(100%,27vh);gap:4px}.jours i{border-radius:5px}}
 @media(max-height:600px){.but1:not(.proche) .sommet{width:37vh}.but1:not(.proche) .sommet h1{font-size:13.5px}}
 /* Téléphone couché : le cadran à gauche, les chiffres à droite */
-@media(max-height:500px) and (min-width:560px){[data-fige][data-nav] main{max-width:none;padding-inline:max(16px,env(safe-area-inset-left))}.bord{display:grid;grid-template:1fr auto/1fr 1.4fr;gap:0 16px}.gauche{grid-area:1/1/3;height:100%}.gauche .but{display:none}.tuiles{align-self:center;height:min(100%,180px);margin:0}.l.fin{display:grid}.dock{margin:6px 0}}
+@media(max-height:500px) and (min-width:560px){[data-fige][data-nav] main{max-width:none;padding-inline:max(16px,env(safe-area-inset-left))}.bord{display:grid;grid-template:1fr auto/1fr 1.4fr;gap:0 16px}.gauche{grid-area:1/1/3;height:100%}.gauche .but{display:none}.tuiles{align-self:center;height:min(100%,180px);margin:0}.l.fin,.gr i:nth-of-type(-n+14){display:grid}.k-cases .demi,.co .viz{display:flex}.co>:last-child{display:block}.k-journee svg,.ax{display:block}.dock{margin:6px 0}}
+@media(max-width:380px){.c{padding-inline:9px}.c h2,.c .p{font-size:13px}.k-semaines{gap:13px}}
+@media(max-width:370px){.c .p{font-size:12px;letter-spacing:-.01em}}
 @media(max-width:374px){.dock .b{padding-inline:8px;white-space:nowrap}}
-@media(max-width:350px){.b{padding-inline:12px}.jour .b{padding-inline:12px}.jour{padding-left:14px}.dock{gap:6px}.dock .b{font-size:16px;padding-inline:8px}.t{padding-inline:12px}.n strong{font-size:38px}.tuiles{padding-inline:12px;font-size:13px}.l,.l.sept{grid-template-columns:92px 1fr 80px;gap:9px}.l.sept{grid-template-columns:92px 1fr}.l .v{font-size:12.5px}.viz.jrs{gap:3px}.tranches button{font-size:14px}}
+@media(max-width:350px){.b{padding-inline:12px}.jour .b{padding-inline:12px}.jour{padding-left:14px}.dock{gap:6px}.dock .b{font-size:16px;padding-inline:8px}.t{padding-inline:12px}.n strong{font-size:38px}.tuiles{padding-inline:12px;font-size:13px}.l,.l.sept{grid-template-columns:92px 1fr 80px;gap:9px}.l.sept{grid-template-columns:92px 1fr}.l .v{font-size:12.5px}.viz.jrs{gap:3px}.k-cases{gap:6px;padding:0}.c{padding-inline:7px}.c h2,.c .p,.c .ligne{font-size:11.5px;letter-spacing:-.02em}.c .n{font-size:13px}.trois,.co,.hd{font-size:12px}.hd b,.trois span{font-size:12.5px}.tranches button{font-size:14px}}
 @media(min-width:860px){
 [data-e=accueil] main{max-width:1140px;padding:20px 32px 84px}
 .bord{display:grid;grid-template:1fr auto/1fr 1.1fr;gap:0 32px}
@@ -320,7 +360,8 @@ ol.faire .ic{width:21px;height:21px;vertical-align:-4px}
 .l{grid-template-columns:150px 1fr 130px;gap:22px}.l.sept{grid-template-columns:150px 1fr}.l .v{font-size:16px}.l .v strong{font-size:38px}
 .dock{grid-area:2/1}
 .but{font-size:20px}
-.viz{height:18px}.viz.hautes{height:38px}.viz.vingt{height:22px}.viz.jrs{height:38px;gap:8px}.jrs i{font-size:15px}}
+.viz{height:18px}.viz.hautes{height:38px}.viz.vingt{height:22px}.viz.jrs{height:38px;gap:8px}.jrs i{font-size:15px}.k-cases{gap:14px;padding:0}.c{padding:18px 20px}.c h2,.c .p,.c .ligne,.hd,.trois,.co,.gr{font-size:16px}.c .n{font-size:17px;margin-top:9px}.c .n strong{font-size:52px}.c>.viz.vingt{height:22px}.hd b{font-size:18px}.ax{height:18px;font-size:14px}.trois span,.co p{font-size:16px}.trois strong,.co strong{font-size:42px}.k-journee,.k-semaines{padding:20px 26px}.k-semaines{gap:32px}.gr{gap:8px}.co .viz{height:12px}.co .viz.hautes{height:22px}
+[data-e=affichage] main{max-width:1140px}.modeles{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -404,7 +445,7 @@ function attente(){
   return l;
 }
 // Les 3 mesures qui ont des objectifs : jours d'affilée, jours au total, envies laissées passer. Après la liste, un de plus à chaque pas
-const MES={s:[[1,3,7,14,21,30,60,90,180,365],365],t:[[3,5,10,15,20,25,30,40,50,60,75,90,100,125,150,180,200,250,300,365],100],v:[[1,10,25,50,100],100]};
+const MES={s:[[1,3,7,14,21,30,60,90,180,365],365],t:[[3,10,25,50,75,100,150,200,300,365],100],v:[[1,10,25,50,100],100]};
 const apres=(k,n)=>{const[l,p]=MES[k];return l.find(x=>x>n)||(Math.floor(n/p)+1)*p};
 // Le dernier palier passé, et la part du chemin faite jusqu'au suivant. La journée en cours compte heure par heure, pour que ça avance sous ses yeux
 const palierAvant=(k,n)=>{const[l,p]=MES[k],m=l.at(-1);return n<m?l.filter(x=>x<=n).pop()||0:Math.max(m,Math.floor(n/p)*p)};
@@ -459,6 +500,9 @@ const aideV=()=>`${tete(`<button class="rond" data-a="finregle" aria-label="Reve
 const pointC=(r,a)=>{const w=(140+260*a)*Math.PI/180;return(160+r*Math.cos(w)).toFixed(1)+' '+(146+r*Math.sin(w)).toFixed(1)};
 const fil=(r,c)=>`<path class="hud${c}" d="M${pointC(r,0)}A${r} ${r} 0 1 1 ${pointC(r,1)}"/>`;
 const decor=vif=>fil(147,'')+fil(103,' p')+(vif?fil(147,' b'):'');
+const sec=d=>Math.max(0,Math.floor((Date.now()-d)/1000))%60;
+const etatS=(i,s)=>i<s?'o':i===s?'t':'';
+const trotte=d=>{const s=sec(d);return`${fil(147,'')}<g class="sec" data-sec="${d}" data-s="${s}">${Array.from({length:60},(_,i)=>`<path class="${etatS(i,s)}" d="M${pointC(100,i/59)}L${pointC(106,i/59)}"/>`).join('')}</g>`};
 const traits=q=>Array.from({length:30},(_,i)=>`<path class="tr${i<q?' o':''}" style="--i:${i}" d="M${pointC(116,i/29)}L${pointC(136,i/29)}"/>`).join('');
 // Première ouverture : une question, et le compteur démarre avec les jours qu'il a déjà
 const departV=()=>`${tete()}<div class="scene arrivee"><div class="cadran"><svg viewBox="0 0 320 262" aria-hidden="true">${decor(1)}${traits(30)}</svg><h1 class="coeur">Ta dernière rechute, c'était quand&nbsp;?</h1></div></div>
@@ -498,10 +542,14 @@ function auxHeures(l){
 const heureDe=x=>new Date(x).getHours();
 // Tout ce que l'outil calcule à partir de ses notes. Rien ne s'affiche avant 3 envies : une moyenne sur 1 ou 2 ne dit rien
 const recents=f=>C.e.filter(f).sort((a,b)=>b.t-a.t).slice(0,50);
+// Le bas de l'accueil se présente de 4 façons, avec les mêmes notes. Son choix reste sur son téléphone
+const BAS={lignes:'Les lignes',cases:'Les cases',journee:'La journée',semaines:'Les 4 semaines'};
+let bas='lignes';try{const x=localStorage.getItem(CLE+'-bas');if(Object.hasOwn(BAS,x))bas=x}catch{}
+const affichage=()=>{const S=series(),R=rechutes(),X=calculs(R);return`${fermer('Revenir à l\'accueil')}<h1 class="titre">Ton affichage</h1><div class="modeles">${Object.entries(BAS).map(([m,t])=>`<section${m===bas?' class="x"':''}><h2>${t}${m===bas?ic('coche'):''}</h2>${tuiles(S,R,X,m,1)}</section>`).join('')}</div>`};
 function calculs(R){
   const l=C.e.filter(x=>(passe(x)||rech(x))&&!(x.sh&&cle(x.t)<C.depart)).sort((a,b)=>b.t-a.t).slice(0,50),ok=l.length>2&&l.some(x=>x.k!=='rechute'),p=l.filter(passe).length;
   return{ok,reste:Math.max(1,3-l.length),dix:p===l.length?10:!p?0:Math.min(9,Math.max(1,Math.round(10*p/l.length))),
-    he:auxHeures(recents(x=>x.k==='envie'||x.k==='victoire').map(x=>heureDe(x.t))),
+    he:auxHeures(recents(x=>x.k==='envie'||x.k==='victoire').map(x=>heureDe(x.t))),hr:auxHeures(recents(x=>rech(x)&&(!x.sh||x.b!==undefined)).map(x=>x.sh?[x.b,x.b+1,x.b+2]:heureDe(x.t2||x.t))),
     d:durees().reverse().map(x=>Math.max(1,Math.round(x/6e4))),h:habitude(),W:semaines(R)};
 }
 // Une phrase tirée de ses chiffres, une différente chaque jour
@@ -543,7 +591,7 @@ function cadran(R){
   const dh=debutH();if(dh>=0)return cadranH(dh);
   const s=cote==='s',S=series(),T=total(),n=s?S.now:T,a=palierAvant(cote,n),b=apres(cote,n),q=allumes(),v=!s&&!vire&&frais()&&fait.plus?Math.max(0,Math.floor(30*(n-fait.plus-a)/(b-a))):30,d=debutSerie(S),dit=s?'d\'affilée':'au total',tourne=vire;vire=false;
   const t=Array.from({length:30},(_,i)=>`<path class="tr${i<q?' o':i===q?' a':''}${i<q&&i>=v?' pop':''}" style="--i:${i};--p:${i-v}" d="M${pointC(116,i/29)}L${pointC(136,i/29)}"/>`).join('');
-  return`<div class="cadran${tourne?' vire':''}" data-q="${auj()}:${q}"><svg viewBox="0 0 320 262" role="img" aria-label="${pl(n,'jour')} ${dit}, prochain palier à ${jusqua(cote,b)}">${decor()}${t}</svg><h1 class="coeur"><strong class="${n>999?'gros':''}${v<30?' monte':''}" data-n="${n}">${n}</strong>jour${n>1?'s':''} ${dit}<span class="pts" aria-hidden="true"><i${s?'':' class="x"'}></i><i${s?' class="x"':''}></i></span></h1><div class="bouts"><span>${a?jusqua(cote,a):'Départ'}</span><p class="vif">${s?`Au total<b>${pl(T,'jour')}</b>`:`Série en cours<b data-vif="${d}">${duree(Date.now()-d)}</b>`}</p><span>${jusqua(cote,b)}</span></div><button class="cote" data-a="cote" aria-label="${s?'Afficher le total':'Afficher les jours d\'affilée'}"></button></div>`;
+  return`<div class="cadran${tourne?' vire':''}" data-q="${auj()}:${q}"><svg viewBox="0 0 320 262" role="img" aria-label="${pl(n,'jour')} ${dit}, prochain palier à ${jusqua(cote,b)}">${trotte(d)}${t}</svg><h1 class="coeur"><strong class="${n>999?'gros':''}${v<30?' monte':''}" data-n="${n}">${n}</strong>jour${n>1?'s':''} ${dit}<span class="pts" aria-hidden="true"><i${s?'':' class="x"'}></i><i${s?' class="x"':''}></i></span></h1><div class="bouts"><span>${a?jusqua(cote,a):'Départ'}</span><p class="vif">${s?`Au total<b>${pl(T,'jour')}</b>`:`Série en cours<b data-vif="${d}">${duree(Date.now()-d)}</b>`}</p><span>${jusqua(cote,b)}</span></div><button class="cote" data-a="cote" aria-label="${s?'Afficher le total':'Afficher les jours d\'affilée'}"></button></div>`;
 }
 // Les 3 premiers jours, sa série s'affiche en heures : le chiffre monte dès la première.
 // Une rechute sans heure compte jusqu'à minuit : l'outil n'en annonce jamais plus que ce qu'il a tenu
@@ -568,17 +616,32 @@ function phraseH(h){
 }
 function cadranH(h){
   const c=capH(h),n=Math.floor(h/(c/24)),t=Array.from({length:24},(_,i)=>{const w=(140+260*i/23)*Math.PI/180,x=r=>(160+r*Math.cos(w)).toFixed(1)+' '+(146+r*Math.sin(w)).toFixed(1);return`<path class="tr${i<n?' o':i===n?' a':''}" style="--i:${i}" d="M${x(116)}L${x(136)}"/>`}).join('');
-  return`<div class="cadran"><svg viewBox="0 0 320 262" role="img" aria-label="${pl(h,'heure')} sur ${c}">${decor()}${t}</svg><h1 class="coeur"><strong${h?` data-n="${h}">${h}`:'>1<small style="font-size:.45em">re</small>'}</strong>${h?`heure${h>1?'s':''} sans rechute`:'heure en cours'}<span class="defile" aria-hidden="true" data-defile="${depuis()}" data-h="${h}">${minSec(Date.now()-depuis())}</span></h1><p class="bouts"><span>Départ</span><b></b><span>${c} heures</span></p></div>`;
+  return`<div class="cadran"><svg viewBox="0 0 320 262" role="img" aria-label="${pl(h,'heure')} sur ${c}">${trotte(depuis())}${t}</svg><h1 class="coeur"><strong${h?` data-n="${h}">${h}`:'>1<small style="font-size:.45em">re</small>'}</strong>${h?`heure${h>1?'s':''} sans rechute`:'heure en cours'}<span class="defile" aria-hidden="true" data-defile="${depuis()}" data-h="${h}">${minSec(Date.now()-depuis())}</span></h1><p class="bouts"><span>Départ</span><b></b><span>${c} heures</span></p></div>`;
 }
-// Sous le cadran : 5 lignes, toujours là. Une ligne sans assez de notes reste éteinte et dit ce qu'il lui manque
+// Sous le cadran, l'une des 4 présentations. Une mesure sans assez de notes reste éteinte et dit ce qu'il lui manque
 const ligne=(i,t,c,v,n,u,q,w='')=>`<div class="l${w}" style="--i:${i}"><span>${t}</span><div class="viz${c}" aria-hidden="true">${v}</div><span class="v${q?' vide':''}">${q?`dans ${pl(q,'envie')}`:u===''?n:`<strong${n>0?` data-n="${n}"`:''}>${n}</strong> ${u}`}</span></div>`;
-function tuiles(S,R,X){
-  const L=Math.max(0,...S.avant),m0=Math.max(L,S.now),D=X.d.slice(-9),K=Array.from({length:7},(_,i)=>plus(auj(),i-6)),E=X.he,okE=E.N>2,M=Math.max(...E.T),part=n=>Array.from({length:n});
-  return`<div class="tuiles">${ligne(0,'Ton record',' une',`<u style="width:${S.now>L?100:100*S.now/(L+1)}%"></u>`,m0,'j')}${
-  ligne(1,'Envies passées','',part(10).map((_,i)=>`<i${X.ok&&i<X.dix?' class="x"':''}></i>`).join(''),X.dix,'sur 10',X.ok?0:X.reste)}${
-  ligne(2,'Une envie dure',' hautes',(X.h?D:[4,7,5,9,6,8,5]).map((n,i,l)=>`<i${X.h?` class="${i===l.length-1?'x':'y'}"`:''} style="height:${Math.round(100*n/Math.max(...l))}%"></i>`).join(''),X.h,'min',X.h?0:Math.max(1,3-X.d.length),' fin')}${
-  ligne(3,'Tes heures',' vingt',E.T.map((_,i)=>`<i style="--o:${okE?(.16+.84*E.T[(i+6)%24]/M).toFixed(2):.13}"></i>`).join(''),E.h<0?'à toute heure':creneau(E.h),'',okE?0:3-E.N,' fin')
-  }<div class="l sept" style="--i:4"><span>7 derniers jours</span><div class="viz jrs" role="img" aria-label="${K.map(k=>`${date(k,{weekday:'long'})} ${R.has(k)?'rechute':C.jours[k]?'sans rechute':k===auj()?'en cours':'rien'}`).join(', ')}">${K.map(k=>`<i class="${R.has(k)?'r':C.jours[k]?'x':k===auj()?'a':''}"${k===auj()?` style="--f:${Math.round(100*partJour())}%"`:''}>${'DLMMJVS'[midi(k).getDay()]}</i>`).join('')}</div></div></div>`;
+const ton=(i,t,n,u,v,p='',w='')=>`<section class="c${w}${n==='–'?' vide':''}" style="--i:${i}"><h2>${t}</h2><p class="n"><strong${n>0?` data-n="${n}"`:''}>${n}</strong>${n==='–'?'':u}</p>${v}${p?`<p class="p">${p}</p>`:''}</section>`;
+function tuiles(S,R,X,m=bas,choix=0){
+  const L=Math.max(0,...S.avant),m0=Math.max(L,S.now),D=X.d.slice(-9),J=(n,f=0)=>Array.from({length:n},(_,i)=>plus(auj(),i-n+1+f)),E=X.he,okE=E.N>2,quand=x=>x.h<0?'à toute heure':creneau(x.h),manque=Math.max(1,3-X.d.length);
+  const cl=k=>k>auj()?'f':R.has(k)?'r':C.jours[k]?'x':k===auj()?'a':'',part=k=>k===auj()?` style="--f:${Math.round(100*partJour())}%"`:'',lu=K=>K.map(k=>`${date(k,{weekday:'long'})} ${R.has(k)?'rechute':C.jours[k]?'sans rechute':k===auj()?'en cours':'rien'}`).join(', '),init=k=>'DLMMJVS'[midi(k).getDay()];
+  const barre=`<u style="width:${S.now>L?100:100*S.now/(L+1)}%"></u>`,dix=Array.from({length:10},(_,i)=>`<i${X.ok&&i<X.dix?' class="x"':''}></i>`).join(''),hautes=(X.h?D:[4,7,5,9,6,8,5]).map((n,i,l)=>`<i${X.h?` class="${i===l.length-1?'x':'y'}"`:''} style="height:${Math.round(100*n/Math.max(...l))}%"></i>`).join(''),frise=x=>x.T.map((_,i)=>`<i style="--o:${x.N>2?(.16+.84*x.T[(i+6)%24]/Math.max(...x.T)).toFixed(2):.13}"></i>`).join(''),viz=(c,v)=>`<div class="viz${c}" aria-hidden="true">${v}</div>`;
+  const val=(n,u)=>n==='–'&&u.startsWith('dans')?`<strong>\u200b</strong><em>${u}</em>`:`<strong${n>0?` data-n="${n}"`:''}>${n}</strong> ${n==='–'?'':u}`;
+  const trois=f=>f('Ton record',m0||'–',m0>1?'jours':'jour',viz(' une',barre))+f('Envies passées',X.ok?X.dix:'–',X.ok?'sur 10':`dans ${pl(X.reste,'envie')}`,viz('',dix))+f('Une envie dure',X.h||'–',X.h?'min':`dans ${pl(manque,'envie')}`,viz(' hautes',hautes));
+  const dessin={
+  lignes(){const K=J(7);return`${ligne(0,'Ton record',' une',barre,m0,'j')}${ligne(1,'Envies passées','',dix,X.dix,'sur 10',X.ok?0:X.reste)}${ligne(2,'Une envie dure',' hautes',hautes,X.h,'min',X.h?0:manque,' fin')}${ligne(3,'Tes heures',' vingt',frise(E),quand(E),'',okE?0:3-E.N,' fin')}<div class="l sept" style="--i:4"><span>7 derniers jours</span><div class="viz jrs" role="img" aria-label="${lu(K)}">${K.map(k=>`<i class="${cl(k)}"${part(k)}>${init(k)}</i>`).join('')}</div></div>`},
+  cases(){
+    const bande=(t,x,c)=>`<p class="ligne"><span>${t}</span><span${x.N>2?'':' class="vide"'}>${x.N>2?quand(x):'–'}</span></p><div class="viz vingt" style="--k:${c}" aria-hidden="true">${frise(x)}</div>`,W=X.W,n=W.length-1,K=J(7),px=i=>100*i/n,py=v=>38-36*v/7;let d='';
+    if(n>1){d=`M0 ${py(W[0].v)}`;for(let i=1;i<=n;i++){const h=(px(i-1)+px(i))/2;d+=`C${h} ${py(W[i-1].v)} ${h} ${py(W[i].v)} ${px(i)} ${py(W[i].v)}`}}
+    return`${ton(0,'Ton record',m0||'–',m0>1?'jours':'jour',viz(' une',barre),S.now>L?'En ce moment':L?`Encore ${pl(L+1-S.now,'jour')}`:'')}${ton(1,'Envies passées',X.ok?X.dix:'–','sur 10',viz('',dix),X.ok?'':`Encore ${pl(X.reste,'envie')}`)}${ton(2,'Une envie dure',X.h||'–','min',viz(' hautes',hautes),X.h?'':`Encore ${pl(manque,'envie')}`)}
+    <section class="c demi" style="--i:3">${bande('Envies',E,'#58b4ff')}${bande('Rechutes',X.hr,'#e6e7ea')}</section>${n>1?ton(4,'Jours par semaine',W[n].v,'sur 7',`<svg viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label="${W.map(x=>x.v).join(', ')} jours sur 7, semaine après semaine"><path d="${d}V40H0Z" fill="#58b4ff" fill-opacity=".16"/><path d="${d}" fill="none" stroke="#58b4ff" stroke-width="3" stroke-linecap="round"/></svg>`,'',' demi'):`<section class="c demi" style="--i:4"><h2>7 derniers jours</h2><div class="viz jrs" role="img" aria-label="${lu(K)}">${K.map(k=>`<i class="${cl(k)}"${part(k)}>${init(k)}</i>`).join('')}</div></section>`}`},
+  // Une courbe de 6 h à 6 h : la bosse est l'heure où ses envies arrivent, le trait blanc est maintenant
+  journee(){
+    const T=E.T,Y=Array.from({length:25},(_,i)=>{const h=(i+6)%24;return okE?T[(h+23)%24]*.6+T[h]+T[(h+1)%24]*.6:0}),M=Math.max(1,...Y),px=i=>i*340/24,py=v=>78-70*v/M;let d=`M0 ${py(Y[0])}`;for(let i=1;i<25;i++){const h=(px(i-1)+px(i))/2;d+=`C${h} ${py(Y[i-1])} ${h} ${py(Y[i])} ${px(i)} ${py(Y[i])}`}
+    const t=new Date(),nh=(t.getHours()+t.getMinutes()/60+18)%24,z=okE&&E.h>=0?(E.h+18)%24:-1;
+    return`<div class="hd"><span>Tes envies dans la journée</span><b>${okE?quand(E):`dans ${pl(3-E.N,'envie')}`}</b></div><svg viewBox="0 0 340 80" preserveAspectRatio="none" aria-hidden="true">${z<0?'':`<rect x="${px(z)}" width="${Math.min(px(3),340-px(z))}" height="78" fill="#58b4ff" fill-opacity=".14"/>`}<path d="${d}V78H0Z" fill="#58b4ff" fill-opacity=".2"/><path d="${d}" fill="none" stroke="#58b4ff" stroke-width="3"/><path d="M${px(nh)} 2V78" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 4"/></svg><div class="ax" aria-hidden="true">${[[6,'midi'],[18,'minuit']].filter(x=>Math.abs(nh-x[0])>4).map(([h,t])=>`<span style="left:${100*h/24}%">${t}</span>`).join('')}<b style="left:${Math.min(88,Math.max(12,100*nh/24))}%">maintenant</b></div>
+    <div class="trois">${trois((t,n,u)=>`<p>${t}<span>${val(n,u)}</span></p>`)}</div>`},
+  semaines(){const w=(midi(auj()).getDay()+6)%7,K=J(28,6-w);return`<div class="gr" role="img" aria-label="Tes 4 dernières semaines, ${pl(K.filter(k=>cl(k)==='x').length,'jour')} sans rechute">${[...'LMMJVSD'].map((x,i)=>`<span${i===w?' class="ce"':''}>${x}</span>`).join('')}${K.map(k=>`<i class="${cl(k)}"${part(k)}></i>`).join('')}</div><div class="co">${trois((t,n,u,v)=>`<div><span>${t}</span><p>${val(n,u)}</p>${v}</div>`)}</div>`}};
+  return`<div class="tuiles k-${m}">${dessin[m]()}<button class="ouvrebas" ${choix?`data-a="bas" data-v="${m}" aria-pressed="${m===bas}" aria-label="Choisir ${BAS[m].toLowerCase()}"`:'data-a="affichage" aria-label="Changer l\'affichage"'}></button></div>`;
 }
 const carteMois=()=>{const M=+auj().slice(8)<8&&aVoir();return(M?`<button class="carte" data-a="mois1" data-v="${M}">Ton mois ${deMois(M)}${ic('d')}</button>`:'')};
 // Un seul écran figé. Sous le cadran, une seule chose à la fois : une question à répondre, son mois à voir, ou sa phrase du jour
@@ -692,6 +755,7 @@ function calendrier(){
   ${sel.startsWith(mois)?`<div class="fiche"><h2>${date(sel,{weekday:'long',day:'numeric',month:'long'})}</h2><div class="choix">${[['o','Sans rechute'],['r','Rechute'],['',sel===a?'Pas de rechute':'Rien noté']].filter(x=>sel<a||x[0]!=='o').map(([v,t])=>`<button data-a="met" data-v="${v}" aria-pressed="${et(sel)===v}">${t}</button>`).join('')}</div>${l.map(x=>`<div class="ev"><span>${quoi(x)}${rech(x)&&x.sh?` <select data-heure="${x.id}" aria-label="Vers quelle heure"><option value="">Heure</option>${TRANCHES.map(h=>`<option value="${h}"${x.b===h?' selected':''}>${creneau(h)}</option>`).join('')}</select>`:''}${x.note?`<small>${esc(x.note)}</small>`:''}</span><button class="lien" data-a="suppr" data-v="${x.id}">${sur===x.id?'Confirmer':'Supprimer'}</button></div>${rech(x)?`<div class="choix quatre" role="group" aria-label="Ce qui s'est passé">${Object.entries(GESTES).map(([g,[t]])=>`<button data-a="detail" data-v="${x.id}:${g}" aria-pressed="${(x.g||'').includes(g)}">${t}</button>`).join('')}</div>`:''}`).join('')}</div>`:''}
   <p class="g s" style="margin-top:18px">${C.record?`Ton record avant cet outil est de ${pl(C.record,'jour')}.`:'Ton record avant cet outil n\'est pas noté.'} <button class="lien" data-a="record">${C.record?'Modifier':'Ajouter'}</button></p>
   ${rechutesDuMois(mois)}
+  <button class="rangee" data-a="affichage">Changer l'affichage de l'accueil${ic('d')}</button>
   ${regle()}
   <details id="v"${ouverts.has('v')?' open':''}><summary>Sauvegarder mes données</summary><div class="dedans"><p>Tes chiffres restent sur cet appareil. Théo ne les reçoit pas.${aPoser()&&IOS?' Ton iPhone peut les effacer si tu passes une semaine sans ouvrir l\'outil. Mets-le sur ton écran d\'accueil.':''}</p>${aPoser()&&IOS?etapesPose():''}
   <div class="pile" style="margin-top:14px">${DANSCLAUDE?`<button class="b" data-a="copier">Copier ma sauvegarde</button><div><label for="retour" class="g s">Coller une sauvegarde</label><textarea id="retour" rows="1"></textarea></div><button class="b" data-a="restaurer">Remettre mes chiffres</button>`:`<button class="b" data-a="fichier">Garder une copie</button><button class="b" data-a="ouvrir">Remettre une copie</button><input type="file" id="copie" accept=".txt,text/plain" hidden>`}</div><p class="s g" data-i="sauve" style="margin-top:12px"></p></div></details>
@@ -756,9 +820,9 @@ function voir(){
   for(const i of ['q','v','z','s'])if($(i))$(i).open?ouverts.add(i):ouverts.delete(i);
   if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';
   const e=aide?'aide':!plusTard?'poser':!C.depart?'depart':vue,onglet=/^(accueil|calendrier|objectifs)$/.test(e)&&!demo;
-  app.innerHTML={aide:aideV,poser,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan,palier,objectifs}[e]();
-  app.className=/^(accueil|calendrier|partage|objectifs|aide)$/.test(e)?'':'plein';
-  document.body.toggleAttribute('data-fige',!/^(calendrier|objectifs|aide)$/.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
+  app.innerHTML={aide:aideV,poser,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan,palier,objectifs,affichage}[e]();
+  app.className=/^(accueil|calendrier|partage|objectifs|aide|affichage)$/.test(e)?'':'plein';
+  document.body.toggleAttribute('data-fige',!/^(calendrier|objectifs|aide|affichage)$/.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
   $('nav').innerHTML=[['accueil','bord','Tableau de bord'],['calendrier','cal','Calendrier'],['objectifs','but','Objectifs']].map(([a,i,t])=>`<button data-a="${a}"${a===e?' aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
   if($('im'))dessiner();
   document.body.dataset.e=e;
@@ -767,6 +831,7 @@ setInterval(()=>{
   if(document.hidden)return;
   document.querySelectorAll('[data-chrono]').forEach(x=>{const d=Date.now()-x.dataset.chrono;x.textContent=horloge(d);if(d>=H&&x.classList.contains('chrono'))x.classList.add('long')});
   const f=document.querySelector('[data-defile]');if(f){const d=Date.now()-f.dataset.defile;if(Math.floor(d/H)>+f.dataset.h)voir();else f.textContent=minSec(d)}
+  const w=document.querySelector('[data-sec]');if(w){const s=sec(w.dataset.sec);if(s<+w.dataset.s){const k=w.closest('.cadran');k.classList.add('minute');setTimeout(()=>k.classList.remove('minute'),1900)}w.dataset.s=s;[...w.children].forEach((x,i)=>x.setAttribute('class',etatS(i,s)))}
   const v=document.querySelector('[data-vif]');if(v)v.textContent=duree(Date.now()-v.dataset.vif);
   const g=document.querySelector('[data-q]');if(g&&g.dataset.q!==auj()+':'+allumes()&&!frais())return voir();
   const a=document.querySelector('[data-arc]');if(a){const M=reperes(),d=Date.now()-a.dataset.arc;if(M.length&&cran(d,M)!==a.dataset.k){a.dataset.k=cran(d,M);a.querySelector('svg').outerHTML=arcEnvie(d,M);$('de').textContent=direEnvie(d,M)}}
@@ -797,6 +862,8 @@ const actes={
     if(p&&!p.neuf){vue='objectifs';return p.y}
     vue='accueil';if(p){const M=aVoir();if(M>vuMois())ouvrirMois(M)}return'haut'},
   cote(){cote=cote==='t'?'s':'t';vire=true},
+  affichage(){vue='affichage';fait=null;coches=null;return'haut'},
+  bas(b){bas=b.dataset.v;try{localStorage.setItem(CLE+'-bas',bas)}catch{}vue='accueil';compter=true;return'haut'},
   objectifs(){but=null;vue='objectifs';compter=true;fait=null;coches=null;return'haut'},
   palier(b){const[k,e]=b.dataset.v.split(':');but={k,e:+e,y:scrollY};vue='palier';compter=true;fait=null;return'haut'},
   calendrier(){but=null;vue='calendrier';fait=null;coches=null;mois=sel='';return'haut'},
