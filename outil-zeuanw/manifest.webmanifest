@@ -1,6 +1,6 @@
 {
- "name": "Mon outil",
- "short_name": "Mon outil",
+ "name": "En contrôle",
+ "short_name": "En contrôle",
  "lang": "fr",
  "start_url": "./",
  "scope": "./",
