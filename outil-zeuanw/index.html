@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="version" content="e81446bea2">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -872,12 +873,21 @@ document.addEventListener('change',async e=>{
 });
 // Il revient dans l'outil : une envie en cours s'ouvre tout de suite sur son chrono
 const revenir=()=>{if(/^(bilan|palier)$/.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());voir();ouvrir()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.activeElement?.matches('textarea,input'))revenir()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.activeElement?.matches('textarea,input')){revenir();aJour()}});
+// Le téléphone garde la page ouverte des jours : si le site a une version plus récente, elle se charge toute seule. Une seule tentative par version, jamais au milieu d'une saisie. Ses chiffres sont déjà enregistrés
+const ver=t=>/<meta name="version" content="(\w+)">/.exec(t)?.[1];
+async function aJour(){
+  const moi=document.querySelector('meta[name=version]')?.content;if(!moi)return;
+  try{const v=ver(await(await fetch(location.pathname,{cache:'no-cache'})).text());
+    if(!v||v===moi||sessionStorage.getItem('version')===v||document.hidden||vue!=='accueil'||demo||coches||but||aide)return;
+    sessionStorage.setItem('version',v);location.reload()}catch{}
+}
 addEventListener('storage',e=>{if(e.key===CLE&&!demo){C=lire()||vide();voir()}});
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({vue}));
 function demarrer(r){if(r?.vue==='calendrier')vue=r.vue;else if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());compter=false;voir();ouvrir()}
 hot?.ready?hot.ready(demarrer):demarrer(hot?.data);
+aJour();
 }
 </script>
 </body>
