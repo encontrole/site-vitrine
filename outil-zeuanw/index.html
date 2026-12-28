@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="0854998cdb">
+<meta name="version" content="42606a13b0">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -437,6 +437,7 @@ ul.cas{margin:0;padding:0;list-style:none}
 ul.cas li{padding:9px 0;border-top:1px solid var(--trait)}
 textarea,input{width:100%;margin-top:8px;background:var(--plan2);border:1px solid #4a4d55;border-radius:13px;padding:12px 14px;min-height:52px;color:#fff;font-size:17px}
 textarea{resize:none}
+.hors{position:absolute;left:0;bottom:0;width:1px;height:1px;min-height:0;margin:0;padding:0;border:0;opacity:0;pointer-events:none}
 ol.faire{list-style:none;counter-reset:n;margin:18px 0 0;padding:0;display:grid;gap:8px}
 ol.faire li{counter-increment:n;display:flex;gap:14px;padding:12px 16px;border-radius:16px;background:var(--plan);color:#fff;line-height:1.35}
 ol.faire li::before{content:counter(n);color:var(--gris);font-weight:600}
@@ -1096,22 +1097,32 @@ async function effacerC(c){
 }
 const lignesCle=c=>[0,8,16].map(i=>c.slice(i,i+4)+' '+c.slice(i+4,i+8));
 // Au démarrage (cleD), sa clé vient juste après son record. Sans elle, l'écran revient une fois par semaine à l'ouverture
+// Le téléphone enregistre la clé comme un mot de passe, puis la remet tout seul. On ne sait jamais s'il l'a vraiment fait, donc « Copier ma clé » reste
+let rang=false;const NOMK='Tableau de bord',qui=`<input class="hors" type="text" name="username" autocomplete="username" value="${NOMK}" tabindex="-1" aria-hidden="true">`;
+function rangerCle(){
+  try{if(window.PasswordCredential)navigator.credentials.store(new PasswordCredential({id:NOMK,name:'Tableau de bord EN CONTRÔLE',password:K.c})).catch(()=>{})}catch{}
+  rang=true;voir();try{history.replaceState(history.state,'',location.href)}catch{}
+  $('dit').textContent=RANGE;
+}
+const RANGE='Ton téléphone te propose de l\'enregistrer, accepte. S\'il ne propose rien, copie ta clé et colle-la dans tes notes.';
 let cleD=false;const possible=()=>BASE&&!DANSCLAUDE&&!!window.crypto?.subtle;
 const proposerCle=()=>{if(K||demo||!C.depart||!possible())return false;vue='cle';cleD=true;try{localStorage.setItem(CLK+'-vue',Date.now())}catch{}return true};
 const cleDue=()=>{try{return Date.now()-(+localStorage.getItem(CLK+'-vue')||0)>7*24*H}catch{return false}};
 const boite=c=>`<p class="cle${c?'':' sans'}"${c?'':' aria-hidden="true"'}>${c?lignesCle(c).join('<br>'):Array(3).fill('•••• ••••').join('<br>')}</p>`;
-const cleV=()=>`${cleD?`<h1 style="margin:14px 0 12px">${K?'Range ta clé maintenant':'Ta clé, pour ne rien perdre'}</h1>`:haut('Ma clé')}<p>${K?'Mets-la dans tes mots de passe ou dans tes notes. Personne d\'autre ne l\'a, Théo non plus.':'Si tu perds ou changes ton téléphone, tu l\'écris et tu retrouves tout.'}</p>${boite(K?.c)}${K?`<button class="b fort" data-a="copiercle" style="width:100%">Copier ma clé</button>${cleD?'<button class="b" data-a="fincle" style="width:100%;margin-top:10px">C\'est rangé, je continue</button>':''}<p class="s" data-i="cle" style="margin-top:10px;text-align:center"></p>${cleD?'':`<p class="g s" style="margin-top:8px;text-align:center">${koC?'La dernière copie n\'est pas partie. Elle repartira à la prochaine ouverture.':K.a?`Dernière copie ${nomJour(cle(K.a))} à ${heure(K.a)}.`:''}</p><p style="margin-top:18px;text-align:center"><button class="lien" data-a="oubliercle">${sur==='oubliercle'?'Toucher encore pour effacer':'Effacer ma copie en ligne'}</button></p>`}`
+const cleV=()=>`${cleD?`<h1 style="margin:14px 0 12px">${K?'Range ta clé maintenant':'Ta clé, pour ne rien perdre'}</h1>`:haut('Ma clé')}<p>${K?'Enregistre-la dans tes mots de passe. Personne d\'autre ne l\'a, Théo non plus.':'Si tu perds ou changes ton téléphone, ta clé te rend tout.'}</p>${boite(K?.c)}${K?`${rang?'':`<form id="fcle" style="position:relative">${qui}<input class="hors" type="password" name="password" autocomplete="current-password" value="${K.c}" tabindex="-1" aria-hidden="true"><button class="b fort" data-a="rangercle" style="width:100%">Enregistrer ma clé</button></form>`}<p class="s" data-i="cle" style="margin:${rang?'0 0 14px':'10px 0 0'};text-align:center">${rang?RANGE:''}</p><button class="b" data-a="copiercle" style="width:100%">Copier ma clé</button>${cleD?`<button class="b${rang?' fort':''}" data-a="fincle" style="width:100%;margin-top:10px">C\'est rangé, je continue</button>`:''}${cleD?'':`<p class="g s" style="margin-top:8px;text-align:center">${koC?'La dernière copie n\'est pas partie. Elle repartira à la prochaine ouverture.':K.a?`Dernière copie ${nomJour(cle(K.a))} à ${heure(K.a)}.`:''}</p><p style="margin-top:18px;text-align:center"><button class="lien" data-a="oubliercle">${sur==='oubliercle'?'Toucher encore pour effacer':'Effacer ma copie en ligne'}</button></p>`}`
   :`${moi?'':champCode()}<button class="b fort" data-a="creercle" style="width:100%;margin-top:18px">Créer ma clé</button><p class="s" data-i="cle" style="margin-top:10px"></p><p class="g s">Tes chiffres sont copiés en ligne, verrouillés avec cette clé. Personne ne peut les lire, Théo non plus.</p><p style="display:flex;justify-content:center;gap:0 24px;flex-wrap:wrap;margin-top:8px"><button class="lien" data-a="jaicle">J'ai déjà une clé</button>${cleD?'<button class="lien" data-a="fincle">Plus tard</button>':''}</p>`}`;
-const repriseV=()=>`${haut('Écris ta clé')}<p>${C.depart?'Ce que tu as noté ici reste, et ta copie s\'ajoute.':'Tu retrouves tes jours, ton record et ta place dans le classement.'}</p><textarea id="maclef" rows="2" aria-label="Ta clé" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="K7MP 4XQD 9RTW…" style="margin-top:18px;letter-spacing:.06em"></textarea><p class="s" data-i="cle" style="margin-top:10px"></p><button class="b fort" data-a="reprendre" style="width:100%;margin-top:10px">Retrouver mes chiffres</button>`;
+const repriseV=()=>`${haut('Ta clé')}<p>Touche la case, ton téléphone te la propose. Sinon, colle-la.${C.depart?' Ce que tu as noté ici reste, et ta copie s\'ajoute.':''}</p><form id="frep" style="position:relative;margin-top:18px">${qui}<input id="maclef" type="password" name="password" aria-label="Ta clé" autocomplete="current-password" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Ta clé"><p style="text-align:right"><button type="button" class="lien" data-a="voircle">Voir ce que j'écris</button></p><p class="s" data-i="cle"></p><button class="b fort" data-a="reprendre" style="width:100%;margin-top:10px">Retrouver mes chiffres</button></form>`;
 async function creerCle(b){
+  rang=false;
   const code=codeTape();if(!moi&&!code)return dire('codec','Écris le code. Il est dans la leçon du tableau de bord, sur Skool.');
   if(!crypto.subtle)return dire('cle','Ton navigateur est trop ancien pour ça. Mets ton téléphone à jour.');
   b.disabled=true;b.textContent='Un instant…';garderK({c:[...crypto.getRandomValues(new Uint8Array(24))].map(x=>ABC[x&31]).join('')});
   const non=await copierC(code);if(!K?.v){garderK(null);koC=false;b.disabled=false;b.textContent='Créer ma clé';return non==='code'?codeFaux():dire('cle',PAS[1])}
   if(!moi)garderCode(code);codeS='';if(vue==='cle'){voir();scrollTo(0,0)}
 }
+const nette=t=>t.toUpperCase().replace(/[1I]/g,'L').replace(/[^2-9A-HJ-NP-Z]/g,'');
 async function reprendre(b){
-  const c=$('maclef').value.toUpperCase().replace(/[1I]/g,'L').replace(/[^2-9A-HJ-NP-Z]/g,'');
+  const c=nette($('maclef').value);
   if(c.length!==24)return dire('cle',`Ta clé fait 24 signes. Il y en a ${c.length} ici.`);
   b.disabled=true;b.textContent='Un instant…';let r={},x;try{const f=await coffre(c);r=await demander({q:'reprendre',i:f.i});if(r.ok)x=await deverrouiller(f.k,r.b)}catch{r={}}
   b.disabled=false;b.textContent='Retrouver mes chiffres';
@@ -1123,6 +1134,7 @@ async function reprendre(b){
 
 const REGL=/^(parametres|cle|fichier|avis|effacer|installer|nom|visible|quitter|rejoindre|avance)$/;
 function voir(){
+  if(vue!=='cle')rang=false;
   if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';if(!moi&&/^(nom|visible|quitter)$/.test(vue)||moi&&/^(rejoindre|avance)$/.test(vue)){vue='classement';sous=[];cleD=false}
   const e=aide?'aide':!plusTard?'poser':!C.depart&&vue!=='reprise'?'depart':vue,onglet=(/^(accueil|calendrier|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=/^(calendrier|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
   app.innerHTML={aide:aideV,poser,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan,palier,objectifs,affichage,classement,profil,cle:cleV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,quitter:quitterV,rejoindre:rejoindreV,avance:avanceV}[e]();
@@ -1182,8 +1194,8 @@ const actes={
   creercle(b){creerCle(b);return'rien'},
   copiercle(){const t=lignesCle(K.c).join(' ');navigator.clipboard.writeText(t).then(()=>dire('cle','Clé copiée. Range-la tout de suite.')).catch(()=>dire('cle','La copie est bloquée ici. Recopie ta clé à la main.'));return'rien'},
   oubliercle(b){if(sur!=='oubliercle'){sur='oubliercle';return'garde'}b.disabled=true;effacerC(K.c).then(ok=>{sur='';if(ok)garderK(null);if(vue==='cle'){voir();if(!ok)dire('cle',PAS[1])}});return'rien'},
-  jaicle(){sous.push([vue,0]);vue='reprise';date0=false;return'haut'},
-  reprendre(b){reprendre(b);return'rien'},
+  jaicle(){sous.push([vue,0]);vue='reprise';avantK=0;date0=false;return'haut'},
+  voircle(b){const x=$('maclef'),v=x.type==='text';x.type=v?'password':'text';b.textContent=v?'Voir ce que j\'écris':'Cacher';return'rien'},
   rejoindre(b){inscrire(b);return'rien'},
   quitter(b){partirCl(b);return'rien'},
   objectifs(){but=null;vue='objectifs';compter=true;fait=null;coches=null;return'haut'},
@@ -1274,9 +1286,12 @@ document.addEventListener('click',e=>{
 });
 // Il écrit son record : le cadran se remplit sous ses yeux
 document.addEventListener('input',e=>{if(e.target.id==='nomc'){saisi=e.target.value.trim();document.querySelector('.moi .qui b').textContent=saisi||'Ton nom'}});
-document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='nomc'&&$('codec'))$('codec').focus();else if(/^(nomc|codec|maclef)$/.test(e.target.id)){e.preventDefault();document.querySelector('button[data-a="rejoindre"],[data-a="creercle"],[data-a="reprendre"]').click()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='nomc'&&$('codec'))$('codec').focus();else if(/^(nomc|codec)$/.test(e.target.id)){e.preventDefault();document.querySelector('button[data-a="rejoindre"],[data-a="creercle"]').click()}});
 document.addEventListener('input',e=>{if(e.target.id==='rec')app.querySelectorAll('.arrivee .tr').forEach((x,i)=>x.classList.toggle('o',i<(parseInt(e.target.value)||0)))});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rec')document.querySelector('[data-a="noterecord"]').click()});
+// Les deux formulaires de la clé partent d'ici, sans jamais quitter la page. Une clé remplie ou collée d'un coup part toute seule
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='fcle')rangerCle();else if(e.target.id==='frep'){const b=e.target.querySelector('[data-a=reprendre]');if(!b.disabled)reprendre(b)}});
+let avantK=0;document.addEventListener('input',e=>{if(e.target.id!=='maclef')return;const n=nette(e.target.value).length,d=n-avantK;avantK=n;if(n===24&&d>12)setTimeout(()=>{const f=$('frep');if(f&&nette($('maclef').value).length===24)f.requestSubmit()},250)});
 document.addEventListener('change',async e=>{
   if(e.target.dataset.heure){const x=C.e.find(x=>x.id===e.target.dataset.heure);if(x){x.b=e.target.value===''?undefined:+e.target.value;sauver();bientotC()}return}
   if(e.target.id!=='copie'||!e.target.files[0])return;let t='';try{t=await e.target.files[0].text()}catch{}
