@@ -346,6 +346,8 @@ const moy=l=>l.reduce((a,b)=>a+b,0)/l.length,moitie=l=>{const s=[...l].sort((a,b
 const fin=R=>R.has(auj())?auj():plus(auj(),-1);
 // Les jours tenus entre 2 rechutes, de la plus ancienne à la plus récente
 function ecarts(R){const r=[...R].sort(),g=gagnes(R);return r.slice(1).map((k,i)=>g.filter(x=>x>r[i]&&x<k).length)}
+// Les rechutes notées depuis le lancement, sans celle qui a servi de point de départ. La moyenne la remplace à partir de 3 écarts
+const notees=()=>C.e.filter(x=>rech(x)&&!(x.sh&&cle(x.t)<C.depart)).length;
 // Semaine par semaine, sur 7 jours. Une semaine presque vide ne dit rien
 function semaines(R){
   const l=[],f=fin(R);
@@ -400,8 +402,8 @@ const tuile=(t,n,u,v,p='',plus='')=>`<section class="t"><h2>${t}</h2><p class="n
 const barres=(l,x)=>{const m=Math.max(1,...l);return`<div class="v" aria-hidden="true">${l.map((n,i)=>`<i${i===x?' class="x"':''} style="height:${Math.round(100*n/m)}%"></i>`).join('')}</div>`};
 function tuiles(S,R,X){
   const L=Math.max(0,...S.avant),b=objectif(S),E=X.E,v=E.slice(-7),k=E.length>>1,d0=E.length>3?Math.round(moy(E.slice(0,k))):0,m=E.length?Math.round(moy(E.slice(-5))):0,D=X.d.slice(-9),t0=X.d.length>5?moitie(X.d.slice(0,3)):0;
-  const he=heures(S),serie=tuile('Série en cours',he<0?S.now:he||'1<small style="font-size:.45em">re</small>',he<0?S.now>1?'jours':'jour':he>1?'heures':'heure',b<15?`<div class="v k" aria-hidden="true">${Array.from({length:b},(_,i)=>`<i${i<S.now?' class="x"':''}></i>`).join('')}</div>`:`<div class="v k plein" aria-hidden="true"><i><u style="width:${100*S.now/b}%"></u></i></div>`,S.now>L||!L?L?`Record battu, il était de ${L}`:`Prochain palier à ${b} jours`:`Record de ${pl(L,'jour')}`,C.record===undefined?'<button class="lien" data-a="record" style="padding:0;font-size:15px;line-height:1.3;text-align:left">Ajouter mon record d\'avant</button>':'');
-  const entre=E.length?tuile('Entre 2 rechutes',m,m>1?'jours':'jour',barres([...v,S.now],v.length),d0&&m>d0?`C'était ${pl(d0,'jour')} au début`:'En moyenne'):tuile('Rechutes',0,'','','Depuis que tu as commencé');
+  const he=heures(S),serie=tuile('Série en cours',he<0?S.now:he||'1<small style="font-size:.45em">re</small>',he<0?S.now>1?'jours':'jour':he>1?'heures':'heure',b<15?`<div class="v k" aria-hidden="true">${Array.from({length:b},(_,i)=>`<i${i<S.now?' class="x"':''}></i>`).join('')}</div>`:`<div class="v k plein" aria-hidden="true"><i><u style="width:${100*S.now/b}%"></u></i></div>`,S.now>L||!L?L?`Record battu, il était de ${L}`:`Prochain palier à ${pl(b,'jour')}`:`Record de ${pl(L,'jour')}`,C.record===undefined?'<button class="lien" data-a="record" style="padding:0;font-size:15px;line-height:1.3;text-align:left">Ajouter mon record d\'avant</button>':'');
+  const entre=E.length>2&&m?tuile('Entre 2 rechutes',m,m>1?'jours':'jour',barres([...v,S.now],v.length),d0&&m>d0?`C'était ${pl(d0,'jour')} au début`:'En moyenne'):tuile('Rechutes',notees(),'','','Depuis que tu as commencé');
   const moments=`<ul class="mom">${MOMENTS.map((q,i)=>`<li${X.n[i]===X.m&&X.m?' class="m"':''}><i><u style="height:${X.m?100*X.n[i]/X.m:0}%"></u></i><b style="color:inherit">${X.N?Math.round(100*X.n[i]/X.N):0} %</b><br>${q[0]}</li>`).join('')}</ul>`;
   const envies=X.ok?tuile('Laissées passer',X.dix,'envies sur 10',`<div class="v k" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i${i<X.dix?' class="x"':''}></i>`).join('')}</div>`)
     +(X.h?tuile('Durée d\'une envie',X.h,'min',barres(D,D.length-1),t0>X.h?`C'était ${t0} min au début`:''):`<section class="t"><h2>Durée d'une envie</h2><p class="p" style="color:var(--doux);font-size:15px">${X.d.length?`Encore ${pl(3-X.d.length,'envie')} avec le chrono pour la calculer.`:'Lance le chrono à chaque envie pour la calculer.'}</p></section>`)
@@ -462,7 +464,7 @@ async function dessiner(){
   const cy=490+y,T=mm?B.nb:30,p=mm?n:Math.max(1,Math.round(30*n/b));x.lineWidth=25;x.lineCap='round';
   for(let i=0;i<T;i++){const w=(140+260*i/(T-1))*Math.PI/180;x.strokeStyle=i<p?'#58b4ff':'#2a2c32';x.beginPath();x.moveTo(540+284*Math.cos(w),cy+284*Math.sin(w));x.lineTo(540+334*Math.cos(w),cy+334*Math.sin(w));x.stroke()}
   t(String(n),540,cy+58,'700 condensed 290px','#fff',470);t(n>1?'jours sans rechute':'jour sans rechute',540,cy+128,'600 46px');
-  t(mm?B.dif>0?`${B.dif} de plus qu'en ${B.mp}`:'':`Prochain palier à ${b} jours`,540,cy+262,'500 32px','#a3a6ad',420);
+  t(mm?B.dif>0?`${B.dif} de plus qu'en ${B.mp}`:'':`Prochain palier à ${pl(b,'jour')}`,540,cy+262,'500 32px','#a3a6ad',420);
   const W=(960-24*(l.length-1))/l.length;
   l.forEach(([,v,m],i)=>{const X=60+i*(W+24);x.fillStyle='#1a1b20';x.beginPath();x.roundRect?x.roundRect(X,832,W,188,36):x.rect(X,832,W,188);x.fill();t(String(v),X+W/2,926,'700 condensed 92px');t(m,X+W/2,982,'500 32px','#c3c5ca',W-36)});
   if(moi!==essai)return;
