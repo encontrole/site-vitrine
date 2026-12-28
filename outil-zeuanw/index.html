@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="5cc8fa1f8b">
+<meta name="version" content="1ac3626e9e">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -55,7 +55,7 @@ button:disabled{cursor:default}
 @media(hover:hover){.rond:hover{background:var(--plan2)}.lien:hover{color:#fff}}
 
 /* Les 3 onglets */
-.nav{position:fixed;z-index:3;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);padding:0 max(8px,calc(50% - 232px)) env(safe-area-inset-bottom);background:#101114;box-shadow:inset 0 1px #24262b}
+.nav{position:fixed;z-index:3;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:0 max(8px,calc(50% - 232px)) env(safe-area-inset-bottom);background:#101114;box-shadow:inset 0 1px #24262b}
 .nav button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:58px;color:#8f929a;font-size:12.5px;font-weight:500;line-height:1.1}
 .nav [aria-current]{color:var(--bleu);font-weight:600}
 .pilule{display:flex;align-items:center;gap:7px;min-height:44px;margin-right:10px;padding:0 16px 0 12px;border-radius:22px;background:var(--plan2);color:#fff;font-size:16px;font-weight:600}
@@ -152,6 +152,36 @@ button:disabled{cursor:default}
 .vire .tete1{animation:tr .25s .4s backwards}
 .minute .ligne1{animation:souffle 1.5s ease-in-out}
 @keyframes souffle{45%{stroke-width:20}}
+/* Classement */
+.cl-t{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0}
+.place{display:flex;align-items:baseline;gap:8px;color:var(--gris);font-size:17px;white-space:nowrap}
+.place strong{color:#fff;font-size:62px;line-height:.9;font-weight:700;font-stretch:75%;letter-spacing:-.02em}
+.place sup{font-size:.45em;vertical-align:.75em;line-height:0}
+.onglets{display:grid;grid-template-columns:1.3fr 1fr 1fr;padding:4px;margin-bottom:12px;border-radius:15px;background:var(--plan2)}
+.onglets button{min-height:44px;padding:0 4px;border-radius:12px;color:var(--gris);font-size:15px;font-weight:600;white-space:nowrap}
+.onglets [aria-pressed=true]{background:#f3f4f7;color:#0b0b0d}
+.liste{margin:0;padding:4px 14px;border-radius:19px;background:linear-gradient(#1b1d22,#121316);box-shadow:inset 0 0 0 1px rgb(88 180 255/.13);list-style:none}
+.liste li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:11px 0 12px;color:#fff}
+.liste .rg{grid-row:1/3;color:var(--gris);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.liste .no{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;font-weight:600}
+.liste .nb{text-align:right;font-size:25px;line-height:1.05;font-weight:700;font-stretch:75%;font-variant-numeric:tabular-nums}
+.liste .pt{color:var(--gris);font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.liste .pt+.pt{text-align:right}
+.liste .ba{grid-column:2/4;height:5px;margin-top:8px;border-radius:3px;background:#26282e;overflow:hidden}
+.liste .ba i{display:block;height:100%;border-radius:3px;background:var(--bleu2)}
+.liste .moi{margin:0 -14px;padding-left:14px;padding-right:14px;border-radius:15px;background:#183149}
+.liste .moi .rg{color:#fff}
+.liste .moi .pt{color:#c5d6e6}
+.liste .moi .ba{background:#0f2033}
+.liste .moi .ba i{background:var(--bleu)}
+.liste.monte .ba i{animation:haut .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*45ms)}
+.floue{position:relative;height:150px;overflow:hidden;border-radius:19px}
+.floue .liste{filter:blur(6px);opacity:.75}
+.floue p{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;font-size:21px;font-weight:650;line-height:1.25;background:radial-gradient(closest-side,rgb(11 11 13/.66),transparent)}
+.nomme{display:block;margin:18px 0 0;color:#fff;font-size:17px;font-weight:600}
+.accord{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;margin:18px 0;color:#fff;font-size:16px;line-height:1.4}
+.accord input{width:28px;height:28px;min-height:0;margin:0;padding:0;accent-color:var(--bleu)}
+@media(max-width:350px){.cl-t h1{font-size:27px}.place strong{font-size:44px}.place{font-size:15px;gap:6px}.onglets button{font-size:13px}.liste .pt{font-size:11.5px}.nav button{font-size:11.5px}}
 .vire .coeur{animation:monte .3s cubic-bezier(.2,.8,.2,1)}
 .ouvrebas{position:absolute;inset:0;width:100%;border-radius:inherit}
 .k-cases{grid-template-columns:repeat(6,1fr);gap:8px;padding:0;border-radius:17px;background:none;box-shadow:none}
@@ -389,7 +419,7 @@ const CLE='carnet-de-bord-v1',H=36e5,$=i=>document.getElementById(i),app=$('app'
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const pl=(n,m)=>n+' '+m+(n>1?'s':'');
-const IC={cal:'M5 6.500h14v13H5zM5 10.500h14M9 4v4M15 4v4',croix:'M6 6l12 12M18 6 6 18',partage:'M12 15V3M8 7l4-4 4 4M7 10.500H5.500v10h13v-10H17',coche:'M5 12.500l4.500 4.500L19 7.500',g:'M14.500 6l-6 6 6 6',d:'M9.500 6l6 6-6 6',bord:'M5.300 18.500a9 9 0 1 1 13.400 0M12 13.500l3.500-4.500',but:'M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6'};
+const IC={rang:'M5.500 19.500v-7M12 19.500v-15M18.500 19.500v-10',cal:'M5 6.500h14v13H5zM5 10.500h14M9 4v4M15 4v4',croix:'M6 6l12 12M18 6 6 18',partage:'M12 15V3M8 7l4-4 4 4M7 10.500H5.500v10h13v-10H17',coche:'M5 12.500l4.500 4.500L19 7.500',g:'M14.500 6l-6 6 6 6',d:'M9.500 6l6 6-6 6',bord:'M5.300 18.500a9 9 0 1 1 13.400 0M12 13.500l3.500-4.500',but:'M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 
 // Une journée finit à 4 h du matin : une rechute à 1 h compte pour la soirée qu'il vient de vivre
@@ -771,7 +801,7 @@ function calendrier(){
   ${rechutesDuMois(mois)}
   <button class="rangee" data-a="affichage">Changer l'affichage de l'accueil${ic('d')}</button>
   ${regle()}
-  <details id="v"${ouverts.has('v')?' open':''}><summary>Sauvegarder mes données</summary><div class="dedans"><p>Tes chiffres restent sur cet appareil. Théo ne les reçoit pas.${aPoser()&&IOS?' Ton iPhone peut les effacer si tu passes une semaine sans ouvrir l\'outil. Mets-le sur ton écran d\'accueil.':''}</p>${aPoser()&&IOS?etapesPose():''}
+  <details id="v"${ouverts.has('v')?' open':''}><summary>Sauvegarder mes données</summary><div class="dedans"><p>${moi?'Le classement reçoit ton nom, tes jours et tes rechutes. Tes envies et tout le reste ne sortent pas de cet appareil.':'Tes chiffres restent sur cet appareil. Théo ne les reçoit pas.'}${aPoser()&&IOS?' Ton iPhone peut les effacer si tu passes une semaine sans ouvrir l\'outil. Mets-le sur ton écran d\'accueil.':''}</p>${aPoser()&&IOS?etapesPose():''}
   <div class="pile" style="margin-top:14px">${DANSCLAUDE?`<button class="b" data-a="copier">Copier ma sauvegarde</button><div><label for="retour" class="g s">Coller une sauvegarde</label><textarea id="retour" rows="1"></textarea></div><button class="b" data-a="restaurer">Remettre mes chiffres</button>`:`<button class="b" data-a="fichier">Garder une copie</button><button class="b" data-a="ouvrir">Remettre une copie</button><input type="file" id="copie" accept=".txt,text/plain" hidden>`}</div><p class="s g" data-i="sauve" style="margin-top:12px"></p></div></details>
   <details id="z"${ouverts.has('z')?' open':''}><summary>Tout réinitialiser</summary><div class="dedans"><p>Tes jours, tes envies, tes rechutes et ton record sont effacés, et tu repars d'un tableau de bord vide. Garde une copie avant si tu veux pouvoir les remettre.</p><p class="g s" style="margin-top:10px">Si tu viens de craquer, n'efface rien. Note ta rechute, et ton total reste.</p><button class="b" data-a="vider" style="margin-top:14px;width:100%">${sur==='vider'?'Toucher encore pour tout effacer':'Tout réinitialiser'}</button></div></details>
   <details id="s"${ouverts.has('s')?' open':''}><summary>Signaler un bug ou une idée</summary><div class="dedans"><label for="avis">Écris ce qui ne marche pas, ou ce que tu aimerais avoir.</label><textarea id="avis" rows="4" style="margin-top:10px"></textarea><button class="b" data-a="signaler" style="margin-top:10px;width:100%">Envoyer à Théo</button><p class="g s" data-i="avis" style="margin-top:12px">Théo reçoit ton message, sans ton nom et sans tes chiffres. Si tu veux une réponse, écris ton prénom.</p></div></details>${DANSCLAUDE?'<p style="margin-top:14px"><button class="lien" data-a="exemple" data-v="">Voir un résumé du mois, avec des chiffres d\'exemple</button></p>':''}`;
@@ -829,15 +859,84 @@ function exemple(dur){
   return{v:1,debut:+midi(Q+'-01'),depart:Q+'-01',jours:j,e};
 }
 
+// Le classement. Seule partie de l'outil qui envoie quelque chose, et seulement s'il l'a rejoint : son nom, le début de sa série, ses jours et ses rechutes du mois.
+// Son identifiant secret reste ici : sans lui, personne ne peut changer sa ligne
+const BASE='https://script.google.com/macros/s/AKfycbwxXtPiEK2z_yqaeMpN32mpidt8v7v5MbToaLf0upAyMry2fFxGjEP4kDHNhrJYhar_2g/exec',CLS=CLE+'-classement';
+let moi=null,tri='d',forme=0,saisi='',codeS='',occupe=false,envoi=0,refaire=false,combien=0,coupe=false;
+const lireCl=()=>{moi=null;try{const x=JSON.parse(localStorage.getItem(CLS));if(x&&/^[a-f0-9]{32}$/.test(x.k)&&typeof x.n==='string'&&Array.isArray(x.l))moi=x}catch{}};lireCl();
+function garderCl(x){moi=x;try{x?localStorage.setItem(CLS,JSON.stringify(x)):localStorage.removeItem(CLS)}catch{}}
+const ceMois=()=>auj().slice(0,7);
+const chiffres=()=>{const R=rechutes(),c=compteM(ceMois(),R);return{d:Math.min(Date.now(),debutSerie(series())),m:c.o,t:gagnes(R).length,r:c.r,M:ceMois()}};
+async function demander(x){const a=new AbortController,m=setTimeout(()=>a.abort(),25000);try{return await(await fetch(BASE,{method:'POST',credentials:'omit',body:JSON.stringify(x),signal:a.signal})).json()}finally{clearTimeout(m)}}
+const REFUS={nom:['nomc','Écris un prénom ou un pseudo, sans emoji ni signe spécial.'],pris:['nomc','Ce nom est déjà pris. Ajoute une lettre ou un chiffre.'],code:['codec','Ce n\'est pas le bon code. Il est dans la leçon du tableau de bord, sur Skool.']},
+  PAS=['cl','Ça n\'a pas marché. Vérifie ta connexion et réessaie dans une minute.'];
+// Ses chiffres partent à chaque changement et à chaque ouverture. Une seule demande à la fois, la dernière gagne
+async function poster(){
+  if(!BASE||!moi||demo||!C.depart)return;if(envoi){refaire=true;return}
+  envoi=1;const k=moi.k;
+  try{const r=await demander({q:'poser',k,n:moi.n,...chiffres()});
+    if(moi?.k===k){if(r.ok){coupe=false;garderCl({...moi,l:r.l,a:Date.now()})}else if(r.non==='inconnu')garderCl(null);else coupe=true}}
+  catch{coupe=true}
+  envoi=0;if(vue==='classement'&&!forme&&!sur&&!document.hidden)redire();if(refaire){refaire=false;poster()}
+}
+let minute=0;const bientot=()=>{clearTimeout(minute);minute=setTimeout(poster,1200)};
+function redire(){const a=document.activeElement,{a:x,v}=a?.dataset||{},y=scrollY;voir();scrollTo(0,y);if(x)[...document.querySelectorAll('button')].find(b=>b.dataset.a===x&&b.dataset.v===v)?.focus({preventScroll:true})}
+async function compter1(){try{combien=(await(await fetch(BASE,{credentials:'omit'})).json()).total||0;const p=$('combien');if(p)p.innerHTML=direCombien()}catch{}}
+const direCombien=()=>combien>2?`${combien} hommes<br>y sont déjà`:'Vois où en sont<br>les autres';
+const gros=ms=>{const s=Math.max(0,Math.floor(ms/1000)),j=Math.floor(s/86400),h=Math.floor(s/3600);return j?j+' j':h?h+' h':Math.floor(s/60)+' min'};
+const petit=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;return s>86399?`${h} h ${deux(m)} min ${deux(s%60)} s`:s>3599?`${deux(m)} min ${deux(s%60)} s`:`${deux(s%60)} s`};
+const VAL={d:x=>Date.now()-x.d,m:x=>x.M===ceMois()?x.m:0,t:x=>x.t};
+function ligneC(x,i,rg,max){
+  const v=VAL[tri](x),r=x.M===ceMois()?x.r:0;
+  return`<li class="${x.moi?'moi':''}" style="--i:${i}"><span class="rg">${rg}</span><span class="no">${esc(x.n)}</span><span class="nb"${tri==='d'?` data-gros="${x.d}"`:''}>${tri==='d'?gros(v):v}</span><span class="pt">${r?pl(r,'rechute'):'Aucune rechute'} ce mois</span><span class="pt"${tri==='d'?` data-petit="${x.d}"`:''}>${tri==='d'?petit(v):v>1?'jours':'jour'}</span><span class="ba"><i style="width:${Math.max(3,100*v/(max||1))}%"></i></span></li>`;
+}
+function classement(){
+  if(!moi||forme)return rejoindreV();
+  // Sa ligne vient de son téléphone, elle est donc toujours juste, même hors connexion
+  const val=VAL[tri],L=[...moi.l.filter(x=>!x.moi),{n:moi.n,...chiffres(),moi:1}].sort((a,b)=>tri==='d'?a.d-b.d:val(b)-val(a)||a.d-b.d),max=val(L[0]),
+    rang=x=>1+(tri==='d'?L.indexOf(x):L.filter(y=>val(y)>val(x)).length),g=rang(L.find(x=>x.moi)),m=occupe;occupe=false;
+  return`${tete()}<div class="cl-t"><h1>Classement</h1><p class="place"><strong>${g}<sup>${g>1?'e':'er'}</sup></strong>sur ${L.length}</p></div>
+  <div class="onglets">${[['d','En ce moment'],['m','Ce mois'],['t','Au total']].map(([k,t])=>`<button data-a="tri" data-v="${k}" aria-pressed="${tri===k}">${t}</button>`).join('')}</div>
+  <ol class="liste${m?' monte':''}">${L.map((x,i)=>ligneC(x,i,rang(x),max)).join('')}</ol>
+  <p class="g s" style="margin:12px 0 4px;text-align:center">${coupe?`Pas de connexion. ${moi.a?`Les autres sont affichés comme à ${heure(moi.a)}.`:''}`:L.length<2?'Tu es le premier. Les autres vont arriver.':{d:'Le temps depuis la dernière rechute.',m:`Jours sans rechute en ${nomMois(ceMois())}. Tout le monde repart à 0 le 1er.`,t:'Tous les jours sans rechute depuis le début.'}[tri]}</p>
+  <div style="display:flex;justify-content:center;gap:0 24px;flex-wrap:wrap"><button class="lien" data-a="changenom">Changer de nom</button><button class="lien" data-a="quitter">${sur==='quitter'?'Toucher encore pour quitter':'Quitter le classement'}</button></div><p class="s" data-i="cl" style="text-align:center"></p>`;
+}
+function rejoindreV(){
+  const c=chiffres(),faux=Array.from({length:3},(_,i)=>`<li><span class="rg">${i+1}</span><span class="no">Membre</span><span class="nb">${30-i*8} j</span><span class="pt">Ce mois</span><span class="pt">12 h 24 min</span><span class="ba"><i style="width:${100-i*24}%"></i></span></li>`).join('');
+  return`${forme?fermer('Revenir au classement').replace('data-a="accueil"','data-a="classement"'):tete()}<h1 style="margin:14px 0">${forme?'Changer de nom':'Classement'}</h1>${forme?'':`<div class="floue"><ol class="liste" aria-hidden="true">${faux}</ol><p id="combien">${direCombien()}</p></div>`}
+  <label class="nomme" for="nomc">Ton prénom, ton nom ou un pseudo</label><input id="nomc" maxlength="24" autocomplete="off" enterkeyhint="${forme?'done':'next'}" value="${esc(saisi)}"><p class="s" data-i="nomc"></p>
+  ${forme?'':`<label class="nomme" for="codec">Le code du groupe</label><input id="codec" maxlength="30" autocomplete="off" autocapitalize="off" enterkeyhint="done" value="${esc(codeS)}"><p class="s" data-i="codec"></p>`}
+  <p class="g s" style="margin:18px 0 8px">Ce que les autres verront</p><ol class="liste">${ligneC({n:saisi||'Ton nom',...c,moi:1},0,'',VAL[tri](c))}</ol>
+  ${forme?'<div style="height:18px"></div>':'<label class="accord"><input type="checkbox" id="accord"><span>J\'accepte que les membres du groupe voient mon nom, mes jours et mes rechutes. Je peux quitter quand je veux.</span></label>'}
+  <button class="b fort" data-a="rejoindre" style="width:100%">${forme?'Enregistrer':'Rejoindre le classement'}</button><p class="s" data-i="cl" style="margin-top:10px"></p>`;
+}
+async function inscrire(b){
+  const n=$('nomc').value.normalize('NFC').trim(),nouveau=!moi,code=$('codec')?.value.trim();saisi=n;codeS=code||'';
+  if(!/^[\p{L}\p{N}][\p{L}\p{N} .'_-]{0,23}$/u.test(n))return dire(...REFUS.nom);
+  if(nouveau&&!code)return dire('codec','Écris le code. Il est dans la leçon du tableau de bord, sur Skool.');
+  if(nouveau&&!$('accord').checked)return dire('cl','Coche la case pour rejoindre.');
+  const k=moi?.k||[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  for(const i of ['nomc','codec','cl'])if(document.querySelector(`[data-i="${i}"]`))dire(i,'');
+  b.disabled=true;b.textContent='Un instant…';let r;try{r=await demander({q:'poser',k,n,...chiffres(),...(nouveau?{code}:{})})}catch{r={}}
+  b.disabled=false;b.textContent=nouveau?'Rejoindre le classement':'Enregistrer';
+  if(!r.ok){if(r.non==='inconnu'){garderCl(null);forme=0;return voir()}return dire(...(REFUS[r.non]||PAS))}
+  garderCl({k,n,l:r.l,a:Date.now()});codeS='';forme=0;coupe=false;if(vue==='classement'){occupe=true;voir();scrollTo(0,0)}
+}
+async function partirCl(b){
+  if(b){b.disabled=true;b.textContent='Un instant…'}let r;try{r=await demander({q:'quitter',k:moi.k})}catch{r={}}
+  if(r.ok)garderCl(null);if(vue==='classement'){voir();if(!r.ok)dire(...PAS);else{scrollTo(0,0);compter1()}}return r.ok;
+}
+setInterval(()=>{if(!document.hidden&&vue==='classement'&&moi&&!forme)poster()},60000);
+
 const ouverts=new Set;
 function voir(){
   for(const i of ['q','v','z','s'])if($(i))$(i).open?ouverts.add(i):ouverts.delete(i);
   if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';
-  const e=aide?'aide':!plusTard?'poser':!C.depart?'depart':vue,onglet=/^(accueil|calendrier|objectifs)$/.test(e)&&!demo;
-  app.innerHTML={aide:aideV,poser,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan,palier,objectifs,affichage}[e]();
-  app.className=/^(accueil|calendrier|partage|objectifs|aide|affichage)$/.test(e)?'':'plein';
-  document.body.toggleAttribute('data-fige',!/^(calendrier|objectifs|aide|affichage)$/.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
-  $('nav').innerHTML=[['accueil','bord','Tableau de bord'],['calendrier','cal','Calendrier'],['objectifs','but','Objectifs']].map(([a,i,t])=>`<button data-a="${a}"${a===e?' aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
+  const e=aide?'aide':!plusTard?'poser':!C.depart?'depart':vue,onglet=/^(accueil|calendrier|objectifs|classement)$/.test(e)&&!demo;
+  app.innerHTML={aide:aideV,poser,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan,palier,objectifs,affichage,classement}[e]();
+  app.className=/^(accueil|calendrier|partage|objectifs|classement|aide|affichage)$/.test(e)?'':'plein';
+  document.body.toggleAttribute('data-fige',!/^(calendrier|objectifs|classement|aide|affichage)$/.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
+  $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===e?' aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
   if($('im'))dessiner();
   document.body.dataset.e=e;
 }
@@ -847,6 +946,7 @@ setInterval(()=>{
   const f=document.querySelector('[data-defile]');if(f){const d=Date.now()-f.dataset.defile;if(Math.floor(d/H)>+f.dataset.h)voir();else f.textContent=minSec(d)}
   const w=document.querySelector('[data-sec]');if(w){const s=sec(w.dataset.sec);if(s<+w.dataset.s){const k=w.closest('.cadran');k.classList.add('minute');setTimeout(()=>k.classList.remove('minute'),1900)}w.dataset.s=s;[...w.children].forEach((x,i)=>x.setAttribute('class',etatS(i,s)))}
   const v=document.querySelector('[data-vif]');if(v)v.textContent=duree(Date.now()-v.dataset.vif);
+  document.querySelectorAll('[data-gros]').forEach(x=>x.textContent=gros(Date.now()-x.dataset.gros));document.querySelectorAll('[data-petit]').forEach(x=>x.textContent=petit(Date.now()-x.dataset.petit));
   const g=document.querySelector('[data-q]');if(g&&g.dataset.q!==auj()+':'+allumes()&&!frais())return voir();
   const a=document.querySelector('[data-arc]');if(a){const M=reperes(),d=Date.now()-a.dataset.arc;if(M.length&&cran(d,M)!==a.dataset.k){a.dataset.k=cran(d,M);a.querySelector('svg').outerHTML=arcEnvie(d,M);$('de').textContent=direEnvie(d,M)}}
 },1000);
@@ -878,6 +978,11 @@ const actes={
   cote(){cote=cote==='t'?'s':'t';vire=true},
   affichage(){vue='affichage';fait=null;coches=null;return'haut'},
   bas(b){bas=b.dataset.v;try{localStorage.setItem(CLE+'-bas',bas)}catch{}vue='accueil';compter=true;return'haut'},
+  classement(){but=null;vue='classement';fait=null;coches=null;forme=0;occupe=true;moi?poster():compter1();return'haut'},
+  rejoindre(b){inscrire(b);return'rien'},
+  tri(b){tri=b.dataset.v;occupe=true},
+  changenom(){forme=1;saisi=moi.n;return'haut'},
+  quitter(b){if(sur!=='quitter'){sur='quitter';return'garde'}partirCl(b);return'rien'},
   objectifs(){but=null;vue='objectifs';compter=true;fait=null;coches=null;return'haut'},
   palier(b){const[k,e]=b.dataset.v.split(':');but={k,e:+e,y:scrollY};vue='palier';compter=true;fait=null;return'haut'},
   calendrier(){but=null;vue='calendrier';fait=null;coches=null;mois=sel='';return'haut'},
@@ -920,7 +1025,7 @@ const actes={
   met(b){const v=b.dataset.v,R=rechutes();if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee',g:undefined,q:undefined}]:[]);delete C.jours[sel];
     if(v==='o')C.jours[sel]=1;if(v==='r'&&!R.has(sel))C.e.push({id:uid(),t:+midi(sel),k:'rechute',s:'',note:'',sh:true,...(sel===auj()?{t2:Date.now()}:{})});if(v&&sel<C.depart)C.depart=sel},
   suppr(b){const i=b.dataset.v;if(sur!==i){sur=i;return'garde'}C.e=C.e.filter(x=>x.id!==i)},
-  vider(){if(sur!=='vider'){sur='vider';return'garde'}C=vide();vue='accueil';for(const i of ['q','v','z','s'])if($(i))$(i).open=false;return'haut'},
+  vider(){if(sur!=='vider'){sur='vider';return'garde'}if(moi)partirCl();C=vide();vue='accueil';for(const i of ['q','v','z','s'])if($(i))$(i).open=false;return'haut'},
   // Le message part vers un formulaire Google de Théo. S'il ne part pas (hors ligne, page bloquée), il est copié
   signaler(b){const z=$('avis'),t=z.value.trim();if(!t){info=['avis','Écris d\'abord ton message.'];return'rien'}
     if(b)b.disabled=true;dire('avis','Envoi en cours…');
@@ -955,6 +1060,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-a]');if(!b||b.disabled)return;const{a,v}=b.dataset;if(!actes[a])return;if(a!=='cote')cote='t';
   info='';const y=scrollY,ym=app.scrollTop,av=photo(),suite=premier,r=actes[a](b),ap=photo();
   if(av!==ap&&!demo&&a!=='exemple'&&a!=='accueil'&&!['cause','passer'].includes(a)&&!(suite&&/record$/.test(a)))retenir(FAITS[a]?{a:Date.now(),q:a,avant:av}:null);
+  if(av!==ap&&!demo)bientot();
   if(r!=='rien'){
     if(r!=='garde')sur='';sauver();voir();scrollTo(0,r==='haut'?0:r>=0?r:y);app.scrollTop=r==='haut'?0:ym;
     if(compter){compter=false;ouvrir()}
@@ -965,6 +1071,8 @@ document.addEventListener('click',e=>{
   if(info)dire(...info);
 });
 // Il écrit son record : le cadran se remplit sous ses yeux
+document.addEventListener('input',e=>{if(e.target.id==='nomc'){saisi=e.target.value.trim();document.querySelector('.moi .no').textContent=saisi||'Ton nom'}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='nomc'&&$('codec'))$('codec').focus();else if(/^(nomc|codec)$/.test(e.target.id))document.querySelector('[data-a="rejoindre"]').click()});
 document.addEventListener('input',e=>{if(e.target.id==='rec')app.querySelectorAll('.arrivee .tr').forEach((x,i)=>x.classList.toggle('o',i<(parseInt(e.target.value)||0)))});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rec')document.querySelector('[data-a="noterecord"]').click()});
 document.addEventListener('change',async e=>{
@@ -974,7 +1082,7 @@ document.addEventListener('change',async e=>{
 });
 // Il revient dans l'outil : une envie en cours s'ouvre tout de suite sur son chrono
 const revenir=()=>{if(/^(bilan|palier)$/.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;cote='t';if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());voir();ouvrir()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.activeElement?.matches('textarea,input')){revenir();aJour()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.activeElement?.matches('textarea,input')){revenir();aJour();poster()}});
 // Le téléphone garde la page ouverte des jours : si le site a une version plus récente, elle se charge toute seule. Une seule tentative par version, jamais au milieu d'une saisie. Ses chiffres sont déjà enregistrés
 const ver=t=>/<meta name="version" content="(\w+)">/.exec(t)?.[1];
 async function aJour(){
@@ -983,12 +1091,12 @@ async function aJour(){
     if(!v||v===moi)return;const n=sessionStorage.getItem('version');if(n===v+'!'||document.hidden||vue!=='accueil'||demo||coches||but||aide)return;
     sessionStorage.setItem('version',n===v?v+'!':v);n===v?location.replace('?v='+v):location.reload()}catch{}
 }
-addEventListener('storage',e=>{if(e.key===CLE&&!demo){C=lire()||vide();voir()}});
+addEventListener('storage',e=>{if(e.key===CLS){lireCl();if(vue==='classement')voir()}if(e.key===CLE&&!demo){C=lire()||vide();voir()}});
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({vue}));
 function demarrer(r){if(r?.vue==='calendrier')vue=r.vue;else if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());compter=false;voir();ouvrir()}
 hot?.ready?hot.ready(demarrer):demarrer(hot?.data);
-aJour();
+aJour();poster();
 }
 </script>
 </body>
