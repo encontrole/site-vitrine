@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="23dfdfd8d4">
+<meta name="version" content="44a0873676">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -83,6 +83,10 @@ button:disabled{cursor:default}
 .bouts{position:absolute;inset:auto 0 -4px;display:flex;justify-content:space-between;align-items:flex-end;gap:6px;color:var(--gris);font-size:13.5px;line-height:1.2;text-align:center}
 .bouts span{flex:0 0 28%;white-space:nowrap}
 .bouts b{flex:1;font-size:15px}
+.bouts .vif{flex:1;margin:0;white-space:nowrap}
+.vif b{display:block;margin-top:2px;color:#fff;font-size:clamp(14px,4.6cqw,18px);font-weight:600;font-variant-numeric:tabular-nums}
+.bord .tr.a{animation:bat 1s ease-in-out infinite alternate}
+@keyframes bat{from{stroke:#e6e7ea}to{stroke:#58b4ff;stroke-width:7}}
 .but{flex:none;margin:10px auto 0;max-width:34ch;text-align:center;font-size:17px;line-height:1.3;color:#fff;text-wrap:balance}
 .plus{flex:none;text-align:center}
 .jour{display:flex;align-items:center;gap:8px;flex:none;min-height:60px;margin-top:10px;padding:6px 6px 6px 18px;border-radius:19px;background:#fff;color:#33353a}
@@ -114,7 +118,14 @@ button:disabled{cursor:default}
 .c .viz.hautes{align-items:flex-end;height:24px}
 .c .p{margin-top:3px;color:var(--gris);font-size:13.5px;line-height:1.15;white-space:nowrap}
 .c.vide .n,.c .vide{color:#6d7078}
-.c .sem7{height:22px;gap:4px}.c .sem7 i{border-radius:6px}
+.sept{display:flex;align-items:flex-end;gap:4px;flex:1;margin-top:8px}
+.sept span{flex:1;display:flex;flex-direction:column;gap:4px;height:100%;max-height:62px;color:#8f929a;font-size:12.5px;line-height:1;text-align:center}
+.sept i{flex:1;display:grid;place-items:center;border-radius:6px;background:#22242a;font-style:normal}
+.sept .x{background:var(--bleu)}
+.sept .r{background:none;box-shadow:inset 0 0 0 1.5px #7d8088}
+.sept .r::after{content:"×";color:#a3a6ad;font-size:17px;line-height:0}
+.sept .a{background:linear-gradient(to top,var(--bleu2) var(--f),#22242a 0);box-shadow:inset 0 0 0 1.5px var(--bleu)}
+.sept .ce{color:#fff;font-weight:600}
 .c .ligne{display:flex;justify-content:space-between;align-items:baseline;gap:6px;color:#fff;font-size:14px;font-weight:600;line-height:1.15;white-space:nowrap}
 .c .ligne+.viz{margin-top:5px;gap:2px;height:clamp(9px,1.9vh,17px)}
 .c .viz+.ligne{margin-top:auto}
@@ -291,7 +302,7 @@ ol.faire li{counter-increment:n;display:flex;gap:14px;padding:12px 16px;border-r
 ol.faire li::before{content:counter(n);color:var(--gris);font-weight:600}
 ol.faire .ic{width:21px;height:21px;vertical-align:-4px}
 
-@media(max-height:700px){.but{font-size:16px}.c{padding:8px 10px 9px}.c .viz.hautes{height:16px}.c .sem7{height:17px}.c:not(.vide) .p{display:none}.scene{margin-top:0}.dock{margin:8px 0}.tuiles{margin-top:8px;gap:7px}}
+@media(max-height:700px){.but{font-size:16px}.c{padding:8px 10px 9px}.c .viz.hautes{height:16px}.c:not(.vide) .p{display:none}.scene{margin-top:0}.dock{margin:8px 0}.tuiles{margin-top:8px;gap:7px}}
 /* Petit téléphone encore dans Safari : le cadran et les 3 chiffres, le reste revient avec l'icône */
 @media(max-height:610px){.but{font-size:15px;margin-top:6px}.plus,.tuiles .demi{display:none}.nav button{min-height:50px}[data-fige][data-nav] main{padding-bottom:calc(56px + env(safe-area-inset-bottom))}}
 @media(max-height:760px){.sommet{width:min(100%,43vh);margin-top:4px}.sommet h1{font-size:16px}.but1 .dit{font-size:17.5px}.route{margin:14px 0 7px}.route li{width:40px;height:40px;font-size:15px}.ecran h1{font-size:23px}.ecran h1 strong{font-size:min(40vw,24vh)}.ecran h1 strong.gros{font-size:min(32vw,19vh)}.ecran .dit{margin-top:8px;font-size:18px}.vue{margin-bottom:22px}.jours{width:min(100%,27vh);gap:4px}.jours i{border-radius:5px}}
@@ -309,6 +320,7 @@ ol.faire .ic{width:21px;height:21px;vertical-align:-4px}
 .but{font-size:20px}
 .c{padding:18px 20px}.c h2,.c .p,.c .ligne{font-size:16px}.c .n{font-size:17px;margin-top:9px}.c .n strong{font-size:52px}.c .viz{height:20px}.c .ligne+.viz{height:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:340px){.tuiles .c h2,.tuiles .c .p{font-size:11px;letter-spacing:-.02em}}
 </style>
 </head>
 <body>
@@ -390,11 +402,13 @@ function attente(){
   for(let k=plus(auj(),-1);k>=C.depart&&!C.jours[k]&&!R.has(k);k=plus(k,-1))l.unshift(k);
   return l;
 }
-const ETAPES=[3,7,14,21,30,60,90,180,365,500];
-const etape=n=>ETAPES.find(x=>x>n)||(Math.floor(n/365)+1)*365;
 // Les 3 mesures qui ont des objectifs : jours d'affilée, jours au total, envies laissées passer. Après la liste, un de plus à chaque pas
-const MES={s:[[1,3,7,14,21,30,60,90,180,365,500],365],t:[[10,25,50,100,200,365],365],v:[[1,10,25,50,100],100]};
+const MES={s:[[1,3,7,14,21,30,60,90,180,365],365],t:[[3,5,10,15,20,25,30,40,50,60,75,90,100,125,150,180,200,250,300,365],100],v:[[1,10,25,50,100],100]};
 const apres=(k,n)=>{const[l,p]=MES[k];return l.find(x=>x>n)||(Math.floor(n/p)+1)*p};
+// Le dernier palier passé, et la part du chemin faite jusqu'au suivant. La journée en cours compte heure par heure, pour que ça avance sous ses yeux
+const palierAvant=(k,n)=>{const[l,p]=MES[k],m=l.at(-1);return n<m?l.filter(x=>x<=n).pop()||0:Math.max(m,Math.floor(n/p)*p)};
+const partJour=()=>rechutes().has(auj())?0:attente().length?.99:Math.min(.99,Math.max(0,(Date.now()-new Date(auj()+'T04:00'))/(24*H)));
+const avance=(k,n,b,j=0)=>{const a=b===apres(k,n)?palierAvant(k,n):0;return Math.max(0,Math.min(.99,(n+j-a)/(b-a)))};
 // Une envie compte si le chrono a tourné au moins 1 minute : appuyer 10 fois de suite ne donne rien
 const compte=x=>passe(x)&&!(x.f&&x.f-x.t<6e4);
 // Rien n'est stocké : tout se relit dans ses notes, jour après jour. Un objectif reste acquis après une rechute, et une correction du calendrier le recalcule
@@ -455,14 +469,11 @@ const recordV=()=>`${premier?tete():fermer('Revenir en arrière')}<div class="sc
   <h1 style="margin-top:12px;text-align:center;font-size:27px">Et ton record, c'est combien&nbsp;?</h1><p class="g" style="margin-top:8px;text-align:center">Le plus longtemps que tu as tenu sans rechute avant cet outil, à peu près.</p>
   <div class="quand"><button class="b" data-a="sansrecord">Je ne sais pas</button><button class="b fort" data-a="noterecord">Garder</button></div><div class="pied"><p class="s" data-i="record"></p>${premier?'<button class="lien" data-a="annuler">Retour</button>':''}</div>`;
 
+// La phrase parle du même chiffre que le cadran : son total
 function phrase(S,R){
-  const n=S.now,L=Math.max(0,...S.avant),e=etape(n);
-  if(!n)return R.has(auj())?'Ta nouvelle série commence demain matin.':'Une série commence. Aujourd\'hui est son premier jour.';
-  const b=objectif(S),r=b-n;
-  return b===L+1&&L>=n?`Encore ${pl(r,'jour')} et tu bats ton record.`:`${n>L&&L?'C\'est ton record. ':''}Encore ${pl(r,'jour')} pour une série de ${b}.`;
+  if(!S.now)return R.has(auj())?restent().trim()||'Ta nouvelle série a commencé.':'Une série commence. Aujourd\'hui est son premier jour.';
+  const n=total(),b=apres('t',n);return`Encore ${pl(b-n,'jour')} et tu es à ${jusqua('t',b)} au total.`;
 }
-// Le prochain repère : battre son record, ou le prochain palier s'il arrive avant
-const objectif=S=>{const L=Math.max(0,...S.avant),e=etape(S.now);return L>=S.now&&L+1<=e?L+1:e};
 const moitie=l=>{const s=[...l].sort((a,b)=>a-b);return s[s.length>>1]};
 const fin=R=>R.has(auj())?auj():plus(auj(),-1);
 // Les rechutes notées depuis le lancement, sans celle qui a servi de point de départ
@@ -497,7 +508,7 @@ function lecture(S,R,X){
   const at=attente().length;if(at>1||at&&!S.now)return'Réponds juste en dessous pour mettre tes chiffres à jour.';
   const dh=debutH();if(dh>=0)return phraseH(dh);
   if(C.depart>auj())return'Ton premier jour commence demain matin.';
-  const r=objectif(S)-S.now;if(R.has(auj())||r<4||!S.now)return phrase(S,R);
+  const r=apres('t',total())-total();if(R.has(auj())||r<4||!S.now)return phrase(S,R);
   const l=[phrase(S,R)],w=X.W.at(-1),a=X.W.at(-5)||X.W[0];
   if(w&&a.i-w.i>1&&w.v>a.v)l.push(`Il y a ${a.i-w.i} semaines, tu passais ${pl(a.v,'jour')} sur 7 sans rechute. Maintenant, c'est ${w.v}.`);
   if(X.h)l.push(`Quand une envie arrive, elle passe en ${X.h} min.`);
@@ -522,18 +533,22 @@ function bandeau(){
   return garde?'':'<div class="jour"><p><b>Ce navigateur bloque l\'enregistrement.</b> Tu perdras tes chiffres en fermant la page.</p></div>';
 }
 const frais=()=>fait&&Date.now()-fait.a<900;
-// Le cadran : un trait par jour, sur 30 jours. Au centre, son total, qui ne redescend jamais
+// Le cadran : son total au centre, qui ne redescend jamais, et l'arc qui va d'un palier au suivant. Dessous, sa série en cours défile à la seconde
+const allumes=()=>{const n=total();return Math.floor(30*avance('t',n,apres('t',n),partJour()))};
 function cadran(R){
   const dh=debutH();if(dh>=0)return cadranH(dh);
-  const n=gagnes(R).length,f=fin(R),debut=C.depart>plus(f,-29),d=debut?C.depart:plus(f,-29),K=Array.from({length:30},(_,i)=>plus(d,i)),a=auj(),o=K.filter(k=>C.jours[k]&&!R.has(k)),T=attente(),neufs=frais()&&fait.plus?o.slice(-fait.plus):[];
-  const t=K.map((k,i)=>{const w=(140+260*i/29)*Math.PI/180,c=R.has(k)?'r':C.jours[k]?'o':k===a||T.includes(k)?'a':'',q=neufs.indexOf(k),x=r=>(160+r*Math.cos(w)).toFixed(1)+' '+(146+r*Math.sin(w)).toFixed(1);return`<path class="tr${c?' '+c:''}${q>=0?' pop':''}" style="--i:${i};--p:${q}" d="M${x(116)}L${x(136)}"/>`}).join('');
-  return`<div class="cadran"><svg viewBox="0 0 320 262" role="img" aria-label="${debut?'Tes 30 premiers jours':'Tes 30 derniers jours'}, ${o.length} sans rechute">${decor()}${t}</svg><h1 class="coeur"><strong class="${n>999?'gros':''}${neufs.length?' monte':''}" data-n="${n}">${n}</strong>jour${n>1?'s':''} sans rechute</h1><p class="bouts"><span>${debut?'Jour 1':'Il y a 30 jours'}</span><b>${debut?'':`${o.length} sur 30`}</b><span>${debut?'Jour 30':f===a?'Aujourd\'hui':'Hier'}</span></p></div>`;
+  const n=total(),a=palierAvant('t',n),b=apres('t',n),q=allumes(),v=frais()&&fait.plus?Math.max(0,Math.floor(30*(n-fait.plus-a)/(b-a))):30,d=debutSerie(series());
+  const t=Array.from({length:30},(_,i)=>`<path class="tr${i<q?' o':i===q?' a':''}${i<q&&i>=v?' pop':''}" style="--i:${i};--p:${i-v}" d="M${pointC(116,i/29)}L${pointC(136,i/29)}"/>`).join('');
+  return`<div class="cadran" data-q="${auj()}:${q}"><svg viewBox="0 0 320 262" role="img" aria-label="${pl(n,'jour')} au total, prochain palier à ${jusqua('t',b)}">${decor()}${t}</svg><h1 class="coeur"><strong class="${n>999?'gros':''}${v<30?' monte':''}" data-n="${n}">${n}</strong>jour${n>1?'s':''} au total</h1><div class="bouts"><span>${a?jusqua('t',a):'Départ'}</span><p class="vif">Série en cours<b data-vif="${d}">${duree(Date.now()-d)}</b></p><span>${jusqua('t',b)}</span></div></div>`;
 }
 // Les 3 premiers jours, sa série s'affiche en heures : le chiffre monte dès la première.
 // Une rechute sans heure compte jusqu'à minuit : l'outil n'en annonce jamais plus que ce qu'il a tenu
 const finR=x=>x.t2||(x.sh?new Date(plus(cle(x.t),1)+'T00:00').getTime():x.t);
 const depuis=()=>Math.max(...C.e.filter(rech).map(finR));
 const heures=S=>{const h=Math.floor((Date.now()-depuis())/H);return S.now>2||!(h>=0&&h<96)?-1:h};
+// Le départ de sa série en cours, à la seconde. Si ses jours notés et l'horloge ne disent pas la même chose (anciennes notes, jour effacé), ses jours notés gagnent
+const debutSerie=S=>{const d=depuis(),j=Math.floor((Date.now()-d)/(24*H));return Number.isFinite(d)&&Math.abs(j-S.now-attente().length)<2?d:new Date(auj()+'T04:00')-S.now*24*H};
+const duree=ms=>{const s=Math.max(0,Math.floor(ms/1000)),j=Math.floor(s/86400),h=Math.floor(s/3600)%24;return`${j?j+' j ':''}${j||h?h+' h ':''}${Math.floor(s/60)%60} min ${deux(s%60)} s`};
 // Tant que son total est à 0, le tableau de bord compte en heures : il voit son chiffre monter dès le premier jour
 const debutH=()=>total()?-1:heures(series());
 // Sa plus longue série en heures, entre 2 rechutes déjà notées
@@ -555,13 +570,13 @@ function cadranH(h){
 const ton=(i,t,n,u,v,p='',w='')=>`<section class="c${w}${n==='–'?' vide':''}" style="--i:${i}"><h2>${t}</h2><p class="n"><strong${/^\d+$/.test(n)?` data-n="${n}"`:''}>${n}</strong>${n==='–'?'':u}</p>${v}${p?`<p class="p">${p}</p>`:''}</section>`;
 const crans=(n,x)=>`<div class="viz" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i${i<x?' class="x"':''}></i>`).join('')}</div>`;
 function tuiles(S,R,X){
-  const L=Math.max(0,...S.avant),b=objectif(S),D=X.d.slice(-9),he=heures(S),K=Array.from({length:7},(_,i)=>plus(fin(R),i-6)),o=K.filter(k=>C.jours[k]&&!R.has(k)).length,t=o+K.filter(k=>R.has(k)).length,manque=Math.max(1,3-X.d.length);
-  const serie=debutH()>=0?ton(0,'Ton record',L||'–',L>1?'jours':'jour',crans(10,L?10:0)):ton(0,'Série',he<0?S.now:he||'1<small style="font-size:.5em">re</small>',he<0?S.now>1?'jours':'jour':he>1?'heures':'heure',b<15?crans(b,S.now):`<div class="viz une" aria-hidden="true"><u style="width:${100*S.now/b}%"></u></div>`,L?S.now>L?'Record battu':`Record ${L}`:'');
+  const L=Math.max(0,...S.avant),m0=Math.max(L,S.now),D=X.d.slice(-9),K=Array.from({length:7},(_,i)=>plus(auj(),i-6)),manque=Math.max(1,3-X.d.length);
+  const record=ton(0,'Ton record',m0||'–',m0>1?'jours':'jour',`<div class="viz une" aria-hidden="true"><u style="width:${S.now>L?100:100*S.now/(L+1)}%"></u></div>`,S.now>L?'En ce moment':L?`Encore ${pl(L+1-S.now,'jour')}`:'');
   const bande=(t,x,c)=>`<p class="ligne"><span>${t}</span><span${x.N>2?'':' class="vide"'}>${x.N>2?x.h<0?'à toute heure':creneau(x.h):'–'}</span></p><div class="viz" style="--k:${c}" aria-hidden="true">${x.T.map((_,i)=>`<i style="--o:${x.N>2?(.16+.84*x.T[(i+6)%24]/Math.max(...x.T)).toFixed(2):.13}"></i>`).join('')}</div>`;
   const W=X.W,W3=W.length>2,m=W.length-1,px=i=>100*i/m,py=v=>38-36*v/7;let d='';
   if(W3){d=`M0 ${py(W[0].v)}`;for(let i=1;i<=m;i++){const h=(px(i-1)+px(i))/2;d+=`C${h} ${py(W[i-1].v)} ${h} ${py(W[i].v)} ${px(i)} ${py(W[i].v)}`}}
-  return`<div class="tuiles">${serie}${ton(1,'Envies passées',X.ok?X.dix:'–','sur 10',crans(10,X.ok?X.dix:0),X.ok?'':`Encore ${pl(X.reste,'envie')}`)}${ton(2,'Une envie dure',X.h||'–','min',`<div class="viz hautes" aria-hidden="true">${(X.h?D:[4,7,5,9,6,8,5]).map((n,i,l)=>`<i${X.h&&i===l.length-1?' class="x"':''} style="height:${Math.round(100*n/Math.max(...l))}%${X.h&&i<l.length-1?';background:var(--bleu2)':''}"></i>`).join('')}</div>`,X.h?'':`Encore ${pl(manque,'envie')}`)}
-  <section class="c demi" style="--i:3">${bande('Envies',X.he,'#58b4ff')}${bande('Rechutes',X.hr,'#e6e7ea')}</section>${W3?ton(4,'Jours par semaine',W[m].v,'sur 7',`<svg viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label="${W.map(x=>x.v).join(', ')} jours sur 7, semaine après semaine"><path d="${d}V40H0Z" fill="#58b4ff" fill-opacity=".16"/><path d="${d}" fill="none" stroke="#58b4ff" stroke-width="3" stroke-linecap="round"/></svg>`,'',' demi'):ton(4,'7 derniers jours',o||'–',`sur ${t}`,`<div class="viz sem7" aria-hidden="true">${K.map(k=>`<i class="${R.has(k)?'r':C.jours[k]?'x':''}"></i>`).join('')}</div>`,'',' demi')}</div>`;
+  return`<div class="tuiles">${record}${ton(1,'Envies passées',X.ok?X.dix:'–','sur 10',crans(10,X.ok?X.dix:0),X.ok?'':`Encore ${pl(X.reste,'envie')}`)}${ton(2,'Une envie dure',X.h||'–','min',`<div class="viz hautes" aria-hidden="true">${(X.h?D:[4,7,5,9,6,8,5]).map((n,i,l)=>`<i${X.h&&i===l.length-1?' class="x"':''} style="height:${Math.round(100*n/Math.max(...l))}%${X.h&&i<l.length-1?';background:var(--bleu2)':''}"></i>`).join('')}</div>`,X.h?'':`Encore ${pl(manque,'envie')}`)}
+  <section class="c demi" style="--i:3">${bande('Envies',X.he,'#58b4ff')}${bande('Rechutes',X.hr,'#e6e7ea')}</section>${W3?ton(4,'Jours par semaine',W[m].v,'sur 7',`<svg viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label="${W.map(x=>x.v).join(', ')} jours sur 7, semaine après semaine"><path d="${d}V40H0Z" fill="#58b4ff" fill-opacity=".16"/><path d="${d}" fill="none" stroke="#58b4ff" stroke-width="3" stroke-linecap="round"/></svg>`,'',' demi'):`<section class="c demi" style="--i:4"><h2>7 derniers jours</h2><div class="sept" role="img" aria-label="${K.map(k=>`${date(k,{weekday:'long'})} ${R.has(k)?'rechute':C.jours[k]?'sans rechute':k===auj()?'en cours':'rien'}`).join(', ')}">${K.map(k=>`<span${k===auj()?' class="ce"':''}><i class="${R.has(k)?'r':C.jours[k]?'x':k===auj()?'a':''}"${k===auj()?` style="--f:${Math.round(100*partJour())}%"`:''}></i>${'DLMMJVS'[midi(k).getDay()]}</span>`).join('')}</div></section>`}</div>`;
 }
 const carteMois=()=>{const M=+auj().slice(8)<8&&aVoir();return(M?`<button class="carte" data-a="mois1" data-v="${M}">Ton mois ${deMois(M)}${ic('d')}</button>`:'')};
 // Un seul écran figé. Sous le cadran, une seule chose à la fois : une question à répondre, son mois à voir, ou sa phrase du jour
@@ -614,18 +629,18 @@ function palier(){
 function etat(){
   const A=atteints(),S=series(),N={s:S.now,t:total(),v:C.e.filter(compte).length},B={};
   for(const k in MES)B[k]=apres(k,A[k].at(-1)?.[0]||0);
-  const P=Object.keys(MES).map(k=>({k,e:B[k],n:N[k],r:Math.max(1,B[k]-N[k]),q:N[k]/B[k]})).sort((a,b)=>b.q-a.q||a.r-b.r)[0];
-  return{A,S,N,B,P,nb:Object.values(A).flat().length};
+  const P=Object.keys(MES).map(k=>({k,e:B[k],n:N[k],r:Math.max(1,B[k]-N[k]),q:N[k]/B[k],f:avance(k,N[k],B[k],k==='v'?0:partJour())})).sort((a,b)=>b.q-a.q||a.r-b.r)[0];
+  return{A,S,N,B,P};
 }
 function objectifs(){
   const{A,S,N,B,P}=etat(),L=Math.max(S.now,...S.avant),an=Math.min(365,S.now),rec=Math.min(365,L);
   const LI={s:['Jours d\'affilée',''],t:['Jours au total',''],v:['Envies laissées passer','Avec 1 min de chrono au moins']};
-  const ligne=k=>{const F=A[k].map(x=>x[0]),[t,p]=LI[k];return`<section class="t" style="margin-top:12px"><div class="entete"><h2>${t}</h2><b aria-label="Tu en es à ${N[k]}">${N[k]}</b></div><ul class="jetons">${[...new Set([...MES[k][0],...F,B[k]])].sort((a,b)=>a-b).map(n=>`<li>${F.includes(n)?`<button class="jeton x" data-a="palier" data-v="${k}:${n}" aria-label="${jusqua(k,n)}, atteint">${nom(k,n)}</button>`:`<span class="jeton${n===B[k]?' suiv':''}"${n===B[k]?` style="--q:${Math.min(100,Math.round(100*N[k]/n))}%"`:''} aria-label="${jusqua(k,n)}, ${n===B[k]?'le prochain':'à atteindre'}">${nom(k,n)}</span>`}</li>`).join('')}</ul>${p?`<p class="p">${p}</p>`:''}</section>`};
+  const ligne=k=>{const F=A[k].map(x=>x[0]),[t,p]=LI[k];return`<section class="t" style="margin-top:12px"><div class="entete"><h2>${t}</h2><b aria-label="Tu en es à ${N[k]}">${N[k]}</b></div><ul class="jetons">${[...new Set([...MES[k][0],...F,B[k]])].sort((a,b)=>a-b).map(n=>`<li>${F.includes(n)?`<button class="jeton x" data-a="palier" data-v="${k}:${n}" aria-label="${jusqua(k,n)}, atteint">${nom(k,n)}</button>`:`<span class="jeton${n===B[k]?' suiv':''}"${n===B[k]?` style="--q:${Math.round(100*avance(k,N[k],n,k==='v'?0:partJour()))}%"`:''} aria-label="${jusqua(k,n)}, ${n===B[k]?'le prochain':'à atteindre'}">${nom(k,n)}</span>`}</li>`).join('')}</ul>${p?`<p class="p">${p}</p>`:''}</section>`};
   const pts=(a,b)=>Array.from({length:Math.max(0,b-a)},(_,i)=>`M${5+10*((a+i)%25)} ${5+10*Math.floor((a+i)/25)}h.01`).join('');
-  return`${tete()}<div class="but1 proche"><p class="g">Ton objectif le plus proche</p>${sommet(P,Math.min(29,Math.round(30*P.q)))}<p class="dit">Encore ${pl(P.r,P.k==='v'?'envie':'jour')}</p></div>
+  return`${tete()}<div class="but1 proche"><p class="g">Ton objectif le plus proche</p>${sommet(P,Math.floor(30*P.f))}<p class="dit">Encore ${pl(P.r,P.k==='v'?'envie':'jour')}</p></div>
   <p class="g s" style="margin-top:14px;text-align:center">Un objectif allumé reste allumé.</p>
   ${Object.keys(MES).map(ligne).join('')}
-  <section class="t an"><h2>${L<365?'Au bout':'Tu l\'as fait'}</h2><p class="n"><strong>1 an</strong>sans porno</p><svg viewBox="0 0 250 150" role="img" aria-label="${an} jours d'affilée sur 365${rec>an?`, record de ${rec}`:''}"><path d="${pts(rec,364)}"/><path class="r" d="${pts(an,rec)}"/><path class="o" d="${pts(0,an)}"/><circle cx="145" cy="145" r="4.6"${rec>364?' class="o"':''}/><text x="155" y="148.4">1 an</text></svg><p class="p">1 point = 1 jour</p></section>`;
+  <section class="t an"><div class="entete"><p class="n"><strong>1 an</strong>sans porno</p><b>${L<365?`${an} sur 365`:'Tu l\'as fait'}</b></div><svg viewBox="0 0 250 150" role="img" aria-label="${an} jours d'affilée sur 365${rec>an?`, record de ${rec}`:''}"><path d="${pts(rec,364)}"/><path class="r" d="${pts(an,rec)}"/><path class="o" d="${pts(0,an)}"/><circle cx="145" cy="145" r="4.6"${rec>364?' class="o"':''}/></svg><p class="p">1 point = 1 jour</p></section>`;
 }
 
 // L'image à partager : seulement ce qui fait avancer. Ni rechute, ni heure, ni « porno » dessus
@@ -648,10 +663,10 @@ async function dessiner(){
   x.fillStyle='#0b0b0d';x.fillRect(0,0,1080,1080);
   for(const[X,Y,r,k]of[[540,0,760,'rgba(60,64,74,.55)'],[540,480,430,'rgba(88,180,255,.2)']]){const g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,k);g.addColorStop(1,k.replace(/[\d.]+\)$/,'0)'));x.fillStyle=g;x.fillRect(0,0,1080,1080)}
   x.textAlign='center';const y=l.length?0:70;if(mm){t('EN CONTRÔLE',540,62+y,'700 condensed 34px','#a3a6ad');t('Mon mois '+deMois(B.M),540,118+y,'600 44px')}else t('EN CONTRÔLE',540,100+y,'700 condensed 56px');
-  const cy=490+y,T=mm?B.nb:30,p=Q?30:mm?n:Math.max(1,Math.round(30*n/b));x.lineWidth=25;x.lineCap='round';
+  const cy=490+y,T=mm?B.nb:30,p=Q?30:mm?n:Math.max(1,Math.floor(30*(h>=0?h/b:avance('t',n,b,B?0:partJour()))));x.lineWidth=25;x.lineCap='round';
   for(let i=0;i<T;i++){const w=(140+260*i/(T-1))*Math.PI/180;x.strokeStyle=i<p?'#58b4ff':'#2a2c32';x.beginPath();x.moveTo(540+284*Math.cos(w),cy+284*Math.sin(w));x.lineTo(540+334*Math.cos(w),cy+334*Math.sin(w));x.stroke()}
-  t(h?String(n):'Jour 1',540,cy+(h?58:28),`700 condensed ${h?290:170}px`,'#fff',470);t(Q?unite(Q):!h?'C\'est parti':h>0?`heure${h>1?'s':''} sans rechute`:n>1?'jours sans rechute':'jour sans rechute',540,cy+128,Q&&Q.k==='v'?'600 38px':'600 46px');
-  t(Q?'Objectif atteint':mm?B.dif>0?`${B.dif} de plus qu'en ${B.mp}`:'':`Prochain palier à ${pl(b,h>=0?'heure':'jour')}`,540,cy+262,'500 32px','#a3a6ad',420);
+  t(h?String(n):'Jour 1',540,cy+(h?58:28),`700 condensed ${h?290:170}px`,'#fff',470);t(Q?unite(Q):!h?'C\'est parti':h>0?`heure${h>1?'s':''} sans rechute`:n>1?'jours sans rechute':'jour sans rechute',540,cy+128,Q&&Q.k==='v'?'600 38px':'600 46px');if(!Q&&!mm&&h<0)t('au total',540,cy+178,'500 36px','#c3c5ca');
+  t(Q?'Objectif atteint':mm?B.dif>0?`${B.dif} de plus qu'en ${B.mp}`:'':`Prochain palier à ${h>=0?pl(b,'heure'):jusqua('t',b)}`,540,cy+262,'500 32px','#a3a6ad',420);
   const W=(960-24*(l.length-1))/l.length;
   l.forEach(([,v,m],i)=>{const X=60+i*(W+24);x.fillStyle='#1a1b20';x.beginPath();x.roundRect?x.roundRect(X,832,W,188,36):x.rect(X,832,W,188);x.fill();t(String(v),X+W/2,926,'700 condensed 92px');t(m,X+W/2,982,'500 32px','#c3c5ca',W-36)});
   if(moi!==essai)return;
@@ -750,6 +765,8 @@ setInterval(()=>{
   if(document.hidden)return;
   document.querySelectorAll('[data-chrono]').forEach(x=>{const d=Date.now()-x.dataset.chrono;x.textContent=horloge(d);if(d>=H&&x.classList.contains('chrono'))x.classList.add('long')});
   const f=document.querySelector('[data-defile]');if(f){const d=Date.now()-f.dataset.defile;if(Math.floor(d/H)>+f.dataset.h)voir();else f.textContent=minSec(d)}
+  const v=document.querySelector('[data-vif]');if(v)v.textContent=duree(Date.now()-v.dataset.vif);
+  const g=document.querySelector('[data-q]');if(g&&g.dataset.q!==auj()+':'+allumes()&&!frais())return voir();
   const a=document.querySelector('[data-arc]');if(a){const M=reperes(),d=Date.now()-a.dataset.arc;if(M.length&&cran(d,M)!==a.dataset.k){a.dataset.k=cran(d,M);a.querySelector('svg').outerHTML=arcEnvie(d,M);$('de').textContent=direEnvie(d,M)}}
 },1000);
 const dire=(z,t)=>{$('dit').textContent=t;const p=document.querySelector(`[data-i="${z}"]`);if(p)p.textContent=t};
@@ -760,13 +777,13 @@ const restent=()=>{const n=total();return n?` ${n>1?`Tes ${n} jours restent comp
 function lancer(k){ // k : le jour de sa dernière rechute
   if(!rechutes().has(k))C.e.push({id:uid(),t:+midi(k),k:'rechute',s:'',note:'',sh:true,...(k===auj()?{t2:Date.now()}:{})});
   C.depart=plus(k,1);for(let j=C.depart;j<auj();j=plus(j,1))C.jours[j]=1;
-  vue='record';premier=true;date0=false;const n=total();fait=n?{a:Date.now(),dit:`Tu as déjà ${pl(n,'jour')} sans rechute.`,plus:Math.min(n,30)}:null;return'haut';
+  vue='record';premier=true;date0=false;fait=null;return'haut';
 }
 function finRecord(v){
-  C.record=v;vue='accueil';if(premier){premier=false;if(fait)fait.a=Date.now()}else fait={a:0,dit:'C\'est noté.'};return'haut';
+  C.record=v;vue='accueil';if(premier){premier=false;compter=true}else fait={a:0,dit:'C\'est noté.'};return'haut';
 }
 function gagner(l){
-  const L=Math.max(0,...series().avant),s0=series().now;l.forEach(k=>C.jours[k]=1);const s=series().now,E=ETAPES.filter(x=>x>s0&&x<=s).pop();
+  const L=Math.max(0,...series().avant),s0=series().now;l.forEach(k=>C.jours[k]=1);const s=series().now,E=MES.s[0].filter(x=>x>1&&x>s0&&x<=s).pop();
   navigator.vibrate?.(18);fait={a:Date.now(),plus:Math.min(l.length,30),dit:L&&s0<=L&&s>L?'Tu viens de battre ton record.':E?`${E} jours d'affilée.`:`${pl(l.length,'jour')} de plus.`};
 }
 const actes={
