@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1ac3626e9e">
+<meta name="version" content="670eba624f">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -89,6 +89,8 @@ button:disabled{cursor:default}
 .bouts{position:absolute;inset:auto 0 -4px;display:flex;justify-content:space-between;align-items:flex-end;gap:6px;color:var(--gris);font-size:13.5px;line-height:1.2;text-align:center}
 .bouts span{flex:0 0 28%;white-space:nowrap}
 .bouts b{flex:1;font-size:15px}
+/* Cadran réduit (question du matin, petit téléphone) : les 2 bouts laissent la place au temps qui défile */
+@container(max-width:260px){.bouts:has(.vif) span{display:none}}
 .bouts .vif{flex:1;margin:0;white-space:nowrap}
 .vif b{display:block;margin-top:2px;color:#fff;font-size:clamp(14px,4.6cqw,18px);font-weight:600;font-variant-numeric:tabular-nums}
 .bord .tr.a{animation:bat 1s ease-in-out infinite alternate}
