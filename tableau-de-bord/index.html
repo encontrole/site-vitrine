@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="e81446bea2">
+<meta name="version" content="23dfdfd8d4">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -448,7 +448,7 @@ const traits=q=>Array.from({length:30},(_,i)=>`<path class="tr${i<q?' o':''}" st
 // Première ouverture : une question, et le compteur démarre avec les jours qu'il a déjà
 const departV=()=>`${tete()}<div class="scene arrivee"><div class="cadran"><svg viewBox="0 0 320 262" aria-hidden="true">${decor(1)}${traits(30)}</svg><h1 class="coeur">Ta dernière rechute, c'était quand&nbsp;?</h1></div></div>
   <div class="quand">${date0?`<div class="w"><label for="dd" class="g s">Le jour de ta dernière rechute</label><input id="dd" type="date" max="${auj()}"></div><button class="b" data-a="datenon">Retour</button><button class="b fort" data-a="datee">Commencer</button>`:`${['Aujourd\'hui','Hier','Avant-hier'].map((t,i)=>`<button class="b" data-a="partir" data-v="${i}">${t}</button>`).join('')}<button class="b" data-a="dateoui">Avant ça</button>`}</div>
-  <div class="pied"><p class="s" data-i="depart"></p>${dernier?.q==='vider'?defaire():''}<button class="lien" data-a="regle">C'est quoi, une rechute&nbsp;?</button><p class="g" style="font-size:14px">Tes chiffres restent sur cet appareil.</p></div>`;
+  <div class="pied"><p class="s" data-i="depart"></p>${dernier?.q==='vider'?defaire():''}<div style="display:flex;justify-content:center;gap:0 22px;flex-wrap:wrap"><button class="lien" data-a="regle">C'est quoi, une rechute&nbsp;?</button>${DANSCLAUDE?'':'<button class="lien" data-a="ouvrir">Remettre une copie</button><input type="file" id="copie" accept=".txt,text/plain" hidden>'}</div><p class="s" data-i="sauve"></p><p class="g" style="font-size:14px">Tes chiffres restent sur cet appareil.</p></div>`;
 
 // Son record d'avant l'outil : juste après le lancement, ou plus tard depuis l'accueil et le calendrier
 const recordV=()=>`${premier?tete():fermer('Revenir en arrière')}<div class="scene arrivee"><div class="cadran"><svg viewBox="0 0 320 262" aria-hidden="true">${decor(1)}${traits(Math.min(30,C.record||0))}</svg><div class="coeur sai"><input id="rec" aria-label="Ton record, en jours" placeholder="0" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="4" value="${C.record||''}">jours</div></div></div>
@@ -879,8 +879,8 @@ const ver=t=>/<meta name="version" content="(\w+)">/.exec(t)?.[1];
 async function aJour(){
   const moi=document.querySelector('meta[name=version]')?.content;if(!moi)return;
   try{const v=ver(await(await fetch(location.pathname,{cache:'no-cache'})).text());
-    if(!v||v===moi||sessionStorage.getItem('version')===v||document.hidden||vue!=='accueil'||demo||coches||but||aide)return;
-    sessionStorage.setItem('version',v);location.reload()}catch{}
+    if(!v||v===moi)return;const n=sessionStorage.getItem('version');if(n===v+'!'||document.hidden||vue!=='accueil'||demo||coches||but||aide)return;
+    sessionStorage.setItem('version',n===v?v+'!':v);n===v?location.replace('?v='+v):location.reload()}catch{}
 }
 addEventListener('storage',e=>{if(e.key===CLE&&!demo){C=lire()||vide();voir()}});
 
