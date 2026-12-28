@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="103eee82d4">
+<meta name="version" content="5cc8fa1f8b">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -138,6 +138,20 @@ button:disabled{cursor:default}
 .pts i{width:7px;height:7px;border-radius:50%;background:#59626f}
 .pts .x{background:#fff}
 .vire .o,.vire .a{animation:tr .3s backwards;animation-delay:calc(var(--i)*9ms)}
+/* Total : des blocs bleus qui s'ajoutent. D'affilée : une seule ligne blanche, sans coupure */
+.rail,.ligne1{fill:none;stroke-width:15;stroke-linecap:round}
+.rail{stroke:#252a32}
+.ligne1{stroke:#f4f5f8;stroke-dasharray:100}
+.tete1{fill:#fff;stroke:#14171c;stroke-width:4}
+.suite{background:radial-gradient(closest-side at 50% 56%,rgb(255 255 255/.09),transparent)}
+.scene .suite svg{filter:drop-shadow(0 0 9px rgb(255 255 255/.26))}
+.suite .hud,.suite .sec path{stroke:#c3c7d0}
+.suite .sec .t{stroke:#fff}
+.vire .ligne1{animation:trace .55s cubic-bezier(.3,.7,.2,1) backwards}
+@keyframes trace{from{stroke-dashoffset:100}}
+.vire .tete1{animation:tr .25s .4s backwards}
+.minute .ligne1{animation:souffle 1.5s ease-in-out}
+@keyframes souffle{45%{stroke-width:20}}
 .vire .coeur{animation:monte .3s cubic-bezier(.2,.8,.2,1)}
 .ouvrebas{position:absolute;inset:0;width:100%;border-radius:inherit}
 .k-cases{grid-template-columns:repeat(6,1fr);gap:8px;padding:0;border-radius:17px;background:none;box-shadow:none}
@@ -590,8 +604,8 @@ const allumes=()=>{const n=affiche();return Math.floor(30*avance(cote,n,apres(co
 function cadran(R){
   const dh=debutH();if(dh>=0)return cadranH(dh);
   const s=cote==='s',S=series(),T=total(),n=s?S.now:T,a=palierAvant(cote,n),b=apres(cote,n),q=allumes(),v=!s&&!vire&&frais()&&fait.plus?Math.max(0,Math.floor(30*(n-fait.plus-a)/(b-a))):30,d=debutSerie(S),dit=s?'d\'affilée':'au total',tourne=vire;vire=false;
-  const t=Array.from({length:30},(_,i)=>`<path class="tr${i<q?' o':i===q?' a':''}${i<q&&i>=v?' pop':''}" style="--i:${i};--p:${i-v}" d="M${pointC(116,i/29)}L${pointC(136,i/29)}"/>`).join('');
-  return`<div class="cadran${tourne?' vire':''}" data-q="${auj()}:${q}"><svg viewBox="0 0 320 262" role="img" aria-label="${pl(n,'jour')} ${dit}, prochain palier à ${jusqua(cote,b)}">${trotte(d)}${t}</svg><h1 class="coeur"><strong class="${n>999?'gros':''}${v<30?' monte':''}" data-n="${n}">${n}</strong>jour${n>1?'s':''} ${dit}<span class="pts" aria-hidden="true"><i${s?'':' class="x"'}></i><i${s?' class="x"':''}></i></span></h1><div class="bouts"><span>${a?jusqua(cote,a):'Départ'}</span><p class="vif">${s?`Au total<b>${pl(T,'jour')}</b>`:`Série en cours<b data-vif="${d}">${duree(Date.now()-d)}</b>`}</p><span>${jusqua(cote,b)}</span></div><button class="cote" data-a="cote" aria-label="${s?'Afficher le total':'Afficher les jours d\'affilée'}"></button></div>`;
+  const f=avance(cote,n,b,partJour()),[tx,ty]=pointC(126,f).split(' '),t=s?`<path class="rail" d="M${pointC(126,0)}A126 126 0 1 1 ${pointC(126,1)}"/>${f>.03?`<path class="ligne1" pathLength="100" d="M${pointC(126,0)}A126 126 0 ${f*260>180?1:0} 1 ${pointC(126,f)}"/>`:''}<circle class="tete1" cx="${tx}" cy="${ty}" r="11"/>`:Array.from({length:30},(_,i)=>`<path class="tr${i<q?' o':i===q?' a':''}${i<q&&i>=v?' pop':''}" style="--i:${i};--p:${i-v}" d="M${pointC(116,i/29)}L${pointC(136,i/29)}"/>`).join('');
+  return`<div class="cadran${s?' suite':''}${tourne?' vire':''}" data-q="${auj()}:${q}"><svg viewBox="0 0 320 262" role="img" aria-label="${pl(n,'jour')} ${dit}, prochain palier à ${jusqua(cote,b)}">${trotte(d)}${t}</svg><h1 class="coeur"><strong class="${n>999?'gros':''}${v<30?' monte':''}" data-n="${n}">${n}</strong>jour${n>1?'s':''} ${dit}<span class="pts" aria-hidden="true"><i${s?'':' class="x"'}></i><i${s?' class="x"':''}></i></span></h1><div class="bouts"><span>${a?jusqua(cote,a):'Départ'}</span><p class="vif">${s?`Au total<b>${pl(T,'jour')}</b>`:`Série en cours<b data-vif="${d}">${duree(Date.now()-d)}</b>`}</p><span>${jusqua(cote,b)}</span></div><button class="cote" data-a="cote" aria-label="${s?'Afficher le total':'Afficher les jours d\'affilée'}"></button></div>`;
 }
 // Les 3 premiers jours, sa série s'affiche en heures : le chiffre monte dès la première.
 // Une rechute sans heure compte jusqu'à minuit : l'outil n'en annonce jamais plus que ce qu'il a tenu
