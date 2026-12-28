@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Les outils pour arrêter le porno | EN CONTRÔLE™</title>
+<meta name="description" content="Des logiciels et du matériel pour arrêter le porno, mieux dormir, bouger et occuper tes mains.">
+<link rel="canonical" href="https://www.encontrole.fr/equipement/">
+<link rel="icon" href="../favicon.png?v=3" type="image/png" sizes="512x512">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml" sizes="any">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le porno est à 2 secondes de toi. Éloigne-le.">
+<meta property="og:description" content="Les réglages, les applis et les objets que je te conseille.">
+<meta property="og:url" content="https://www.encontrole.fr/equipement/">
+<meta property="og:image" content="https://www.encontrole.fr/theo-moreau-partage.jpg">
+<link rel="preload" href="/polices/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polices/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/polices/polices.css">
+<style>
+  :root { --noir:#0A0A0A; --gris:#B4B4B4; --blanc:#FFFFFF; --texte:#E6E6E6; --trait:#1C1C1C; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--noir); color:var(--texte); font-family:'Inter', system-ui, sans-serif; font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:var(--blanc); }
+  img { display:block; max-width:100%; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 28px; }
+  .titre, h2 { font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; text-transform:uppercase; line-height:.92; color:var(--blanc); letter-spacing:.005em; }
+  .titre { font-size:clamp(52px, 7vw, 104px); }
+  .titre .gris, h2 .gris { color:var(--gris); }
+  h2 { font-size:clamp(36px, 4.6vw, 60px); margin-bottom:44px; }
+  h2::after { content:""; display:block; width:64px; height:2px; background:var(--gris); margin-top:22px; }
+  .repere { display:block; font-size:13px; font-weight:500; letter-spacing:.32em; text-transform:uppercase; color:var(--gris); margin-bottom:18px; }
+  section { padding:120px 0; border-top:1px solid var(--trait); }
+  .bouton { display:inline-block; background:var(--blanc); color:var(--noir); text-decoration:none; font-weight:600; font-size:16px; letter-spacing:.06em; text-transform:uppercase; padding:19px 32px; border:2px solid var(--blanc); transition:background .2s, color .2s; }
+  .bouton:hover { background:transparent; color:var(--blanc); }
+  .lien { color:var(--gris); font-size:15px; text-decoration:none; border-bottom:1px solid #444; padding-bottom:2px; }
+  .lien:hover { color:var(--blanc); border-color:var(--blanc); }
+  details p .lien, .lien.dans-texte { font-size:inherit; }
+  .bandeau { display:block; max-width:760px; border-left:3px solid var(--blanc); padding:4px 0 4px 20px; margin:44px 0 0; color:var(--blanc); font-size:clamp(19px, 1.9vw, 23px); font-weight:500; line-height:1.45; }
+  .texte-long { max-width:720px; font-size:20px; line-height:1.6; color:var(--texte); }
+  .texte-long p + p { margin-top:20px; }
+  .apres-cta { margin-top:52px; }
+
+  /* Apparition au défilement : un fondu depuis le noir, sans mouvement */
+  .apparait { opacity:0; transition:opacity 1.1s ease-out; }
+  .apparait.vu { opacity:1; }
+
+  /* Barre du haut */
+  header.barre { position:absolute; top:0; left:0; right:0; z-index:5; }
+  header.barre .wrap { display:flex; align-items:center; justify-content:space-between; height:84px; }
+  .marque { display:flex; align-items:center; gap:12px; text-decoration:none; font-family:'Archivo', sans-serif; font-stretch:80%; font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:17px; color:var(--blanc); }
+  .marque svg { width:34px; height:34px; }
+
+  /* Les gestes : sa phrase en grand, ce qu'elle entend et quoi faire à côté */
+  .gestes { border-top:1px solid var(--trait); }
+  .geste { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:56px; align-items:center; padding:44px 0; border-bottom:1px solid var(--trait); scroll-margin-top:20px; }
+  .geste .num { display:block; font-size:13px; letter-spacing:.2em; color:var(--gris); margin-bottom:14px; }
+  .geste .voix { margin:0; font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; text-transform:uppercase; font-size:clamp(30px, 3.4vw, 46px); line-height:.98; color:var(--blanc); }
+  .geste .voix span { color:#555; }
+  .geste .voix.acte { color:#CFCFCF; }
+  .geste .reponse p { margin:0; max-width:480px; font-size:18px; line-height:1.6; color:var(--gris); }
+  .geste .reponse p + p { margin-top:16px; }
+  .geste .reponse .etiquette { display:block; font-size:12px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:#7A7A7A; margin-bottom:4px; }
+  .geste .reponse .place .etiquette { color:var(--blanc); }
+  .geste .reponse strong { color:var(--blanc); font-weight:600; }
+
+
+  .ouverture { border-top:0; padding:170px 0 110px; background:radial-gradient(ellipse at 72% 40%, #1E1E1E 0%, #0A0A0A 58%, #000 100%); }
+  .ouverture .wrap { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:72px; align-items:center; }
+  .ouverture .titre { font-size:clamp(46px, 5.5vw, 80px); }
+  .ouverture .titre .gris { display:block; }
+  .ouverture .chapeau { margin-top:30px; max-width:540px; font-size:20px; color:var(--blanc); }
+  .ouverture .urgence { margin-top:26px; font-size:15px; color:var(--gris); }
+  .chemins { display:grid; gap:44px; }
+  .chemin .nom { font-size:13px; font-weight:500; letter-spacing:.24em; text-transform:uppercase; color:var(--gris); margin-bottom:16px; }
+  .chemin ol { list-style:none; position:relative; padding-left:30px; font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; text-transform:uppercase; font-size:clamp(23px, 2.1vw, 30px); line-height:1.1; }
+  .chemin ol::before { content:""; position:absolute; left:4px; top:.8em; bottom:.8em; border-left:1px solid #3A3A3A; }
+  .chemin li { position:relative; padding:.32em 0; color:var(--blanc); }
+  .chemin li::before { content:""; position:absolute; left:-30px; top:50%; width:9px; height:9px; margin-top:-5px; border-radius:50%; background:var(--blanc); }
+  .chemin li.porno { color:#6A6A6A; }
+  .chemin li.porno::before { background:#4A4A4A; }
+  .anime .long li { opacity:.16; transition:opacity .6s ease; }
+  .anime .long li.actif { opacity:1; }
+
+  .moment { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:56px; padding:48px 0; border-top:1px solid var(--trait); }
+  .moment h3 { font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; text-transform:uppercase; font-size:clamp(28px, 3vw, 40px); line-height:1; color:var(--blanc); }
+  #parler h2 .gris, .fin h2 .gris { display:block; }
+  .outils { list-style:none; }
+  .outils li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 28px; align-items:baseline; padding:0 0 26px; }
+  .outils li + li { border-top:1px solid var(--trait); padding-top:26px; }
+  .outils li:last-child { padding-bottom:0; }
+  .outils .outil { font-size:20px; font-weight:600; color:var(--blanc); }
+  .outils a.outil { text-decoration:none; justify-self:start; border-bottom:1px solid #555; }
+  .outils a.outil:hover { border-color:var(--blanc); }
+  .outils .prix { font-size:16px; color:var(--gris); white-space:nowrap; }
+  .outils .prix.gratuit { color:var(--blanc); font-weight:600; }
+  .outils p { grid-column:1 / -1; max-width:560px; font-size:17px; line-height:1.55; color:var(--gris); }
+  .releve { margin-top:34px; font-size:15px; color:var(--gris); }
+  .chiffre { font-family:'Inter', sans-serif; font-weight:500; color:var(--blanc); overflow-wrap:anywhere; }
+
+  .numeros { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:36px; }
+  .numeros .pays { font-size:13px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--gris); }
+  .numeros a { display:block; margin-top:6px; font-family:'Archivo', sans-serif; font-stretch:72%; font-weight:700; font-size:clamp(54px, 6vw, 84px); line-height:1; color:var(--blanc); text-decoration:none; }
+  .csapa { margin-top:52px; max-width:680px; }
+
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    html { scroll-behavior:auto; }
+    .apparait { opacity:1; }
+  }
+  @media (max-width:860px) {
+    body { font-size:17px; }
+    section { padding:84px 0; }
+    .ouverture { padding:130px 0 76px; }
+    .ouverture .wrap { grid-template-columns:1fr; gap:56px; }
+    .ouverture .chapeau { font-size:18px; }
+    .texte-long { font-size:18px; }
+    .bouton { display:block; text-align:center; padding:18px 12px; letter-spacing:.04em; }
+    .geste { grid-template-columns:1fr; gap:18px; padding:34px 0; }
+    .geste .reponse p { font-size:17px; }
+    .moment { grid-template-columns:1fr; gap:26px; padding:38px 0; }
+    .numeros { grid-template-columns:1fr 1fr; gap:34px 24px; }
+    footer { padding-bottom:60px; }
+  }
+  /* Fin */
+  .fin { text-align:center; padding:140px 0; background:radial-gradient(ellipse at 50% 50%, #1E1E1E 0%, #0A0A0A 60%); }
+  .fin h2::after { margin-left:auto; margin-right:auto; }
+  .fin p { margin:0 auto 36px; max-width:560px; font-size:20px; color:var(--blanc); }
+  .fin p.appel { margin:32px auto 0; font-size:16px; color:var(--gris); }
+  .fin p.appel .lien { font-size:16px; }
+
+  footer { border-top:1px solid var(--trait); padding:46px 0 60px; font-size:14px; color:var(--gris); }
+  footer .wrap { display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; }
+  footer a { color:var(--gris); text-decoration:none; margin-right:18px; }
+  footer a:hover { color:var(--blanc); }
+  footer .liens { margin-top:10px; }
+  /* Téléphone : zone de toucher agrandie sur les petits liens, sans changer leur apparence */
+  @media (pointer:coarse) {
+    footer .liens a { display:inline-block; padding:15px 0; }
+    .lien, footer a[href^="mailto:"] { position:relative; }
+    .lien::after, footer a[href^="mailto:"]::after { content:""; position:absolute; left:-6px; right:-6px; top:-13px; bottom:-13px; }
+  }
+
+  /* Pied de page en groupes (2026-12-15) */
+  footer .pied-groupes { display:flex; gap:56px; flex-wrap:wrap; }
+  footer .pied-groupes > div { display:flex; flex-direction:column; align-items:flex-start; min-width:150px; }
+  footer .pied-groupes a { margin-right:0; padding:5px 0; }
+  footer .pied-titre { font-family:'Archivo', sans-serif; font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--blanc); margin:0 0 8px; }
+  footer .pied-legal { flex-basis:100%; margin-top:18px; padding-top:22px; border-top:1px solid var(--trait); }
+  @media (pointer:coarse) { footer .pied-groupes a { padding:11px 0; } }
+  @media (max-width:860px) { footer .pied-groupes { flex-direction:column; gap:26px; } }
+
+
+</style>
+<link rel="stylesheet" href="/bandeau.css">
+<style>.menu-court{display:none}@media(max-width:700px){.menu-long{display:none}.menu-court{display:inline}}</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="54475980-299a-4263-b948-da50073b03c6" data-domains="www.encontrole.fr"></script>
+<script defer src="/mesure.js?v=6"></script>
+</head>
+<body>
+
+<header class="barre">
+  <div class="wrap">
+    <a class="marque" href="https://www.encontrole.fr/" aria-label="EN CONTRÔLE, accueil">
+      <svg viewBox="187 187 880 880" aria-hidden="true"><mask id="m"><rect width="1254" height="1254" fill="#fff"/><rect x="622" y="437" width="700" height="380" fill="#000"/></mask><circle cx="627" cy="627" r="305" fill="none" stroke="#fff" stroke-width="92" mask="url(#m)"/><rect x="482" y="437" width="92" height="380" fill="#fff"/><rect x="482" y="437" width="305" height="92" fill="#fff"/><rect x="482" y="581" width="245" height="92" fill="#fff"/><rect x="482" y="725" width="305" height="92" fill="#fff"/></svg>
+      EN CONTRÔLE™
+    </a>
+    <nav class="menu" aria-label="Pages du site">
+      <a href="/mon-histoire/">Mon histoire</a>
+      <a href="/test-addiction-porno/">Le test</a>
+      <a href="/arreter-le-porno/">Arrêter le porno</a>
+      <a class="cercle" href="https://www.skool.com/encontrole" aria-label="Je reprends le contrôle"><span class="menu-long">Je reprends le contrôle</span><span class="menu-court">Commencer</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. En-tête -->
+<section class="ouverture">
+  <div class="wrap">
+    <div>
+      <h1 class="titre">Le porno est à 2&nbsp;secondes de&nbsp;toi. <span class="gris">Éloigne-le.</span></h1>
+      <p class="chapeau">Des logiciels et du matériel pour arrêter, dormir, bouger et occuper tes mains.</p>
+      <p class="urgence">Tu as des idées noires&nbsp;? <a href="#parler">Appelle quelqu'un tout de suite.</a></p>
+    </div>
+    <div class="chemins" id="chemins">
+      <div class="chemin">
+        <p class="nom">Aujourd'hui</p>
+        <ol><li>Ta main</li><li class="porno">Le porno</li></ol>
+      </div>
+      <div class="chemin long">
+        <p class="nom">Une fois équipé</p>
+        <ol><li>Ta main</li><li>Te lever</li><li>Aller dans l'autre pièce</li><li>Demander le code</li><li class="porno">Le porno</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Kit de départ -->
+<section id="depart">
+  <div class="wrap">
+    <h2 class="apparait">Commence <span class="gris">par ces 4 réglages</span></h2>
+    <div class="gestes">
+      <div class="geste apparait">
+        <div><span class="num">01</span><p class="voix">Ton téléphone bloque les sites porno.</p></div>
+        <div class="reponse"><p><span class="etiquette">iPhone</span>Ouvre Réglages, puis Temps d'écran, et choisis <strong>Limiter les sites web pour adultes</strong>. Demande à quelqu'un de confiance de taper le code à ta place.</p><p><span class="etiquette">Android</span>Ouvre Paramètres, cherche <strong>DNS privé</strong>, et écris <span class="chiffre">family.cloudflare-dns.com</span>. Il n'y a pas de code, donc pas besoin de demander à quelqu'un.</p></div>
+      </div>
+      <div class="geste apparait">
+        <div><span class="num">02</span><p class="voix">Ton téléphone dort dans une autre pièce.</p></div>
+        <div class="reponse"><p><span class="etiquette">Ce qu'il te faut</span>Un réveil simple, entre 20 et 40&nbsp;€. Branche ton chargeur dans l'entrée ou dans la cuisine, et laisse la sonnerie allumée pour les urgences.</p></div>
+      </div>
+      <div class="geste apparait">
+        <div><span class="num">03</span><p class="voix">Tu patientes avant d'ouvrir Instagram.</p></div>
+        <div class="reponse"><p><span class="etiquette">Ce qu'il te faut</span>ScreenZen, gratuit. Commence par l'appli où tu tombes le plus souvent sur des images qui te font craquer.</p></div>
+      </div>
+      <div class="geste apparait">
+        <div><span class="num">04</span><p class="voix">Ton ordinateur reste dans le salon.</p></div>
+        <div class="reponse"><p><span class="etiquette">Ce qu'il te faut</span>Une table dans une pièce où d'autres passent. Si tu vis seul, installe Cold Turkey, gratuit, et bloque les sites que tu connais déjà.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Par moment -->
+<section id="outils">
+  <div class="wrap">
+    <h2 class="apparait">Choisis <span class="gris">ce qu'il te faut</span></h2>
+    <div class="moment apparait">
+      <h3>Au lit</h3>
+      <ul class="outils">
+        <li><span class="outil">Un réveil simple</span><span class="prix">20 à 40&nbsp;€</span><p>Avec lui, tu n'as plus besoin de ton téléphone pour te lever. Le modèle le moins cher suffit.</p></li>
+        <li><a class="outil" href="https://waikiup.com/" target="_blank" rel="noopener">Waiki</a><span class="prix">26,99&nbsp;€</span><p>Un petit boîtier que tu dois toucher avec ton téléphone pour rouvrir tes applis. Range-le loin de ton lit.</p></li>
+      </ul>
+    </div>
+    <div class="moment apparait">
+      <h3>Sur les réseaux</h3>
+      <ul class="outils">
+        <li><a class="outil" href="https://www.screenzen.co/" target="_blank" rel="noopener">ScreenZen</a><span class="prix gratuit">Gratuit</span><p>Tu choisis les applis où tu traînes, et tu patientes quelques secondes avant de les ouvrir.</p></li>
+        <li><a class="outil" href="https://one-sec.app/" target="_blank" rel="noopener">one sec</a><span class="prix">Gratuit pour 1 appli</span><p>Tu prends une respiration, puis tu décides si tu veux toujours ouvrir l'appli.</p></li>
+      </ul>
+    </div>
+    <div class="moment apparait">
+      <h3>Sur les sites porno</h3>
+      <ul class="outils">
+        <li><a class="outil" href="https://support.apple.com/fr-fr/105121" target="_blank" rel="noopener">Temps d'écran, sur iPhone</a><span class="prix gratuit">Gratuit</span><p>Il est déjà dans ton téléphone. Demande à quelqu'un de confiance de choisir le code.</p></li>
+        <li><a class="outil" href="https://developers.cloudflare.com/1.1.1.1/setup/" target="_blank" rel="noopener">Cloudflare famille</a><span class="prix gratuit">Gratuit</span><p>Avec ce réglage, tu bloques les sites porno sur un téléphone Android, un ordinateur ou toute la box.</p></li>
+        <li><a class="outil" href="https://www.covenanteyes.com/pricing/" target="_blank" rel="noopener">Covenant Eyes</a><span class="prix">19&nbsp;$ par mois</span><p>Un proche reçoit un rapport de ce que tu regardes, et c'est lui qui gère les accès. En anglais.</p></li>
+        <li><a class="outil" href="https://detoxifypornblocker.com/" target="_blank" rel="noopener">Detoxify</a><span class="prix">4,99&nbsp;$ par mois</span><p>Sur Android, Windows et Mac. Si tu le désinstalles un jour, résilie aussi l'abonnement.</p></li>
+        <li><a class="outil" href="https://blockp.io/" target="_blank" rel="noopener">BlockP</a><span class="prix">9,99&nbsp;€ par mois</span><p>En français, sur iPhone, Android et ordinateur. S'il bloque un site normal, ajoute ce site à la liste autorisée.</p></li>
+        <li><a class="outil" href="https://www.qustodio.com/fr/premium/" target="_blank" rel="noopener">Qustodio</a><span class="prix">46,95&nbsp;€ par an</span><p>Pour protéger 5 appareils à la fois. Il est fait pour les parents, alors confie le compte à un proche.</p></li>
+      </ul>
+    </div>
+    <div class="moment apparait">
+      <h3>Seul avec ton ordinateur</h3>
+      <ul class="outils">
+        <li><a class="outil" href="https://getcoldturkey.com/" target="_blank" rel="noopener">Cold Turkey</a><span class="prix gratuit">Gratuit</span><p>Tu bloques les sites de ton choix sur Windows ou Mac, pour la durée que tu as fixée.</p></li>
+      </ul>
+    </div>
+    <div class="moment apparait">
+      <h3>Quand l'envie est là</h3>
+      <ul class="outils">
+        <li><a class="outil" href="https://respirelax.com/" target="_blank" rel="noopener">RespiRelax+</a><span class="prix gratuit">Gratuit</span><p>5 minutes de respiration guidée. Tu suis la bulle, et tu ne fais rien d'autre.</p></li>
+        <li><span class="outil">Tes chaussures</span><span class="prix gratuit">Gratuit</span><p>Tu sors marcher 10 minutes, et tu laisses ton téléphone chez toi.</p></li>
+        <li><span class="outil">Un élastique de musculation</span><span class="prix">Quelques euros</span><p>Garde-le à côté de ton bureau, et fais 2 minutes de tirage dès que tu y penses.</p></li>
+      </ul>
+    </div>
+    <div class="moment apparait">
+      <h3>Pour mieux dormir</h3>
+      <ul class="outils">
+        <li><a class="outil" href="https://www.natureetdecouvertes.com/v/masque-pour-le-sommeil" target="_blank" rel="noopener">Un masque de sommeil</a><span class="prix">19,95&nbsp;€</span><p>Si la lumière te réveille et que tes volets ferment mal.</p></li>
+        <li><a class="outil" href="https://www.loopearplugs.com/fr-be/products/quiet" target="_blank" rel="noopener">Des bouchons d'oreilles Loop Quiet</a><span class="prix">Environ 20&nbsp;€</span><p>Ceux de la pharmacie coûtent quelques euros, essaie-les d'abord.</p></li>
+        <li><a class="outil" href="https://www.morphee.co/" target="_blank" rel="noopener">Morphée</a><span class="prix">Dès 59,95&nbsp;€</span><p>Un petit boîtier sans écran, avec des séances de relaxation à écouter dans le noir.</p></li>
+        <li><a class="outil" href="https://livlab.care/" target="_blank" rel="noopener">Dodow</a><span class="prix">49,90&nbsp;€</span><p>Tu respires au rythme d'une lumière projetée au plafond.</p></li>
+      </ul>
+    </div>
+    <div class="moment apparait">
+      <h3>Pour bouger</h3>
+      <ul class="outils">
+        <li><a class="outil" href="https://www.decathlon.fr/p/barre-de-traction-pour-porte-avec-verrouillage-bt-150-70-cm/_/R-p-325833" target="_blank" rel="noopener">Une barre de traction</a><span class="prix">Environ 30&nbsp;€</span><p>Tu la fixes dans une porte où tu passes tous les jours.</p></li>
+        <li><span class="outil">Un cours d'essai de boxe</span><span class="prix">Environ 12&nbsp;€</span><p>Cherche un club près de chez toi, et réserve une date.</p></li>
+        <li><a class="outil" href="https://arkose.com/en/first-time" target="_blank" rel="noopener">L'escalade chez Arkose</a><span class="prix">10&nbsp;€ la découverte</span><p>Tu grimpes avec du monde autour de toi, dans plusieurs grandes villes.</p></li>
+      </ul>
+    </div>
+    <div class="moment apparait">
+      <h3>Pour occuper tes mains</h3>
+      <ul class="outils">
+        <li><a class="outil" href="https://www.natureetdecouvertes.com/v/maquette-en-bois" target="_blank" rel="noopener">Une maquette en bois</a><span class="prix">Dès 8,90&nbsp;€</span><p>Tu as les 2 mains prises, et à la fin tu as construit quelque chose.</p></li>
+        <li><a class="outil" href="https://www.repaircafe.org/fr/" target="_blank" rel="noopener">Un Repair Café</a><span class="prix">Gratuit ou un don</span><p>Tu répares un objet avec des bénévoles.</p></li>
+        <li><a class="outil" href="https://www.jeveuxaider.gouv.fr/" target="_blank" rel="noopener">JeVeuxAider.gouv.fr</a><span class="prix gratuit">Gratuit</span><p>Tu trouves une association près de chez toi qui a besoin d'un coup de main.</p></li>
+      </ul>
+    </div>
+    <div class="moment apparait">
+      <h3>En couple</h3>
+      <ul class="outils">
+        <li><a class="outil" href="https://www.natureetdecouvertes.com/enfant/jeux-societe/jeux-carte/jeu-de-questions-entre-deux-coeur-97802510" target="_blank" rel="noopener">Les cartes Entre-Deux</a><span class="prix">12&nbsp;€</span><p>Chacun tire une question et y répond, sans téléphone sur la table.</p></li>
+        <li><a class="outil" href="https://www.eyrolles.com/Loisirs/Livre/les-couples-heureux-ont-leurs-secrets-9782266162890/" target="_blank" rel="noopener">Les couples heureux ont leurs secrets</a><span class="prix">9&nbsp;€</span><p>John Gottman. Lis un chapitre, et essaie un exercice avec elle.</p></li>
+      </ul>
+    </div>
+    <div class="moment apparait">
+      <h3>À lire</h3>
+      <ul class="outils">
+        <li><a class="outil" href="https://www.eyrolles.com/Loisirs/Livre/sexe-sans-controle-9782738138187/" target="_blank" rel="noopener">Sexe sans contrôle</a><span class="prix">19,90&nbsp;€</span><p>François-Xavier Poudat et Marthylle Lagadec. Le livre le plus proche de ce que tu vis.</p></li>
+        <li><a class="outil" href="https://www.eyrolles.com/Loisirs/Livre/le-piege-du-bonheur-arretez-de-vouloir-etre-heureux-a-tout-prix-et-vivez-pleinement-9782761962186/" target="_blank" rel="noopener">Le piège du bonheur</a><span class="prix">19,90&nbsp;€</span><p>Russ Harris. Pour apprendre à laisser passer une envie sans lui obéir.</p></li>
+        <li><a class="outil" href="https://www.eyrolles.com/Loisirs/Livre/un-rien-peut-tout-changer-9782035969200/" target="_blank" rel="noopener">Un rien peut tout changer</a><span class="prix">19,99&nbsp;€</span><p>James Clear. Pour installer de nouvelles habitudes, une petite à la fois.</p></li>
+      </ul>
+    </div>
+    <p class="releve apparait">J'ai relevé ces prix le 27 décembre 2026. Vérifie-les avant d'acheter.</p>
+  </div>
+</section>
+
+<!-- 4. La limite -->
+<section>
+  <div class="wrap">
+    <h2 class="apparait">Arrêter, <span class="gris">ce n'est pas en sortir</span></h2>
+    <p class="texte-long apparait">Avec un outil, tu fermes des sites. L'envie, elle, reste là, et tu la retrouves le jour où tu es fatigué ou seul. Sers-toi de ces quelques minutes gagnées pour faire autre chose.</p>
+    <p class="bandeau apparait">Garde ton argent&nbsp;: n'achète ni booster de testostérone, ni complément «&nbsp;dopamine&nbsp;».</p>
+  </div>
+</section>
+
+<!-- 5. Parler à quelqu'un -->
+<section id="parler">
+  <div class="wrap">
+    <h2 class="apparait">Tu as des idées noires&nbsp;? <span class="gris">Appelle maintenant.</span></h2>
+    <div class="numeros apparait">
+      <div><span class="pays">France</span><a href="tel:3114">3114</a></div>
+      <div><span class="pays">Belgique</span><a href="tel:107">107</a></div>
+      <div><span class="pays">Suisse</span><a href="tel:143">143</a></div>
+      <div><span class="pays">Québec</span><a href="tel:988">988</a></div>
+    </div>
+    <p class="texte-long csapa apparait">Pour voir un soignant en France, cherche un <a href="https://www.drogues-info-service.fr/Adresses-utiles" target="_blank" rel="noopener">CSAPA près de chez toi</a>. C'est un centre d'addictologie gratuit. Appelle avant d'y aller et demande s'ils reçoivent pour le porno.</p>
+  </div>
+</section>
+
+<!-- 6. Appel final -->
+<section class="fin">
+  <div class="wrap">
+    <h2 class="apparait">Tu as éloigné le porno. <span class="gris">Maintenant, sors-en.</span></h2>
+    <p class="apparait">Dans EN CONTRÔLE™, tu apprends ce que tu vas chercher dans le porno, et tu avances avec des hommes qui vivent la même chose que toi.</p>
+    <a class="bouton apparait" href="https://www.skool.com/encontrole">Je reprends le contrôle</a>
+    <p class="appel apparait">À partir de 29&nbsp;$ par mois, et tu arrêtes quand tu veux. <a class="lien" href="/#formules">Voir les formules</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pied-marque">
+      EN CONTRÔLE™ · EURL REBOOT MASTERY<br>
+      Contact : <a href="mailto:theo@encontrole.fr">theo@encontrole.fr</a>
+      <div class="liens">
+        <a href="https://www.youtube.com/@encontrolefr" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/encontrolefr/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61593172083226" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://fr.trustpilot.com/review/encontrole.fr" target="_blank" rel="noopener">Trustpilot</a>
+      </div>
+    </div>
+    <nav class="pied-groupes" aria-label="Toutes les pages">
+      <div>
+        <p class="pied-titre">Comprendre</p>
+        <a href="/arreter-le-porno/">Arrêter le porno</a>
+        <a href="/addiction-sexuelle/">Addiction sexuelle</a>
+        <a href="/addiction-onlyfans/">Addiction à OnlyFans</a>
+        <a href="/porno-et-erection/">Porno et érection</a>
+        <a href="/croyant-et-porno/">Croyant et accro au porno</a>
+        <a href="/test-addiction-porno/">Le test&nbsp;: suis-je accro&nbsp;?</a>
+      </div>
+      <div>
+        <p class="pied-titre">En couple</p>
+        <a href="/elle-a-decouvert/">Elle a découvert&nbsp;: que faire&nbsp;?</a>
+        <a href="/mon-conjoint-regarde-du-porno/">Mon conjoint regarde du porno</a>
+      </div>
+      <div>
+        <p class="pied-titre">Se faire aider</p>
+        <a href="https://www.skool.com/encontrole" target="_blank" rel="noopener">Rejoindre EN CONTRÔLE™</a>
+        <a href="/psy-sexologue-ou-coach/">Psy, sexologue ou coach</a>
+        <a href="/#formules">Les formules</a>
+        <a href="/mon-histoire/">Mon histoire</a>
+      </div>
+    </nav>
+    <div class="liens pied-legal">
+      <a href="https://www.encontrole.fr/mentions-legales">Mentions légales</a>
+      <a href="https://www.encontrole.fr/cgue/">CGU</a>
+      <a href="https://www.encontrole.fr/cgv">CGV</a>
+      <a href="https://www.encontrole.fr/confidentialite">Confidentialité</a>
+      <a href="https://www.encontrole.fr/cookies">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var blocs = document.querySelectorAll('.apparait');
+  if (calme || !('IntersectionObserver' in window)) { blocs.forEach(function (b) { b.classList.add('vu'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  blocs.forEach(function (b) { io.observe(b); });
+  // Le chemin « une fois équipé » s'allume étape par étape, une seule fois
+  var c = document.getElementById('chemins'), pas = c.querySelectorAll('.long li');
+  c.classList.add('anime');
+  pas.forEach(function (p, i) { setTimeout(function () { p.classList.add('actif'); }, 700 + i * 800); });
+})();
+</script>
+</body>
+</html>
