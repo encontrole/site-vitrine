@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="b386ed40d1">
+<meta name="version" content="80680b1886">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -1113,7 +1113,7 @@ setInterval(()=>{
   const g=document.querySelector('[data-q]');if(g&&g.dataset.q!==auj()+':'+allumes()&&!frais())return voir();
   const a=document.querySelector('[data-arc]');if(a){const M=reperes(),d=Date.now()-a.dataset.arc;if(M.length&&cran(d,M)!==a.dataset.k){a.dataset.k=cran(d,M);a.querySelector('svg').outerHTML=arcEnvie(d,M);$('de').textContent=direEnvie(d,M)}}
 },1000);
-const dire=(z,t)=>{$('dit').textContent=t;const p=document.querySelector(`[data-i="${z}"]`);if(p)p.textContent=t};
+const dire=(z,t)=>{$('dit').textContent=t;const p=document.querySelector(`[data-i="${z}"]`);if(!p)return;p.textContent=t;const r=p.getBoundingClientRect();if(t&&(r.top<0||r.bottom>innerHeight-70))p.scrollIntoView({block:'center'})};
 
 const photo=()=>JSON.stringify(C);
 const total=()=>gagnes().length;
