@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="00aeec8d4f">
+<meta name="version" content="0854998cdb">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -930,7 +930,10 @@ function exemple(dur){
 const BASE='https://script.google.com/macros/s/AKfycbwxXtPiEK2z_yqaeMpN32mpidt8v7v5MbToaLf0upAyMry2fFxGjEP4kDHNhrJYhar_2g/exec',CLS=CLE+'-classement';
 let moi=null,saisi='',codeS='',codeOk='',choixN={c:1,y:0},occupe=false,envoi=0,refaire=false,combien=0,coupe=false,lui='',vu0=0;
 const lireCl=()=>{moi=null;try{const x=JSON.parse(localStorage.getItem(CLS));if(x&&/^[a-f0-9]{32}$/.test(x.k)&&typeof x.n==='string'&&Array.isArray(x.l))moi=x}catch{}};lireCl();vu0=moi?.vf||0;
-function garderCl(x){moi=x;try{x?localStorage.setItem(CLS,JSON.stringify(x)):localStorage.removeItem(CLS)}catch{}}
+function garderCl(x){moi=x;try{x?localStorage.setItem(CLS,JSON.stringify(x)):localStorage.removeItem(CLS)}catch{}if(x)vuCl()}
+// L'écran « Avance avec les autres » vient une seule fois, juste après la clé. Rejoindre ou « Plus tard » le ferme pour de bon
+function vuCl(){try{localStorage.setItem(CLS+'-vu','1')}catch{}}
+const proposerCl=()=>{try{if(moi||demo||!C.depart||!BASE||DANSCLAUDE||localStorage.getItem(CLS+'-vu'))return false}catch{return false}vue='avance';cleD=true;return true};
 // Le code du groupe se tape une seule fois, pour la clé ou pour le classement
 try{codeOk=localStorage.getItem(CLE+'-code')||''}catch{}
 function garderCode(c){codeOk=c;try{c?localStorage.setItem(CLE+'-code',c):localStorage.removeItem(CLE+'-code')}catch{}}
@@ -1011,16 +1014,19 @@ const champNom=f=>`<label class="nomme" for="nomc" style="margin-top:4px">Ton pr
 const nomV=()=>`${haut('Mon nom')}${champNom('done')}<p class="g s" style="margin:18px 0 8px">Ce que les autres verront</p>${ligneC({...chiffres(),moi:1},0,saisi||'Ton nom')}<button class="b fort" data-a="rejoindre" style="width:100%;margin-top:18px">Enregistrer</button><p class="s" data-i="cl" style="margin-top:10px"></p>`;
 const rejoindreV=()=>`${haut('Rejoindre le classement')}${champNom(codeOk?'done':'next')}${champCode()}<p class="g s" style="margin:18px 0 8px">Ce que les autres verront</p>${ligneC({...chiffres(),moi:1},0,saisi||'Ton nom')}<div style="height:14px"></div>${choixV(choixN)}
   <button class="b fort" data-a="rejoindre" style="width:100%">J'accepte et je rejoins</button><p class="s" data-i="cl" style="margin-top:10px"></p><p class="g s" style="text-align:center">Tu peux changer ou quitter quand tu veux.</p>`;
+// Au démarrage : le nom suffit. Son calendrier et ce que c'était restent coupés, il les allume dans les Paramètres
+const avanceV=()=>`<h1 style="margin:14px 0 8px">Avance avec les autres</h1><p style="margin-bottom:14px">Théo et le groupe voient où tu en es.</p>${champNom(codeOk?'done':'next')}${champCode()}<p class="g s" style="margin:18px 0 8px">Ce qu'ils verront</p>${ligneC({...chiffres(),moi:1},0,saisi||'Ton nom')}<p class="g s" style="margin:12px 0 18px">Ton nom, tes jours, ton record et combien de fois tu as rechuté. Jamais tes envies ni tes heures.</p>
+  <button class="b fort" data-a="rejoindre" style="width:100%">J'accepte et je rejoins</button><p class="s" data-i="cl" style="margin-top:10px"></p><p style="text-align:center;margin-top:4px"><button class="lien" data-a="fincl">Plus tard</button></p>`;
 async function inscrire(b){
   const n=$('nomc').value.normalize('NFC').trim(),nouveau=!moi,code=codeTape(),de=vue;saisi=n;
   if(!/^[\p{L}\p{N}][\p{L}\p{N} .'_-]{0,23}$/u.test(n))return dire(...REFUS.nom);
   if(nouveau&&!code)return dire('codec','Écris le code. Il est dans la leçon du tableau de bord, sur Skool.');
-  const k=moi?.k||[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''),o={...choixN};
+  const k=moi?.k||[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''),o=de==='avance'?{c:0,y:0}:{...choixN};
   for(const i of ['nomc','cl'])if(document.querySelector(`[data-i="${i}"]`))dire(i,'');
   b.disabled=true;b.textContent='Un instant…';let r;try{r=await demander({q:'poser',k,n,...(nouveau?{...chiffres(),...montre(o),code}:mien())})}catch{r={}}
   b.disabled=false;b.textContent=nouveau?'J\'accepte et je rejoins':'Enregistrer';
   if(!r.ok){if(r.non==='inconnu'){garderCl(null);vue='classement';sous=[];return voir()}return r.non==='code'?codeFaux():dire(...(REFUS[r.non]||PAS))}
-  garderCl({...(nouveau?{o}:moi),k,n,...recu(r)});bientotC();coupe=false;if(nouveau)garderCode(code);codeS='';if(vue===de){if(nouveau){sous=[];vue='classement';occupe=true}else reculer();voir();scrollTo(0,0)}
+  garderCl({...(nouveau?{o}:moi),k,n,...recu(r)});bientotC();coupe=false;if(nouveau)garderCode(code);codeS='';if(vue===de){if(nouveau){sous=[];cleD=false;vue='classement';occupe=true}else reculer();voir();scrollTo(0,0)}
 }
 async function partirCl(b){
   if(b){b.disabled=true;b.textContent='Un instant…'}let r;try{r=await demander({q:'quitter',k:moi.k})}catch{r={}}
@@ -1115,11 +1121,11 @@ async function reprendre(b){
   retenir(null);premier=cleD=false;sous=[];vue='accueil';fait={a:0,dit:'Tes chiffres sont de retour.'};voir();scrollTo(0,0);ouvrir();$('dit').textContent=fait.dit;poster();bientotC();
 }
 
-const REGL=/^(parametres|cle|fichier|avis|effacer|installer|nom|visible|quitter|rejoindre)$/;
+const REGL=/^(parametres|cle|fichier|avis|effacer|installer|nom|visible|quitter|rejoindre|avance)$/;
 function voir(){
-  if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';if(!moi&&/^(nom|visible|quitter)$/.test(vue)||moi&&vue==='rejoindre'){vue='classement';sous=[]}
+  if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';if(!moi&&/^(nom|visible|quitter)$/.test(vue)||moi&&/^(rejoindre|avance)$/.test(vue)){vue='classement';sous=[];cleD=false}
   const e=aide?'aide':!plusTard?'poser':!C.depart&&vue!=='reprise'?'depart':vue,onglet=(/^(accueil|calendrier|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=/^(calendrier|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
-  app.innerHTML={aide:aideV,poser,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan,palier,objectifs,affichage,classement,profil,cle:cleV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,quitter:quitterV,rejoindre:rejoindreV}[e]();
+  app.innerHTML={aide:aideV,poser,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan,palier,objectifs,affichage,classement,profil,cle:cleV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,quitter:quitterV,rejoindre:rejoindreV,avance:avanceV}[e]();
   app.className=/^(accueil|calendrier|partage|objectifs|classement|aide|affichage|profil|reprise)$/.test(e)||REGL.test(e)?'':'plein';
   document.body.toggleAttribute('data-fige',!/^(calendrier|objectifs|classement|aide|affichage|profil|reprise)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
   $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
@@ -1147,7 +1153,7 @@ function lancer(k){ // k : le jour de sa dernière rechute
   vue='record';premier=true;date0=false;fait=null;return'haut';
 }
 function finRecord(v){
-  C.record=v;if(premier){premier=false;vue='accueil';if(!proposerCle())compter=true;return'haut'}return reculer();
+  C.record=v;if(premier){premier=false;vue='accueil';if(!proposerCle()&&!proposerCl())compter=true;return'haut'}return reculer();
 }
 function gagner(l){
   const L=Math.max(0,...series().avant),s0=series().now;l.forEach(k=>C.jours[k]=1);const s=series().now,E=MES.s[0].filter(x=>x>1&&x>s0&&x<=s).pop();
@@ -1156,7 +1162,8 @@ function gagner(l){
 const actes={
   ouvre(b){sous.push([vue,scrollY]);vue=b.dataset.v;if(vue==='nom')saisi=moi.n;premier=false;fait=null;coches=null;return'haut'},
   revient(){return reculer()},
-  fincle(){cleD=false;sous=[];vue='accueil';compter=true;return'haut'},
+  fincle(){cleD=false;sous=[];vue='accueil';if(!proposerCl())compter=true;return'haut'},
+  fincl(){vuCl();cleD=false;sous=[];vue='accueil';compter=true;return'haut'},
   regle(){aide=true;return'haut'},finregle(){aide=false;return'haut'},
   accueil(){
     if(vue==='cause'&&but)return fete(but);
@@ -1220,7 +1227,7 @@ const actes={
   met(b){const v=b.dataset.v,R=rechutes();if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee',g:undefined,q:undefined}]:[]);delete C.jours[sel];
     if(v==='o')C.jours[sel]=1;if(v==='r'&&!R.has(sel))C.e.push({id:uid(),t:+midi(sel),k:'rechute',s:'',note:'',sh:true,...(sel===auj()?{t2:Date.now()}:{})});if(v&&sel<C.depart)C.depart=sel},
   suppr(b){const i=b.dataset.v;if(sur!==i){sur=i;return'garde'}C.e=C.e.filter(x=>x.id!==i)},
-  vider(){if(sur!=='vider'){sur='vider';return'garde'}if(moi)partirCl();if(K){effacerC(K.c);garderK(null)}garderCode('');C=vide();vue='accueil';sous=[];return'haut'},
+  vider(){if(sur!=='vider'){sur='vider';return'garde'}if(moi)partirCl();if(K){effacerC(K.c);garderK(null)}garderCode('');try{localStorage.removeItem(CLS+'-vu')}catch{}C=vide();vue='accueil';sous=[];return'haut'},
   // Le message part vers un formulaire Google de Théo. S'il ne part pas (hors ligne, page bloquée), il est copié
   signaler(b){const z=$('avis'),t=z.value.trim();if(!t){info=['avis','Écris d\'abord ton message.'];return'rien'}
     if(b)b.disabled=true;dire('avis','Envoi en cours…');
@@ -1289,7 +1296,7 @@ async function aJour(){
 addEventListener('storage',e=>{if(e.key===CLS){lireCl();if(vue==='classement')voir()}if(e.key===CLK)lireK();if(e.key===CLE&&!demo){C=lire()||vide();voir()}});
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({vue}));
-function demarrer(r){if(r?.vue==='calendrier')vue=r.vue;else if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(cleDue())proposerCle();compter=false;voir();ouvrir()}
+function demarrer(r){if(r?.vue==='calendrier')vue=r.vue;else if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(!(cleDue()&&proposerCle()))proposerCl();compter=false;voir();ouvrir()}
 hot?.ready?hot.ready(demarrer):demarrer(hot?.data);
 aJour();poster();bientotC(2500);effacerC();
 }
