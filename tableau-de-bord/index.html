@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="16aed5d23a">
+<meta name="version" content="b386ed40d1">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -156,33 +156,77 @@ button:disabled{cursor:default}
 /* Classement */
 .cl-t{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0}
 .place{display:flex;align-items:baseline;gap:8px;color:var(--gris);font-size:17px;white-space:nowrap}
-.place strong{color:#fff;font-size:62px;line-height:.9;font-weight:700;font-stretch:75%;letter-spacing:-.02em}
+.place strong{color:#fff;font-size:54px;line-height:.9;font-weight:700;font-stretch:75%;letter-spacing:-.02em}
 .place sup{font-size:.45em;vertical-align:.75em;line-height:0}
-.onglets{display:grid;grid-template-columns:1.3fr 1fr 1fr;padding:4px;margin-bottom:12px;border-radius:15px;background:var(--plan2)}
-.onglets button{min-height:44px;padding:0 4px;border-radius:12px;color:var(--gris);font-size:15px;font-weight:600;white-space:nowrap}
-.onglets [aria-pressed=true]{background:#f3f4f7;color:#0b0b0d}
-.liste{margin:0;padding:4px 14px;border-radius:19px;background:linear-gradient(#1b1d22,#121316);box-shadow:inset 0 0 0 1px rgb(88 180 255/.13);list-style:none}
-.liste li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:0 8px;padding:11px 0 12px;color:#fff}
-.liste .rg{grid-row:1/3;color:var(--gris);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
-.liste .no{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;font-weight:600}
-.liste .nb{text-align:right;font-size:25px;line-height:1.05;font-weight:700;font-stretch:75%;font-variant-numeric:tabular-nums}
-.liste .pt{color:var(--gris);font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
-.liste .pt+.pt{text-align:right}
-.liste .ba{grid-column:2/4;height:5px;margin-top:8px;border-radius:3px;background:#26282e;overflow:hidden}
-.liste .ba i{display:block;height:100%;border-radius:3px;background:var(--bleu2)}
-.liste .moi{margin:0 -14px;padding-left:14px;padding-right:14px;border-radius:15px;background:#183149}
-.liste .moi .rg{color:#fff}
-.liste .moi .pt{color:#c5d6e6}
-.liste .moi .ba{background:#0f2033}
-.liste .moi .ba i{background:var(--bleu)}
-.liste.monte .ba i{animation:haut .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*45ms)}
+.ec{width:18px;height:18px;flex:none;fill:currentColor}
+.recu{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:12px 16px;border-radius:17px;background:#183149;color:#fff;font-size:16px;font-weight:600;line-height:1.3}
+.recu .ec,.carte .ec{width:22px;height:22px;fill:var(--bleu)}
+.ens{padding:14px 16px;border-radius:19px;background:linear-gradient(#17324b,#101f2e);color:#c5d6e6;font-size:14px;line-height:1.35}
+.ens .n{display:flex;align-items:baseline;gap:8px;margin-top:3px;color:#fff;font-size:16px;font-weight:600}
+.ens strong{font-size:40px;line-height:1.05;font-weight:700;font-stretch:75%;font-variant-numeric:tabular-nums}
+.bl{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin:9px 0 8px}
+.bl i{height:12px;border-radius:3px;background:#26405a}
+.bl .x{background:var(--bleu)}
+.gp{display:flex;align-items:center;gap:10px;margin:18px 2px 5px;color:#fff;font-size:15px;font-weight:650;line-height:1.3;white-space:nowrap}
+.gp::after{content:"";flex:1;order:1;height:1px;background:#2b2e35}
+.gp em{order:2;font-style:normal;color:var(--gris);font-weight:500;font-size:14px}
+.m{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;padding:8px 8px 8px 6px;border-radius:17px;text-align:left;font-weight:400}
+.m.moi{background:#183149}
+.qui{display:block;min-width:0;line-height:1.3}
+.qui b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-size:17px;font-weight:600}
+.qui small{display:block;color:var(--gris);font-size:13.5px;font-variant-numeric:tabular-nums}
+.moi .qui small{color:#c5d6e6}
+.ann{position:relative;display:block;width:54px;height:54px}
+.ann svg{display:block;width:100%}
+.ann circle{fill:none;stroke:#2a2d34;stroke-width:5;stroke-linecap:round}
+.ann .v{stroke:#4a8fc9}
+.moi .ann circle{stroke:#0f2033}
+.moi .ann .v{stroke:var(--bleu)}
+.ann u{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;color:#fff;font-size:21px;font-weight:700;font-stretch:75%;font-variant-numeric:tabular-nums}
+.ann .gros{font-size:17px}
+.fo{display:flex;align-items:center;gap:5px;min-height:38px;padding:0 13px 0 10px;border-radius:19px;background:#24262c;color:#fff;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.fo:has(svg:last-child){padding:0 11px}
+.fo .ec{fill:#9a9da6}
+.fo.x .ec,.moi .fo .ec{fill:var(--bleu)}
+.moi .fo{background:#0f2033}
+.monte .ann .v{animation:rempli .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes rempli{from{stroke-dasharray:0 999}}
+.monte .bl .x{animation:tr .3s backwards;animation-delay:calc(var(--i)*18ms)}
+/* Ce qu'il montre */
+.to{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;width:100%;padding:13px 0;border-bottom:1px solid #26282e;border-radius:0;text-align:left;color:var(--gris)}
+.to b{display:block;color:#fff;font-size:17px;font-weight:600;line-height:1.3}
+.to small{display:block;margin-top:2px;color:var(--gris);font-size:14px;font-weight:400;line-height:1.35}
+.to i{position:relative;width:52px;height:31px;border-radius:16px;background:#3f424a;transition:background .2s}
+.to i::after{content:"";position:absolute;top:3px;left:3px;width:25px;height:25px;border-radius:50%;background:#fff;transition:transform .2s}
+.to[aria-checked=true] i{background:var(--bleu)}
+.to[aria-checked=true] i::after{transform:translateX(21px)}
+/* Profil */
+.lui{max-width:300px}
+.lui .coeur{inset:21% 0 auto}
+.lui .coeur span{display:block;max-width:66%;margin:0 auto 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch{display:grid;margin:2px 0 14px;text-align:center;color:var(--gris);font-size:14px}
+.ch strong{display:block;color:#fff;font-size:31px;line-height:1.15;font-weight:700;font-stretch:75%;font-variant-numeric:tabular-nums}
+.ch p+p{border-left:1px solid #26282e}
+.sm{display:grid;grid-template-columns:repeat(13,1fr);grid-template-rows:auto repeat(7,14px);gap:4px;margin-top:8px}
+.sm span{color:var(--gris);font-size:13px;line-height:1.3;white-space:nowrap}
+.sm i{border-radius:3px;background:#24262c}
+.sm .o{background:var(--bleu)}
+.sm .r{background:none;box-shadow:inset 0 0 0 2px #d7dae1}
+.sm .f{visibility:hidden}
+.coller{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));margin-top:14px}
+.coller .b{box-shadow:0 0 0 10px var(--fond)}
+.b.bleu{background:var(--bleu);color:#04121f}
+.coller .b:disabled{opacity:1;background:#1b3348;color:#fff}
+.coller .b:disabled .ec{fill:var(--bleu)}
+.cle{margin:20px 0 16px;padding:20px 10px;border-radius:19px;background:#17191e;box-shadow:inset 0 0 0 1px #33363e;text-align:center;color:#fff;font-size:clamp(25px,8vw,31px);line-height:1.5;font-weight:700;font-stretch:80%;letter-spacing:.06em;-webkit-user-select:all;user-select:all}
 .floue{position:relative;height:150px;overflow:hidden;border-radius:19px}
-.floue .liste{filter:blur(6px);opacity:.75}
-.floue p{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;font-size:21px;font-weight:650;line-height:1.25;background:radial-gradient(closest-side,rgb(11 11 13/.66),transparent)}
+.floue>div{filter:blur(6px);opacity:.75}
+.floue .gp{margin-top:4px}
+.floue #combien{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;font-size:21px;font-weight:650;line-height:1.25;background:radial-gradient(closest-side,rgb(11 11 13/.66),transparent)}
 .nomme{display:block;margin:18px 0 0;color:#fff;font-size:17px;font-weight:600}
 .accord{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;margin:18px 0;color:#fff;font-size:16px;line-height:1.4}
 .accord input{width:28px;height:28px;min-height:0;margin:0;padding:0;accent-color:var(--bleu)}
-@media(max-width:350px){.cl-t h1{font-size:27px}.place strong{font-size:44px}.place{font-size:15px;gap:6px}.onglets button{font-size:13px}.liste .pt{font-size:11.5px}.nav button{font-size:11.5px}}
+@media(max-width:350px){.cl-t h1{font-size:27px}.place strong{font-size:44px}.place{font-size:15px;gap:6px}.nav button{font-size:11.5px}}
 .vire .coeur{animation:monte .3s cubic-bezier(.2,.8,.2,1)}
 .ouvrebas{position:absolute;inset:0;width:100%;border-radius:inherit}
 .k-cases{grid-template-columns:repeat(6,1fr);gap:8px;padding:0;border-radius:17px;background:none;box-shadow:none}
@@ -552,7 +596,7 @@ const traits=q=>Array.from({length:30},(_,i)=>`<path class="tr${i<q?' o':''}" st
 // Première ouverture : une question, et le compteur démarre avec les jours qu'il a déjà
 const departV=()=>`<div class="scene arrivee"><div class="cadran"><svg viewBox="0 0 320 262" aria-hidden="true">${decor(1)}${traits(30)}</svg><h1 class="coeur">Ta dernière rechute, c'était quand&nbsp;?</h1></div></div>
   <div class="quand">${date0?`<div class="w"><label for="dd" class="g s">Le jour de ta dernière rechute</label><input id="dd" type="date" max="${auj()}"></div><button class="b" data-a="datenon">Retour</button><button class="b fort" data-a="datee">Commencer</button>`:`${['Aujourd\'hui','Hier','Avant-hier'].map((t,i)=>`<button class="b" data-a="partir" data-v="${i}">${t}</button>`).join('')}<button class="b" data-a="dateoui">Avant ça</button>`}</div>
-  <div class="pied"><p class="s" data-i="depart"></p>${dernier?.q==='vider'?defaire():''}<div style="display:flex;justify-content:center;gap:0 22px;flex-wrap:wrap"><button class="lien" data-a="regle">C'est quoi, une rechute&nbsp;?</button>${DANSCLAUDE?'':'<button class="lien" data-a="ouvrir">Remettre une copie</button><input type="file" id="copie" accept=".txt,text/plain" hidden>'}</div><p class="s" data-i="sauve"></p><p class="g" style="font-size:14px">Tes chiffres restent sur cet appareil.</p></div>`;
+  <div class="pied"><p class="s" data-i="depart"></p>${dernier?.q==='vider'?defaire():''}<div style="display:flex;justify-content:center;gap:0 22px;flex-wrap:wrap"><button class="lien" data-a="regle">C'est quoi, une rechute&nbsp;?</button><button class="lien" data-a="jaicle">J'ai une clé</button></div><p class="s" data-i="sauve"></p><p class="g" style="font-size:14px">Tes chiffres restent sur cet appareil.</p></div>`;
 
 // Son record d'avant l'outil : juste après le lancement, ou plus tard depuis l'accueil et le calendrier
 const recordV=()=>`${premier?'':fermer('Revenir en arrière')}<div class="scene arrivee"><div class="cadran"><svg viewBox="0 0 320 262" aria-hidden="true">${decor(1)}${traits(Math.min(30,C.record||0))}</svg><div class="coeur sai"><input id="rec" aria-label="Ton record, en jours" placeholder="0" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="4" value="${C.record||''}">jours</div></div></div>
@@ -693,7 +737,7 @@ const carteMois=()=>{const M=+auj().slice(8)<8&&aVoir();return(M?`<button class=
 const partageable=()=>total()||debutH()>=0;
 function accueil(){
   const S=series(),R=rechutes(),X=calculs(R),c=cours(),n=notees();
-  return`<div class="bord">${partageable()?`<button class="rond part" data-a="partage" aria-label="Partager">${ic('partage')}</button>`:''}<div class="gauche"><div class="scene">${cadran(R)}</div>${bandeau()||carteMois()||`<p class="but">${lecture(S,R,X)}</p>`}${debutH()>=0&&n?`<p class="g s plus">${pl(n,'rechute')} depuis que tu as commencé</p>`:''}</div>${coches?'':`${tuiles(S,R,X)}
+  return`<div class="bord">${partageable()?`<button class="rond part" data-a="partage" aria-label="Partager">${ic('partage')}</button>`:''}<div class="gauche"><div class="scene">${cadran(R)}</div>${bandeau()||carteMois()||carteForce()||`<p class="but">${lecture(S,R,X)}</p>`}${debutH()>=0&&n?`<p class="g s plus">${pl(n,'rechute')} depuis que tu as commencé</p>`:''}</div>${coches?'':`${tuiles(S,R,X)}
   <div class="dock"><button class="b" data-a="rechute">J'ai rechuté</button><button class="b fort" data-a="envie">${vive(c)?`Envie en cours <span data-chrono="${c.t}">${horloge(Date.now()-c.t)}</span>`:'J\'ai une envie'}</button></div>`}</div>`;
 }
 // À l'ouverture, les chiffres se calculent sous ses yeux, une seule fois
@@ -802,9 +846,10 @@ function calendrier(){
   ${rechutesDuMois(mois)}
   <button class="rangee" data-a="affichage">Changer l'affichage de l'accueil${ic('d')}</button>
   ${regle()}
-  <details id="v"${ouverts.has('v')?' open':''}><summary>Sauvegarder mes données</summary><div class="dedans"><p>${moi?'Le classement reçoit ton nom, tes jours et tes rechutes. Tes envies et tout le reste ne sortent pas de cet appareil.':'Tes chiffres restent sur cet appareil. Théo ne les reçoit pas.'}${aPoser()&&IOS?' Ton iPhone peut les effacer si tu passes une semaine sans ouvrir l\'outil. Mets-le sur ton écran d\'accueil.':''}</p>${aPoser()&&IOS?etapesPose():''}
+  <button class="rangee" data-a="cle" style="margin-top:0">${K?'Ma clé de récupération':'Ne rien perdre si je change de téléphone'}${ic('d')}</button>
+  <details id="v"${ouverts.has('v')?' open':''}><summary>Sauvegarder mes données</summary><div class="dedans"><p>${moi?'Le classement reçoit seulement ce que tu as choisi de montrer. ':''}${K?'Ta copie en ligne est verrouillée avec ta clé. Théo ne peut pas la lire.':moi?'Tout le reste ne sort pas de cet appareil.':'Tes chiffres restent sur cet appareil. Théo ne les reçoit pas.'} Ici, tu peux aussi garder une copie dans un fichier.${aPoser()&&IOS?' Ton iPhone peut les effacer si tu passes une semaine sans ouvrir l\'outil. Mets-le sur ton écran d\'accueil.':''}</p>${aPoser()&&IOS?etapesPose():''}
   <div class="pile" style="margin-top:14px">${DANSCLAUDE?`<button class="b" data-a="copier">Copier ma sauvegarde</button><div><label for="retour" class="g s">Coller une sauvegarde</label><textarea id="retour" rows="1"></textarea></div><button class="b" data-a="restaurer">Remettre mes chiffres</button>`:`<button class="b" data-a="fichier">Garder une copie</button><button class="b" data-a="ouvrir">Remettre une copie</button><input type="file" id="copie" accept=".txt,text/plain" hidden>`}</div><p class="s g" data-i="sauve" style="margin-top:12px"></p></div></details>
-  <details id="z"${ouverts.has('z')?' open':''}><summary>Tout réinitialiser</summary><div class="dedans"><p>Tes jours, tes envies, tes rechutes et ton record sont effacés, et tu repars d'un tableau de bord vide. Garde une copie avant si tu veux pouvoir les remettre.</p><p class="g s" style="margin-top:10px">Si tu viens de craquer, n'efface rien. Note ta rechute, et ton total reste.</p><button class="b" data-a="vider" style="margin-top:14px;width:100%">${sur==='vider'?'Toucher encore pour tout effacer':'Tout réinitialiser'}</button></div></details>
+  <details id="z"${ouverts.has('z')?' open':''}><summary>Tout réinitialiser</summary><div class="dedans"><p>Tes jours, tes envies, tes rechutes et ton record sont effacés, et tu repars d'un tableau de bord vide.${K?' Ta copie en ligne est effacée aussi, et ta clé ne marchera plus.':''} Garde une copie avant si tu veux pouvoir les remettre.</p><p class="g s" style="margin-top:10px">Si tu viens de craquer, n'efface rien. Note ta rechute, et ton total reste.</p><button class="b" data-a="vider" style="margin-top:14px;width:100%">${sur==='vider'?'Toucher encore pour tout effacer':'Tout réinitialiser'}</button></div></details>
   <details id="s"${ouverts.has('s')?' open':''}><summary>Signaler un bug ou une idée</summary><div class="dedans"><label for="avis">Écris ce qui ne marche pas, ou ce que tu aimerais avoir.</label><textarea id="avis" rows="4" style="margin-top:10px"></textarea><button class="b" data-a="signaler" style="margin-top:10px;width:100%">Envoyer à Théo</button><p class="g s" data-i="avis" style="margin-top:12px">Théo reçoit ton message, sans ton nom et sans tes chiffres. Si tu veux une réponse, écris ton prénom.</p></div></details>${DANSCLAUDE?'<p style="margin-top:14px"><button class="lien" data-a="exemple" data-v="">Voir un résumé du mois, avec des chiffres d\'exemple</button></p>':''}`;
 }
 const etapesPose=()=>`<ol class="faire">${IOS?`<li><span>Touche Partager ${ic('partage')} dans Safari. Si tu ne le vois pas, il est dans les 3 points.</span></li><li><span>Choisis « Sur l'écran d'accueil ».</span></li><li><span>Laisse « Ouvrir comme app web » coché, puis touche « Ajouter ».</span></li>`:`<li><span>Touche les 3 points en haut de Chrome.</span></li><li><span>Choisis « Ajouter à l'écran d'accueil ».</span></li>`}<li><span>Ferme cette page et ouvre la nouvelle icône.</span></li></ol>`;
@@ -860,55 +905,87 @@ function exemple(dur){
   return{v:1,debut:+midi(Q+'-01'),depart:Q+'-01',jours:j,e};
 }
 
-// Le classement. Seule partie de l'outil qui envoie quelque chose, et seulement s'il l'a rejoint : son nom, le début de sa série, ses jours et ses rechutes du mois.
+// Le classement. Il envoie, seulement s'il l'a rejoint, son nom, ses jours, ses rechutes, et le détail qu'il a accepté de montrer.
 // Son identifiant secret reste ici : sans lui, personne ne peut changer sa ligne
 const BASE='https://script.google.com/macros/s/AKfycbwxXtPiEK2z_yqaeMpN32mpidt8v7v5MbToaLf0upAyMry2fFxGjEP4kDHNhrJYhar_2g/exec',CLS=CLE+'-classement';
-let moi=null,tri='d',forme=0,saisi='',codeS='',occupe=false,envoi=0,refaire=false,combien=0,coupe=false;
-const lireCl=()=>{moi=null;try{const x=JSON.parse(localStorage.getItem(CLS));if(x&&/^[a-f0-9]{32}$/.test(x.k)&&typeof x.n==='string'&&Array.isArray(x.l))moi=x}catch{}};lireCl();
+let moi=null,forme=0,saisi='',codeS='',choixN={c:1,y:0},occupe=false,envoi=0,refaire=false,combien=0,coupe=false,lui='',vu0=0;
+const lireCl=()=>{moi=null;try{const x=JSON.parse(localStorage.getItem(CLS));if(x&&/^[a-f0-9]{32}$/.test(x.k)&&typeof x.n==='string'&&Array.isArray(x.l))moi=x}catch{}};lireCl();vu0=moi?.vf||0;
 function garderCl(x){moi=x;try{x?localStorage.setItem(CLS,JSON.stringify(x)):localStorage.removeItem(CLS)}catch{}}
 const ceMois=()=>auj().slice(0,7);
 const chiffres=()=>{const R=rechutes(),c=compteM(ceMois(),R);return{d:Math.min(Date.now(),debutSerie(series())),m:c.o,t:gagnes(R).length,r:c.r,M:ceMois()}};
-async function demander(x){const a=new AbortController,m=setTimeout(()=>a.abort(),25000);try{return await(await fetch(BASE,{method:'POST',credentials:'omit',body:JSON.stringify(x),signal:a.signal})).json()}finally{clearTimeout(m)}}
+// Le profil : record, début et rechutes, puis le calendrier (o.c) et ce que c'était (o.y) s'il les montre. Un champ vide efface ce que la base avait
+function montre(o){
+  const R=rechutes(),S=series(),a=auj(),D=C.depart<a?C.depart:a,l=[...R].filter(k=>k>=C.depart);let c='',k=plus(a,-90);
+  if(o.c){if(k<D)k=D;for(c=k+':';k<=a;k=plus(k,1))c+=R.has(k)?'r':C.jours[k]?'o':'.'}
+  const J={};if(o.y)for(const x of C.e)if(rech(x)&&l.includes(cle(x.t)))J[cle(x.t)]=(J[cle(x.t)]||'')+(x.g||'');
+  return{R:Math.max(0,S.now,...S.avant),D,x:l.length,c,y:o.y?Object.keys(GESTES).map(g=>Object.values(J).filter(s=>s.includes(g)).length).join(','):''};
+}
+const mien=()=>({...chiffres(),...(moi?.o?montre(moi.o):{})});
+async function demander(x){const a=new AbortController,m=setTimeout(()=>a.abort(),25000),body=JSON.stringify(x);try{return await(await fetch(BASE,{method:'POST',credentials:'omit',body,signal:a.signal,keepalive:document.hidden&&body.length<6e4})).json()}finally{clearTimeout(m)}}
 const REFUS={nom:['nomc','Écris un prénom ou un pseudo, sans emoji ni signe spécial.'],pris:['nomc','Ce nom est déjà pris. Ajoute une lettre ou un chiffre.'],code:['codec','Ce n\'est pas le bon code. Il est dans la leçon du tableau de bord, sur Skool.']},
   PAS=['cl','Ça n\'a pas marché. Vérifie ta connexion et réessaie dans une minute.'];
+const recu=r=>({l:r.l,a:Date.now(),g:r.g,M:ceMois(),e:r.e||[],eJ:new Date().toDateString(),fr:r.fr||[]});
 // Ses chiffres partent à chaque changement et à chaque ouverture. Une seule demande à la fois, la dernière gagne
 async function poster(){
   if(!BASE||!moi||demo||!C.depart)return;if(envoi){refaire=true;return}
   envoi=1;const k=moi.k;
-  try{const r=await demander({q:'poser',k,n:moi.n,...chiffres()});
-    if(moi?.k===k){if(r.ok){coupe=false;garderCl({...moi,l:r.l,a:Date.now()})}else if(r.non==='inconnu')garderCl(null);else coupe=true}}
+  try{const r=await demander({q:'poser',k,n:moi.n,...mien()});
+    if(moi?.k===k){if(r.ok){coupe=false;garderCl({...moi,...recu(r)})}else if(r.non==='inconnu')garderCl(null);else coupe=true}}
   catch{coupe=true}
-  envoi=0;if(vue==='classement'&&!forme&&!sur&&!document.hidden)redire();if(refaire){refaire=false;poster()}
+  envoi=0;if(refaire){refaire=false;poster()}
+  if(!sur&&!document.hidden&&(vue==='classement'&&!forme||vue==='profil'||vue==='accueil'&&!fait&&!coches&&force().length&&!$('force')))redire();
 }
-let minute=0;const bientot=()=>{clearTimeout(minute);minute=setTimeout(poster,1200)};
+let minute=0;const bientot=()=>{clearTimeout(minute);minute=setTimeout(poster,1200);bientotC()};
 function redire(){const a=document.activeElement,{a:x,v}=a?.dataset||{},y=scrollY;voir();scrollTo(0,y);if(x)[...document.querySelectorAll('button')].find(b=>b.dataset.a===x&&b.dataset.v===v)?.focus({preventScroll:true})}
 async function compter1(){try{combien=(await(await fetch(BASE,{credentials:'omit'})).json()).total||0;const p=$('combien');if(p)p.innerHTML=direCombien()}catch{}}
 const direCombien=()=>combien>2?`${combien} hommes<br>y sont déjà`:'Vois où en sont<br>les autres';
-const gros=ms=>{const s=Math.max(0,Math.floor(ms/1000)),j=Math.floor(s/86400),h=Math.floor(s/3600);return j?j+' j':h?h+' h':Math.floor(s/60)+' min'};
-const petit=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;return s>86399?`${h} h ${deux(m)} min ${deux(s%60)} s`:s>3599?`${deux(m)} min ${deux(s%60)} s`:`${deux(s%60)} s`};
-const VAL={d:x=>Date.now()-x.d,m:x=>x.M===ceMois()?x.m:0,t:x=>x.t};
-function ligneC(x,i,rg,max){
-  const v=VAL[tri](x),r=x.M===ceMois()?x.r:0;
-  return`<li class="${x.moi?'moi':''}" style="--i:${i}"><span class="rg">${rg}</span><span class="no">${esc(x.n)}</span><span class="nb"${tri==='d'?` data-gros="${x.d}"`:''}>${tri==='d'?gros(v):v}</span><span class="pt">${r?pl(r,'rechute'):'Aucune rechute'} ce mois</span><span class="pt"${tri==='d'?` data-petit="${x.d}"`:''}>${tri==='d'?petit(v):v>1?'jours':'jour'}</span><span class="ba"><i style="width:${Math.max(3,100*v/(max||1))}%"></i></span></li>`;
+const tps=ms=>{const s=Math.max(0,Math.floor(ms/1000)),j=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;return j?`${j} j ${h} h ${deux(m)} min`:h?`${h} h ${deux(m)} min`:`${m} min`};
+// Les groupes : on y monte avec ses propres jours, on n'en descend qu'avec une rechute
+const GROUPES=[7,21,30,90,180,365],joursC=x=>Math.max(0,Math.floor((Date.now()-x.d)/864e5));
+const groupe=j=>GROUPES.filter(x=>x<=j).pop()||0,suivant=j=>GROUPES.find(x=>x>j)||(Math.floor(j/365)+1)*365;
+const partG=x=>{const j=(Date.now()-x.d)/864e5,b=suivant(Math.floor(j)),a=b>365?b-365:groupe(j);return Math.max(.02,Math.min(1,(j-a)/(b-a)))};
+const EC='<svg class="ec" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 2 4 14h6.500L9 22l10-12.500h-6.800z"/></svg>';
+const anneau=x=>{const L=Math.PI*34.5,p=c=>`<circle cx="27" cy="27" r="23" ${c}/>`,j=joursC(x);return`<span class="ann"><svg viewBox="0 0 54 54" aria-hidden="true"><g transform="rotate(135 27 27)">${p(`stroke-dasharray="${L} 999"`)}${p(`class="v" stroke-dasharray="${L*partG(x)} 999"`)}</g></svg><u${j>99?' class="gros"':''}>${j}</u></span>`};
+const dejaE=()=>moi?.eJ===new Date().toDateString()?moi.e||[]:[];
+function ligneC(x,i=0,nomme=''){
+  const j=joursC(x),r=x.M===ceMois()?x.r:0,n=suivant(j),t=nomme||!x.p?'div':'button',f=+x.f||0;
+  return`<${t} class="m${x.moi?' moi':''}"${t==='button'?` data-a="lui" data-v="${esc(x.p)}"`:''} style="--i:${i}">${anneau(x)}<span class="qui"><b>${x.moi&&!nomme?'Toi':esc(nomme||x.n)}</b><small data-tps="${+x.d}">${tps(Date.now()-x.d)}</small><small>${x.moi&&!nomme?`Encore ${pl(n-j,'jour')} pour passer à ${n%365?n:pl(n/365,'an')}`:r?pl(+r,'rechute')+' ce mois':'Aucune rechute ce mois'}</small></span>${nomme||!x.p||x.moi&&!f?'':`<span class="fo${dejaE().includes(x.p)?' x':''}" aria-label="${pl(f,'envoi')} de force">${EC}${f||''}</span>`}</${t}>`;
 }
+// Le total du groupe, ce mois-ci. Sa part vient de son téléphone
+const PAL=[50,100,250,500,750,1000,1500,2000,3000,4000,5000];
+function ensemble(){
+  const M=ceMois(),s=moi.l.find(x=>x.moi),c=chiffres().m,g=c+Math.max(0,moi.M===M&&Number.isFinite(moi.g)?moi.g-(s?.M===M?s.m:0):moi.l.reduce((a,x)=>a+(!x.moi&&x.M===M?+x.m:0),0)),b=PAL.find(x=>x>g)||(Math.floor(g/5000)+1)*5000;
+  return`<section class="ens"><p>Ensemble en ${nomMois(M)}</p><p class="n"><strong>${g}</strong>${g>1?'jours':'jour'} sans rechute</p><div class="bl" aria-hidden="true">${Array.from({length:25},(_,i)=>`<i${i<Math.floor(25*g/b)?' class="x"':''} style="--i:${i}"></i>`).join('')}</div><p>Encore ${b-g} et le groupe passe ${b}</p></section>`;
+}
+// La force reçue depuis sa dernière visite du classement
+const force=(d=moi?.vf||0)=>(moi?.fr||[]).filter(x=>x[1]>d);
+const direForce=l=>{const n=[...new Set(l.map(x=>x[0]))];return n.length>2?`${n[0]} et ${n.length-1} autres t'ont envoyé de la force`:`${n.join(' et ')} ${n.length>1?'t\'ont':'t\'a'} envoyé de la force`};
+const carteForce=()=>{const l=force();return l.length?`<button class="carte" id="force" data-a="classement"><span>${esc(direForce(l))}</span>${EC}</button>`:''};
 function classement(){
-  if(!moi||forme)return rejoindreV();
+  if(!moi||forme===1)return rejoindreV();if(forme===2)return reglagesV();if(!moi.o&&!moi.non)return accordV();
   // Sa ligne vient de son téléphone, elle est donc toujours juste, même hors connexion
-  const val=VAL[tri],L=[...moi.l.filter(x=>!x.moi),{n:moi.n,...chiffres(),moi:1}].sort((a,b)=>tri==='d'?a.d-b.d:val(b)-val(a)||a.d-b.d),max=val(L[0]),
-    rang=x=>1+(tri==='d'?L.indexOf(x):L.filter(y=>val(y)>val(x)).length),g=rang(L.find(x=>x.moi)),m=occupe;occupe=false;
-  return`<div class="cl-t"><h1>Classement</h1><p class="place"><strong>${g}<sup>${g>1?'e':'er'}</sup></strong>sur ${L.length}</p></div>
-  <div class="onglets">${[['d','En ce moment'],['m','Ce mois'],['t','Au total']].map(([k,t])=>`<button data-a="tri" data-v="${k}" aria-pressed="${tri===k}">${t}</button>`).join('')}</div>
-  <ol class="liste${m?' monte':''}">${L.map((x,i)=>ligneC(x,i,rang(x),max)).join('')}</ol>
-  <p class="g s" style="margin:12px 0 4px;text-align:center">${coupe?`Pas de connexion. ${moi.a?`Les autres sont affichés comme à ${heure(moi.a)}.`:''}`:L.length<2?'Tu es le premier. Les autres vont arriver.':{d:'Le temps depuis la dernière rechute.',m:`Jours sans rechute en ${nomMois(ceMois())}. Tout le monde repart à 0 le 1er.`,t:'Tous les jours sans rechute depuis le début.'}[tri]}</p>
-  <div style="display:flex;justify-content:center;gap:0 24px;flex-wrap:wrap"><button class="lien" data-a="changenom">Changer de nom</button><button class="lien" data-a="quitter">${sur==='quitter'?'Toucher encore pour quitter':'Quitter le classement'}</button></div><p class="s" data-i="cl" style="text-align:center"></p>`;
+  const s=moi.l.find(x=>x.moi),L=[...moi.l.filter(x=>!x.moi),{...s,n:moi.n,...chiffres(),moi:1}].sort((a,b)=>a.d-b.d),g=1+L.findIndex(x=>x.moi),m=occupe,F=force(vu0);occupe=false;
+  if(force().length)garderCl({...moi,vf:Math.max(...moi.fr.map(x=>x[1]))});
+  let i=0;
+  return`<div class="${m?'monte':''}"><div class="cl-t"><h1>Classement</h1><p class="place"><strong>${g}<sup>${g>1?'e':'er'}</sup></strong>sur ${L.length}</p></div>
+  ${F.length?`<p class="recu">${EC}<span>${esc(direForce(F))}</span></p>`:''}${ensemble()}
+  ${[...GROUPES,0].sort((a,b)=>b-a).map(p=>{const l=L.filter(x=>groupe(joursC(x))===p);return l.length?`<h2 class="gp"><span>${p===365?'1 an':p?p+' jours':'Moins de 7 jours'}</span><em>${pl(l.length,'homme')}</em></h2>${l.map(x=>ligneC(x,i++)).join('')}`:''}).join('')}</div>
+  ${coupe||L.length<2?`<p class="g s" style="margin:14px 0 0;text-align:center">${coupe?`Pas de connexion. ${moi.a?`Les autres sont affichés comme à ${heure(moi.a)}.`:''}`:'Tu es le premier. Les autres vont arriver.'}</p>`:''}
+  <p style="margin-top:12px;text-align:center"><button class="lien" data-a="reglages">Ce que les autres voient</button></p>`;
 }
+const voirCl=(t,h)=>`${fermer('Revenir au classement').replace('data-a="accueil"','data-a="classement"')}<h1 style="margin:6px 0 10px">${t}</h1>${h}`;
+// Ce qu'il montre. Ce que c'était reste coupé tant qu'il ne l'allume pas lui-même
+const choixV=o=>[['','Mes jours et mon record','Toujours visibles'],['','Combien de fois j\'ai rechuté','Toujours visible'],['c','Mon calendrier','Quels jours j\'ai rechuté'],['y','Ce que c\'était','Porno, images ou profils, masturbation, escort']].map(([k,t,s])=>k?`<button class="to" role="switch" aria-checked="${!!o[k]}" data-a="montrer" data-v="${k}"><span><b>${t}</b><small>${s}</small></span><i></i></button>`:`<div class="to"><span><b>${t}</b><small>${s}</small></span></div>`).join('');
+const JAMAIS='<p class="g s" style="margin:14px 0 18px">Tes envies et tes heures ne sont jamais montrées. Théo voit la même chose que le groupe.</p>';
+const reglagesV=()=>voirCl('Ce que les autres voient',`<button class="to" data-a="changenom"><span><b>${esc(moi.n)}</b><small>Ton nom dans le classement</small></span>${ic('d')}</button>${choixV(moi.o||{})}${JAMAIS}<p class="s" data-i="cl"></p><p style="text-align:center"><button class="lien" data-a="quitter">${sur==='quitter'?'Toucher encore pour quitter':'Quitter le classement'}</button></p>`);
+const accordV=()=>`<h1 style="margin:14px 0 10px">Ton profil</h1><p>Les autres peuvent toucher ton nom et voir où tu en es. Tu choisis ce que tu montres.</p>${choixV(choixN)}${JAMAIS}<button class="b fort" data-a="accepter" style="width:100%">J'accepte de montrer ça</button><p style="text-align:center;margin-top:8px"><button class="lien" data-a="refuser">Pas maintenant</button></p>`;
 function rejoindreV(){
-  const c=chiffres(),faux=Array.from({length:3},(_,i)=>`<li><span class="rg">${i+1}</span><span class="no">Membre</span><span class="nb">${30-i*8} j</span><span class="pt">Ce mois</span><span class="pt">12 h 24 min</span><span class="ba"><i style="width:${100-i*24}%"></i></span></li>`).join('');
-  return`${forme?fermer('Revenir au classement').replace('data-a="accueil"','data-a="classement"'):''}<h1 style="margin:14px 0">${forme?'Changer de nom':'Classement'}</h1>${forme?'':`<div class="floue"><ol class="liste" aria-hidden="true">${faux}</ol><p id="combien">${direCombien()}</p></div>`}
+  const c=chiffres(),faux=[['30 jours',41],['21 jours',24]].map(([t,j])=>`<p class="gp"><span>${t}</span></p>${ligneC({n:'Membre',d:Date.now()-j*864e5,r:0})}`).join('');
+  return`${forme?voirCl('Changer de nom',''):`<h1 style="margin:14px 0">Classement</h1><div class="floue"><div aria-hidden="true">${faux}</div><p id="combien">${direCombien()}</p></div>`}
   <label class="nomme" for="nomc">Ton prénom, ton nom ou un pseudo</label><input id="nomc" maxlength="24" autocomplete="off" enterkeyhint="${forme?'done':'next'}" value="${esc(saisi)}"><p class="s" data-i="nomc"></p>
   ${forme?'':`<label class="nomme" for="codec">Le code du groupe</label><input id="codec" maxlength="30" autocomplete="off" autocapitalize="off" enterkeyhint="done" value="${esc(codeS)}"><p class="s" data-i="codec"></p>`}
-  <p class="g s" style="margin:18px 0 8px">Ce que les autres verront</p><ol class="liste">${ligneC({n:saisi||'Ton nom',...c,moi:1},0,'',VAL[tri](c))}</ol>
-  ${forme?'<div style="height:18px"></div>':'<label class="accord"><input type="checkbox" id="accord"><span>J\'accepte que les membres du groupe voient mon nom, mes jours et mes rechutes. Je peux quitter quand je veux.</span></label>'}
+  <p class="g s" style="margin:18px 0 8px">Ce que les autres verront</p>${ligneC({...c,moi:1},0,saisi||'Ton nom')}
+  ${forme?'<div style="height:18px"></div>':`${choixV(choixN)}${JAMAIS}<label class="accord"><input type="checkbox" id="accord"><span>J'accepte que les membres du groupe voient ça. Je peux changer ou quitter quand je veux.</span></label>`}
   <button class="b fort" data-a="rejoindre" style="width:100%">${forme?'Enregistrer':'Rejoindre le classement'}</button><p class="s" data-i="cl" style="margin-top:10px"></p>`;
 }
 async function inscrire(b){
@@ -916,28 +993,113 @@ async function inscrire(b){
   if(!/^[\p{L}\p{N}][\p{L}\p{N} .'_-]{0,23}$/u.test(n))return dire(...REFUS.nom);
   if(nouveau&&!code)return dire('codec','Écris le code. Il est dans la leçon du tableau de bord, sur Skool.');
   if(nouveau&&!$('accord').checked)return dire('cl','Coche la case pour rejoindre.');
-  const k=moi?.k||[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const k=moi?.k||[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''),o={...choixN};
   for(const i of ['nomc','codec','cl'])if(document.querySelector(`[data-i="${i}"]`))dire(i,'');
-  b.disabled=true;b.textContent='Un instant…';let r;try{r=await demander({q:'poser',k,n,...chiffres(),...(nouveau?{code}:{})})}catch{r={}}
+  b.disabled=true;b.textContent='Un instant…';let r;try{r=await demander({q:'poser',k,n,...(nouveau?{...chiffres(),...montre(o),code}:mien())})}catch{r={}}
   b.disabled=false;b.textContent=nouveau?'Rejoindre le classement':'Enregistrer';
   if(!r.ok){if(r.non==='inconnu'){garderCl(null);forme=0;return voir()}return dire(...(REFUS[r.non]||PAS))}
-  garderCl({k,n,l:r.l,a:Date.now()});codeS='';forme=0;coupe=false;if(vue==='classement'){occupe=true;voir();scrollTo(0,0)}
+  garderCl({...(nouveau?{o}:moi),k,n,...recu(r)});bientotC();codeS='';forme=0;coupe=false;if(vue==='classement'){occupe=true;voir();scrollTo(0,0)}
 }
 async function partirCl(b){
   if(b){b.disabled=true;b.textContent='Un instant…'}let r;try{r=await demander({q:'quitter',k:moi.k})}catch{r={}}
-  if(r.ok)garderCl(null);if(vue==='classement'){voir();if(!r.ok)dire(...PAS);else{scrollTo(0,0);compter1()}}return r.ok;
+  if(r.ok){garderCl(null);bientotC()}if(vue==='classement'){if(r.ok)forme=0;voir();if(!r.ok)dire(...PAS);else{scrollTo(0,0);compter1()}}return r.ok;
 }
-setInterval(()=>{if(!document.hidden&&vue==='classement'&&moi&&!forme)poster()},60000);
+async function choisir(o){
+  garderCl({...moi,o,non:undefined});bientotC();if(forme!==2)return poster();
+  while(envoi)await new Promise(f=>setTimeout(f,150));dire('cl','');await poster();
+  if(vue==='classement'&&forme===2)dire('cl',coupe?'Pas de connexion. Ton choix partira à la prochaine ouverture.':'C\'est enregistré.');
+}
+// Le profil d'un membre. Le sien montre exactement ce que les autres voient
+function profil(){
+  const s=moi.l.find(x=>x.p===lui),x=s.moi?{...s,n:moi.n,...mien(),...(moi.o?{}:{R:'',D:'',x:'',c:'',y:''})}:s,j=joursC(x),nb=v=>v===''||v===undefined||!Number.isFinite(+v)?null:+v,R=nb(x.R),X=nb(x.x),E=dejaE().includes(x.p),son=s.moi?'Mes':'Ses';
+  const D=/^\d{4}-\d\d-\d\d$/.test(x.D)?x.D:'',y=/^\d+(,\d+){3}$/.test(x.y)?x.y.split(',').map(Number):[],h=Math.floor((Date.now()-x.d)/H),Y=Math.max(...y,1);
+  const stat=[R===null?null:[Math.max(R,j)+' j','Record'],[Math.max(+x.t||0,j)+' j','Au total'],X===null?[x.M===ceMois()?+x.r:0,'Rechutes ce mois']:[X,X>1?'Rechutes':'Rechute']].filter(Boolean);
+  return`${tete(`<span class="g s" style="padding-left:10px">${D?`Depuis le ${date(D,{day:'numeric',month:'long',...(D.slice(0,4)===auj().slice(0,4)?{}:{year:'numeric'})})}`:''}</span><button class="rond" data-a="classement" aria-label="Revenir au classement">${ic('croix')}</button>`)}
+  <div class="cadran lui"><svg viewBox="0 0 320 262" aria-hidden="true">${decor(0)}${traits(Math.round(30*partG(x)))}</svg><h1 class="coeur"><span>${esc(x.n)}</span><strong class="${j>999||!j?'gros':''}">${j||(h>0?h+' h':'0 j')}</strong>${j?j>1?'jours d\'affilée':'jour sans rechute':'sans rechute'}</h1></div>
+  <div class="ch" style="grid-template-columns:repeat(${stat.length},1fr)">${stat.map(([v,t])=>`<p><strong>${v}</strong>${t}</p>`).join('')}</div>
+  ${troisMois(x.c,son)}${y.some(Boolean)?`<section class="t" style="margin-top:10px"><h2>${son} rechutes</h2><ul class="gestes">${Object.values(GESTES).map(([t],i)=>[y[i],t]).filter(x=>x[0]).map(([v,t])=>`<li><span>${t}</span><b>${pl(v,'jour')}</b><i><u style="width:${100*v/Y}%"></u></i></li>`).join('')}</ul></section>`:''}
+  <div class="coller">${s.moi?'<button class="b" data-a="reglages" style="width:100%">Changer ce que les autres voient</button>':`<button class="b${E?'':' bleu'}" data-a="force" style="width:100%"${E?' disabled':''}>${EC}${E?'Force envoyée':'Envoyer de la force'}</button>`}<p class="s" data-i="force" style="text-align:center;margin-top:8px"></p></div>`;
+}
+// 13 semaines, une colonne par semaine, du lundi au dimanche
+function troisMois(c,son){
+  if(!/^\d{4}-\d\d-\d\d:[or.]+$/.test(c))return'';const[d,s]=c.split(':'),a=auj(),V={};let k=d;for(const z of s){V[k]=z;k=plus(k,1)}
+  const w=(midi(a).getDay()+6)%7,l=plus(a,-w-84);let h='',m='';
+  for(let i=0;i<91;i++){const k=plus(l,i),e=V[k];if(i%7===0){const M=k.slice(0,7);if(M!==m&&(i>0||+k.slice(8)<15)){if(i<78)h+=`<span style="grid-area:1/${i/7+1}/2/span 4">${date(k,{month:'short'})}</span>`}m=M}h+=`<i class="${k>a?'f':e==='r'?'r':e==='o'?'o':''}" style="grid-area:${i%7+2}/${Math.floor(i/7)+1}"></i>`}
+  const n=[...s].filter(x=>x==='r').length;
+  return`<section class="t" style="margin-top:10px"><h2>${son} 3 derniers mois</h2><div class="sm" role="img" aria-label="${pl([...s].filter(x=>x==='o').length,'jour')} sans rechute et ${n} avec">${h}</div><div class="leg" style="margin-top:12px"><span>Sans rechute</span><span class="r">Rechute</span></div></section>`;
+}
+function forcer(){
+  const p=lui,x=moi.l.find(x=>x.p===p),av=dejaE(),f=+x.f||0;if(av.includes(p))return;
+  x.f=f+1;garderCl({...moi,e:[...av,p],eJ:new Date().toDateString()});navigator.vibrate?.([20,40,30]);redire();
+  demander({q:'force',k:moi.k,p}).then(r=>{if(!r.ok)throw 0;if(moi){const y=moi.l.find(x=>x.p===p);if(y)y.f=r.f;garderCl({...moi,e:r.e})}})
+    .catch(()=>{if(!moi)return;const y=moi.l.find(x=>x.p===p);if(y)y.f=f;garderCl({...moi,e:dejaE().filter(z=>z!==p)});if(vue==='profil'&&lui===p){redire();dire('force','Ce n\'est pas parti. Vérifie ta connexion et réessaie.')}});
+}
+setInterval(()=>{if(!document.hidden&&/^(classement|profil)$/.test(vue)&&moi&&!forme)poster()},60000);
+
+// Sa clé. Ses chiffres sont verrouillés ici, avant de partir : sans la clé, la copie en ligne est illisible, même pour Théo
+const CLK=CLE+'-cle',ABC='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',oct=new TextEncoder;
+let K=null,koC=false,enC=false,minC=0;
+const lireK=()=>{K=null;try{const x=JSON.parse(localStorage.getItem(CLK));if(x&&/^[2-9A-HJ-NP-Z]{24}$/.test(x.c))K=x}catch{}};lireK();
+function garderK(x){K=x;try{x?localStorage.setItem(CLK,JSON.stringify(x)):localStorage.removeItem(CLK)}catch{}}
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),sha=t=>crypto.subtle.digest('SHA-256',oct.encode(t));
+const coffre=async c=>({i:hex(await sha('id'+c)),k:await crypto.subtle.importKey('raw',await sha('aes'+c),'AES-GCM',false,['encrypt','decrypt'])});
+async function verrouiller(k,t){const iv=crypto.getRandomValues(new Uint8Array(12)),x=new Uint8Array([0,...iv,...new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,oct.encode(t)))]);let s='';for(let i=0;i<x.length;i+=8192)s+=String.fromCharCode(...x.subarray(i,i+8192));return btoa(s)}
+async function deverrouiller(k,b){const x=Uint8Array.from(atob(b),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:x.slice(1,13)},k,x.slice(13))))}
+const contenu=()=>JSON.stringify({c:C,m:moi?{k:moi.k,n:moi.n,o:moi.o,non:moi.non}:undefined});
+const reunir=c=>{const ok=remettre(JSON.stringify(c));info='';if(ok)sauver();return ok};
+// Une copie part quelques secondes après chaque changement. Si un autre téléphone a la même clé, les deux sont réunis. Rend '' si tout est à jour, sinon la raison
+async function copierC(code){
+  if(!K||demo||!C.depart)return'';if(enC)return'attente';enC=true;const c=K.c;let non='panne';
+  try{const f=await coffre(c);
+    for(let n=0;n<4;n++){
+      const t=contenu(),v=hex(await sha(t)).slice(0,12);if(K?.c!==c)break;if(K.v===v){non='';break}
+      garderK({...K,e:[...new Set([...(K.e||[]),v])].slice(-6)});
+      const r=await demander({q:'garder',i:f.i,b:await verrouiller(f.k,t),v,a:[K.v,...K.e].filter(Boolean),k:moi?.k,...(code?{code}:{})});if(K?.c!==c)break;
+      if(r.ok)garderK({...K,v,e:[],a:Date.now()});
+      else if(r.non==='ailleurs'){const x=await deverrouiller(f.k,r.b);reunir(x.c);garderK({...K,v:r.v,e:[]});if(!coches&&!fait&&/^(accueil|calendrier|objectifs)$/.test(vue))redire()}
+      else{non=r.non;break}
+    }}catch{}
+  enC=false;koC=!!non;return non;
+}
+const bientotC=(d=6000)=>{if(!K)return;clearTimeout(minC);minC=setTimeout(async()=>{await copierC();if(vue==='cle'&&!sur)redire()},d)};
+// Une copie à effacer est retentée à chaque ouverture jusqu'à ce que ce soit fait
+async function effacerC(c){
+  const z=CLK+'-efface';try{if(c)localStorage.setItem(z,c);else c=localStorage.getItem(z);if(!c)return;const r=await demander({q:'oublier',i:(await coffre(c)).i});if(r.ok)localStorage.removeItem(z);return r.ok}catch{}
+}
+const enCalendrier=f=>f.replace('data-a="accueil"','data-a="calendrier"');
+const lignesCle=c=>[0,8,16].map(i=>c.slice(i,i+4)+' '+c.slice(i+4,i+8));
+const codeV=()=>moi?'':`<label class="nomme" for="codec">Le code du groupe</label><input id="codec" maxlength="30" autocomplete="off" autocapitalize="off" enterkeyhint="done" value="${esc(codeS)}"><p class="g s" style="margin-top:6px">Il est dans la leçon du tableau de bord, sur Skool.</p>`;
+const cleV=()=>`${enCalendrier(fermer('Revenir au calendrier'))}<h1 style="margin:6px 0 10px">Garde ta clé</h1><p>Si tu changes de téléphone, tu l'écris et tu retrouves tout.</p>${K?`<p class="cle">${lignesCle(K.c).join('<br>')}</p><button class="b fort" data-a="copiercle" style="width:100%">Copier ma clé</button><p class="s" data-i="cle" style="margin-top:10px;text-align:center"></p>
+  <p class="g s" style="margin-top:10px">Range-la dans tes mots de passe ou dans tes notes. Personne d'autre ne l'a, Théo non plus. Si tu la perds, la copie est perdue.</p><p class="g s" style="margin-top:12px">${koC?'La dernière copie n\'est pas partie. Elle repartira à la prochaine ouverture.':K.a?`Dernière copie ${nomJour(cle(K.a))} à ${heure(K.a)}.`:''}</p>
+  <p style="margin-top:14px;text-align:center"><button class="lien" data-a="oubliercle">${sur==='oubliercle'?'Toucher encore pour effacer':'Effacer ma copie en ligne'}</button></p>`:`<p class="g s" style="margin-top:12px">Tes jours, tes rechutes et tes envies sont copiés en ligne, verrouillés avec ta clé. Personne ne peut les lire, Théo non plus.</p>${codeV()}<button class="b fort" data-a="creercle" style="width:100%;margin-top:20px">Créer ma clé</button><p class="s" data-i="cle" style="margin-top:10px"></p><p style="text-align:center"><button class="lien" data-a="jaicle">J'ai déjà une clé</button></p>`}`;
+const repriseV=()=>`${C.depart?enCalendrier(fermer('Revenir au calendrier')):fermer('Revenir en arrière')}<h1 style="margin:6px 0 10px">Écris ta clé</h1><p>${C.depart?'Ce que tu as noté ici reste, et ta copie s\'ajoute.':'Tu retrouves tes jours, ton record et ta place dans le classement.'}</p><textarea id="maclef" rows="2" aria-label="Ta clé" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="K7MP 4XQD 9RTW…" style="margin-top:18px;letter-spacing:.06em"></textarea><p class="s" data-i="cle" style="margin-top:10px"></p><button class="b fort" data-a="reprendre" style="width:100%;margin-top:10px">Retrouver mes chiffres</button>`;
+async function creerCle(b){
+  const code=$('codec')?.value.trim();codeS=code||'';if(!moi&&!code)return dire('cle','Écris le code du groupe.');
+  if(!crypto.subtle)return dire('cle','Ton navigateur est trop ancien pour ça. Mets ton téléphone à jour.');
+  b.disabled=true;b.textContent='Un instant…';garderK({c:[...crypto.getRandomValues(new Uint8Array(24))].map(x=>ABC[x&31]).join('')});
+  const non=await copierC(code);if(!K?.v){garderK(null);koC=false;b.disabled=false;b.textContent='Créer ma clé';return dire('cle',non==='code'?'Ce n\'est pas le bon code. Il est dans la leçon du tableau de bord, sur Skool.':PAS[1])}
+  codeS='';if(vue==='cle'){voir();scrollTo(0,0)}
+}
+async function reprendre(b){
+  const c=$('maclef').value.toUpperCase().replace(/[1I]/g,'L').replace(/[^2-9A-HJ-NP-Z]/g,'');
+  if(c.length!==24)return dire('cle',`Ta clé fait 24 signes. Il y en a ${c.length} ici.`);
+  b.disabled=true;b.textContent='Un instant…';let r={},x;try{const f=await coffre(c);r=await demander({q:'reprendre',i:f.i});if(r.ok)x=await deverrouiller(f.k,r.b)}catch{r={}}
+  b.disabled=false;b.textContent='Retrouver mes chiffres';
+  if(r.non==='inconnu')return dire('cle','Aucune copie ne correspond à cette clé. Vérifie chaque signe.');
+  if(!x||!reunir(x.c))return dire('cle',PAS[1]);
+  garderK({c,v:r.v,e:[],a:Date.now()});if(!moi&&x.m&&/^[a-f0-9]{32}$/.test(x.m.k)&&typeof x.m.n==='string')garderCl({k:x.m.k,n:x.m.n,o:x.m.o,non:x.m.non,l:[]});
+  retenir(null);premier=false;vue='accueil';fait={a:0,dit:'Tes chiffres sont de retour.'};voir();scrollTo(0,0);ouvrir();$('dit').textContent=fait.dit;poster();bientotC();
+}
 
 const ouverts=new Set;
 function voir(){
   for(const i of ['q','v','z','s'])if($(i))$(i).open?ouverts.add(i):ouverts.delete(i);
-  if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';
-  const e=aide?'aide':!plusTard?'poser':!C.depart?'depart':vue,onglet=/^(accueil|calendrier|objectifs|classement)$/.test(e)&&!demo;
-  app.innerHTML={aide:aideV,poser,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan,palier,objectifs,affichage,classement}[e]();
-  app.className=/^(accueil|calendrier|partage|objectifs|classement|aide|affichage)$/.test(e)?'':'plein';
-  document.body.toggleAttribute('data-fige',!/^(calendrier|objectifs|classement|aide|affichage)$/.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
-  $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===e?' aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
+  if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';
+  const e=aide?'aide':!plusTard?'poser':!C.depart&&vue!=='reprise'?'depart':vue,onglet=/^(accueil|calendrier|objectifs|classement|cle)$/.test(e)&&!demo;
+  app.innerHTML={aide:aideV,poser,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan,palier,objectifs,affichage,classement,profil,cle:cleV,reprise:repriseV}[e]();
+  app.className=/^(accueil|calendrier|partage|objectifs|classement|aide|affichage|profil|cle|reprise)$/.test(e)?'':'plein';
+  document.body.toggleAttribute('data-fige',!/^(calendrier|objectifs|classement|aide|affichage|profil|cle|reprise)$/.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
+  $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===e||a==='calendrier'&&e==='cle'?' aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
   if($('im'))dessiner();
   document.body.dataset.e=e;
 }
@@ -947,7 +1109,7 @@ setInterval(()=>{
   const f=document.querySelector('[data-defile]');if(f){const d=Date.now()-f.dataset.defile;if(Math.floor(d/H)>+f.dataset.h)voir();else f.textContent=minSec(d)}
   const w=document.querySelector('[data-sec]');if(w){const s=sec(w.dataset.sec);if(s<+w.dataset.s){const k=w.closest('.cadran');k.classList.add('minute');setTimeout(()=>k.classList.remove('minute'),1900)}w.dataset.s=s;[...w.children].forEach((x,i)=>x.setAttribute('class',etatS(i,s)))}
   const v=document.querySelector('[data-vif]');if(v)v.textContent=duree(Date.now()-v.dataset.vif);
-  document.querySelectorAll('[data-gros]').forEach(x=>x.textContent=gros(Date.now()-x.dataset.gros));document.querySelectorAll('[data-petit]').forEach(x=>x.textContent=petit(Date.now()-x.dataset.petit));
+  document.querySelectorAll('[data-tps]').forEach(x=>x.textContent=tps(Date.now()-x.dataset.tps));
   const g=document.querySelector('[data-q]');if(g&&g.dataset.q!==auj()+':'+allumes()&&!frais())return voir();
   const a=document.querySelector('[data-arc]');if(a){const M=reperes(),d=Date.now()-a.dataset.arc;if(M.length&&cran(d,M)!==a.dataset.k){a.dataset.k=cran(d,M);a.querySelector('svg').outerHTML=arcEnvie(d,M);$('de').textContent=direEnvie(d,M)}}
 },1000);
@@ -979,9 +1141,20 @@ const actes={
   cote(){cote=cote==='t'?'s':'t';vire=true},
   affichage(){vue='affichage';fait=null;coches=null;return'haut'},
   bas(b){bas=b.dataset.v;try{localStorage.setItem(CLE+'-bas',bas)}catch{}vue='accueil';compter=true;return'haut'},
-  classement(){but=null;vue='classement';fait=null;coches=null;forme=0;occupe=true;moi?poster():compter1();return'haut'},
+  classement(){if(!/^(classement|profil)$/.test(vue))vu0=moi?.vf||0;but=null;vue='classement';fait=null;coches=null;forme=0;occupe=true;moi?poster():compter1();return'haut'},
+  lui(b){lui=b.dataset.v;vue='profil';return'haut'},
+  force(){forcer();return'rien'},
+  reglages(){if(!moi.o&&!moi.non)forme=0;else forme=2;vue='classement';return'haut'},
+  montrer(b){const k=b.dataset.v,v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);if(forme===2)choisir({...(moi.o||{c:0,y:0}),[k]:+v});else choixN[k]=+v;return'rien'},
+  accepter(){choisir({...choixN});occupe=true;return'haut'},
+  refuser(){garderCl({...moi,non:1});occupe=true;return'haut'},
+  cle(){vue='cle';fait=null;coches=null;return'haut'},
+  creercle(b){creerCle(b);return'rien'},
+  copiercle(){const t=lignesCle(K.c).join(' ');navigator.clipboard.writeText(t).then(()=>dire('cle','Clé copiée. Range-la tout de suite.')).catch(()=>dire('cle','La copie est bloquée ici. Recopie ta clé à la main.'));return'rien'},
+  oubliercle(b){if(sur!=='oubliercle'){sur='oubliercle';return'garde'}b.disabled=true;effacerC(K.c).then(ok=>{sur='';if(ok)garderK(null);if(vue==='cle'){voir();if(!ok)dire('cle',PAS[1])}});return'rien'},
+  jaicle(){vue='reprise';date0=false;return'haut'},
+  reprendre(b){reprendre(b);return'rien'},
   rejoindre(b){inscrire(b);return'rien'},
-  tri(b){tri=b.dataset.v;occupe=true},
   changenom(){forme=1;saisi=moi.n;return'haut'},
   quitter(b){if(sur!=='quitter'){sur='quitter';return'garde'}partirCl(b);return'rien'},
   objectifs(){but=null;vue='objectifs';compter=true;fait=null;coches=null;return'haut'},
@@ -1026,7 +1199,7 @@ const actes={
   met(b){const v=b.dataset.v,R=rechutes();if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee',g:undefined,q:undefined}]:[]);delete C.jours[sel];
     if(v==='o')C.jours[sel]=1;if(v==='r'&&!R.has(sel))C.e.push({id:uid(),t:+midi(sel),k:'rechute',s:'',note:'',sh:true,...(sel===auj()?{t2:Date.now()}:{})});if(v&&sel<C.depart)C.depart=sel},
   suppr(b){const i=b.dataset.v;if(sur!==i){sur=i;return'garde'}C.e=C.e.filter(x=>x.id!==i)},
-  vider(){if(sur!=='vider'){sur='vider';return'garde'}if(moi)partirCl();C=vide();vue='accueil';for(const i of ['q','v','z','s'])if($(i))$(i).open=false;return'haut'},
+  vider(){if(sur!=='vider'){sur='vider';return'garde'}if(moi)partirCl();if(K){effacerC(K.c);garderK(null)}C=vide();vue='accueil';for(const i of ['q','v','z','s'])if($(i))$(i).open=false;return'haut'},
   // Le message part vers un formulaire Google de Théo. S'il ne part pas (hors ligne, page bloquée), il est copié
   signaler(b){const z=$('avis'),t=z.value.trim();if(!t){info=['avis','Écris d\'abord ton message.'];return'rien'}
     if(b)b.disabled=true;dire('avis','Envoi en cours…');
@@ -1072,18 +1245,18 @@ document.addEventListener('click',e=>{
   if(info)dire(...info);
 });
 // Il écrit son record : le cadran se remplit sous ses yeux
-document.addEventListener('input',e=>{if(e.target.id==='nomc'){saisi=e.target.value.trim();document.querySelector('.moi .no').textContent=saisi||'Ton nom'}});
-document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='nomc'&&$('codec'))$('codec').focus();else if(/^(nomc|codec)$/.test(e.target.id))document.querySelector('[data-a="rejoindre"]').click()});
+document.addEventListener('input',e=>{if(e.target.id==='nomc'){saisi=e.target.value.trim();document.querySelector('.moi .qui b').textContent=saisi||'Ton nom'}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='nomc'&&$('codec'))$('codec').focus();else if(/^(nomc|codec|maclef)$/.test(e.target.id)){e.preventDefault();document.querySelector('[data-a="rejoindre"],[data-a="creercle"],[data-a="reprendre"]').click()}});
 document.addEventListener('input',e=>{if(e.target.id==='rec')app.querySelectorAll('.arrivee .tr').forEach((x,i)=>x.classList.toggle('o',i<(parseInt(e.target.value)||0)))});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rec')document.querySelector('[data-a="noterecord"]').click()});
 document.addEventListener('change',async e=>{
-  if(e.target.dataset.heure){const x=C.e.find(x=>x.id===e.target.dataset.heure);if(x){x.b=e.target.value===''?undefined:+e.target.value;sauver()}return}
+  if(e.target.dataset.heure){const x=C.e.find(x=>x.id===e.target.dataset.heure);if(x){x.b=e.target.value===''?undefined:+e.target.value;sauver();bientotC()}return}
   if(e.target.id!=='copie'||!e.target.files[0])return;let t='';try{t=await e.target.files[0].text()}catch{}
-  if(!remettre(t))return dire('sauve','Ce fichier n\'est pas une copie de tes chiffres.');sauver();const y=scrollY;voir();scrollTo(0,y);dire(...info);
+  if(!remettre(t))return dire('sauve','Ce fichier n\'est pas une copie de tes chiffres.');sauver();bientot();const y=scrollY;voir();scrollTo(0,y);dire(...info);
 });
 // Il revient dans l'outil : une envie en cours s'ouvre tout de suite sur son chrono
-const revenir=()=>{if(/^(bilan|palier)$/.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;cote='t';if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());voir();ouvrir()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.activeElement?.matches('textarea,input')){revenir();aJour();poster()}});
+const revenir=()=>{if(/^(bilan|palier|cle|reprise)$/.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;cote='t';if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());voir();ouvrir()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.activeElement?.matches('textarea,input')){revenir();aJour();poster();bientotC(1500)}else if(document.hidden&&K){clearTimeout(minC);copierC()}});
 // Le téléphone garde la page ouverte des jours : si le site a une version plus récente, elle se charge toute seule. Une seule tentative par version, jamais au milieu d'une saisie. Ses chiffres sont déjà enregistrés
 const ver=t=>/<meta name="version" content="(\w+)">/.exec(t)?.[1];
 async function aJour(){
@@ -1092,12 +1265,12 @@ async function aJour(){
     if(!v||v===moi)return;const n=sessionStorage.getItem('version');if(n===v+'!'||document.hidden||vue!=='accueil'||demo||coches||but||aide)return;
     sessionStorage.setItem('version',n===v?v+'!':v);n===v?location.replace('?v='+v):location.reload()}catch{}
 }
-addEventListener('storage',e=>{if(e.key===CLS){lireCl();if(vue==='classement')voir()}if(e.key===CLE&&!demo){C=lire()||vide();voir()}});
+addEventListener('storage',e=>{if(e.key===CLS){lireCl();if(vue==='classement')voir()}if(e.key===CLK)lireK();if(e.key===CLE&&!demo){C=lire()||vide();voir()}});
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({vue}));
 function demarrer(r){if(r?.vue==='calendrier')vue=r.vue;else if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());compter=false;voir();ouvrir()}
 hot?.ready?hot.ready(demarrer):demarrer(hot?.data);
-aJour();poster();
+aJour();poster();bientotC(2500);effacerC();
 }
 </script>
 </body>
