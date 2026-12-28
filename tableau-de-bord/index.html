@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="44a0873676">
+<meta name="version" content="2203226f22">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -103,35 +103,36 @@ button:disabled{cursor:default}
 .puces button{border-radius:12px;background:#e3e4e8;color:#0b0b0d;font-size:16px}
 .puces [aria-pressed=true]{background:#0b0b0d;color:#fff;font-weight:600}
 .deux{display:grid;grid-template-columns:auto 1fr;gap:8px}
-.tuiles{flex:none;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(80px,14.2vh,124px);gap:8px;margin-top:10px}
-.c{grid-column:span 2;display:flex;flex-direction:column;padding:10px 11px 11px;border-radius:17px;background:linear-gradient(#1b1d22,#121316);box-shadow:inset 0 0 0 1px rgb(88 180 255/.13),inset 0 1px rgb(255 255 255/.07);overflow:hidden}
-.c.demi{grid-column:span 3}
-.c h2{font-size:13.5px;line-height:1.15;font-weight:500;color:var(--gris);white-space:nowrap}
-.c .n{margin-top:5px;font-size:14.5px;white-space:nowrap}
-.c .n strong{margin-right:4px;font-size:clamp(30px,5vh,42px)}
-.c .viz{display:flex;align-items:stretch;gap:3px;margin-top:auto;height:12px}
-.c .viz i{flex:1;border-radius:3px;background:#2a2c32}
-.c .viz .x{background:var(--bleu)}
-.c .viz .r{background:none;box-shadow:inset 0 0 0 1.5px #7d8088}
-.c .viz.une{overflow:hidden;border-radius:4px;background:#2a2c32}
-.c .viz.une u{border-radius:4px;background:var(--bleu)}
-.c .viz.hautes{align-items:flex-end;height:24px}
-.c .p{margin-top:3px;color:var(--gris);font-size:13.5px;line-height:1.15;white-space:nowrap}
-.c.vide .n,.c .vide{color:#6d7078}
-.sept{display:flex;align-items:flex-end;gap:4px;flex:1;margin-top:8px}
-.sept span{flex:1;display:flex;flex-direction:column;gap:4px;height:100%;max-height:62px;color:#8f929a;font-size:12.5px;line-height:1;text-align:center}
-.sept i{flex:1;display:grid;place-items:center;border-radius:6px;background:#22242a;font-style:normal}
-.sept .x{background:var(--bleu)}
-.sept .r{background:none;box-shadow:inset 0 0 0 1.5px #7d8088}
-.sept .r::after{content:"×";color:#a3a6ad;font-size:17px;line-height:0}
-.sept .a{background:linear-gradient(to top,var(--bleu2) var(--f),#22242a 0);box-shadow:inset 0 0 0 1.5px var(--bleu)}
-.sept .ce{color:#fff;font-weight:600}
-.c .ligne{display:flex;justify-content:space-between;align-items:baseline;gap:6px;color:#fff;font-size:14px;font-weight:600;line-height:1.15;white-space:nowrap}
-.c .ligne+.viz{margin-top:5px;gap:2px;height:clamp(9px,1.9vh,17px)}
-.c .viz+.ligne{margin-top:auto}
-.c .ligne+.viz i{background:var(--k);opacity:var(--o)}
-.c svg{flex:1;min-height:0;width:100%;margin-top:7px;overflow:visible}
-.c svg path{vector-effect:non-scaling-stroke}
+.tuiles{flex:none;display:grid;grid-auto-rows:1fr;height:calc(2*clamp(80px,14.2vh,124px) + 8px);margin-top:10px;padding:5px 15px;border-radius:19px;background:linear-gradient(#1b1d22,#121316);box-shadow:inset 0 0 0 1px rgb(88 180 255/.13),inset 0 1px rgb(255 255 255/.07);color:var(--gris);font-size:14px;line-height:1.15;overflow:hidden}
+.l{display:grid;grid-template-columns:102px 1fr 88px;align-items:center;gap:12px;min-height:0;white-space:nowrap}
+.l+.l{border-top:1px solid #24262c}
+.l.sept{grid-template-columns:102px 1fr}
+.l .v{text-align:right;color:#fff;font-size:13.5px;font-weight:600}
+.l .v strong{font-size:25px;font-weight:700;font-stretch:75%;font-variant-numeric:tabular-nums;vertical-align:-2px}
+.l .vide{color:var(--gris);font-weight:500}
+.viz{display:flex;gap:3px;height:12px}
+.viz i{flex:1;border-radius:3px;background:#2a2c32}
+.viz .x{background:var(--bleu)}
+.viz .y{background:var(--bleu2)}
+.viz.une{overflow:hidden;border-radius:4px;background:#2a2c32}
+.viz.une u{border-radius:4px;background:var(--bleu)}
+.viz.hautes{align-items:flex-end;height:22px}
+.viz.vingt{gap:2px;height:14px}
+.viz.vingt i{border-radius:2px;background:var(--bleu);opacity:var(--o)}
+.viz.jrs{gap:5px;height:25px}
+.jrs i{display:grid;place-items:center;border-radius:7px;background:#22242a;color:#8f929a;font-style:normal;font-size:12px;font-weight:600}
+.jrs .x{color:#0b0b0d}
+.jrs .r{background:none;box-shadow:inset 0 0 0 1.5px #7d8088}
+.jrs .a{color:#fff;background:linear-gradient(to right,var(--bleu2) var(--f),#22242a 0);box-shadow:inset 0 0 0 1.5px var(--bleu)}
+/* Un appui sur le cadran passe du total aux jours d'affilée, les 2 points disent où il est */
+.cote{position:absolute;inset:0;z-index:2;min-height:0;padding:0;border-radius:40px;background:none;-webkit-tap-highlight-color:transparent}
+.cote:focus-visible{outline:none}
+@media(hover:hover){.cadran:has(.cote:focus-visible) .pts{outline:2px solid #fff;outline-offset:6px;border-radius:9px}}
+.pts{display:flex;gap:7px;width:max-content;margin:9px auto 0}
+.pts i{width:7px;height:7px;border-radius:50%;background:#59626f}
+.pts .x{background:#fff}
+.vire .o,.vire .a{animation:tr .3s backwards;animation-delay:calc(var(--i)*9ms)}
+.vire .coeur{animation:monte .3s cubic-bezier(.2,.8,.2,1)}
 .t{display:flex;flex-direction:column;padding:14px 15px 13px;border-radius:20px;background:linear-gradient(#1c1d22,#131417);box-shadow:inset 0 1px rgb(255 255 255/.07)}
 .t h2{font-size:15px;font-weight:500;color:var(--gris)}
 .n{color:#fff;font-size:17px;font-weight:600;line-height:1}
@@ -144,9 +145,9 @@ button:disabled{cursor:default}
 .ev select{min-height:44px;padding:0 10px;border:0;border-radius:12px;background:var(--plan2);color:#fff;font:inherit;font-size:16px}
 .ouvre .tr:not([class="tr"]){animation:tr .4s backwards;animation-delay:calc(var(--i)*20ms)}
 @keyframes tr{from{opacity:0;stroke-width:1}}
-.ouvre .viz>*,.ouvre .c svg{animation:haut .6s .25s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:left}
+.ouvre .viz>*{animation:haut .6s .25s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:left}
 @keyframes haut{from{transform:scaleX(0);opacity:0}}
-.ouvre .c{animation:lever .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*70ms)}
+.ouvre .l{animation:lever .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*70ms)}
 @keyframes lever{from{transform:translateY(14px);opacity:0}}
 .pop{animation:pop .6s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--p)*50ms)}
 @keyframes pop{0%{opacity:0;stroke-width:1}60%{stroke-width:15}}
@@ -302,25 +303,25 @@ ol.faire li{counter-increment:n;display:flex;gap:14px;padding:12px 16px;border-r
 ol.faire li::before{content:counter(n);color:var(--gris);font-weight:600}
 ol.faire .ic{width:21px;height:21px;vertical-align:-4px}
 
-@media(max-height:700px){.but{font-size:16px}.c{padding:8px 10px 9px}.c .viz.hautes{height:16px}.c:not(.vide) .p{display:none}.scene{margin-top:0}.dock{margin:8px 0}.tuiles{margin-top:8px;gap:7px}}
-/* Petit téléphone encore dans Safari : le cadran et les 3 chiffres, le reste revient avec l'icône */
-@media(max-height:610px){.but{font-size:15px;margin-top:6px}.plus,.tuiles .demi{display:none}.nav button{min-height:50px}[data-fige][data-nav] main{padding-bottom:calc(56px + env(safe-area-inset-bottom))}}
+@media(max-height:700px){.but{font-size:16px}.scene{margin-top:0}.dock{margin:8px 0}.tuiles{margin-top:8px}.viz.hautes{height:19px}}
+/* Petit téléphone encore dans Safari : 3 lignes, le reste revient avec l'icône */
+@media(max-height:610px){.but{font-size:15px;margin-top:6px}.plus,.l.fin{display:none}.tuiles{height:98px}.pts{margin-top:5px}.nav button{min-height:50px}[data-fige][data-nav] main{padding-bottom:calc(56px + env(safe-area-inset-bottom))}}
 @media(max-height:760px){.sommet{width:min(100%,43vh);margin-top:4px}.sommet h1{font-size:16px}.but1 .dit{font-size:17.5px}.route{margin:14px 0 7px}.route li{width:40px;height:40px;font-size:15px}.ecran h1{font-size:23px}.ecran h1 strong{font-size:min(40vw,24vh)}.ecran h1 strong.gros{font-size:min(32vw,19vh)}.ecran .dit{margin-top:8px;font-size:18px}.vue{margin-bottom:22px}.jours{width:min(100%,27vh);gap:4px}.jours i{border-radius:5px}}
 @media(max-height:600px){.but1:not(.proche) .sommet{width:37vh}.but1:not(.proche) .sommet h1{font-size:13.5px}}
 /* Téléphone couché : le cadran à gauche, les chiffres à droite */
-@media(max-height:500px) and (min-width:560px){[data-fige][data-nav] main{max-width:none;padding-inline:max(16px,env(safe-area-inset-left))}.bord{display:grid;grid-template:1fr auto/1fr 1.4fr;gap:0 16px}.gauche{grid-area:1/1/3;height:100%}.gauche .but{display:none}.tuiles{align-self:center;margin:0}.dock{margin:6px 0}}
-@media(max-width:380px){.c{padding-inline:9px}.c h2,.c .p{font-size:13px}}
-@media(max-width:350px){.b{padding-inline:12px}.jour .b{padding-inline:12px}.jour{padding-left:14px}.dock{gap:6px}.dock .b{font-size:16px;padding-inline:8px}.t{padding-inline:12px}.n strong{font-size:38px}.c{padding-inline:8px}.c h2,.c .p{font-size:12px}.c .ligne{font-size:12px}.tranches button{font-size:14px}}
+@media(max-height:500px) and (min-width:560px){[data-fige][data-nav] main{max-width:none;padding-inline:max(16px,env(safe-area-inset-left))}.bord{display:grid;grid-template:1fr auto/1fr 1.4fr;gap:0 16px}.gauche{grid-area:1/1/3;height:100%}.gauche .but{display:none}.tuiles{align-self:center;height:min(100%,180px);margin:0}.l.fin{display:grid}.dock{margin:6px 0}}
+@media(max-width:374px){.dock .b{padding-inline:8px;white-space:nowrap}}
+@media(max-width:350px){.b{padding-inline:12px}.jour .b{padding-inline:12px}.jour{padding-left:14px}.dock{gap:6px}.dock .b{font-size:16px;padding-inline:8px}.t{padding-inline:12px}.n strong{font-size:38px}.tuiles{padding-inline:12px;font-size:13px}.l,.l.sept{grid-template-columns:92px 1fr 80px;gap:9px}.l.sept{grid-template-columns:92px 1fr}.l .v{font-size:12.5px}.viz.jrs{gap:3px}.tranches button{font-size:14px}}
 @media(min-width:860px){
 [data-e=accueil] main{max-width:1140px;padding:20px 32px 84px}
 .bord{display:grid;grid-template:1fr auto/1fr 1.1fr;gap:0 32px}
 .gauche{min-height:0;height:100%}
-.tuiles{grid-area:1/2/3;align-self:center;grid-auto-rows:clamp(110px,24vh,190px);gap:14px;margin:0}
+.tuiles{grid-area:1/2/3;align-self:center;height:clamp(250px,52vh,420px);margin:0;padding:10px 26px;font-size:17px}
+.l{grid-template-columns:150px 1fr 130px;gap:22px}.l.sept{grid-template-columns:150px 1fr}.l .v{font-size:16px}.l .v strong{font-size:38px}
 .dock{grid-area:2/1}
 .but{font-size:20px}
-.c{padding:18px 20px}.c h2,.c .p,.c .ligne{font-size:16px}.c .n{font-size:17px;margin-top:9px}.c .n strong{font-size:52px}.c .viz{height:20px}.c .ligne+.viz{height:22px}}
+.viz{height:18px}.viz.hautes{height:38px}.viz.vingt{height:22px}.viz.jrs{height:38px;gap:8px}.jrs i{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:340px){.tuiles .c h2,.tuiles .c .p{font-size:11px;letter-spacing:-.02em}}
 </style>
 </head>
 <body>
@@ -472,7 +473,7 @@ const recordV=()=>`${premier?tete():fermer('Revenir en arrière')}<div class="sc
 // La phrase parle du même chiffre que le cadran : son total
 function phrase(S,R){
   if(!S.now)return R.has(auj())?restent().trim()||'Ta nouvelle série a commencé.':'Une série commence. Aujourd\'hui est son premier jour.';
-  const n=total(),b=apres('t',n);return`Encore ${pl(b-n,'jour')} et tu es à ${jusqua('t',b)} au total.`;
+  const n=affiche(),b=apres(cote,n);return`Encore ${pl(b-n,'jour')} et tu es à ${jusqua(cote,b)} ${cote==='s'?'d\'affilée':'au total'}.`;
 }
 const moitie=l=>{const s=[...l].sort((a,b)=>a-b);return s[s.length>>1]};
 const fin=R=>R.has(auj())?auj():plus(auj(),-1);
@@ -500,7 +501,7 @@ const recents=f=>C.e.filter(f).sort((a,b)=>b.t-a.t).slice(0,50);
 function calculs(R){
   const l=C.e.filter(x=>(passe(x)||rech(x))&&!(x.sh&&cle(x.t)<C.depart)).sort((a,b)=>b.t-a.t).slice(0,50),ok=l.length>2&&l.some(x=>x.k!=='rechute'),p=l.filter(passe).length;
   return{ok,reste:Math.max(1,3-l.length),dix:p===l.length?10:!p?0:Math.min(9,Math.max(1,Math.round(10*p/l.length))),
-    he:auxHeures(recents(x=>x.k==='envie'||x.k==='victoire').map(x=>heureDe(x.t))),hr:auxHeures(recents(x=>rech(x)&&(!x.sh||x.b!==undefined)).map(x=>x.sh?[x.b,x.b+1,x.b+2]:heureDe(x.t2||x.t))),
+    he:auxHeures(recents(x=>x.k==='envie'||x.k==='victoire').map(x=>heureDe(x.t))),
     d:durees().reverse().map(x=>Math.max(1,Math.round(x/6e4))),h:habitude(),W:semaines(R)};
 }
 // Une phrase tirée de ses chiffres, une différente chaque jour
@@ -508,7 +509,7 @@ function lecture(S,R,X){
   const at=attente().length;if(at>1||at&&!S.now)return'Réponds juste en dessous pour mettre tes chiffres à jour.';
   const dh=debutH();if(dh>=0)return phraseH(dh);
   if(C.depart>auj())return'Ton premier jour commence demain matin.';
-  const r=apres('t',total())-total();if(R.has(auj())||r<4||!S.now)return phrase(S,R);
+  const r=apres('t',total())-total();if(cote==='s'||R.has(auj())||r<4||!S.now)return phrase(S,R);
   const l=[phrase(S,R)],w=X.W.at(-1),a=X.W.at(-5)||X.W[0];
   if(w&&a.i-w.i>1&&w.v>a.v)l.push(`Il y a ${a.i-w.i} semaines, tu passais ${pl(a.v,'jour')} sur 7 sans rechute. Maintenant, c'est ${w.v}.`);
   if(X.h)l.push(`Quand une envie arrive, elle passe en ${X.h} min.`);
@@ -534,12 +535,15 @@ function bandeau(){
 }
 const frais=()=>fait&&Date.now()-fait.a<900;
 // Le cadran : son total au centre, qui ne redescend jamais, et l'arc qui va d'un palier au suivant. Dessous, sa série en cours défile à la seconde
-const allumes=()=>{const n=total();return Math.floor(30*avance('t',n,apres('t',n),partJour()))};
+// Le cadran montre son total, ou ses jours d'affilée quand il appuie dessus. Il se rouvre toujours sur le total, qui ne redescend jamais
+let cote='t',vire=false;
+const affiche=()=>cote==='s'?series().now:total();
+const allumes=()=>{const n=affiche();return Math.floor(30*avance(cote,n,apres(cote,n),partJour()))};
 function cadran(R){
   const dh=debutH();if(dh>=0)return cadranH(dh);
-  const n=total(),a=palierAvant('t',n),b=apres('t',n),q=allumes(),v=frais()&&fait.plus?Math.max(0,Math.floor(30*(n-fait.plus-a)/(b-a))):30,d=debutSerie(series());
+  const s=cote==='s',S=series(),T=total(),n=s?S.now:T,a=palierAvant(cote,n),b=apres(cote,n),q=allumes(),v=!s&&!vire&&frais()&&fait.plus?Math.max(0,Math.floor(30*(n-fait.plus-a)/(b-a))):30,d=debutSerie(S),dit=s?'d\'affilée':'au total',tourne=vire;vire=false;
   const t=Array.from({length:30},(_,i)=>`<path class="tr${i<q?' o':i===q?' a':''}${i<q&&i>=v?' pop':''}" style="--i:${i};--p:${i-v}" d="M${pointC(116,i/29)}L${pointC(136,i/29)}"/>`).join('');
-  return`<div class="cadran" data-q="${auj()}:${q}"><svg viewBox="0 0 320 262" role="img" aria-label="${pl(n,'jour')} au total, prochain palier à ${jusqua('t',b)}">${decor()}${t}</svg><h1 class="coeur"><strong class="${n>999?'gros':''}${v<30?' monte':''}" data-n="${n}">${n}</strong>jour${n>1?'s':''} au total</h1><div class="bouts"><span>${a?jusqua('t',a):'Départ'}</span><p class="vif">Série en cours<b data-vif="${d}">${duree(Date.now()-d)}</b></p><span>${jusqua('t',b)}</span></div></div>`;
+  return`<div class="cadran${tourne?' vire':''}" data-q="${auj()}:${q}"><svg viewBox="0 0 320 262" role="img" aria-label="${pl(n,'jour')} ${dit}, prochain palier à ${jusqua(cote,b)}">${decor()}${t}</svg><h1 class="coeur"><strong class="${n>999?'gros':''}${v<30?' monte':''}" data-n="${n}">${n}</strong>jour${n>1?'s':''} ${dit}<span class="pts" aria-hidden="true"><i${s?'':' class="x"'}></i><i${s?' class="x"':''}></i></span></h1><div class="bouts"><span>${a?jusqua(cote,a):'Départ'}</span><p class="vif">${s?`Au total<b>${pl(T,'jour')}</b>`:`Série en cours<b data-vif="${d}">${duree(Date.now()-d)}</b>`}</p><span>${jusqua(cote,b)}</span></div><button class="cote" data-a="cote" aria-label="${s?'Afficher le total':'Afficher les jours d\'affilée'}"></button></div>`;
 }
 // Les 3 premiers jours, sa série s'affiche en heures : le chiffre monte dès la première.
 // Une rechute sans heure compte jusqu'à minuit : l'outil n'en annonce jamais plus que ce qu'il a tenu
@@ -566,17 +570,15 @@ function cadranH(h){
   const c=capH(h),n=Math.floor(h/(c/24)),t=Array.from({length:24},(_,i)=>{const w=(140+260*i/23)*Math.PI/180,x=r=>(160+r*Math.cos(w)).toFixed(1)+' '+(146+r*Math.sin(w)).toFixed(1);return`<path class="tr${i<n?' o':i===n?' a':''}" style="--i:${i}" d="M${x(116)}L${x(136)}"/>`}).join('');
   return`<div class="cadran"><svg viewBox="0 0 320 262" role="img" aria-label="${pl(h,'heure')} sur ${c}">${decor()}${t}</svg><h1 class="coeur"><strong${h?` data-n="${h}">${h}`:'>1<small style="font-size:.45em">re</small>'}</strong>${h?`heure${h>1?'s':''} sans rechute`:'heure en cours'}<span class="defile" aria-hidden="true" data-defile="${depuis()}" data-h="${h}">${minSec(Date.now()-depuis())}</span></h1><p class="bouts"><span>Départ</span><b></b><span>${c} heures</span></p></div>`;
 }
-// Le panneau : 5 cases, toujours là. Une case sans assez de notes reste éteinte et dit ce qu'il lui manque
-const ton=(i,t,n,u,v,p='',w='')=>`<section class="c${w}${n==='–'?' vide':''}" style="--i:${i}"><h2>${t}</h2><p class="n"><strong${/^\d+$/.test(n)?` data-n="${n}"`:''}>${n}</strong>${n==='–'?'':u}</p>${v}${p?`<p class="p">${p}</p>`:''}</section>`;
-const crans=(n,x)=>`<div class="viz" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i${i<x?' class="x"':''}></i>`).join('')}</div>`;
+// Sous le cadran : 5 lignes, toujours là. Une ligne sans assez de notes reste éteinte et dit ce qu'il lui manque
+const ligne=(i,t,c,v,n,u,q,w='')=>`<div class="l${w}" style="--i:${i}"><span>${t}</span><div class="viz${c}" aria-hidden="true">${v}</div><span class="v${q?' vide':''}">${q?`dans ${pl(q,'envie')}`:u===''?n:`<strong${n>0?` data-n="${n}"`:''}>${n}</strong> ${u}`}</span></div>`;
 function tuiles(S,R,X){
-  const L=Math.max(0,...S.avant),m0=Math.max(L,S.now),D=X.d.slice(-9),K=Array.from({length:7},(_,i)=>plus(auj(),i-6)),manque=Math.max(1,3-X.d.length);
-  const record=ton(0,'Ton record',m0||'–',m0>1?'jours':'jour',`<div class="viz une" aria-hidden="true"><u style="width:${S.now>L?100:100*S.now/(L+1)}%"></u></div>`,S.now>L?'En ce moment':L?`Encore ${pl(L+1-S.now,'jour')}`:'');
-  const bande=(t,x,c)=>`<p class="ligne"><span>${t}</span><span${x.N>2?'':' class="vide"'}>${x.N>2?x.h<0?'à toute heure':creneau(x.h):'–'}</span></p><div class="viz" style="--k:${c}" aria-hidden="true">${x.T.map((_,i)=>`<i style="--o:${x.N>2?(.16+.84*x.T[(i+6)%24]/Math.max(...x.T)).toFixed(2):.13}"></i>`).join('')}</div>`;
-  const W=X.W,W3=W.length>2,m=W.length-1,px=i=>100*i/m,py=v=>38-36*v/7;let d='';
-  if(W3){d=`M0 ${py(W[0].v)}`;for(let i=1;i<=m;i++){const h=(px(i-1)+px(i))/2;d+=`C${h} ${py(W[i-1].v)} ${h} ${py(W[i].v)} ${px(i)} ${py(W[i].v)}`}}
-  return`<div class="tuiles">${record}${ton(1,'Envies passées',X.ok?X.dix:'–','sur 10',crans(10,X.ok?X.dix:0),X.ok?'':`Encore ${pl(X.reste,'envie')}`)}${ton(2,'Une envie dure',X.h||'–','min',`<div class="viz hautes" aria-hidden="true">${(X.h?D:[4,7,5,9,6,8,5]).map((n,i,l)=>`<i${X.h&&i===l.length-1?' class="x"':''} style="height:${Math.round(100*n/Math.max(...l))}%${X.h&&i<l.length-1?';background:var(--bleu2)':''}"></i>`).join('')}</div>`,X.h?'':`Encore ${pl(manque,'envie')}`)}
-  <section class="c demi" style="--i:3">${bande('Envies',X.he,'#58b4ff')}${bande('Rechutes',X.hr,'#e6e7ea')}</section>${W3?ton(4,'Jours par semaine',W[m].v,'sur 7',`<svg viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label="${W.map(x=>x.v).join(', ')} jours sur 7, semaine après semaine"><path d="${d}V40H0Z" fill="#58b4ff" fill-opacity=".16"/><path d="${d}" fill="none" stroke="#58b4ff" stroke-width="3" stroke-linecap="round"/></svg>`,'',' demi'):`<section class="c demi" style="--i:4"><h2>7 derniers jours</h2><div class="sept" role="img" aria-label="${K.map(k=>`${date(k,{weekday:'long'})} ${R.has(k)?'rechute':C.jours[k]?'sans rechute':k===auj()?'en cours':'rien'}`).join(', ')}">${K.map(k=>`<span${k===auj()?' class="ce"':''}><i class="${R.has(k)?'r':C.jours[k]?'x':k===auj()?'a':''}"${k===auj()?` style="--f:${Math.round(100*partJour())}%"`:''}></i>${'DLMMJVS'[midi(k).getDay()]}</span>`).join('')}</div></section>`}</div>`;
+  const L=Math.max(0,...S.avant),m0=Math.max(L,S.now),D=X.d.slice(-9),K=Array.from({length:7},(_,i)=>plus(auj(),i-6)),E=X.he,okE=E.N>2,M=Math.max(...E.T),part=n=>Array.from({length:n});
+  return`<div class="tuiles">${ligne(0,'Ton record',' une',`<u style="width:${S.now>L?100:100*S.now/(L+1)}%"></u>`,m0,'j')}${
+  ligne(1,'Envies passées','',part(10).map((_,i)=>`<i${X.ok&&i<X.dix?' class="x"':''}></i>`).join(''),X.dix,'sur 10',X.ok?0:X.reste)}${
+  ligne(2,'Une envie dure',' hautes',(X.h?D:[4,7,5,9,6,8,5]).map((n,i,l)=>`<i${X.h?` class="${i===l.length-1?'x':'y'}"`:''} style="height:${Math.round(100*n/Math.max(...l))}%"></i>`).join(''),X.h,'min',X.h?0:Math.max(1,3-X.d.length),' fin')}${
+  ligne(3,'Tes heures',' vingt',E.T.map((_,i)=>`<i style="--o:${okE?(.16+.84*E.T[(i+6)%24]/M).toFixed(2):.13}"></i>`).join(''),E.h<0?'à toute heure':creneau(E.h),'',okE?0:3-E.N,' fin')
+  }<div class="l sept" style="--i:4"><span>7 derniers jours</span><div class="viz jrs" role="img" aria-label="${K.map(k=>`${date(k,{weekday:'long'})} ${R.has(k)?'rechute':C.jours[k]?'sans rechute':k===auj()?'en cours':'rien'}`).join(', ')}">${K.map(k=>`<i class="${R.has(k)?'r':C.jours[k]?'x':k===auj()?'a':''}"${k===auj()?` style="--f:${Math.round(100*partJour())}%"`:''}>${'DLMMJVS'[midi(k).getDay()]}</i>`).join('')}</div></div></div>`;
 }
 const carteMois=()=>{const M=+auj().slice(8)<8&&aVoir();return(M?`<button class="carte" data-a="mois1" data-v="${M}">Ton mois ${deMois(M)}${ic('d')}</button>`:'')};
 // Un seul écran figé. Sous le cadran, une seule chose à la fois : une question à répondre, son mois à voir, ou sa phrase du jour
@@ -794,6 +796,7 @@ const actes={
     const p=/^pa/.test(vue)&&but;but=null;premier=false;if(demo){C=demo;demo=null}fait=null;coches=null;
     if(p&&!p.neuf){vue='objectifs';return p.y}
     vue='accueil';if(p){const M=aVoir();if(M>vuMois())ouvrirMois(M)}return'haut'},
+  cote(){cote=cote==='t'?'s':'t';vire=true},
   objectifs(){but=null;vue='objectifs';compter=true;fait=null;coches=null;return'haut'},
   palier(b){const[k,e]=b.dataset.v.split(':');but={k,e:+e,y:scrollY};vue='palier';compter=true;fait=null;return'haut'},
   calendrier(){but=null;vue='calendrier';fait=null;coches=null;mois=sel='';return'haut'},
@@ -868,7 +871,7 @@ function remettre(t){
   info=['sauve','Tes notes et tes jours sont en place.'];return true;
 }
 document.addEventListener('click',e=>{
-  const b=e.target.closest('button,[data-a]');if(!b||b.disabled)return;const{a,v}=b.dataset;if(!actes[a])return;
+  const b=e.target.closest('button,[data-a]');if(!b||b.disabled)return;const{a,v}=b.dataset;if(!actes[a])return;if(a!=='cote')cote='t';
   info='';const y=scrollY,ym=app.scrollTop,av=photo(),suite=premier,r=actes[a](b),ap=photo();
   if(av!==ap&&!demo&&a!=='exemple'&&a!=='accueil'&&!['cause','passer'].includes(a)&&!(suite&&/record$/.test(a)))retenir(FAITS[a]?{a:Date.now(),q:a,avant:av}:null);
   if(r!=='rien'){
@@ -889,7 +892,7 @@ document.addEventListener('change',async e=>{
   if(!remettre(t))return dire('sauve','Ce fichier n\'est pas une copie de tes chiffres.');sauver();const y=scrollY;voir();scrollTo(0,y);dire(...info);
 });
 // Il revient dans l'outil : une envie en cours s'ouvre tout de suite sur son chrono
-const revenir=()=>{if(/^(bilan|palier)$/.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());voir();ouvrir()};
+const revenir=()=>{if(/^(bilan|palier)$/.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;cote='t';if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());voir();ouvrir()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.activeElement?.matches('textarea,input')){revenir();aJour()}});
 // Le téléphone garde la page ouverte des jours : si le site a une version plus récente, elle se charge toute seule. Une seule tentative par version, jamais au milieu d'une saisie. Ses chiffres sont déjà enregistrés
 const ver=t=>/<meta name="version" content="(\w+)">/.exec(t)?.[1];
