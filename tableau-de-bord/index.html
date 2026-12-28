@@ -446,14 +446,14 @@ const barres=(l,x)=>{const m=Math.max(1,...l);return`<div class="v" aria-hidden=
 function tuiles(S,R,X){
   const L=Math.max(0,...S.avant),b=objectif(S),E=X.E,v=E.slice(-7),k=E.length>>1,d0=E.length>3?Math.round(moy(E.slice(0,k))):0,m=E.length?Math.round(moy(E.slice(-5))):0,D=X.d.slice(-9),t0=X.d.length>5?moitie(X.d.slice(0,3)):0;
   const he=heures(S),serie=tuile('Série en cours',he<0?S.now:he||'1<small style="font-size:.45em">re</small>',he<0?S.now>1?'jours':'jour':he>1?'heures':'heure',b<15?`<div class="v k" aria-hidden="true">${Array.from({length:b},(_,i)=>`<i${i<S.now?' class="x"':''}></i>`).join('')}</div>`:`<div class="v k plein" aria-hidden="true"><i><u style="width:${100*S.now/b}%"></u></i></div>`,S.now>L||!L?L?`Record battu, il était de ${L}`:`Prochain palier à ${pl(b,'jour')}`:`Record de ${pl(L,'jour')}`,C.record===undefined?'<button class="lien" data-a="record" style="padding:0;font-size:15px;line-height:1.3;text-align:left">Ajouter mon record d\'avant</button>':'');
-  const entre=E.length>2&&m?tuile('Entre 2 rechutes',m,m>1?'jours':'jour',barres([...v,S.now],v.length),d0&&m>d0?`C'était ${pl(d0,'jour')} au début`:'En moyenne'):tuile('Rechutes',notees(),'','','Depuis que tu as commencé');
+  const entre=E.length>2&&m?tuile('Entre 2 rechutes',m,m>1?'jours':'jour',barres([...v,S.now],v.length),d0&&m>d0?`C'était ${pl(d0,'jour')} au début`:'En moyenne'):tuile(notees()>1?'Rechutes':'Rechute',notees(),'','','Depuis que tu as commencé');
   const moments=`<ul class="mom">${MOMENTS.map((q,i)=>`<li${X.n[i]===X.m&&X.m?' class="m"':''}><i><u style="height:${X.m?100*X.n[i]/X.m:0}%"></u></i><b style="color:inherit">${X.N?Math.round(100*X.n[i]/X.N):0} %</b><br>${q[0]}</li>`).join('')}</ul>`;
   const envies=X.ok?tuile('Laissées passer',X.dix,'envies sur 10',`<div class="v k" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i${i<X.dix?' class="x"':''}></i>`).join('')}</div>`)
     +(X.h?tuile('Durée d\'une envie',X.h,'min',barres(D,D.length-1),t0>X.h?`C'était ${t0} min au début`:''):`<section class="t"><h2>Durée d'une envie</h2><p class="p" style="color:var(--doux);font-size:15px">${X.d.length?`Encore ${pl(3-X.d.length,'envie')} avec le chrono pour la calculer.`:'Lance le chrono à chaque envie pour la calculer.'}</p></section>`)
     +(X.N>2?`<section class="t w"><div class="duo"><div><h2>Tes envies arrivent</h2><p class="n" style="margin-top:8px"><strong>${X.seul>=0?MOMENTS[X.seul][3]:'à tout moment'}</strong></p></div>${moments}</div></section>`:'')
     :`<section class="t w"><h2>Tes envies</h2><div class="v fant" aria-hidden="true">${[35,60,45,80,55,95,70,50,65,40,75,30].map(x=>`<i style="height:${x}%;max-width:none;background:#3a3d45"></i>`).join('')}</div><p class="p" style="color:var(--doux);font-size:15.5px;margin-top:12px">Encore ${pl(X.reste,'envie')} à noter, et tu vois ici combien de temps elles durent, à quel moment elles arrivent et combien tu en laisses passer.</p></section>`;
   // Au début, une case ne s'affiche que si elle a quelque chose à dire
-  const z=!total()&&he>=0,l=(z?notees()?entre.replace('class="t"','class="t w"'):'':serie+entre)+(X.reste<3||gagnes(R).length>2?envies:'')+courbe(X.W);
+  const z=!total()&&he>=0,l=(z?'':serie+entre)+(X.reste<3||gagnes(R).length>2?envies:'')+courbe(X.W);
   return l&&`<div class="tuiles">${l}</div>`;
 }
 function courbe(W){
@@ -465,7 +465,7 @@ function courbe(W){
 const carteMois=()=>{const M=+auj().slice(8)<8&&aVoir();return(M?`<button class="carte" data-a="mois1" data-v="${M}">Ton mois ${deMois(M)}${ic('d')}</button>`:'')};
 function accueil(){
   const S=series(),R=rechutes(),X=calculs(R),c=cours(),T=tuiles(S,R,X);
-  return`${tete(`<span class="outils">${total()?`<button class="rond" data-a="partage" aria-label="Partager ma progression">${ic('partage')}</button>`:''}<button class="rond" data-a="calendrier" aria-label="Ouvrir le calendrier">${ic('cal')}</button></span>`)}<div class="bord${T?'':' seule'}"><div>${cadran(R)}<p class="but">${lecture(S,R,X)}</p>${bandeau()}${carteMois()}
+  return`${tete(`<span class="outils">${total()?`<button class="rond" data-a="partage" aria-label="Partager ma progression">${ic('partage')}</button>`:''}<button class="rond" data-a="calendrier" aria-label="Ouvrir le calendrier">${ic('cal')}</button></span>`)}<div class="bord${T?'':' seule'}"><div>${cadran(R)}<p class="but">${lecture(S,R,X)}</p>${debutH()>=0&&notees()?`<p class="g s" style="margin-top:8px;text-align:center">${pl(notees(),'rechute')} depuis que tu as commencé</p>`:''}${bandeau()}${carteMois()}
   <div class="dock"><button class="b" data-a="rechute">J'ai rechuté</button><button class="b fort" data-a="envie">${vive(c)?`Envie en cours <span data-chrono="${c.t}">${horloge(Date.now()-c.t)}</span>`:'J\'ai une envie'}</button></div></div>${T}</div>`;
 }
 // À l'ouverture, les chiffres se calculent sous ses yeux, une seule fois
