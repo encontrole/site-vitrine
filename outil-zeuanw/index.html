@@ -2,12 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="973be154eb">
+<meta name="version" content="5b372e8ddd">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(/^#code=/.test(location.hash)&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.querySelector('link[rel=manifest]').remove()</script>
-<link rel="apple-touch-icon" href="icone-180.png">
-<link rel="icon" href="icone-180.png">
+<link rel="apple-touch-icon" href="icone-180.png?v=2">
+<link rel="icon" href="icone-180.png?v=2">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
 <meta name="robots" content="noindex">
@@ -168,6 +168,21 @@ button:disabled{cursor:default}
 .place sup{font-size:.45em;vertical-align:.75em;line-height:0}
 .ec{width:18px;height:18px;flex:none;fill:currentColor}
 .recu{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:12px 16px;border-radius:17px;background:#183149;color:#fff;font-size:16px;font-weight:600;line-height:1.3}
+/* Le noyau : la force reçue et envoyée. Toujours bleu, quel que soit le grade */
+.ny{display:block;flex:none;width:var(--n,96px);aspect-ratio:1;overflow:visible}.ny circle,.ny g{transform-box:view-box;transform-origin:center}
+.ny .ha{animation:nyh 4.5s ease-in-out infinite}.ny g{animation:nyt var(--v,90s) linear infinite}.ny g:nth-of-type(even){animation-direction:reverse}
+@keyframes nyh{50%{opacity:.55}}@keyframes nyt{to{transform:rotate(1turn)}}
+.pf{flex:none;width:calc(5px + 2px*var(--k));height:calc(5px + 2px*var(--k));border-radius:50%;background:radial-gradient(circle,#fff 12%,#a9d8ff 42%,#3f8fd8);box-shadow:0 0 calc(3px + 2px*var(--k)) var(--force),0 0 0 calc(.6px*(var(--k) - 1)) rgb(88 180 255/.28)}
+.rg b.nf{display:flex;align-items:center;gap:calc(5px + 1px*var(--k))}.nf u{overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.t.fcl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px;align-items:center;margin-bottom:10px;padding:10px 15px 10px 10px}
+.fcl .ny{--n:104px}.fcl h2{margin:0}.fcl strong{display:block;color:#fff;font-size:38px;line-height:1.05;font-weight:700;font-stretch:75%;font-variant-numeric:tabular-nums}.fcl p{color:var(--gris);font-size:14.5px;line-height:1.35}
+.fcl .jf{height:5px;margin:9px 0 7px;border-radius:3px;background:#24374a;overflow:hidden}.fcl .jf i{display:block;height:100%;border-radius:3px;background:var(--force);transition:width .8s}
+.carte#force span{flex:1}.carte#force small{display:block;margin-top:2px;color:#b9cfe3;font-size:14.5px;font-weight:400}.carte#force .ny{--n:58px;margin:-6px -4px -6px 0}
+.dos{display:flex;align-items:center;gap:10px;margin:14px auto 0;max-width:340px;color:#fff;font-size:17px;font-weight:600;line-height:1.25;text-align:left;animation:dosa 1.6s .5s backwards}.dos .ny{--n:74px;animation:dosn 2.4s .5s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes dosa{from{opacity:0}}@keyframes dosn{from{transform:scale(.25);filter:brightness(2)}}
+@media(max-height:830px){.avec .arc{width:34vh!important}}
+@media(max-height:680px){.avec .arc{width:31vh!important}.avec .arc>p{display:none}.pendant+.pile .lien{margin-top:-8px}.dos{margin-top:8px}}
+@media(max-height:640px){.seul .av{--t:18vh}.dos{margin-top:7px;font-size:15.5px}.dos .ny{--n:54px}.avec .arc{width:25vh!important}.avec .arc>p{display:none}.pendant.avec #de{font-size:15px!important;letter-spacing:-.025em}.avec+.pile .b{min-height:48px!important}.avec .chrono{font-size:50px}}
 /* La force qui part : des éclairs quittent le bouton et rejoignent l'avatar */
 .vol{position:fixed;z-index:60;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;fill:#8fd0ff;filter:drop-shadow(0 0 7px #58b4ff)}
 .onde{position:fixed;z-index:59;border-radius:50%;pointer-events:none;box-shadow:0 0 0 3px #58b4ff,0 0 34px 6px rgb(88 180 255/.65),inset 0 0 26px rgb(88 180 255/.5)}
@@ -1073,8 +1088,8 @@ const lumiere=d=>{const M=reperes();return Math.min(1,d/6e4/Math.max(3,M.length?
 function pendant(){
   const c=cours(),M=reperes(),d=Date.now()-c.t,z=`<div class="chrono${d>=H?' long':''}" data-chrono="${c.t}" role="timer">${horloge(d)}</div>`,lui=dessin(monAv(),maMatiere(),' envie',` data-lum="${c.t}" style="--q:${lumiere(d)}"`);
   return`${fermer('Revenir à l\'accueil, le chrono continue')}<div class="pendant${M.length?' avec':' seul'}">${M.length?`<div class="cadran arc" data-arc="${c.t}" data-k="${cran(d,M)}">${arcEnvie(d,M)}${lui}<p class="g">${M.length>1?'Tes dernières envies':'Ta dernière envie'}, en min</p></div>`:lui}<p class="g" style="margin-top:10px">Ton envie dure depuis</p>${z}${M.length?`<p id="de" style="margin-top:10px;font-size:19px;color:#fff">${direEnvie(d,M)}</p>`:''}
-  <p class="g" style="margin-top:${M.length?6:16}px;font-size:18px">${rit().p?`Ton plan <b style="display:block;font-size:21px">${plansDe()[rit().p]}</b>`:'Pose ton téléphone et change de pièce.'}${M.length||rit().p?'':' Le chrono continue sans toi.'}</p></div>
-  <div class="pile"><button class="b fort" data-a="passee" style="min-height:66px">Elle est passée</button><button class="b" data-a="rechute">J'ai rechuté</button><button class="lien" data-a="erreur">J'ai appuyé par erreur</button></div>${C.e.filter(x=>x.k==='envie').length<4?`<p class="g s" style="margin-top:10px">Une pensée qui te traverse, tu la laisses passer. Si elle te pousse à regarder ou à te masturber, c'est une envie.</p>`:''}`;
+  <p class="g" style="margin-top:${M.length?6:16}px;font-size:18px">${rit().p?`Ton plan <b style="display:block;font-size:21px">${plansDe()[rit().p]}</b>`:'Pose ton téléphone et change de pièce.'}${M.length||rit().p?'':' Le chrono continue sans toi.'}</p>${derriere()}</div>
+  <div class="pile"><button class="b fort" data-a="passee" style="min-height:66px">Elle est passée</button><button class="b" data-a="rechute">J'ai rechuté</button><button class="lien" data-a="erreur">J'ai appuyé par erreur</button></div>${C.e.filter(x=>x.k==='envie').length<4&&!derriere()?`<p class="g s" style="margin-top:10px">Une pensée qui te traverse, tu la laisses passer. Si elle te pousse à regarder ou à te masturber, c'est une envie.</p>`:''}`;
 }
 
 // Un objectif atteint : un seul écran, le chiffre en grand. but.neuf : il vient de l'atteindre, sinon il le rouvre depuis le calendrier
@@ -1313,10 +1328,25 @@ function ligneC(x,i=0,nomme=''){
   const j=joursC(x),r=x.M===ceMois()?x.r:0,n=suivant(j),t=nomme||!x.p?'div':'button',f=+x.f||0;
   return`<${t} class="m${x.moi?' moi':''}"${t==='button'?` data-a="lui" data-v="${esc(x.p)}"`:''} style="--i:${i}">${anneau(x)}<span class="qui"><b>${esc(nomme||x.n)}</b><small data-tps="${+x.d}">${tps(Date.now()-x.d)}</small><small>${x.moi&&!nomme?`Encore ${pl(n-j,'jour')} pour passer à ${n}`:r?pl(+r,'rechute')+' ce mois':'Aucune rechute ce mois'}</small></span>${nomme||!x.p||x.moi&&!f?'':`<span class="fo${dejaE().includes(x.p)?' x':''}" aria-label="${pl(f,'envoi')} de force">${EC}${f||''}</span>`}</${t}>`;
 }
+// Son noyau : la force reçue plus celle qu'il a envoyée. Elle ne fait que monter, une rechute n'y change rien
+const NIVF=[1,10,30,100,300],forceT=x=>(+x?.f||0)+(+x?.fe||0),nivF=n=>NIVF.filter(q=>n>=q).length;
+function noyau(k){
+  const n=Math.max(0,k-1),r0=k?[30,36,42,48,54][n]:26,L=[84,96,108,119,130][n];
+  return`<svg class="ny" viewBox="0 0 ${2*L} ${2*L}" aria-hidden="true"><defs><radialGradient id="nh${k}"><stop offset="0" stop-color="#58b4ff" stop-opacity="${.25+.13*n}"/><stop offset="1" stop-color="#58b4ff" stop-opacity="0"/></radialGradient><radialGradient id="nc"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#a9d8ff"/><stop offset="1" stop-color="#3f8fd8"/></radialGradient></defs>${k?`<circle class="ha" cx="${L}" cy="${L}" r="${r0*2+22}" fill="url(#nh${k})"/>`:''}${Array.from({length:Math.max(1,k)},(_,j)=>{const r=r0+10+j*13,N=[16,24,32,40,48][j];return`<g style="--v:${70+j*30}s">${Array.from({length:N},(_,q)=>`<rect x="${L-1.6}" y="${L-r-8}" width="3.2" height="8" rx="1.6" fill="${k?'#62b8ff':'#3a3f49'}" opacity="${(1-.14*j).toFixed(2)}" transform="rotate(${(360*q/N+j*4).toFixed(1)} ${L} ${L})"/>`).join('')}</g>`}).join('')}<circle cx="${L}" cy="${L}" r="${r0}" fill="${k?'url(#nc)':'#2a2d35'}"/></svg>`;
+}
+const nomF=x=>{const k=nivF(forceT(x));return k?`<b class="nf" style="--k:${k}"><u>${esc(x.n)}</u><i class="pf" role="img" aria-label="Noyau de force, niveau ${k}"></i></b>`:`<b>${esc(x.n)}</b>`};
+const suiteF=n=>{const s=NIVF[nivF(n)];return s?`Encore ${s-n} pour le niveau ${nivF(n)+1}`:'Niveau 5, le plus haut'};
+function carteF(x){
+  const n=forceT(x),k=nivF(n),a=k?NIVF[k-1]:0,s=NIVF[k],r=+x.f||0,e=+x.fe||0;
+  return`<section class="t fcl">${noyau(k)}<div><h2>${x.moi?'Ma':'Sa'} force</h2>${n?`<strong>${n}</strong><p>${pl(r,'reçue')}, ${pl(e,'envoyée')}</p><div class="jf"><i style="width:${s?Math.max(4,100*(n-a)/(s-a)):100}%"></i></div><p>${suiteF(n)}</p>`:`<p style="margin-top:4px;color:#fff">${x.moi?'Envoie de la force à un homme du groupe et ton noyau s\'allume.':'Sois le premier à lui en envoyer.'}</p>`}</div></section>`;
+}
+// Pendant l'envie : son noyau s'allume, avec les derniers qui lui ont envoyé de la force
+const derriere=()=>{const x=!demo&&moi?.l?.find(x=>x.moi),n=[...new Set((moi?.fr||[]).map(z=>z[0]))];if(!x||!n.length)return'';const v=n.slice(0,2),r=n.length-v.length;return`<div class="dos">${noyau(Math.max(1,nivF(forceT(x))))}<span>${esc(r?`${v.join(', ')} et ${r===1?n[2]:r+' autres'}`:v.join(' et '))} ${n.length>1?'sont':'est'} derrière toi</span></div>`};
 // La force reçue depuis sa dernière visite du classement
 const force=(d=moi?.vf||0)=>(moi?.fr||[]).filter(x=>x[1]>d);
 const direForce=l=>{const n=[...new Set(l.map(x=>x[0]))];return n.length>2?`${n[0]} et ${n.length-1} autres t'ont envoyé de la force`:`${n.join(' et ')} ${n.length>1?'t\'ont':'t\'a'} envoyé de la force`};
-const carteForce=()=>{const l=force();return l.length?`<button class="carte" id="force" data-a="classement"><span>${esc(direForce(l))}</span>${EC}</button>`:''};
+const grandit=q=>{const n=forceT(moi.l?.find(x=>x.moi));return n?`<small>${nivF(n)>nivF(n-q)?`Ton noyau passe au niveau ${nivF(n)}`:suiteF(n)}</small>`:''};
+const carteForce=()=>{const l=force();return l.length?`<button class="carte" id="force" data-a="classement"><span>${esc(direForce(l))}${grandit(l.length)}</span>${noyau(Math.max(1,nivF(forceT(moi.l?.find(x=>x.moi)))))}</button>`:''};
 
 // EC Games : ouverts en décembre 2026. Du 1er au dernier jour du mois. Tout se relit dans ses notes, donc une correction du calendrier corrige aussi ses médailles
 const JEU0='2026-12',MED=[['Jours gagnés','jour'],['Plus longue série','jour'],['Envies passées','envie'],['Progrès','']],METAL=['','le bronze','l\'argent','l\'or'];
@@ -1439,7 +1469,7 @@ const ligneN=([,x,t])=>`<div class="nw"><button ${versLui(x)}>${avatar(x)}<span>
 // L'escalier : une marche par palier, le nombre d'hommes dessus. Aussi lisible à 300 qu'à 10
 const surMarche=(L,p)=>L.filter(x=>(MARCHES.filter(q=>q<=joursC(x)).pop()||0)===p),nomP=p=>p?p+' jours':'Moins de 7 jours';
 const escalier=L=>`<div class="ou"><h2>Où en est le groupe</h2><span>jours d'affilée</span></div><div class="esc">${[0,...MARCHES].map((p,i)=>{const l=surMarche(L,p),m=l.find(x=>x.moi),x=m||[...l].sort((a,b)=>a.d-b.d)[0];return`<button data-a="marche" data-v="${p}" aria-pressed="${surM===p}" style="--i:${i}"${m?' class="ici"':''}${x?'':' disabled'} aria-label="${nomP(p)} : ${pl(l.length,'homme')}">${x?avatar(x):''}<i>${l.length||''}</i><u>${p||'Départ'}</u></button>`}).join('')}</div>`;
-const ligneR=(x,n)=>{const j=joursC(x),r=x.M===ceMois()?+x.r:0;return`<button class="rg${x.moi?' moi':''}" ${versLui(x)}><span class="no">${n}</span>${avatar(x)}<span><b>${esc(x.n)}</b><small>${j?`${pl(j,'jour')} d'affilée`:'Il repart aujourd\'hui'}${r&&j?`, ${pl(r,'rechute')}`:''}</small></span><strong>${gagnesM(x)}</strong></button>`};
+const ligneR=(x,n)=>{const j=joursC(x),r=x.M===ceMois()?+x.r:0;return`<button class="rg${x.moi?' moi':''}" ${versLui(x)}><span class="no">${n}</span>${avatar(x)}<span>${nomF(x)}<small>${j?`${pl(j,'jour')} d'affilée`:'Il repart aujourd\'hui'}${r&&j?`, ${pl(r,'rechute')}`:''}</small></span><strong>${gagnesM(x)}</strong></button>`};
 function classement(){
   if(!moi)return floueV();
   const L=tousC(),ici=L.find(x=>x.moi),m=occupe,F=force(vu0),M=ceMois(),reste=nbJours(M)-+auj().slice(8),nouv=nouvelles(L.filter(x=>!x.moi)).find(x=>!x[0]),T=surM===''?L:surMarche(L,surM),court=!toutL&&T.length>15,l=court?T.filter((x,i)=>i<10||x.moi):T;occupe=false;allume=m;
@@ -1517,6 +1547,7 @@ function profil(){
   ${(()=>{const L=tousC(),n=1+L.findIndex(z=>z.p===lui),q=gagnesM(x)&&n<4?n:0,T=matiere(x);return`<div class="tetep"><svg viewBox="0 0 148 148" aria-hidden="true"><circle cx="74" cy="74" r="70"/><circle class="v" cx="74" cy="74" r="70" pathLength="100" stroke-dasharray="${100*partG(x)} 100"/></svg>${avatar(x)}${q?`<em style="--k:${['#f0c65c','#d3d9e2','#cf8f5b'][q-1]}" aria-label="${q}${q>1?'e':'er'} du mois">${q}</em>`:''}</div>
   <div class="idp"><h1>${esc(x.n)}</h1>${nomG(T)}${x.b?`<p class="bio">${esc(x.b)}</p>`:''}</div>
   <div class="ch" style="grid-template-columns:repeat(${stat.length+1},1fr)">${[[j||(h>0?h+' h':'0'),'D\'affilée'],...stat].map(([v,t])=>`<p><strong>${v}</strong>${t}</p>`).join('')}</div>
+  ${carteF(x)}
   <section class="t"><h2>${son==='Mes'?'Mes':'Ses'} paliers</h2><div class="suc">${GROUPES.map((p,i)=>`<p${T>i?' class="x"':''}>${dessin(codeA(x),i+1)}${p+' j'}</p>`).join('')}</div></section>${datesP(x,j,R,D)}`})()}
   ${s.moi?mesMedailles():niveaux(x)?`<section class="t" style="margin-top:10px"><h2>EC Games ${deMois(ceMois())}</h2><div class="passes">${MED.map(([t],i)=>`<p>${t}<span class="eg" role="img" aria-label="${+x.jm[i]?METAL[x.jm[i]]:'pas encore'}"><i class="n${x.jm[i]}"></i></span></p>`).join('')}</div></section>`:''}${troisMois(x.c,son)}${y.some(Boolean)?`<section class="t" style="margin-top:10px"><h2>${son} rechutes</h2><ul class="gestes">${Object.values(GESTES).map(([t],i)=>[y[i],t]).filter(x=>x[0]).map(([v,t])=>`<li><span>${t}</span><b>${pl(v,'jour')}</b><i><u style="width:${100*v/Y}%"></u></i></li>`).join('')}</ul></section>`:''}
   <div class="coller">${s.moi?'<button class="b" data-a="ouvre" data-v="nom" style="width:100%">Modifier mon profil</button><p style="text-align:center"><button class="lien" data-a="ouvre" data-v="visible">Ce que les autres voient</button></p>':`<button class="b${E?'':' bleu'}" data-a="force" style="width:100%"${E?' disabled':''}>${EC}${E?'Force envoyée':'Envoyer de la force'}</button>`}<p class="s" data-i="force" style="text-align:center;margin-top:8px"></p></div>`;
@@ -1550,11 +1581,16 @@ function recevoir(){
   const l=force(),k=l.map(x=>x[1]).join();if(!l.length||chargee===k||vue!=='accueil'||document.hidden)return;const c=$('force'),d=document.querySelector('.scene .cadran');if(!c||!d)return;
   chargee=k;volForce(c.getBoundingClientRect(),d);
 }
+function noyauVu(monte){
+  const n=document.querySelector('.fcl .ny'),b=n?.getBoundingClientRect(),bas=document.querySelector('.coller')?.getBoundingClientRect().top||innerHeight;if(!b||b.top<0||b.bottom>bas)return document.querySelector('.tetep .av');
+  if(monte&&n.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)[...n.children].forEach(x=>x.tagName!=='defs'&&x.animate([{transform:'scale(.55)',opacity:.5},{transform:'scale(1.14)',opacity:1,offset:.6},{transform:'none'}],{duration:1500,delay:700,easing:'cubic-bezier(.3,0,.2,1)',fill:'backwards'}));
+  return n;
+}
 function forcer(){
   const p=lui,x=moi.l.find(x=>x.p===p),av=dejaE(),f=+x.f||0;if(av.includes(p))return;
-  x.f=f+1;garderCl({...moi,e:[...av,p],eJ:new Date().toDateString()});navigator.vibrate?.(15);const B=document.querySelector(vue==='profil'?'[data-a=force]':`[data-a=forcel][data-v="${p}"]`),de=B?.getBoundingClientRect();redire();volForce(de,vue==='profil'?document.querySelector('.tetep .av'):document.querySelector(`[data-a=forcel][data-v="${p}"]`)?.closest('.nw')?.querySelector('.av'));
-  demander({q:'force',k:moi.k,p}).then(r=>{if(!r.ok)throw 0;if(moi){const y=moi.l.find(x=>x.p===p);if(y)y.f=r.f;garderCl({...moi,e:r.e})}})
-    .catch(()=>{if(!moi)return;const y=moi.l.find(x=>x.p===p);if(y)y.f=f;garderCl({...moi,e:dejaE().filter(z=>z!==p)});if(vue==='classement')redire();if(vue==='profil'&&lui===p){redire();dire('force','Ce n\'est pas parti. Vérifie ta connexion et réessaie.')}});
+  const sien=moi.l.find(x=>x.moi),k0=nivF(forceT(x));x.f=f+1;if(sien)sien.fe=(+sien.fe||0)+1;garderCl({...moi,e:[...av,p],eJ:new Date().toDateString()});navigator.vibrate?.(15);const B=document.querySelector(vue==='profil'?'[data-a=force]':`[data-a=forcel][data-v="${p}"]`),de=B?.getBoundingClientRect();redire();volForce(de,vue==='profil'?noyauVu(nivF(forceT(x))>k0):document.querySelector(`[data-a=forcel][data-v="${p}"]`)?.closest('.nw')?.querySelector('.av'));
+  demander({q:'force',k:moi.k,p}).then(r=>{if(!r.ok)throw 0;if(moi){const y=moi.l.find(x=>x.p===p);if(y)y.f=r.f;const z=moi.l.find(x=>x.moi);if(z&&r.fe!==undefined)z.fe=r.fe;garderCl({...moi,e:r.e})}})
+    .catch(()=>{if(!moi)return;const y=moi.l.find(x=>x.p===p);if(y)y.f=f;const z=moi.l.find(x=>x.moi);if(z)z.fe=Math.max(0,(+z.fe||0)-1);garderCl({...moi,e:dejaE().filter(z=>z!==p)});if(vue==='classement')redire();if(vue==='profil'&&lui===p){redire();dire('force','Ce n\'est pas parti. Vérifie ta connexion et réessaie.')}});
 }
 setInterval(()=>{if(!document.hidden&&/^(classement|profil)$/.test(vue)&&moi)poster()},60000);
 
