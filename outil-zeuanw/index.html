@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="424497c06d">
+<meta name="version" content="9c7927f0d4">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1302,6 +1302,11 @@ const codeNon=()=>{try{localStorage.setItem(CLE+'-code-non',codeOk);biscuit('',0
 // Arrivé sans le lien de la leçon : on lui montre par où passer. Sur iPhone, l'icône ne reçoit rien de Safari, il faut la remettre, et son compte garde ses chiffres
 const parLecon=()=>{const ico=IOS&&POSE(),cpt=K&&!K.ko;
   return`<p>${!ico?'Le classement s\'ouvre depuis la leçon EC GAMES, sur Skool. Touche le lien de la leçon, et tu entres directement.':cpt?'Ton compte garde tes chiffres. Supprime cette icône, remets-la depuis la leçon EC GAMES sur Skool, puis connecte-toi.':'Crée d\'abord ton compte, pour garder tes chiffres. Ensuite, supprime cette icône et remets-la depuis la leçon EC GAMES sur Skool.'}</p>${ico&&!cpt?'<button class="b fort" data-a="ouvre" data-v="compte" style="width:100%;margin-top:22px">Créer mon compte</button>':`<a class="b fort" href="${LECON}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;width:100%;margin-top:22px;text-decoration:none">Ouvrir la leçon</a>`}`};
+// L'icône posée avant le changement de nom ouvre encore l'ancienne adresse. On lui dit de la remplacer : la nouvelle d'abord, l'ancienne s'efface en dernier, et rien ne se perd
+const ancienne=()=>!demo&&!DANSCLAUDE&&POSE()&&/^\/(tableau-de-bord|outil-zeuanw)\//.test(location.pathname);
+const ancienneDue=()=>{if(!ancienne())return false;try{const k=CLE+'-ancienne';if(localStorage.getItem(k)===auj())return false;localStorage.setItem(k,auj())}catch{}vue='ancienne';return true};
+const ancienneV=()=>{const seul=!ANDROID&&!!C.depart&&(!K||K.ko);
+  return`<h1 style="margin:14px 0 12px">L'appli s'appelle maintenant EC GAMES</h1><p>Ton icône est l'ancienne. ${seul?`Avant de la remplacer, ${K?'reconnecte-toi':'crée ton compte'}, sinon tu perds tes chiffres.`:'Remplace-la, ça prend une minute.'}</p>${seul?`<button class="b fort" data-a="ouvre" data-v="${K?'connexion':'compte'}" style="width:100%;margin-top:22px">${K?'Me reconnecter':'Créer mon compte'}</button>`:`<ol class="faire">${['Ouvre la leçon EC GAMES sur Skool et touche le lien','Ajoute la nouvelle icône à ton écran d\'accueil',ANDROID?'Ouvre-la, tes chiffres y sont':C.depart?'Ouvre-la, touche «&nbsp;J\'ai déjà un&nbsp;compte&nbsp;»':'Ouvre-la et commence','Quand tu vois tes chiffres, supprime l\'ancienne'].slice(0,C.depart?4:3).map(x=>`<li><span>${x}</span></li>`).join('')}</ol>${koC?'<p class="s" style="margin-top:12px">Ta dernière copie n\'est pas partie. Attends d\'avoir du réseau.</p>':''}<a class="b fort" href="${LECON}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;width:100%;margin-top:22px;text-decoration:none">Ouvrir la leçon</a>`}<p style="text-align:center;margin-top:6px"><button class="lien" data-a="garde">Continuer sur l'ancienne</button></p>`};
 const ceMois=()=>auj().slice(0,7);
 const chiffres=()=>{const R=rechutes(),c=compteM(ceMois(),R);return{d:Math.min(Date.now(),debutSerie(series())),m:c.o,t:gagnes(R).length,r:[...R].filter(k=>k>=C.depart&&k.startsWith(ceMois())).length,M:ceMois()}};
 // Le profil : record, début et rechutes, puis le calendrier (o.c) et ce que c'était (o.y) s'il les montre. Un champ vide efface ce que la base avait
@@ -1354,10 +1359,10 @@ const NIVF=[1,10,30,100,300],forceT=x=>(+x?.f||0)+(+x?.fe||0),nivF=n=>NIVF.filte
 // La boule prend de la place à chaque niveau. Elle respire, la lumière tourne dedans, des ondes en partent
 function noyau(k){
   const c=(r,x='')=>`<circle cx="100" cy="100" r="${r}" ${x}/>`,s=x=>`<svg class="ny" viewBox="0 0 200 200" aria-hidden="true">${x}</svg>`;
-  if(!k)return s(c(20,'fill="#2a2d35" stroke="#3a3f49" stroke-width="3"'));
-  const r=[25,34,44,55,67][k-1],N=[1,1,2,2,3][k-1],D=5.4,g=(id,x)=>`<radialGradient id="${id}">${x.map(([o,q,a=1])=>`<stop offset="${o}" stop-color="${q}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+  if(!k)return s(c(12,'fill="#2a2d35" stroke="#3a3f49" stroke-width="3"'));
+  const r=[14,24,37,52,67][k-1],N=[1,1,2,2,3][k-1],D=5.4,g=(id,x)=>`<radialGradient id="${id}">${x.map(([o,q,a=1])=>`<stop offset="${o}" stop-color="${q}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
   const tache=(d,R,a,v,f)=>`<g class="to" style="--v:${v}s"><circle cx="${100+r*d*Math.cos(a)}" cy="${100+r*d*Math.sin(a)}" r="${r*R}" fill="url(#${f})"/></g>`;
-  return s(`<defs>${g('nh'+k,[[0,'#58b4ff',.8],[.5,'#58b4ff',.38+.05*k],[.75,'#58b4ff',.12+.02*k],[1,'#58b4ff',0]])}${g('nc',[[0,'#fff'],[.5,'#a9d8ff'],[1,'#4a9be4']])}${g('nl',[[0,'#fff',.95],[.4,'#fff',.6],[1,'#fff',0]])}${g('no',[[0,'#2f82d2',.75],[1,'#2f82d2',0]])}<clipPath id="nk${k}">${c(r)}</clipPath></defs>${c(r*1.6+16,`class="ha" fill="url(#nh${k})"`)}${Array.from({length:N},(_,i)=>c(r,`class="on" fill="none" stroke="#8fd0ff" stroke-width="${2+.4*k}" style="--d:${D}s;--r:${-(D*i/N).toFixed(2)}s;--z:${(1+(13+4*k)/r).toFixed(2)}"`)).join('')}<g class="bo"><g clip-path="url(#nk${k})">${c(r,'fill="url(#nc)"')}${tache(.78,.7,.4,9,'no')}${tache(.72,.6,3.3,-13,'no')}${tache(.22,.75,2.2,6,'nl')}${tache(.62,.45,5.2,-8,'nl')}</g></g>`);
+  return s(`<defs>${g('nh'+k,[[0,'#58b4ff',.8],[.5,'#58b4ff',.38+.05*k],[.75,'#58b4ff',.12+.02*k],[1,'#58b4ff',0]])}${g('nc',[[0,'#fff'],[.5,'#a9d8ff'],[1,'#4a9be4']])}${g('nl',[[0,'#fff',.95],[.4,'#fff',.6],[1,'#fff',0]])}${g('no',[[0,'#2f82d2',.75],[1,'#2f82d2',0]])}<clipPath id="nk${k}">${c(r)}</clipPath></defs>${c(r*1.6+3+2.6*k,`class="ha" fill="url(#nh${k})"`)}${Array.from({length:N},(_,i)=>c(r,`class="on" fill="none" stroke="#8fd0ff" stroke-width="${2+.4*k}" style="--d:${D}s;--r:${-(D*i/N).toFixed(2)}s;--z:${(1+(6+5.4*k)/r).toFixed(2)}"`)).join('')}<g class="bo"><g clip-path="url(#nk${k})">${c(r,'fill="url(#nc)"')}${tache(.78,.7,.4,9,'no')}${tache(.72,.6,3.3,-13,'no')}${tache(.22,.75,2.2,6,'nl')}${tache(.62,.45,5.2,-8,'nl')}</g></g>`);
 }
 const nomF=x=>{const k=nivF(forceT(x));return k?`<b class="nf" style="--k:${k}"><u>${esc(x.n)}</u><i class="pf" role="img" aria-label="Noyau de force, niveau ${k}"></i></b>`:`<b>${esc(x.n)}</b>`};
 const suiteF=n=>{const s=NIVF[nivF(n)];return s?`Encore ${s-n} pour le niveau ${nivF(n)+1}`:'Niveau 5, le plus haut'};
@@ -1735,7 +1740,7 @@ async function copierC(voirLa,entre){
     else if(/^(400|404|409|412)$/.test(r.s)&&/^(FAILED_PRECONDITION|ALREADY_EXISTS|NOT_FOUND|ABORTED)$/.test(r.x.error?.status)){if(r.s===404){await passe1h(true);if(!la())break}garderK({...K,t:'',v:''})}
     else{non=r.non;break}
   }}catch{}
-  enC=false;koC=!!non;if(neuf&&vue==='envie'&&!cours())vue='accueil';if(neuf&&!coches&&!fait&&!sur&&/^(accueil|calendrier|objectifs|classement)$/.test(vue))redire();
+  enC=false;koC=!!non;if(vue==='ancienne')redire();if(neuf&&vue==='envie'&&!cours())vue='accueil';if(neuf&&!coches&&!fait&&!sur&&/^(accueil|calendrier|objectifs|classement)$/.test(vue))redire();
   return non;
 }
 const bientotC=(d=6000,voirLa)=>{if(!K)return;clearTimeout(minC);minC=setTimeout(async()=>{await copierC(voirLa);if(vue==='compte'&&!sur&&!document.activeElement?.matches('input'))redire()},d)};
@@ -1759,7 +1764,7 @@ const oubliV=()=>`${haut(K&&!K.ko?'Changer mon mot de passe':'Mot de passe oubli
 // Confirmer son e-mail ne bloque jamais l'entrée. Une adresse mal tapée se voit ici, et se corrige
 const mailV=()=>`${cleD?'<h1 style="margin:14px 0 12px">Confirme ton e-mail</h1>':haut('Confirme ton e-mail')}<p style="color:#fff;font-size:21px;font-weight:600;line-height:1.3;overflow-wrap:anywhere">${esc(K.e)}</p><p style="margin-top:12px">${K.env?'Tu viens de recevoir un lien à cette adresse. Touche-le.':'Tu reçois un lien à cette adresse, tu le touches, c\'est fait.'} Si tu oublies ton mot de passe, c'est là que tu en recevras un nouveau.</p>${K.env?'<p class="g s" style="margin-top:12px">Rien reçu ? Regarde dans tes indésirables.</p>':''}${ditC}<button class="b fort" data-a="${!K.env?'lien':cleD?'fincompte':'confirme'}" style="width:100%;margin-top:14px">${!K.env?'Recevoir le lien':cleD?'Continuer':'C\'est fait'}</button>${ligneL([['corrige','Corriger l\'adresse'],K.env&&['lien','Renvoyer le lien'],!K.env&&cleD&&['fincompte','Continuer']])}`;
 const adresseV=()=>`${haut('Corriger mon adresse')}<p>Ton compte passe à la bonne adresse, avec tous tes chiffres. Ton mot de passe reste le même.</p><form id="fadresse">${champMel()}${champMdp()}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">Changer l'adresse</button></form>`;
-const carteMail=()=>K?.nc&&!K.ko?`<button class="carte" data-a="ouvre" data-v="mail"><span>Confirme ton e-mail</span>${ic('d')}</button>`:'';
+const carteMail=()=>ancienne()?`<button class="carte" data-a="ouvre" data-v="ancienne"><span>Remplace ton ancienne icône</span>${ic('d')}</button>`:K?.nc&&!K.ko?`<button class="carte" data-a="ouvre" data-v="mail"><span>Confirme ton e-mail</span>${ic('d')}</button>`:'';
 const suppressionV=()=>`${haut('Supprimer mon compte')}<p>Ton e-mail et ta copie en ligne sont effacés pour de bon. Tes chiffres restent sur ce téléphone.${moi?' Tu sors aussi du classement.':''}</p><form id="fsuppr"><input type="hidden" name="email" autocomplete="username" value="${esc(K?.e||'')}">${champMdp(0,'Ton mot de passe, pour confirmer')}${ditC}<button class="b" data-a="envoi" style="width:100%;margin-top:6px">Supprimer mon compte</button></form>`;
 const REFC={EMAIL_NOT_FOUND:'mdp',INVALID_PASSWORD:'mdp',INVALID_LOGIN_CREDENTIALS:'mdp',INVALID_EMAIL:'mel',MISSING_EMAIL:'mel',WEAK_PASSWORD:'faible',PASSWORD_DOES_NOT_MEET_REQUIREMENTS:'faible',EMAIL_EXISTS:'existe',TOO_MANY_ATTEMPTS_TRY_LATER:'trop',RESET_PASSWORD_EXCEED_LIMIT:'trop',QUOTA_EXCEEDED:'trop',USER_DISABLED:'ferme'},
   DITC={mdp:'L\'e-mail ou le mot de passe n\'est pas bon.',mel:'Écris ton e-mail en entier.',faible:'Choisis un mot de passe d\'au moins 8 signes.',existe:'Ça ne marche pas avec cet e-mail. Si tu as déjà un compte, touche « J\'ai déjà un compte ».',trop:'Trop d\'essais. Réessaie dans quelques minutes.',ferme:'Ce compte est fermé. Écris à Théo.'};
@@ -1793,7 +1798,7 @@ async function entrer(b,neuf,seul){
   if(rate){fait=null;saisi=nom;vue='avance';cleD=true;voir();scrollTo(0,0);dire(...(REFUS[rate.non]||PAS));return}
   if(!connu){fait=null;vue='mail';cleD=true;voir();scrollTo(0,0);return poster()}
   verifier();
-  fait={a:0,dit:connu?'Tes chiffres sont de retour.':'Ton compte est créé.'};if(proposerCl())fait=null;voir();scrollTo(0,0);ouvrir();if(fait)$('dit').textContent=fait.dit;poster();
+  fait={a:0,dit:connu?'Tes chiffres sont de retour.':'Ton compte est créé.'};if(ancienne()){vue='ancienne';cleD=false;fait=null}else if(proposerCl())fait=null;voir();scrollTo(0,0);ouvrir();if(fait)$('dit').textContent=fait.dit;poster();
 }
 async function envoyerLien(){
   let r;try{r=await compteG('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:await passe1h()})}catch{return'panne'}
@@ -1808,7 +1813,7 @@ async function verifier(b){
   enV=false;libre?.();if(K?.u!==u||K.ko)return;const x=r?.x.users?.[0];if(!r?.ok||!x)return b&&vue==='mail'&&dire('compte',PAS[1]);
   if(x.emailVerified!==true){const neuf=!K.nc;garderK({...K,nc:1});if(b)dire('compte','Le lien n\'a pas encore été touché.');else if(neuf&&vue==='accueil'&&!sur&&!coches&&!fait)redire();return}
   const{nc,env,...reste}=K;garderK({...reste,ok:1});
-  if(vue==='mail'){cleD=false;sous=[];vue='accueil';fait={a:0,dit:'Ton e-mail est confirmé.'};if(proposerCl())fait=null;voir();scrollTo(0,0)}
+  if(vue==='mail'){cleD=false;sous=[];vue='accueil';fait={a:0,dit:'Ton e-mail est confirmé.'};if(ancienne()){vue='ancienne';cleD=false;fait=null}else if(proposerCl())fait=null;voir();scrollTo(0,0)}
   else if(nc&&/^(accueil|compte)$/.test(vue)&&!sur&&!coches&&!fait)redire();
 }
 // Corriger l'adresse : un compte neuf à la bonne adresse, ses chiffres dedans, puis l'ancien disparaît, copie comprise
@@ -1875,10 +1880,10 @@ const REGL=/^(parametres|compte|mail|adresse|suppression|fichier|avis|effacer|in
 function voir(){
   if(/^(suppression|mail|adresse)$/.test(vue)&&(!K||K.ko))vue='compte';if(vue!=='oubli')envoye=false;if(vue==='rappels'&&!rapOk())vue='parametres';
   if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';if(!moi&&/^(nom|visible|ville)$/.test(vue)||moi&&/^(rejoindre|avance)$/.test(vue)){vue='classement';sous=[];cleD=false}
-  const e=aide?'aide':!plusTard?'poser':!C.depart&&!/^(reprise|connexion|oubli)$/.test(vue)?avOk(C.av)?'depart':'choix':vue,onglet=(/^(accueil|calendrier|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=/^(calendrier|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
-  app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,ville:villeV,depart:departV,record:recordV,cause,accueil,envie:pendant,matin:checkin,soir:checkin,complet,calendrier,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,rejoindre:rejoindreV,avance:avanceV,rappels:rappelsV}[e]();
-  app.className=/^(accueil|calendrier|partage|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli|choix)$/.test(e)||REGL.test(e)?'':'plein';
-  document.body.toggleAttribute('data-fige',!app.querySelector('[data-foc]')&&!/^(calendrier|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli|choix)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
+  const e=aide?'aide':!plusTard?'poser':!C.depart&&!/^(reprise|connexion|oubli|ancienne)$/.test(vue)?avOk(C.av)?'depart':'choix':vue,onglet=(/^(accueil|calendrier|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=/^(calendrier|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
+  app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,ville:villeV,depart:departV,record:recordV,cause,accueil,envie:pendant,matin:checkin,soir:checkin,complet,calendrier,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,rejoindre:rejoindreV,avance:avanceV,rappels:rappelsV,ancienne:ancienneV}[e]();
+  app.className=/^(accueil|calendrier|partage|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli|choix|ancienne)$/.test(e)||REGL.test(e)?'':'plein';
+  document.body.toggleAttribute('data-fige',!app.querySelector('[data-foc]')&&!/^(calendrier|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli|choix|ancienne)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
   $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':a==='classement'&&duNeuf()?' class="pt"':''}>${ic(i)}${t}</button>`).join('');
   if($('im'))dessiner();if($('ville'))peindre();
   if(fait)passeFait();if(e==='accueil'&&force().length&&!document.getElementById('lance'))setTimeout(recevoir,500);document.body.dataset.e=e;document.body.dataset.g=C.depart?gradeN(series().now):'';
@@ -1919,7 +1924,8 @@ const actes={
   rappeler(){activerRap();return'rien'},couper(){couperRap();return'rien'},
   ouvre(b){sous.push([vue,scrollY]);vue=b.dataset.v;if(vue==='nom'){saisi=moi.n;const s=moi.l.find(x=>x.moi)||{};bioS=s.b||'';avC=codeA(s)}if(vue==='avatar')avC=monAv();if(vue==='ville')allume=true;premier=false;fait=null;coches=null;return'haut'},
   revient(){return reculer()},
-  fincompte(){poserDebut(0);cleD=false;sous=[];vue='accueil';if(!proposerCl())compter=true;return'haut'},
+  fincompte(){poserDebut(0);cleD=false;sous=[];vue='accueil';if(ancienne())vue='ancienne';else if(!proposerCl())compter=true;return'haut'},
+  garde(){sous=[];cleD=false;vue='accueil';compter=true;return'haut'},
   fincl(){vuCl();cleD=false;sous=[];vue='accueil';compter=true;return'haut'},
   regle(){aide=true;return'haut'},finregle(){aide=false;return'haut'},
   accueil(){
@@ -2063,7 +2069,7 @@ document.addEventListener('change',async e=>{
   if(!remettre(t))return dire('sauve','Ce fichier n\'est pas une copie de tes chiffres.');sauver();bientot();const y=scrollY;voir();scrollTo(0,y);dire(...info);
 });
 // Il revient dans l'outil : une envie en cours s'ouvre tout de suite sur son chrono
-const revenir=()=>{if(/^(bilan|palier|reprise|connexion|oubli|record)$/.test(vue)||REGL.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;pose=false;if(vue==='complet'||/^(matin|soir)$/.test(vue)&&(vue!==moment()||ck?.k!==auj()))vue='accueil';if(vive(cours()))vue='envie';else if(auto());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(vue==='accueil')ouvreR();voir();ouvrir()};
+const revenir=()=>{if(/^(bilan|palier|reprise|connexion|oubli|record)$/.test(vue)||REGL.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;pose=false;if(vue==='complet'||/^(matin|soir)$/.test(vue)&&(vue!==moment()||ck?.k!==auj()))vue='accueil';if(vive(cours()))vue='envie';else if(auto());else if(ancienneDue());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(vue==='accueil')ouvreR();voir();ouvrir()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.activeElement?.matches('textarea,input')){revenir();aJour();poster();bientotC(1500,true);verifier();verifierRap()}else if(document.hidden&&K){clearTimeout(minC);copierC()}});
 // Le téléphone garde la page ouverte des jours : si le site a une version plus récente, elle se charge toute seule. Une seule tentative par version, jamais au milieu d'une saisie. Ses chiffres sont déjà enregistrés
 const ver=t=>/<meta name="version" content="(\w+)">/.exec(t)?.[1];
@@ -2120,7 +2126,7 @@ for(const z of['gesturestart','gesturechange'])document.addEventListener(z,e=>e.
 addEventListener('storage',e=>{if(e.key===CLS){lireCl();if(vue==='classement')voir()}if(e.key===CPT){lireK();jet=''};if(e.key===CLE&&!demo){C=lire()||vide();voir()}});
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({vue}));
-function demarrer(r){if(r?.vue==='calendrier')vue=r.vue;else if(vive(cours()))vue='envie';else if(auto());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(!((debut()||compteDu())&&proposerCompte())&&!proposerCl())ouvreR();compter=false;voir();
+function demarrer(r){if(r?.vue==='calendrier')vue=r.vue;else if(vive(cours()))vue='envie';else if(auto());else if(ancienneDue());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(!((debut()||compteDu())&&proposerCompte())&&!proposerCl())ouvreR();compter=false;voir();
   // Une envie en cours passe avant l'animation. Un toucher la coupe
   const z=$('lance');if(!z)return ouvrir();let f=0;const fin=()=>{if(f++)return;ouvrir();z.classList.add('fin');setTimeout(()=>{z.remove();recevoir();passeFait()},1100)};
   if(vue==='envie')return z.remove();z.onpointerdown=fin;setTimeout(fin,3250)}
