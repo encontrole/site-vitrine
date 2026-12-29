@@ -2,9 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="42606a13b0">
+<meta name="version" content="cbe83a928e">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
+<script>if(/^#code=/.test(location.hash)&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.querySelector('link[rel=manifest]').remove()</script>
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" href="icone-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -938,9 +939,17 @@ const proposerCl=()=>{try{if(moi||demo||!C.depart||!BASE||DANSCLAUDE||localStora
 // Le code du groupe se tape une seule fois, pour la clé ou pour le classement
 try{codeOk=localStorage.getItem(CLE+'-code')||''}catch{}
 function garderCode(c){codeOk=c;try{c?localStorage.setItem(CLE+'-code',c):localStorage.removeItem(CLE+'-code')}catch{}}
+// Le lien de la leçon porte le code (#code=…), il n'a rien à taper. Sur iPhone, l'icône ne voit pas les données de Safari : le code y passe par l'adresse gardée, ou par un cookie recopié à l'ajout (iOS 17.2). Un code refusé ne revient pas
+const biscuit=(c,s)=>{document.cookie=`code_groupe=${c};path=${location.pathname};max-age=${s};samesite=strict${location.protocol==='https:'?';secure':''}`};
+function codeDuLien(){try{
+  const h=/^#code=([\w-]{1,30})$/.exec(location.hash)?.[1],k=/(?:^|; )code_groupe=([\w-]{1,30})/.exec(document.cookie)?.[1],non=localStorage.getItem(CLE+'-code-non');
+  if(h&&h!==non){garderCode(h);if(!POSE())biscuit(h,7*86400)}else if(!codeOk&&k&&k!==non)garderCode(k);
+  if(k&&POSE())biscuit('',0);
+}catch{}}
+codeDuLien();addEventListener('hashchange',()=>{codeDuLien();if(codeOk&&$('codec')){saisi=$('nomc')?.value??saisi;voir()}});
 const champCode=()=>codeOk?'':`<label class="nomme" for="codec">Le code du groupe</label><input id="codec" maxlength="30" autocomplete="off" autocapitalize="off" enterkeyhint="done" value="${esc(codeS)}"><p class="g s" data-i="codec" style="margin-top:6px">Il est dans la leçon du tableau de bord, sur Skool.</p>`;
 const codeTape=()=>$('codec')?codeS=$('codec').value.trim():codeOk;
-const codeFaux=()=>{if(!$('codec')){garderCode('');voir()}dire(...REFUS.code)};
+const codeFaux=()=>{if(!$('codec')){try{localStorage.setItem(CLE+'-code-non',codeOk);biscuit('',0)}catch{}garderCode('');voir()}dire(...REFUS.code)};
 const ceMois=()=>auj().slice(0,7);
 const chiffres=()=>{const R=rechutes(),c=compteM(ceMois(),R);return{d:Math.min(Date.now(),debutSerie(series())),m:c.o,t:gagnes(R).length,r:c.r,M:ceMois()}};
 // Le profil : record, début et rechutes, puis le calendrier (o.c) et ce que c'était (o.y) s'il les montre. Un champ vide efface ce que la base avait
@@ -1239,7 +1248,7 @@ const actes={
   met(b){const v=b.dataset.v,R=rechutes();if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee',g:undefined,q:undefined}]:[]);delete C.jours[sel];
     if(v==='o')C.jours[sel]=1;if(v==='r'&&!R.has(sel))C.e.push({id:uid(),t:+midi(sel),k:'rechute',s:'',note:'',sh:true,...(sel===auj()?{t2:Date.now()}:{})});if(v&&sel<C.depart)C.depart=sel},
   suppr(b){const i=b.dataset.v;if(sur!==i){sur=i;return'garde'}C.e=C.e.filter(x=>x.id!==i)},
-  vider(){if(sur!=='vider'){sur='vider';return'garde'}if(moi)partirCl();if(K){effacerC(K.c);garderK(null)}garderCode('');try{localStorage.removeItem(CLS+'-vu')}catch{}C=vide();vue='accueil';sous=[];return'haut'},
+  vider(){if(sur!=='vider'){sur='vider';return'garde'}if(moi)partirCl();if(K){effacerC(K.c);garderK(null)}try{localStorage.removeItem(CLS+'-vu')}catch{}C=vide();vue='accueil';sous=[];return'haut'},
   // Le message part vers un formulaire Google de Théo. S'il ne part pas (hors ligne, page bloquée), il est copié
   signaler(b){const z=$('avis'),t=z.value.trim();if(!t){info=['avis','Écris d\'abord ton message.'];return'rien'}
     if(b)b.disabled=true;dire('avis','Envoi en cours…');
@@ -1306,7 +1315,7 @@ async function aJour(){
   const moi=document.querySelector('meta[name=version]')?.content;if(!moi)return;
   try{const v=ver(await(await fetch(location.pathname,{cache:'no-cache'})).text());
     if(!v||v===moi)return;const n=sessionStorage.getItem('version');if(n===v+'!'||document.hidden||vue!=='accueil'||demo||coches||but||aide)return;
-    sessionStorage.setItem('version',n===v?v+'!':v);n===v?location.replace('?v='+v):location.reload()}catch{}
+    sessionStorage.setItem('version',n===v?v+'!':v);n===v?location.replace('?v='+v+location.hash):location.reload()}catch{}
 }
 addEventListener('storage',e=>{if(e.key===CLS){lireCl();if(vue==='classement')voir()}if(e.key===CLK)lireK();if(e.key===CLE&&!demo){C=lire()||vide();voir()}});
 
