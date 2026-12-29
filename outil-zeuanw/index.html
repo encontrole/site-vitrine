@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="ee8aae9048">
+<meta name="version" content="3eed12b42c">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(/^#code=/.test(location.hash)&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.querySelector('link[rel=manifest]').remove()</script>
@@ -499,6 +499,8 @@ ol.faire .ic{width:21px;height:21px;vertical-align:-4px}
 .nvs h2{margin:0 2px}
 .nv{display:grid;grid-template-columns:minmax(0,1fr) 52px;align-items:center;border-radius:17px;background:linear-gradient(#1b1d22,#131417);box-shadow:inset 0 1px rgb(255 255 255/.06)}
 .nv>:first-child{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:center;min-height:60px;padding:0 0 0 12px;text-align:left}
+.nv .pion::after{content:none}
+.nv .fz{position:relative}.nv .fz::after{content:"";position:absolute;inset:-8px -4px}
 .nv .pion{position:static;width:38px;transform:none;box-shadow:none;font-size:14px;animation:none}
 .nv .pion.moi{width:38px}
 .nv b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;line-height:1.25}
