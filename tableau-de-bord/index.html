@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="cbe83a928e">
+<meta name="version" content="98cd2dce8a">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(/^#code=/.test(location.hash)&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.querySelector('link[rel=manifest]').remove()</script>
@@ -945,6 +945,8 @@ function codeDuLien(){try{
   const h=/^#code=([\w-]{1,30})$/.exec(location.hash)?.[1],k=/(?:^|; )code_groupe=([\w-]{1,30})/.exec(document.cookie)?.[1],non=localStorage.getItem(CLE+'-code-non');
   if(h&&h!==non){garderCode(h);if(!POSE())biscuit(h,7*86400)}else if(!codeOk&&k&&k!==non)garderCode(k);
   if(k&&POSE())biscuit('',0);
+  // Sur ordinateur, l'adresse redevient propre. Au téléphone elle reste entière : l'icône ou l'autre navigateur en a besoin
+  if(h&&!IOS&&!ANDROID)history.replaceState(history.state,'',location.pathname+location.search);
 }catch{}}
 codeDuLien();addEventListener('hashchange',()=>{codeDuLien();if(codeOk&&$('codec')){saisi=$('nomc')?.value??saisi;voir()}});
 const champCode=()=>codeOk?'':`<label class="nomme" for="codec">Le code du groupe</label><input id="codec" maxlength="30" autocomplete="off" autocapitalize="off" enterkeyhint="done" value="${esc(codeS)}"><p class="g s" data-i="codec" style="margin-top:6px">Il est dans la leçon du tableau de bord, sur Skool.</p>`;
