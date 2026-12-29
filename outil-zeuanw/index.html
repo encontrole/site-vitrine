@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="cc865abf6e">
+<meta name="version" content="7377dcd6a4">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(/^#code=/.test(location.hash)&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.querySelector('link[rel=manifest]').remove()</script>
@@ -21,7 +21,8 @@
 :root{color-scheme:dark;--fond:#0b0b0d;--plan:#17181b;--plan2:#25262b;--trait:#2c2e33;--doux:#d6d8dc;--gris:#a3a6ad;--bleu:#58b4ff;--bleu2:#2c659c}
 /* On fait défiler, on ne zoome pas : ni à deux doigts, ni en tapant deux fois */
 *{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y}
-html{background:var(--fond)}
+/* Pendant qu'il glisse d'un onglet à l'autre, rien ne dépasse sur le côté */
+html{background:var(--fond);overflow-x:hidden}
 body{margin:0;min-height:100dvh;color:var(--doux);font:17px/1.45 Archivo,system-ui,sans-serif;background:radial-gradient(120% 420px at 50% 0,#202227,transparent) no-repeat var(--fond);-webkit-tap-highlight-color:transparent}
 main{max-width:480px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom))}
 [data-nav] main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
@@ -498,6 +499,7 @@ ol.faire .ic{width:21px;height:21px;vertical-align:-4px}
 <body>
 <main id="app"></main>
 <nav id="nav" class="nav" aria-label="Menu" hidden></nav>
+<script src="/cle-compte.js"></script>
 <p id="dit" aria-live="polite" style="position:absolute;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
 <script>
 {
@@ -639,7 +641,7 @@ const traits=q=>Array.from({length:30},(_,i)=>`<path class="tr${i<q?' o':''}" st
 // Première ouverture : une question, et le compteur démarre avec les jours qu'il a déjà
 const departV=()=>`<div class="scene arrivee"><div class="cadran"><svg viewBox="0 0 320 262" aria-hidden="true">${decor(1)}${traits(30)}</svg><h1 class="coeur">Ta dernière rechute, c'était quand&nbsp;?</h1></div></div>
   <div class="quand">${date0?`<div class="w"><label for="dd" class="g s">Le jour de ta dernière rechute</label><input id="dd" type="date" max="${auj()}"></div><button class="b" data-a="datenon">Retour</button><button class="b fort" data-a="datee">Commencer</button>`:`${['Aujourd\'hui','Hier','Avant-hier'].map((t,i)=>`<button class="b" data-a="partir" data-v="${i}">${t}</button>`).join('')}<button class="b" data-a="dateoui">Avant ça</button>`}</div>
-  <div class="pied"><p class="s" data-i="depart"></p>${dernier?.q==='vider'?defaire():''}<div style="display:flex;justify-content:center;gap:0 22px;flex-wrap:wrap"><button class="lien" data-a="regle">C'est quoi, une rechute&nbsp;?</button><button class="lien" data-a="jaicle">J'ai une clé</button></div><p class="s" data-i="sauve"></p><p class="g" style="font-size:14px">Tes chiffres restent sur cet appareil.</p></div>`;
+  <div class="pied"><p class="s" data-i="depart"></p>${dernier?.q==='vider'?defaire():''}<div style="display:flex;justify-content:center;gap:0 22px;flex-wrap:wrap"><button class="lien" data-a="regle">C'est quoi, une rechute&nbsp;?</button>${K?'':'<button class="lien" data-a="jaicompte">J\'ai déjà un compte</button>'}</div><p class="s" data-i="sauve"></p><p class="g" style="font-size:14px">${K?`Tu es connecté avec ${esc(K.e)}.`:'Tes chiffres restent sur cet appareil.'}</p></div>`;
 
 // Son record d'avant l'outil : juste après le lancement, ou plus tard depuis l'accueil et le calendrier
 const recordV=()=>`${premier?'':haut('')}<div class="scene arrivee"><div class="cadran"><svg viewBox="0 0 320 262" aria-hidden="true">${decor(1)}${traits(Math.min(30,C.record||0))}</svg><div class="coeur sai"><input id="rec" aria-label="Ton record, en jours" placeholder="0" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="4" value="${C.record||''}">jours</div></div></div>
@@ -780,7 +782,7 @@ const carteMois=()=>{const M=+auj().slice(8)<8&&aVoir();return(M?`<button class=
 const partageable=()=>total()||debutH()>=0;
 function accueil(){
   const S=series(),R=rechutes(),X=calculs(R),c=cours(),n=notees();
-  return`<div class="bord">${partageable()?`<button class="rond part gch" data-a="partage" aria-label="Partager">${ic('partage')}</button>`:''}<button class="rond part roue${K?'':' pt'}" data-a="ouvre" data-v="parametres" aria-label="Paramètres${K?'':', ta clé est à créer'}">${ic('roue')}</button><div class="gauche"><div class="scene">${cadran(R)}</div>${bandeau()||carteMois()||carteForce()||`<p class="but">${lecture(S,R,X)}</p>`}${debutH()>=0&&n?`<p class="g s plus">${pl(n,'rechute')} depuis que tu as commencé</p>`:''}</div>${coches?'':`${tuiles(S,R,X)}
+  return`<div class="bord">${partageable()?`<button class="rond part gch" data-a="partage" aria-label="Partager">${ic('partage')}</button>`:''}<button class="rond part roue${K&&!K.ko&&!K.nc?'':' pt'}" data-a="ouvre" data-v="parametres" aria-label="Paramètres${K?K.ko?', ton compte est à reconnecter':K.nc?', ton e-mail est à confirmer':'':', ton compte est à créer'}">${ic('roue')}</button><div class="gauche"><div class="scene">${cadran(R)}</div>${bandeau()||carteMois()||carteForce()||carteMail()||`<p class="but">${lecture(S,R,X)}</p>`}${debutH()>=0&&n?`<p class="g s plus">${pl(n,'rechute')} depuis que tu as commencé</p>`:''}</div>${coches?'':`${tuiles(S,R,X)}
   <div class="dock"><button class="b" data-a="rechute">J'ai rechuté</button><button class="b fort" data-a="envie">${vive(c)?`Envie en cours <span data-chrono="${c.t}">${horloge(Date.now()-c.t)}</span>`:'J\'ai une envie'}</button></div>`}</div>`;
 }
 // À l'ouverture, les chiffres se calculent sous ses yeux, une seule fois
@@ -890,15 +892,15 @@ function calendrier(){
 // Les paramètres : tout ce qui se change, rangé par sujet
 const li=(i,t,val,v,x,a='ouvre')=>`<button class="li" data-a="${a}" data-v="${v}">${ic(i)}<span>${t}</span><em${x?' class="x"':''}>${val}</em>${ic('d')}</button>`;
 const grp=(t,l)=>`${t?`<h2 class="grp">${t}</h2>`:'<div style="height:22px"></div>'}<div class="liste">${l.filter(Boolean).join('')}</div>`;
-const parametres=()=>haut('Paramètres')+grp('Mes données',[li('cle','Ma clé',K?koC?'Copie en attente':K.a?`Copie ${nomJour(cle(K.a))}`:'':'À créer','cle',!K),li('fichier','Copie dans un fichier','','fichier'),li('record','Mon record d\'avant',C.record?C.record+' j':'À noter','record')])
+const parametres=()=>haut('Paramètres')+grp('Mes données',[li('cle','Mon compte',K?K.ko?'À reconnecter':K.nc?'E-mail à confirmer':koC?'Copie en attente':K.a?`Copie ${nomJour(cle(K.a))}`:'':'À créer','compte',!K||K.ko||K.nc),li('fichier','Copie dans un fichier','','fichier'),li('record','Mon record d\'avant',C.record?C.record+' j':'À noter','record')])
   +grp('Classement',moi?[li('nom','Mon nom',esc(moi.n),'nom'),li('oeil','Ce que les autres voient',moi.o?'':'À choisir','visible',!moi.o),li('sortir','Quitter le classement','','quitter')]:[li('rang','Rejoindre le classement','','rejoindre')])
   +grp('Affichage',[li('bord','Accueil',BAS[bas],'affichage')])
   +grp('Aide',[aPoser()&&li('tel','Mettre sur l\'écran d\'accueil','','installer'),li('aide','C\'est quoi, une rechute&nbsp;?','','','','regle'),li('avis','Écrire à Théo','','avis'),DANSCLAUDE&&li('cal','Un mois d\'exemple','','','','exemple')])
   +grp('',[li('efface','Tout réinitialiser','','effacer')])
-  +`<p class="g s" style="margin:16px 4px 0">${K?'Ta copie en ligne est verrouillée avec ta clé, Théo ne peut pas la lire.':'Tes chiffres restent sur cet appareil.'}${moi?' Le classement reçoit seulement ce que tu montres.':''}</p>`;
+  +`<p class="g s" style="margin:16px 4px 0">${K&&!K.ko?'Tes chiffres sont copiés dans ton compte.':'Tes chiffres restent sur cet appareil.'}${moi?' Le classement reçoit seulement ce que tu montres.':''}</p>`;
 const fichierV=()=>`${haut('Copie dans un fichier')}<p>Tes jours, tes rechutes et tes envies, dans un fichier que tu ranges où tu veux.</p>
   <div class="pile" style="margin-top:20px">${DANSCLAUDE?`<button class="b fort" data-a="copier">Copier ma sauvegarde</button><div><label for="retour" class="g s">Coller une sauvegarde</label><textarea id="retour" rows="1"></textarea></div><button class="b" data-a="restaurer">Remettre mes chiffres</button>`:`<button class="b fort" data-a="fichier">Garder une copie</button><button class="b" data-a="ouvrir">Remettre une copie</button><input type="file" id="copie" accept=".txt,text/plain" hidden>`}</div><p class="s g" data-i="sauve" style="margin-top:14px"></p>`;
-const effacerV=()=>`${haut('Tout réinitialiser')}<p>Tes jours, tes envies, tes rechutes et ton record sont effacés, et tu repars d'un tableau de bord vide.${K?' Ta copie en ligne est effacée aussi, et ta clé ne marchera plus.':''}${moi?' Tu quittes aussi le classement.':''}</p><p style="margin-top:12px">Si tu viens de craquer, n'efface rien. Note ta rechute, et ton total reste.</p><button class="b" data-a="vider" style="margin-top:22px;width:100%">${sur==='vider'?'Toucher encore pour tout effacer':'Tout réinitialiser'}</button>`;
+const effacerV=()=>`${haut('Tout réinitialiser')}<p>Tes jours, tes envies, tes rechutes et ton record sont effacés, et tu repars d'un tableau de bord vide.${K?' Ils sont effacés dans ton compte aussi. Ton e-mail et ton mot de passe restent.':''}${moi?' Tu quittes aussi le classement.':''}</p><p style="margin-top:12px">Si tu viens de craquer, n'efface rien. Note ta rechute, et ton total reste.</p><button class="b" data-a="vider" style="margin-top:22px;width:100%">${sur==='vider'?'Toucher encore pour tout effacer':'Tout réinitialiser'}</button>`;
 const avisV=()=>`${haut('Écrire à Théo')}<label for="avis">Écris ce qui ne marche pas, ou ce que tu aimerais avoir.</label><textarea id="avis" rows="5" style="margin-top:12px"></textarea><button class="b fort" data-a="signaler" style="margin-top:12px;width:100%">Envoyer</button><p class="g s" data-i="avis" style="margin-top:12px">Théo reçoit ton message, sans ton nom et sans tes chiffres. Si tu veux une réponse, écris ton prénom.</p>`;
 const installerV=()=>`${haut('Sur ton écran d\'accueil')}<p>Tu l'ouvres en un geste quand une envie arrive.${IOS?' Et ton iPhone garde tes chiffres.':''}</p>${etapesPose()}`;
 const etapesPose=()=>`<ol class="faire">${IOS?`<li><span>Touche Partager ${ic('partage')} dans Safari. Si tu ne le vois pas, il est dans les 3 points.</span></li><li><span>Choisis « Sur l'écran d'accueil ».</span></li><li><span>Laisse « Ouvrir comme app web » coché, puis touche « Ajouter ».</span></li>`:`<li><span>Touche les 3 points en haut de Chrome.</span></li><li><span>Choisis « Ajouter à l'écran d'accueil ».</span></li>`}<li><span>Ferme cette page et ouvre la nouvelle icône.</span></li></ol>`;
@@ -960,10 +962,10 @@ const BASE='https://script.google.com/macros/s/AKfycbwxXtPiEK2z_yqaeMpN32mpidt8v
 let moi=null,saisi='',codeS='',codeOk='',choixN={c:1,y:0,g:1},occupe=false,envoi=0,refaire=false,combien=0,coupe=false,lui='',vu0=0;
 const lireCl=()=>{moi=null;try{const x=JSON.parse(localStorage.getItem(CLS));if(x&&/^[a-f0-9]{32}$/.test(x.k)&&typeof x.n==='string'&&Array.isArray(x.l))moi=x}catch{}};lireCl();vu0=moi?.vf||0;
 function garderCl(x){moi=x;try{x?localStorage.setItem(CLS,JSON.stringify(x)):localStorage.removeItem(CLS)}catch{}if(x)vuCl()}
-// L'écran « Avance avec les autres » vient une seule fois, juste après la clé. Rejoindre ou « Plus tard » le ferme pour de bon
+// L'écran « Avance avec les autres » vient une seule fois, juste après le compte. Rejoindre ou « Plus tard » le ferme pour de bon
 function vuCl(){try{localStorage.setItem(CLS+'-vu','1')}catch{}}
 const proposerCl=()=>{try{if(moi||demo||!C.depart||!BASE||DANSCLAUDE||localStorage.getItem(CLS+'-vu'))return false}catch{return false}vue='avance';cleD=true;return true};
-// Le code du groupe se tape une seule fois, pour la clé ou pour le classement
+// Le code du groupe se tape une seule fois, pour le classement
 try{codeOk=localStorage.getItem(CLE+'-code')||''}catch{}
 function garderCode(c){codeOk=c;try{c?localStorage.setItem(CLE+'-code',c):localStorage.removeItem(CLE+'-code')}catch{}}
 // Le lien de la leçon porte le code (#code=…), il n'a rien à taper. Sur iPhone, l'icône ne voit pas les données de Safari : le code y passe par l'adresse gardée, ou par un cookie recopié à l'ajout (iOS 17.2). Un code refusé ne revient pas
@@ -1098,7 +1100,7 @@ function classement(){
   ${coupe||L.length<2?`<p class="g s" style="margin:14px 0 0;text-align:center">${coupe?`Pas de connexion. ${moi.a?`Les autres sont affichés comme à ${heure(moi.a)}.`:''}`:'Tu es le premier. Les autres vont arriver.'}</p>`:''}`;
 }
 // Ce qu'il montre. Ce que c'était reste coupé tant qu'il ne l'allume pas lui-même
-const choixV=o=>`<p style="margin-bottom:6px">Ton nom, tes jours, ton record et combien de fois tu as rechuté se voient toujours. Le reste, tu choisis.</p>${[['c','Mon calendrier','Quels jours j\'ai rechuté'],['y','Ce que c\'était','Porno, images ou profils, masturbation, escort'],['g','Mes médailles des EC Games','Et mon résultat du mois, que Théo peut citer']].map(([k,t,s])=>`<button class="to" role="switch" aria-checked="${!!o[k]}" data-a="montrer" data-v="${k}"><span><b>${t}</b><small>${s}</small></span><i></i></button>`).join('')}<p class="g s" style="margin:14px 0 20px">Le nombre de tes envies et tes heures ne sont jamais montrés. Théo voit la même chose que le groupe.</p>`;
+const choixV=o=>`<p style="margin-bottom:6px">Ton nom, tes jours, ton record et combien de fois tu as rechuté se voient toujours. Le reste, tu choisis.</p>${[['c','Mon calendrier','Quels jours j\'ai rechuté'],['y','Ce que c\'était','Porno, images ou profils, masturbation, escort'],['g','Mes médailles des EC Games','Et mon résultat du mois, que Théo peut citer']].map(([k,t,s])=>`<button class="to" role="switch" aria-checked="${!!o[k]}" data-a="montrer" data-v="${k}"><span><b>${t}</b><small>${s}</small></span><i></i></button>`).join('')}<p class="g s" style="margin:14px 0 20px">Le nombre de tes envies et tes heures ne sont jamais montrés au groupe.</p>`;
 const visibleV=()=>`${haut('Ce que les autres voient')}${choixV(moi.o||choixN)}${moi.o?'<button class="b fort" data-a="revient" style="width:100%">C\'est bon</button>':'<button class="b fort" data-a="accepter" style="width:100%">J\'accepte de montrer ça</button><p style="text-align:center;margin-top:8px"><button class="lien" data-a="refuser">Pas maintenant</button></p>'}<p class="s" data-i="cl" style="margin-top:10px;text-align:center"></p>`;
 const quitterV=()=>`${haut('Quitter le classement')}<p>Ton nom et tes chiffres disparaissent du classement, avec la force que tu as reçue. Ton tableau de bord ne change pas.</p><button class="b" data-a="quitter" style="width:100%;margin-top:22px">Quitter le classement</button><p class="s" data-i="cl" style="margin-top:10px"></p>`;
 // Pas encore inscrit : il devine le classement, et un seul bouton l'y fait entrer
@@ -1160,81 +1162,201 @@ function forcer(){
 }
 setInterval(()=>{if(!document.hidden&&/^(classement|profil)$/.test(vue)&&moi)poster()},60000);
 
-// Sa clé. Ses chiffres sont verrouillés ici, avant de partir : sans la clé, la copie en ligne est illisible, même pour Théo
-const CLK=CLE+'-cle',ABC='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',oct=new TextEncoder;
-let K=null,koC=false,enC=false,minC=0;
-const lireK=()=>{K=null;try{const x=JSON.parse(localStorage.getItem(CLK));if(x&&/^[2-9A-HJ-NP-Z]{24}$/.test(x.c))K=x}catch{}};lireK();
-function garderK(x){K=x;try{x?localStorage.setItem(CLK,JSON.stringify(x)):localStorage.removeItem(CLK)}catch{}}
-const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),sha=t=>crypto.subtle.digest('SHA-256',oct.encode(t));
-const coffre=async c=>({i:hex(await sha('id'+c)),k:await crypto.subtle.importKey('raw',await sha('aes'+c),'AES-GCM',false,['encrypt','decrypt'])});
-async function verrouiller(k,t){const iv=crypto.getRandomValues(new Uint8Array(12)),x=new Uint8Array([0,...iv,...new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,oct.encode(t)))]);let s='';for(let i=0;i<x.length;i+=8192)s+=String.fromCharCode(...x.subarray(i,i+8192));return btoa(s)}
-async function deverrouiller(k,b){const x=Uint8Array.from(atob(b),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:x.slice(1,13)},k,x.slice(13))))}
+// Son compte : un e-mail et un mot de passe, gérés par Firebase (Google). Ses chiffres y sont copiés, et il les retrouve sur un autre téléphone.
+// Sans compte, l'outil marche pareil et rien ne part. Le mot de passe n'est jamais gardé ici
+const CPT=CLE+'-compte',CLK=CLE+'-cle',oct=new TextEncoder,FB={k:window.CLE_COMPTE||'',p:'tableau-de-bord-9a94b'};
+const COMPTES='https://identitytoolkit.googleapis.com/v1/accounts:',JETON='https://securetoken.googleapis.com/v1/token',FICHES=`https://firestore.googleapis.com/v1/projects/${FB.p}/databases/(default)/documents/comptes/`;
+let K=null,koC=false,enC=false,minC=0,jet='',finJ=0,mel='',envoye=false,cleD=false,vieille='';
+// K : e son e-mail, u son identifiant, r ce qui le garde connecté, v l'empreinte de la dernière copie, t sa date chez Google, a son heure ici, o son accord, ko à reconnecter, z tout a été effacé exprès, ok son e-mail est confirmé, nc il ne l'est pas, env l'heure du dernier lien envoyé
+const lireK=()=>{K=null;try{const x=JSON.parse(localStorage.getItem(CPT));if(x&&typeof x.e==='string'&&/^[\w-]{4,128}$/.test(x.u))K=x}catch{}};lireK();
+// La clé d'avant : elle sert encore à récupérer sa copie, puis elle disparaît
+try{const x=JSON.parse(localStorage.getItem(CLK));if(x&&/^[2-9A-HJ-NP-Z]{24}$/.test(x.c))vieille=x.c}catch{}
+function garderK(x){K=x;if(!x){jet='';finJ=0;koC=false}try{x?localStorage.setItem(CPT,JSON.stringify(x)):localStorage.removeItem(CPT)}catch{}}
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),sha=t=>crypto.subtle.digest('SHA-256',oct.encode(t)),empreinte=async t=>hex(await sha(t)).slice(0,12);
 const contenu=()=>JSON.stringify({c:C,m:moi?{k:moi.k,n:moi.n,o:moi.o,non:moi.non}:undefined});
 const reunir=c=>{const ok=remettre(JSON.stringify(c));info='';if(ok)sauver();return ok};
-// Une copie part quelques secondes après chaque changement. Si un autre téléphone a la même clé, les deux sont réunis. Rend '' si tout est à jour, sinon la raison
-async function copierC(code){
-  if(!K||demo||!C.depart)return'';if(enC)return'attente';enC=true;const c=K.c;let non='panne';
-  try{const f=await coffre(c);
-    for(let n=0;n<4;n++){
-      const t=contenu(),v=hex(await sha(t)).slice(0,12);if(K?.c!==c)break;if(K.v===v){non='';break}
-      garderK({...K,e:[...new Set([...(K.e||[]),v])].slice(-6)});
-      const r=await demander({q:'garder',i:f.i,b:await verrouiller(f.k,t),v,a:[K.v,...K.e].filter(Boolean),k:moi?.k,...(code?{code}:{})});if(K?.c!==c)break;
-      if(r.ok)garderK({...K,v,e:[],a:Date.now()});
-      else if(r.non==='ailleurs'){const x=await deverrouiller(f.k,r.b);reunir(x.c);garderK({...K,v:r.v,e:[]});if(!coches&&!fait&&/^(accueil|calendrier|objectifs)$/.test(vue))redire()}
-      else{non=r.non;break}
-    }}catch{}
-  enC=false;koC=!!non;return non;
+async function parler(u,o){const a=new AbortController,m=setTimeout(()=>a.abort(),25000);try{const r=await fetch(u,{credentials:'omit',signal:a.signal,...o});let x={};try{x=await r.json()}catch{}return{ok:r.ok,s:r.status,x,non:r.ok?'':(/^[A-Z_]+/.exec(x.error?.message)||[])[0]||x.error?.status||'panne'}}catch{return{s:0,x:{},non:'panne'}}finally{clearTimeout(m)}}
+const compteG=(q,c)=>parler(`${COMPTES}${q}?key=${FB.k}`,{method:'POST',headers:{'Content-Type':'application/json','X-Firebase-Locale':'fr'},body:JSON.stringify(c)});
+function poserJ(j,s){jet=j;finJ=Date.now()+(+s-120)*1000}
+// Un passe d'une heure, renouvelé tout seul. S'il a changé de mot de passe ou supprimé son compte ailleurs, il doit se reconnecter
+async function passe1h(neuf){
+  if(!K||K.ko)throw 0;if(jet&&!neuf&&Date.now()<finJ)return jet;
+  const u=K.u,r=await parler(`${JETON}?key=${FB.k}`,{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:K.r})});if(K?.u!==u)throw 0;
+  if(!r.ok){if(/^(TOKEN_EXPIRED|USER_NOT_FOUND|USER_DISABLED|INVALID_REFRESH_TOKEN)$/.test(r.non)){jet='';garderK({...K,r:'',ko:1})}throw 0}
+  poserJ(r.x.id_token,r.x.expires_in);garderK({...K,r:r.x.refresh_token||K.r});return jet;
 }
-const bientotC=(d=6000)=>{if(!K)return;clearTimeout(minC);minC=setTimeout(async()=>{await copierC();if(vue==='cle'&&!sur)redire()},d)};
-// Une copie à effacer est retentée à chaque ouverture jusqu'à ce que ce soit fait
-async function effacerC(c){
-  const z=CLK+'-efface';try{if(c)localStorage.setItem(z,c);else c=localStorage.getItem(z);if(!c)return;const r=await demander({q:'oublier',i:(await coffre(c)).i});if(r.ok)localStorage.removeItem(z);return r.ok}catch{}
+async function fiche(methode,q='',champs){
+  const body=champs&&JSON.stringify({fields:champs}),va=async n=>parler(FICHES+K.u+q,{method:methode,headers:{Authorization:'Bearer '+await passe1h(n),...(body?{'Content-Type':'application/json'}:{})},body,keepalive:document.hidden&&(body||'').length<6e4});
+  const r=await va();return r.s===401?va(true):r;
 }
-const lignesCle=c=>[0,8,16].map(i=>c.slice(i,i+4)+' '+c.slice(i+4,i+8));
-// Au démarrage (cleD), sa clé vient juste après son record. Sans elle, l'écran revient une fois par semaine à l'ouverture
-// Le téléphone enregistre la clé comme un mot de passe, puis la remet tout seul. On ne sait jamais s'il l'a vraiment fait, donc « Copier ma clé » reste
-let rang=false;const NOMK='Tableau de bord',qui=`<input class="hors" type="text" name="username" autocomplete="username" value="${NOMK}" tabindex="-1" aria-hidden="true">`;
-function rangerCle(){
-  try{if(window.PasswordCredential)navigator.credentials.store(new PasswordCredential({id:NOMK,name:'Tableau de bord EN CONTRÔLE',password:K.c})).catch(()=>{})}catch{}
-  rang=true;voir();try{history.replaceState(history.state,'',location.href)}catch{}
-  $('dit').textContent=RANGE;
+// Son compte du classement suit. Si ce téléphone en avait un autre, il le quitte : une seule ligne par homme
+function poserMoi(m,seul){
+  if(!m||!/^[a-f0-9]{32}$/.test(m.k)||typeof m.n!=='string'){if(seul&&moi)garderCl(null);return}
+  if(moi&&moi.k!==m.k)demander({q:'quitter',k:moi.k}).catch(()=>{});
+  garderCl({l:[],...(moi?.k===m.k?moi:{}),k:m.k,n:m.n,o:m.o,non:m.non});
 }
-const RANGE='Ton téléphone te propose de l\'enregistrer, accepte. S\'il ne propose rien, copie ta clé et colle-la dans tes notes.';
-let cleD=false;const possible=()=>BASE&&!DANSCLAUDE&&!!window.crypto?.subtle;
-const proposerCle=()=>{if(K||demo||!C.depart||!possible())return false;vue='cle';cleD=true;try{localStorage.setItem(CLK+'-vue',Date.now())}catch{}return true};
-const cleDue=()=>{try{return Date.now()-(+localStorage.getItem(CLK+'-vue')||0)>7*24*H}catch{return false}};
-const boite=c=>`<p class="cle${c?'':' sans'}"${c?'':' aria-hidden="true"'}>${c?lignesCle(c).join('<br>'):Array(3).fill('•••• ••••').join('<br>')}</p>`;
-const cleV=()=>`${cleD?`<h1 style="margin:14px 0 12px">${K?'Range ta clé maintenant':'Ta clé, pour ne rien perdre'}</h1>`:haut('Ma clé')}<p>${K?'Enregistre-la dans tes mots de passe. Personne d\'autre ne l\'a, Théo non plus.':'Si tu perds ou changes ton téléphone, ta clé te rend tout.'}</p>${boite(K?.c)}${K?`${rang?'':`<form id="fcle" style="position:relative">${qui}<input class="hors" type="password" name="password" autocomplete="current-password" value="${K.c}" tabindex="-1" aria-hidden="true"><button class="b fort" data-a="rangercle" style="width:100%">Enregistrer ma clé</button></form>`}<p class="s" data-i="cle" style="margin:${rang?'0 0 14px':'10px 0 0'};text-align:center">${rang?RANGE:''}</p><button class="b" data-a="copiercle" style="width:100%">Copier ma clé</button>${cleD?`<button class="b${rang?' fort':''}" data-a="fincle" style="width:100%;margin-top:10px">C\'est rangé, je continue</button>`:''}${cleD?'':`<p class="g s" style="margin-top:8px;text-align:center">${koC?'La dernière copie n\'est pas partie. Elle repartira à la prochaine ouverture.':K.a?`Dernière copie ${nomJour(cle(K.a))} à ${heure(K.a)}.`:''}</p><p style="margin-top:18px;text-align:center"><button class="lien" data-a="oubliercle">${sur==='oubliercle'?'Toucher encore pour effacer':'Effacer ma copie en ligne'}</button></p>`}`
-  :`${moi?'':champCode()}<button class="b fort" data-a="creercle" style="width:100%;margin-top:18px">Créer ma clé</button><p class="s" data-i="cle" style="margin-top:10px"></p><p class="g s">Tes chiffres sont copiés en ligne, verrouillés avec cette clé. Personne ne peut les lire, Théo non plus.</p><p style="display:flex;justify-content:center;gap:0 24px;flex-wrap:wrap;margin-top:8px"><button class="lien" data-a="jaicle">J'ai déjà une clé</button>${cleD?'<button class="lien" data-a="fincle">Plus tard</button>':''}</p>`}`;
-const repriseV=()=>`${haut('Ta clé')}<p>Touche la case, ton téléphone te la propose. Sinon, colle-la.${C.depart?' Ce que tu as noté ici reste, et ta copie s\'ajoute.':''}</p><form id="frep" style="position:relative;margin-top:18px">${qui}<input id="maclef" type="password" name="password" aria-label="Ta clé" autocomplete="current-password" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Ta clé"><p style="text-align:right"><button type="button" class="lien" data-a="voircle">Voir ce que j'écris</button></p><p class="s" data-i="cle"></p><button class="b fort" data-a="reprendre" style="width:100%;margin-top:10px">Retrouver mes chiffres</button></form>`;
-async function creerCle(b){
-  rang=false;
-  const code=codeTape();if(!moi&&!code)return dire('codec','Écris le code. Il est dans la leçon du tableau de bord, sur Skool.');
-  if(!crypto.subtle)return dire('cle','Ton navigateur est trop ancien pour ça. Mets ton téléphone à jour.');
-  b.disabled=true;b.textContent='Un instant…';garderK({c:[...crypto.getRandomValues(new Uint8Array(24))].map(x=>ABC[x&31]).join('')});
-  const non=await copierC(code);if(!K?.v){garderK(null);koC=false;b.disabled=false;b.textContent='Créer ma clé';return non==='code'?codeFaux():dire('cle',PAS[1])}
-  if(!moi)garderCode(code);codeS='';if(vue==='cle'){voir();scrollTo(0,0)}
+// Une copie part quelques secondes après chaque changement. À l'ouverture (voirLa), l'outil regarde d'abord si un autre téléphone a écrit :
+// rien de neuf ici, il prend l'autre ; du neuf des deux côtés, il réunit. Rend '' si tout est à jour, sinon la raison
+// Il vient de répondre à « Ta dernière rechute, c'était quand ? » et rien d'autre : sa réponse ne s'ajoute pas à un compte qui a déjà ses chiffres
+const debute=()=>C.e.length<2&&C.e.every(x=>x.sh)&&Date.now()-C.debut<24*H;
+async function copierC(voirLa,entre){
+  if(!K||demo)return'';if(K.ko)return'compte';if(enC)return'attente';enC=true;const u=K.u;let non='panne',neuf=false;
+  const la=()=>K?.u===u&&!K.ko;
+  try{for(let n=0;n<6;n++){
+    const plein=!!(C.depart||K.z),t=contenu(),v=await empreinte(t);if(!la())break;
+    const pareil=K.v===v;if(plein&&pareil&&K.t&&!voirLa){non='';break}
+    if(!plein||pareil||!K.t){
+      const r=await fiche('GET');if(!la())break;if(contenu()!==t)continue;
+      if(r.s===404){if(K.t){await passe1h(true);if(!la())break}garderK({...K,t:'',v:''});voirLa=false;if(!plein){non='';break}}
+      else if(!r.ok){non=r.non;break}
+      else{
+        const f=r.x.fields||{},d=JSON.parse(f.b.stringValue),T=r.x.updateTime,o=f.accord?.stringValue||K.o;
+        if(K.z)garderK({...K,t:T,o});
+        else if(!plein||pareil||entre&&d.c.depart&&debute()){
+          if(pareil&&T===K.t){non='';break}
+          const seul=!plein||pareil,x=propre(d.c);if(!x)break;C=x;sauver();retenir(null);poserMoi(d.m,seul);neuf=true;
+          garderK({...K,t:T,o,v:await empreinte(contenu()),a:Date.now()});non='';break;
+        }else{if(!reunir(d.c))break;poserMoi(d.m);neuf=true;garderK({...K,t:T,o});continue}
+      }
+    }
+    const r=await fiche('PATCH',K.t?'?currentDocument.updateTime='+encodeURIComponent(K.t):'?currentDocument.exists=false',{b:{stringValue:t},v:{stringValue:v},accord:{stringValue:K.o||''}});if(!la())break;
+    if(r.ok){const{z,...reste}=K;garderK({...reste,v,t:r.x.updateTime,a:Date.now()});voirLa=false}
+    else if(/^(400|404|409|412)$/.test(r.s)&&/^(FAILED_PRECONDITION|ALREADY_EXISTS|NOT_FOUND|ABORTED)$/.test(r.x.error?.status)){if(r.s===404){await passe1h(true);if(!la())break}garderK({...K,t:'',v:''})}
+    else{non=r.non;break}
+  }}catch{}
+  enC=false;koC=!!non;if(neuf&&vue==='envie'&&!cours())vue='accueil';if(neuf&&!coches&&!fait&&!sur&&/^(accueil|calendrier|objectifs|classement)$/.test(vue))redire();
+  return non;
 }
+const bientotC=(d=6000,voirLa)=>{if(!K)return;clearTimeout(minC);minC=setTimeout(async()=>{await copierC(voirLa);if(vue==='compte'&&!sur&&!document.activeElement?.matches('input'))redire()},d)};
+// L'écran du compte vient au démarrage, juste après son record. Sans compte, il revient une fois par semaine à l'ouverture
+const possible=()=>FB.k&&BASE&&!DANSCLAUDE&&!!window.crypto?.subtle;
+const proposerCompte=()=>{if(K&&!K.ko||demo||!C.depart||!possible())return false;vue='compte';cleD=true;try{localStorage.setItem(CPT+'-vue',Date.now())}catch{}return true};
+const compteDu=()=>{try{return Date.now()-(+localStorage.getItem(CPT+'-vue')||0)>7*24*H}catch{return false}};
+const ditC='<p class="s" data-i="compte" style="margin-top:10px"></p>',ligneL=l=>`<p style="display:flex;justify-content:center;gap:0 24px;flex-wrap:wrap;margin-top:8px">${l.filter(Boolean).map(([a,t])=>`<button type="button" class="lien" data-a="${a}">${t}</button>`).join('')}</p>`;
+const champMel=()=>`<label class="nomme" for="mel">Ton e-mail</label><input id="mel" type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" value="${esc(mel||K?.e||'')}">`;
+const champMdp=(neuf,t='Ton mot de passe')=>`<label class="nomme" for="mdp">${t}</label><input id="mdp" type="password" name="password" autocomplete="${neuf?'new':'current'}-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"${neuf?' placeholder="8 signes au moins"':''}><p style="text-align:right"><button type="button" class="lien" data-a="voirmdp">Voir ce que j'écris</button></p>`;
+function compteV(){
+  if(K&&!K.ko)return`${haut('Mon compte')}<p style="color:#fff;font-size:19px;font-weight:600;overflow-wrap:anywhere">${esc(K.e)}</p><p class="g s" style="margin-top:4px">${koC?'La dernière copie n\'est pas partie. Elle repartira à la prochaine ouverture.':K.a?`Dernière copie ${nomJour(cle(K.a))} à ${heure(K.a)}.`:''}</p>${grp('',[K.nc&&li('avis','Confirmer mon e-mail','','mail',1),li('cle','Changer mon mot de passe','','oubli'),li('sortir','Me déconnecter',sur==='deconnecter'?'Toucher encore':'','','','deconnecter'),li('efface','Supprimer mon compte','','suppression')])}${ditC}`;
+  if(K)return connexionV();
+  return`${cleD?'<h1 style="margin:14px 0 12px">Ton compte, pour ne rien perdre</h1>':haut('Mon compte')}<p>${vieille?'Ton e-mail et un mot de passe remplacent ta clé. Tes chiffres restent.':'Si tu perds ou changes ton téléphone, tu retrouves tout.'}</p><form id="fcompte">${champMel()}${champMdp(1)}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">J'accepte et je crée mon compte</button></form><p class="g s" style="margin-top:12px">Ton e-mail et tout ce que tu notes ici, rechutes comprises, sont gardés en ligne chez Google. Théo peut y avoir accès. Tu peux tout supprimer quand tu veux. <a href="https://www.encontrole.fr/confidentialite/" target="_blank" rel="noopener" style="color:inherit">Confidentialité</a></p>${ligneL([['jaicompte','J\'ai déjà un compte'],cleD&&['fincompte','Plus tard']])}`;
+}
+const connexionV=()=>`${vue==='compte'&&cleD?'<h1 style="margin:14px 0 12px">Reconnecte-toi</h1>':haut('Me connecter')}<p>${K?.ko?'Ton mot de passe a changé, ou ton compte a été supprimé. Tes chiffres sont toujours sur ce téléphone.':C.depart?'Ce que tu as noté ici reste, et ton compte s\'ajoute.':'Tu retrouves tes jours, ton record et ton nom du classement.'}</p><form id="fconnexion">${champMel()}${champMdp()}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">Me connecter</button></form>${ligneL([['jaioublie','Mot de passe oublié'],!K&&['jaicle','J\'ai une clé'],K?.ko&&vue==='compte'&&cleD&&['fincompte','Plus tard'],K?.ko&&!cleD&&['sanscompte','Continuer sans compte']])}`;
+const oubliV=()=>`${haut(K&&!K.ko?'Changer mon mot de passe':'Mot de passe oublié')}${envoye?`<p>Si un compte existe avec ${esc(mel)}, un e-mail arrive dans quelques minutes, avec un lien pour choisir un nouveau mot de passe.</p><p style="margin-top:12px">Regarde aussi dans tes indésirables.</p><button class="b fort" data-a="revient" style="width:100%;margin-top:22px">C'est bon</button>`:`<p>Tu reçois un e-mail avec un lien pour choisir un nouveau mot de passe.${K&&!K.ko?' Ensuite, tu te reconnectes ici.':''}</p><form id="foubli">${champMel()}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">Recevoir l'e-mail</button></form>`}`;
+// Confirmer son e-mail ne bloque jamais l'entrée. Une adresse mal tapée se voit ici, et se corrige
+const mailV=()=>`${cleD?'<h1 style="margin:14px 0 12px">Confirme ton e-mail</h1>':haut('Confirme ton e-mail')}<p style="color:#fff;font-size:21px;font-weight:600;line-height:1.3;overflow-wrap:anywhere">${esc(K.e)}</p><p style="margin-top:12px">${K.env?'Tu viens de recevoir un lien à cette adresse. Touche-le.':'Tu reçois un lien à cette adresse, tu le touches, c\'est fait.'} Si tu oublies ton mot de passe, c'est là que tu en recevras un nouveau.</p>${K.env?'<p class="g s" style="margin-top:12px">Rien reçu ? Regarde dans tes indésirables.</p>':''}${ditC}<button class="b fort" data-a="${!K.env?'lien':cleD?'fincompte':'confirme'}" style="width:100%;margin-top:14px">${!K.env?'Recevoir le lien':cleD?'Continuer':'C\'est fait'}</button>${ligneL([['corrige','Corriger l\'adresse'],K.env&&['lien','Renvoyer le lien'],!K.env&&cleD&&['fincompte','Plus tard']])}`;
+const adresseV=()=>`${haut('Corriger mon adresse')}<p>Ton compte passe à la bonne adresse, avec tous tes chiffres. Ton mot de passe reste le même.</p><form id="fadresse">${champMel()}${champMdp()}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">Changer l'adresse</button></form>`;
+const carteMail=()=>K?.nc&&!K.ko?`<button class="carte" data-a="ouvre" data-v="mail"><span>Confirme ton e-mail</span>${ic('d')}</button>`:'';
+const suppressionV=()=>`${haut('Supprimer mon compte')}<p>Ton e-mail et ta copie en ligne sont effacés pour de bon. Tes chiffres restent sur ce téléphone.${moi?' Tu restes dans le classement.':''}</p><form id="fsuppr"><input type="hidden" name="email" autocomplete="username" value="${esc(K?.e||'')}">${champMdp(0,'Ton mot de passe, pour confirmer')}${ditC}<button class="b" data-a="envoi" style="width:100%;margin-top:6px">Supprimer mon compte</button></form>`;
+const REFC={EMAIL_NOT_FOUND:'mdp',INVALID_PASSWORD:'mdp',INVALID_LOGIN_CREDENTIALS:'mdp',INVALID_EMAIL:'mel',MISSING_EMAIL:'mel',WEAK_PASSWORD:'faible',PASSWORD_DOES_NOT_MEET_REQUIREMENTS:'faible',EMAIL_EXISTS:'existe',TOO_MANY_ATTEMPTS_TRY_LATER:'trop',RESET_PASSWORD_EXCEED_LIMIT:'trop',QUOTA_EXCEEDED:'trop',USER_DISABLED:'ferme'},
+  DITC={mdp:'L\'e-mail ou le mot de passe n\'est pas bon.',mel:'Écris ton e-mail en entier.',faible:'Choisis un mot de passe d\'au moins 8 signes.',existe:'Ça ne marche pas avec cet e-mail. Si tu as déjà un compte, touche « J\'ai déjà un compte ».',trop:'Trop d\'essais. Réessaie dans quelques minutes.',ferme:'Ce compte est fermé. Écris à Théo.'};
+const direC=non=>dire('compte',DITC[REFC[non]]||PAS[1]);
+const occuper=(b,t)=>{const x=b.textContent;b.disabled=true;b.textContent=t||'Un instant…';return()=>{b.disabled=false;b.textContent=x}};
+const bonMel=()=>{mel=$('mel').value.trim();return/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mel)};
+async function entrer(b,neuf){
+  const p=$('mdp').value,de=vue,o=neuf?new Date().toISOString():'';
+  if(!bonMel())return direC('INVALID_EMAIL');if(!p)return dire('compte','Écris ton mot de passe.');if(neuf&&p.length<8)return direC('WEAK_PASSWORD');
+  dire('compte','');const libre=occuper(b),q={email:mel,password:p,returnSecureToken:true};
+  let r=await compteG(neuf?'signUp':'signInWithPassword',q),connu=!neuf;
+  // Il avait déjà un compte et a tapé le bon mot de passe : il entre
+  if(r.non==='EMAIL_EXISTS'){const x=await compteG('signInWithPassword',q);if(x.ok){r=x;connu=true}}
+  if(!r.ok||!r.x.localId){libre();return vue===de&&direC(r.non)}
+  if(vieille)await reprendreVieille();
+  while(enC)await new Promise(f=>setTimeout(f,100));
+  const avant=K,meme=K?.u===r.x.localId;garderK({e:r.x.email||mel,u:r.x.localId,r:r.x.refreshToken,v:meme?K.v:'',t:meme?K.t:'',o:meme?K.o:o,ok:meme?K.ok:undefined});poserJ(r.x.idToken,r.x.expiresIn);
+  const vierge=!C.depart,non=await copierC(true,true);
+  // Téléphone vide et copie pas arrivée : on n'entre pas, sinon il croirait avoir tout perdu
+  if(vierge&&non){garderK(avant?.ko?avant:null);libre();return vue===de&&dire('compte',PAS[1])}
+  if(!non&&vieille)effacerVieille();
+  mel='';retenir(null);premier=cleD=false;sous=[];vue='accueil';info='';
+  if(!C.depart){voir();scrollTo(0,0);return dire('sauve','Tu es connecté.')}
+  // Nouveau compte : il voit son adresse en grand, et il la confirme quand il veut
+  if(!connu){await envoyerLien();garderK({...K,nc:1});fait=null;vue='mail';cleD=true;voir();scrollTo(0,0);return poster()}
+  verifier();
+  fait={a:0,dit:connu?'Tes chiffres sont de retour.':'Ton compte est créé.'};if(proposerCl())fait=null;voir();scrollTo(0,0);ouvrir();if(fait)$('dit').textContent=fait.dit;poster();
+}
+async function envoyerLien(){
+  let r;try{r=await compteG('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:await passe1h()})}catch{return'panne'}
+  if(r.ok&&K)garderK({...K,nc:1,env:Date.now()});return r.non;
+}
+async function lien(b){const libre=occuper(b),non=await envoyerLien();if(vue!=='mail'||!K)return;libre();if(non)return direC(non);voir();dire('compte','Le lien est parti.')}
+// À chaque ouverture tant que ce n'est pas fait : il touche le lien dans ses e-mails, revient, et l'outil le sait. b : il a touché « C'est fait »
+let enV=false;
+async function verifier(b){
+  while(b&&enV)await new Promise(f=>setTimeout(f,100));if(!K||K.ko||K.ok||enV||demo)return;enV=true;const u=K.u,libre=b&&occuper(b);let r;
+  try{r=await compteG('lookup',{idToken:await passe1h()})}catch{}
+  enV=false;libre?.();if(K?.u!==u||K.ko)return;const x=r?.x.users?.[0];if(!r?.ok||!x)return b&&vue==='mail'&&dire('compte',PAS[1]);
+  if(x.emailVerified!==true){const neuf=!K.nc;garderK({...K,nc:1});if(b)dire('compte','Le lien n\'a pas encore été touché.');else if(neuf&&vue==='accueil'&&!sur&&!coches&&!fait)redire();return}
+  const{nc,env,...reste}=K;garderK({...reste,ok:1});
+  if(vue==='mail'){cleD=false;sous=[];vue='accueil';fait={a:0,dit:'Ton e-mail est confirmé.'};if(proposerCl())fait=null;voir();scrollTo(0,0)}
+  else if(nc&&/^(accueil|compte)$/.test(vue)&&!sur&&!coches&&!fait)redire();
+}
+// Corriger l'adresse : un compte neuf à la bonne adresse, ses chiffres dedans, puis l'ancien disparaît, copie comprise
+async function corriger(b){
+  const p=$('mdp').value;if(!bonMel())return direC('INVALID_EMAIL');if(mel.toLowerCase()===K.e.toLowerCase())return dire('compte','C\'est déjà ton adresse.');if(!p)return dire('compte','Écris ton mot de passe.');
+  dire('compte','');const libre=occuper(b),vieux=K,rate=non=>{libre();if(vue==='adresse')direC(non)},neuve=mel;
+  const a=await compteG('signInWithPassword',{email:vieux.e,password:p,returnSecureToken:true});if(!a.ok||a.x.localId!==vieux.u){if(!a.ok&&REFC[a.non]!=='mdp')return rate(a.non);libre();return vue==='adresse'&&dire('compte','Ce n\'est pas ton mot de passe.')}
+  while(enC)await new Promise(f=>setTimeout(f,100));const non=await copierC(true);if(non)return rate(non);
+  const r=await compteG('signUp',{email:neuve,password:p,returnSecureToken:true});
+  if(!r.ok||!r.x.localId){if(r.non!=='EMAIL_EXISTS')return rate(r.non);libre();return vue==='adresse'&&dire('compte','Ça ne marche pas avec cette adresse.')}
+  while(enC)await new Promise(f=>setTimeout(f,100));const avant=K;garderK({e:r.x.email||neuve,u:r.x.localId,r:r.x.refreshToken,v:'',t:'',o:vieux.o,nc:1});poserJ(r.x.idToken,r.x.expiresIn);
+  // Copie pas arrivée : il garde son ancien compte, et le neuf, vide, est retiré
+  if(await copierC()){garderK(avant);jet='';finJ=0;compteG('delete',{idToken:r.x.idToken});return rate('panne')}
+  try{localStorage.setItem(CPT+'-ancien',JSON.stringify({u:vieux.u,r:a.x.refreshToken}))}catch{}
+  await effacerAncien();await envoyerLien();mel='';if(vue==='adresse'){vue=sous.pop()?.[0]||'mail';voir();scrollTo(0,0)}
+}
+// L'ancien compte porte une adresse qui n'est peut-être pas la sienne : il est effacé, et on réessaie à chaque ouverture tant que ce n'est pas fait
+async function effacerAncien(){
+  const z=CPT+'-ancien',fini=()=>localStorage.removeItem(z);try{
+    const x=JSON.parse(localStorage.getItem(z));if(!x)return;if(x.u===K?.u)return fini();
+    const j=await parler(`${JETON}?key=${FB.k}`,{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:x.r})});
+    if(!j.ok){if(/^(TOKEN_EXPIRED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN)$/.test(j.non))fini();return}
+    const d=await parler(FICHES+x.u,{method:'DELETE',headers:{Authorization:'Bearer '+j.x.id_token}});if(!d.ok&&d.s!==404)return;
+    const e=await compteG('delete',{idToken:j.x.id_token});if(e.ok||e.non==='USER_NOT_FOUND')fini();
+  }catch{}
+}
+async function oublie(b){
+  if(!bonMel())return direC('INVALID_EMAIL');const libre=occuper(b),r=await compteG('sendOobCode',{requestType:'PASSWORD_RESET',email:mel});if(vue!=='oubli')return;
+  // Même réponse que le compte existe ou non : personne ne peut s'en servir pour savoir qui est inscrit
+  if(r.ok||r.non==='EMAIL_NOT_FOUND'){envoye=true;voir();scrollTo(0,0)}else{libre();direC(r.non)}
+}
+async function deconnecter(b){
+  b.disabled=true;while(enC)await new Promise(f=>setTimeout(f,100));const non=await copierC();sur='';
+  if(non){if(vue==='compte'){voir();dire('compte','Pas de connexion. Tes derniers chiffres ne sont pas encore copiés, réessaie dans une minute.')}return}
+  garderK(null);garderCl(null);retenir(null);mel='';C=vide();sauver();try{localStorage.removeItem(CLS+'-vu')}catch{}sous=[];vue='accueil';voir();scrollTo(0,0);
+}
+async function supprimerCompte(b){
+  const p=$('mdp').value;if(!p)return dire('compte','Écris ton mot de passe.');const libre=occuper(b),e=K.e,u=K.u;
+  const r=await compteG('signInWithPassword',{email:e,password:p,returnSecureToken:true});if(!r.ok||r.x.localId!==u){libre();return direC(r.ok?'INVALID_LOGIN_CREDENTIALS':r.non)}
+  while(enC)await new Promise(f=>setTimeout(f,100));enC=true;clearTimeout(minC);poserJ(r.x.idToken,r.x.expiresIn);
+  let non='panne';try{const d=await fiche('DELETE');if(d.ok||d.s===404){garderK({...K,v:'',t:''});const x=await compteG('delete',{idToken:r.x.idToken});non=x.ok?'':x.non}}catch{}
+  enC=false;if(non){libre();return direC(non)}
+  garderK(null);try{localStorage.setItem(CPT+'-vue',Date.now())}catch{}sous=[];vue='parametres';voir();scrollTo(0,0);$('dit').textContent='Ton compte est supprimé.';
+}
+// La clé d'avant. Sa copie est réunie avec ce téléphone, puis effacée une fois le compte créé
+const coffre=async c=>({i:hex(await sha('id'+c)),k:await crypto.subtle.importKey('raw',await sha('aes'+c),'AES-GCM',false,['encrypt','decrypt'])});
+async function deverrouiller(k,b){const x=Uint8Array.from(atob(b),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:x.slice(1,13)},k,x.slice(13))))}
+async function lireVieille(c){let r={},x;try{const f=await coffre(c);r=await demander({q:'reprendre',i:f.i});if(r.ok)x=await deverrouiller(f.k,r.b)}catch{r={}}return{non:r.non,x}}
+async function reprendreVieille(){const{x}=await lireVieille(vieille);if(x&&reunir(x.c)&&!moi)poserMoi(x.m)}
+async function effacerVieille(){const z=CLK+'-efface';try{if(vieille){localStorage.setItem(z,vieille);localStorage.removeItem(CLK);vieille=''}const c=localStorage.getItem(z);if(!c)return;const r=await demander({q:'oublier',i:(await coffre(c)).i});if(r.ok)localStorage.removeItem(z)}catch{}}
+const repriseV=()=>`${haut('Ta clé')}<p>Colle ta clé. Tu retrouves tes chiffres, puis tu choisis un e-mail et un mot de passe à la place.</p><form id="frep" style="margin-top:18px"><input id="maclef" type="password" name="password" aria-label="Ta clé" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Ta clé"><p style="text-align:right"><button type="button" class="lien" data-a="voirmdp">Voir ce que j'écris</button></p>${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">Retrouver mes chiffres</button></form>`;
 const nette=t=>t.toUpperCase().replace(/[1I]/g,'L').replace(/[^2-9A-HJ-NP-Z]/g,'');
 async function reprendre(b){
-  const c=nette($('maclef').value);
-  if(c.length!==24)return dire('cle',`Ta clé fait 24 signes. Il y en a ${c.length} ici.`);
-  b.disabled=true;b.textContent='Un instant…';let r={},x;try{const f=await coffre(c);r=await demander({q:'reprendre',i:f.i});if(r.ok)x=await deverrouiller(f.k,r.b)}catch{r={}}
-  b.disabled=false;b.textContent='Retrouver mes chiffres';
-  if(r.non==='inconnu')return dire('cle','Aucune copie ne correspond à cette clé. Vérifie chaque signe.');
-  if(!x||!reunir(x.c))return dire('cle',PAS[1]);
-  garderK({c,v:r.v,e:[],a:Date.now()});if(!moi&&x.m&&/^[a-f0-9]{32}$/.test(x.m.k)&&typeof x.m.n==='string')garderCl({k:x.m.k,n:x.m.n,o:x.m.o,non:x.m.non,l:[]});
-  retenir(null);premier=cleD=false;sous=[];vue='accueil';fait={a:0,dit:'Tes chiffres sont de retour.'};voir();scrollTo(0,0);ouvrir();$('dit').textContent=fait.dit;poster();bientotC();
+  const c=nette($('maclef').value);if(c.length!==24)return dire('compte',`Ta clé fait 24 signes. Il y en a ${c.length} ici.`);
+  const libre=occuper(b),{non,x}=await lireVieille(c);libre();
+  if(non==='inconnu')return dire('compte','Aucune copie ne correspond à cette clé. Vérifie chaque signe.');
+  if(!x||!reunir(x.c))return dire('compte',PAS[1]);if(!moi)poserMoi(x.m);
+  vieille=c;try{localStorage.setItem(CLK,JSON.stringify({c}))}catch{}
+  retenir(null);premier=false;sous=[];vue='accueil';proposerCompte();voir();scrollTo(0,0);$('dit').textContent='Tes chiffres sont de retour.';poster();
 }
 
-const REGL=/^(parametres|cle|fichier|avis|effacer|installer|nom|visible|quitter|rejoindre|avance)$/;
+const REGL=/^(parametres|compte|mail|adresse|suppression|fichier|avis|effacer|installer|nom|visible|quitter|rejoindre|avance)$/;
 function voir(){
-  if(vue!=='cle')rang=false;
+  if(/^(suppression|mail|adresse)$/.test(vue)&&(!K||K.ko))vue='compte';if(vue!=='oubli')envoye=false;
   if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';if(!moi&&/^(nom|visible|quitter)$/.test(vue)||moi&&/^(rejoindre|avance)$/.test(vue)){vue='classement';sous=[];cleD=false}
-  const e=aide?'aide':!plusTard?'poser':!C.depart&&vue!=='reprise'?'depart':vue,onglet=(/^(accueil|calendrier|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=/^(calendrier|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
-  app.innerHTML={aide:aideV,poser,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan,palier,objectifs,affichage,classement,profil,cle:cleV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,quitter:quitterV,rejoindre:rejoindreV,avance:avanceV}[e]();
-  app.className=/^(accueil|calendrier|partage|objectifs|classement|aide|affichage|profil|reprise)$/.test(e)||REGL.test(e)?'':'plein';
-  document.body.toggleAttribute('data-fige',!/^(calendrier|objectifs|classement|aide|affichage|profil|reprise)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
+  const e=aide?'aide':!plusTard?'poser':!C.depart&&!/^(reprise|connexion|oubli)$/.test(vue)?'depart':vue,onglet=(/^(accueil|calendrier|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=/^(calendrier|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
+  app.innerHTML={aide:aideV,poser,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,quitter:quitterV,rejoindre:rejoindreV,avance:avanceV}[e]();
+  app.className=/^(accueil|calendrier|partage|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli)$/.test(e)||REGL.test(e)?'':'plein';
+  document.body.toggleAttribute('data-fige',!/^(calendrier|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
   $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
   if($('im'))dessiner();
   document.body.dataset.e=e;
@@ -1260,7 +1382,7 @@ function lancer(k){ // k : le jour de sa dernière rechute
   vue='record';premier=true;date0=false;fait=null;return'haut';
 }
 function finRecord(v){
-  C.record=v;if(premier){premier=false;vue='accueil';if(!proposerCle()&&!proposerCl())compter=true;return'haut'}return reculer();
+  C.record=v;if(premier){premier=false;vue='accueil';if(!proposerCompte()&&!proposerCl())compter=true;return'haut'}return reculer();
 }
 function gagner(l){
   const L=Math.max(0,...series().avant),s0=series().now;l.forEach(k=>C.jours[k]=1);const s=series().now,E=MES.s[0].filter(x=>x>1&&x>s0&&x<=s).pop();
@@ -1269,7 +1391,7 @@ function gagner(l){
 const actes={
   ouvre(b){sous.push([vue,scrollY]);vue=b.dataset.v;if(vue==='nom')saisi=moi.n;premier=false;fait=null;coches=null;return'haut'},
   revient(){return reculer()},
-  fincle(){cleD=false;sous=[];vue='accueil';if(!proposerCl())compter=true;return'haut'},
+  fincompte(){cleD=false;sous=[];vue='accueil';if(!proposerCl())compter=true;return'haut'},
   fincl(){vuCl();cleD=false;sous=[];vue='accueil';compter=true;return'haut'},
   regle(){aide=true;return'haut'},finregle(){aide=false;return'haut'},
   accueil(){
@@ -1288,11 +1410,16 @@ const actes={
   montrer(b){const k=b.dataset.v,v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);if(moi?.o)choisir({...moi.o,[k]:+v});else choixN[k]=+v;return'rien'},
   accepter(){sous=[];vue='classement';occupe=true;choisir({...choixN});return'haut'},
   refuser(){garderCl({...moi,non:1});return reculer()},
-  creercle(b){creerCle(b);return'rien'},
-  copiercle(){const t=lignesCle(K.c).join(' ');navigator.clipboard.writeText(t).then(()=>dire('cle','Clé copiée. Range-la tout de suite.')).catch(()=>dire('cle','La copie est bloquée ici. Recopie ta clé à la main.'));return'rien'},
-  oubliercle(b){if(sur!=='oubliercle'){sur='oubliercle';return'garde'}b.disabled=true;effacerC(K.c).then(ok=>{sur='';if(ok)garderK(null);if(vue==='cle'){voir();if(!ok)dire('cle',PAS[1])}});return'rien'},
+  envoi(){return'rien'},
+  jaicompte(){sous.push([vue,0]);mel=$('mel')?.value.trim()||'';vue='connexion';date0=false;return'haut'},
+  jaioublie(){sous.push([vue,0]);mel=$('mel')?.value.trim()||'';vue='oubli';return'haut'},
   jaicle(){sous.push([vue,0]);vue='reprise';avantK=0;date0=false;return'haut'},
-  voircle(b){const x=$('maclef'),v=x.type==='text';x.type=v?'password':'text';b.textContent=v?'Voir ce que j\'écris':'Cacher';return'rien'},
+  voirmdp(b){const x=b.closest('form').querySelector('#mdp,#maclef'),v=x.type==='text';x.type=v?'password':'text';b.textContent=v?'Voir ce que j\'écris':'Cacher';return'rien'},
+  deconnecter(b){if(sur!=='deconnecter'){sur='deconnecter';return'garde'}deconnecter(b);return'rien'},
+  corrige(){sous.push([vue,0]);mel='';vue='adresse';return'haut'},
+  lien(b){lien(b);return'rien'},
+  confirme(b){verifier(b);return'rien'},
+  sanscompte(){garderK(null);sous=[];vue='parametres';return'haut'},
   rejoindre(b){inscrire(b);return'rien'},
   quitter(b){partirCl(b);return'rien'},
   objectifs(){but=null;vue='objectifs';compter=true;fait=null;coches=null;return'haut'},
@@ -1336,7 +1463,7 @@ const actes={
   met(b){const v=b.dataset.v,R=rechutes();if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee',g:undefined,q:undefined}]:[]);delete C.jours[sel];
     if(v==='o')C.jours[sel]=1;if(v==='r'&&!R.has(sel))C.e.push({id:uid(),t:+midi(sel),k:'rechute',s:'',note:'',sh:true,...(sel===auj()?{t2:Date.now()}:{})});if(v&&sel<C.depart)C.depart=sel},
   suppr(b){const i=b.dataset.v;if(sur!==i){sur=i;return'garde'}C.e=C.e.filter(x=>x.id!==i)},
-  vider(){if(sur!=='vider'){sur='vider';return'garde'}if(moi)partirCl();if(K){effacerC(K.c);garderK(null)}try{localStorage.removeItem(CLS+'-vu')}catch{}C=vide();vue='accueil';sous=[];return'haut'},
+  vider(){if(sur!=='vider'){sur='vider';return'garde'}if(moi)partirCl();if(K)garderK({...K,z:1});try{localStorage.removeItem(CLS+'-vu')}catch{}C=vide();vue='accueil';sous=[];return'haut'},
   // Le message part vers un formulaire Google de Théo. S'il ne part pas (hors ligne, page bloquée), il est copié
   signaler(b){const z=$('avis'),t=z.value.trim();if(!t){info=['avis','Écris d\'abord ton message.'];return'rien'}
     if(b)b.disabled=true;dire('avis','Envoi en cours…');
@@ -1383,11 +1510,11 @@ document.addEventListener('click',e=>{
 });
 // Il écrit son record : le cadran se remplit sous ses yeux
 document.addEventListener('input',e=>{if(e.target.id==='nomc'){saisi=e.target.value.trim();document.querySelector('.moi .qui b').textContent=saisi||'Ton nom'}});
-document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='nomc'&&$('codec'))$('codec').focus();else if(/^(nomc|codec)$/.test(e.target.id)){e.preventDefault();document.querySelector('button[data-a="rejoindre"],[data-a="creercle"]').click()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='nomc'&&$('codec'))$('codec').focus();else if(/^(nomc|codec)$/.test(e.target.id)){e.preventDefault();document.querySelector('button[data-a="rejoindre"]').click()}});
 document.addEventListener('input',e=>{if(e.target.id==='rec')app.querySelectorAll('.arrivee .tr').forEach((x,i)=>x.classList.toggle('o',i<(parseInt(e.target.value)||0)))});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rec')document.querySelector('[data-a="noterecord"]').click()});
-// Les deux formulaires de la clé partent d'ici, sans jamais quitter la page. Une clé remplie ou collée d'un coup part toute seule
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='fcle')rangerCle();else if(e.target.id==='frep'){const b=e.target.querySelector('[data-a=reprendre]');if(!b.disabled)reprendre(b)}});
+// Les formulaires partent d'ici, sans jamais quitter la page. Une clé collée d'un coup part toute seule
+document.addEventListener('submit',e=>{e.preventDefault();const b=e.target.querySelector('[data-a=envoi]');if(!b||b.disabled)return;({fcompte:b=>entrer(b,true),fconnexion:b=>entrer(b),foubli:oublie,fadresse:corriger,fsuppr:supprimerCompte,frep:reprendre})[e.target.id]?.(b)});
 let avantK=0;document.addEventListener('input',e=>{if(e.target.id!=='maclef')return;const n=nette(e.target.value).length,d=n-avantK;avantK=n;if(n===24&&d>12)setTimeout(()=>{const f=$('frep');if(f&&nette($('maclef').value).length===24)f.requestSubmit()},250)});
 document.addEventListener('change',async e=>{
   if(e.target.dataset.heure){const x=C.e.find(x=>x.id===e.target.dataset.heure);if(x){x.b=e.target.value===''?undefined:+e.target.value;sauver();bientotC()}return}
@@ -1395,8 +1522,8 @@ document.addEventListener('change',async e=>{
   if(!remettre(t))return dire('sauve','Ce fichier n\'est pas une copie de tes chiffres.');sauver();bientot();const y=scrollY;voir();scrollTo(0,y);dire(...info);
 });
 // Il revient dans l'outil : une envie en cours s'ouvre tout de suite sur son chrono
-const revenir=()=>{if(/^(bilan|palier|reprise|record)$/.test(vue)||REGL.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;cote='t';if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());voir();ouvrir()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.activeElement?.matches('textarea,input')){revenir();aJour();poster();bientotC(1500)}else if(document.hidden&&K){clearTimeout(minC);copierC()}});
+const revenir=()=>{if(/^(bilan|palier|reprise|connexion|oubli|record)$/.test(vue)||REGL.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;cote='t';if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());voir();ouvrir()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.activeElement?.matches('textarea,input')){revenir();aJour();poster();bientotC(1500,true);verifier()}else if(document.hidden&&K){clearTimeout(minC);copierC()}});
 // Le téléphone garde la page ouverte des jours : si le site a une version plus récente, elle se charge toute seule. Une seule tentative par version, jamais au milieu d'une saisie. Ses chiffres sont déjà enregistrés
 const ver=t=>/<meta name="version" content="(\w+)">/.exec(t)?.[1];
 async function aJour(){
@@ -1405,14 +1532,36 @@ async function aJour(){
     if(!v||v===moi)return;const n=sessionStorage.getItem('version');if(n===v+'!'||document.hidden||vue!=='accueil'||demo||coches||but||aide)return;
     sessionStorage.setItem('version',n===v?v+'!':v);n===v?location.replace('?v='+v+location.hash):location.reload()}catch{}
 }
+// Glisser à gauche ou à droite ouvre l'onglet d'à côté, comme les boutons du bas. La page suit le doigt ; au bout de la rangée, elle résiste. Les bords de l'écran restent au téléphone (retour en arrière)
+const ONG=['accueil','calendrier','objectifs','classement'],calme=matchMedia('(prefers-reduced-motion:reduce)');let doigt=null,finG=0;
+const suivre=(x,ms)=>{app.style.transition=ms?`transform ${ms}ms cubic-bezier(.2,.8,.3,1)`:'none';app.style.transform=x?`translateX(${x}px)`:''};
+const recaler=()=>{suivre(0,calme.matches?0:240);clearTimeout(finG);finG=setTimeout(()=>{app.style.transition=''},260)};
+function lacher(e){
+  const g=doigt;doigt=null;if(!g||!g.axe)return;const o=ONG[g.i+(g.dx<0?1:-1)],b=o&&$('nav').querySelector(`[data-a=${o}]`),d=Math.abs(g.dx);
+  if(e.type==='touchend'&&b&&!$('nav').hidden&&document.body.dataset.e===ONG[g.i]&&(d>innerWidth*.28||d>40&&d/(e.timeStamp-g.t)>.4)){b.click();if(!calme.matches){suivre(g.dx+(g.dx<0?1:-1)*innerWidth,0);app.getBoundingClientRect()}}
+  recaler();
+}
+document.addEventListener('touchstart',e=>{
+  if(doigt){doigt.dx=0;lacher(e)}const p=e.touches[0],i=ONG.indexOf(document.body.dataset.e);
+  if(e.touches.length>1||i<0||$('nav').hidden||coches||p.clientX<24||p.clientX>innerWidth-24||e.target.closest('input,textarea,select'))return;
+  doigt={i,x:p.clientX,y:p.clientY,t:e.timeStamp,dx:0,axe:0};
+  // L'écran peut se redessiner sous le doigt : le lâcher est écouté là où il s'est posé
+  for(const z of['touchend','touchcancel'])e.target.addEventListener(z,lacher,{once:true});
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+  const g=doigt;if(!g)return;const p=e.touches[0],x=p.clientX-g.x,y=p.clientY-g.y;
+  if(e.touches.length>1||!e.cancelable){g.dx=0;return lacher(e)}
+  if(!g.axe){if(Math.hypot(x,y)<10)return;if(Math.abs(x)<1.4*Math.abs(y)){doigt=null;return}g.axe=1;clearTimeout(finG)}
+  e.preventDefault();g.dx=x;suivre(ONG[g.i+(x<0?1:-1)]?x:x*.18,0);
+},{passive:false});
 // Safari ignore le réglage de la page : le zoom à deux doigts s'arrête ici
 for(const z of['gesturestart','gesturechange'])document.addEventListener(z,e=>e.preventDefault(),{passive:false});
-addEventListener('storage',e=>{if(e.key===CLS){lireCl();if(vue==='classement')voir()}if(e.key===CLK)lireK();if(e.key===CLE&&!demo){C=lire()||vide();voir()}});
+addEventListener('storage',e=>{if(e.key===CLS){lireCl();if(vue==='classement')voir()}if(e.key===CPT){lireK();jet=''};if(e.key===CLE&&!demo){C=lire()||vide();voir()}});
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({vue}));
-function demarrer(r){if(r?.vue==='calendrier')vue=r.vue;else if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(!(cleDue()&&proposerCle()))proposerCl();compter=false;voir();ouvrir()}
+function demarrer(r){if(r?.vue==='calendrier')vue=r.vue;else if(vive(cours()))vue='envie';else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(!(compteDu()&&proposerCompte()))proposerCl();compter=false;voir();ouvrir()}
 hot?.ready?hot.ready(demarrer):demarrer(hot?.data);
-aJour();poster();bientotC(2500);effacerC();
+aJour();poster();bientotC(800,true);if(!vieille)effacerVieille();verifier();effacerAncien();
 }
 </script>
 </body>
