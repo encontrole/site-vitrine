@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="b140bf122e">
+<meta name="version" content="d9449578e6">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(/^#code=/.test(location.hash)&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.querySelector('link[rel=manifest]').remove()</script>
@@ -500,6 +500,12 @@ html:has([data-e=classement]){overscroll-behavior-y:none}
 .pod{--or:#f0c65c;--ar:#d3d9e2;--br:#cf8f5b;position:relative;display:grid;grid-template-columns:1fr 1.16fr 1fr;align-items:end;gap:7px;margin:20px 0 0}
 .pod::before{content:"";position:absolute;inset:-34px 8% 30%;background:radial-gradient(closest-side,rgb(240 198 92/.17),transparent)}
 .po{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;min-height:0;padding:0;border-radius:18px;background:none;text-align:center}
+.mon .av{position:relative}:is(.tetep,.mon,.mue) .av:is(.mt5,.mt6,.mt7){z-index:0}
+:is(.tetep,.mon,.mue) .av:is(.mt5,.mt6,.mt7)::before,:is(.tetep,.mon,.mue) .av:is(.mt6,.mt7)::after{content:"";position:absolute;z-index:-1;inset:var(--ai,-24%);border-radius:50%;pointer-events:none;background:conic-gradient(var(--gm),var(--gd) 17%,var(--gm) 29%,var(--gl) 37%,var(--gm) 46%,var(--gd) 68%,var(--gm) 81%,var(--gd) 91%,var(--gm));-webkit-mask:radial-gradient(closest-side,transparent var(--am,67%),#000 calc(var(--am,67%) + 1.5%),rgb(0 0 0/.42) calc(var(--am,67%)*.55 + 45%),rgb(0 0 0/.1) calc(var(--am,67%)*.25 + 75%),transparent);mask:radial-gradient(closest-side,transparent var(--am,67%),#000 calc(var(--am,67%) + 1.5%),rgb(0 0 0/.42) calc(var(--am,67%)*.55 + 45%),rgb(0 0 0/.1) calc(var(--am,67%)*.25 + 75%),transparent);opacity:var(--ao);animation:aur var(--av) linear infinite}
+:is(.tetep,.mon,.mue) .av:is(.mt6,.mt7)::after{background:conic-gradient(transparent 4%,var(--gl) 13%,transparent 27%,transparent 41%,var(--gm) 55%,transparent 64%,transparent 72%,var(--gl) 80%,transparent 95%);filter:blur(6px);opacity:calc(var(--ao)*.55);animation-duration:calc(var(--av)*.7);animation-direction:reverse}
+.av.mt5{--ao:.6;--av:30s}.av.mt6{--ao:.85;--av:26s}.av.mt7{--ao:1;--av:20s}
+.tetep .av{--ai:-34%;--am:73%}.tetep .av.mt6{--ai:-42%;--am:67%}.tetep .av.mt7{--ai:-52%;--am:60.5%}.mon .av.mt6,.mue .av.mt6{--ai:-30%;--am:64%}.mon .av.mt7{--ai:-40%;--am:57%}.mue .av.mt7{--ai:-30%;--am:63%}.tetep~.idp,.but1 .cap{position:relative;z-index:1}
+@keyframes aur{to{transform:rotate(1turn)}}
 .po .av{--t:74px;position:relative;z-index:1;box-shadow:0 0 0 3.5px var(--dl),var(--au,0 0 transparent),0 10px 26px rgb(0 0 0/.55)}
 .p1 .av{--t:98px}.p1{--k:var(--or)}.p2{--k:var(--ar)}.p3{--k:var(--br)}
 .po .av::after{content:attr(data-r);position:absolute;left:50%;bottom:-15px;width:27px;height:27px;margin-left:-13.5px;border-radius:50%;background:linear-gradient(150deg,#fff8,transparent 55%),var(--k);box-shadow:0 0 0 3px var(--fond);color:#17130a;font-size:15px;font-weight:750;line-height:27px}
@@ -521,7 +527,7 @@ html:has([data-e=classement]){overscroll-behavior-y:none}
 .esc :disabled{opacity:1}.esc :disabled i{background:#131417;box-shadow:inset 0 1.5px #26282e}
 .esc u{margin-top:6px;font-size:13px;text-decoration:none;white-space:nowrap}.esc .ici u{color:#fff;font-weight:600}
 .esc [aria-pressed=true] i{outline:2px solid #fff;outline-offset:1px}.esc [aria-pressed=true] u{color:#fff}
-.rl{display:contents}.rl h2{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin:16px 2px 0}
+.rl{display:contents}.rl .ou{align-items:center;min-height:44px;margin-top:18px}
 .rg{display:grid;grid-template-columns:30px 44px minmax(0,1fr) auto;gap:0 11px;align-items:center;width:100%;min-height:62px;padding:8px 14px 8px 6px;border-radius:17px;background:none;text-align:left;font-weight:400}
 .rg .no{color:var(--gris);font-size:16px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
 .rg b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;line-height:1.25}.rg small{display:block;color:var(--gris);font-size:14px}
@@ -1237,7 +1243,7 @@ function nouvelles(L){
 }
 const duNeuf=()=>!!moi&&!moi.non&&moi.vn!==auj()&&nouvelles(moi.l.filter(x=>!x.moi)).some(x=>!x[0]);
 // Une seule page. Du 1er au dernier jour du mois, les jours gagnés font la place. À égalité : les médailles du mois, puis la plus longue série en cours
-let surM='';
+let surM='',toutL=false;
 // Son avatar : 2 signes, le masque (0 à t), puis un ancien réglage (0 à b) que la base attend encore. Tant qu'il n'a pas choisi, un des 24 premiers sort de son identifiant, toujours le même
 const DESSINS=['Chevalier','Spartiate','Samouraï','Viking','Ninja','Sorcier','Corbeau','Loup','Lion','Astronaute','Scaphandrier','Cyborg','Magicien','Roi','Pharaon','Gladiateur','Pilote','Robot','Dragon','Taureau','Ours','Aigle','Cerf','Gorille','Tigre','Hibou','Bélier','Cobra','Cowboy','Rhinocéros'],avOk=v=>/^[0-9a-t][0-9a-b]$/.test(v||''),aChoisi=x=>avOk(x?.pv),codeA=x=>{if(aChoisi(x))return x.pv;const h=parseInt(String(x.p||'').slice(0,6),16)%144||0;return(h%24).toString(36)+Math.floor(h/24)};
 const GRADES=['Pierre','Fer','Bronze','Argent','Or','Platine','Diamant','Mythique'],gradeN=n=>GROUPES.filter(p=>n>=p).length,matiere=x=>gradeN(Math.max(joursC(x),x.moi?series().now:0)),nomG=n=>`<p class="gra mt${n}">${GRADES[n]}</p>`;
@@ -1303,11 +1309,11 @@ const escalier=L=>`<div class="ou"><h2>Où en est le groupe</h2><span>jours d'af
 const ligneR=(x,n)=>{const j=joursC(x),r=x.M===ceMois()?+x.r:0;return`<button class="rg${x.moi?' moi':''}" ${versLui(x)}><span class="no">${n}</span>${avatar(x)}<span><b>${esc(x.n)}</b><small>${j?`${pl(j,'jour')} d'affilée`:'Il repart aujourd\'hui'}${r&&j?`, ${pl(r,'rechute')}`:''}</small></span><strong>${gagnesM(x)}</strong></button>`};
 function classement(){
   if(!moi)return floueV();
-  const L=tousC(),ici=L.find(x=>x.moi),m=occupe,F=force(vu0),M=ceMois(),reste=nbJours(M)-+auj().slice(8),nouv=nouvelles(L.filter(x=>!x.moi)).find(x=>!x[0]),l=surM===''?L.filter((x,i)=>i>2||!gagnesM(x)):surMarche(L,surM);occupe=false;allume=m;
+  const L=tousC(),ici=L.find(x=>x.moi),m=occupe,F=force(vu0),M=ceMois(),reste=nbJours(M)-+auj().slice(8),nouv=nouvelles(L.filter(x=>!x.moi)).find(x=>!x[0]),T=surM===''?L:surMarche(L,surM),court=!toutL&&T.length>15,l=court?T.filter((x,i)=>i<10||x.moi):T;occupe=false;allume=m;
   if(force().length)garderCl({...moi,vf:Math.max(...moi.fr.map(x=>x[1]))});if(moi.vn!==auj())garderCl({...moi,vn:auj()});
   return`<div class="${m?'monte':''}"><div class="ecg"><h1>${maj(nomMois(M))}</h1><p>${reste?`Encore ${pl(reste,'jour')}`:'Dernier jour'}</p></div>${F.length?`<p class="recu" style="margin:12px 0 0">${EC}<span>${esc(direForce(F))}</span></p>`:''}
-  ${podium(L)}${escalier(L)}${aChoisi(ici)?nouv?ligneN(nouv):'':ligneA(ici)}${villeL()}${accordJ()}
-  <div class="rl">${l.length?`<h2><span>${surM===''?'Jours gagnés ce mois':`${nomP(surM)}`}</span>${surM===''?'':'<button class="lien" data-a="marche" data-v="">Tout le monde</button>'}</h2>`:''}${l.map(x=>ligneR(x,1+L.indexOf(x))).join('')}</div></div>
+  ${podium(L)}${escalier(L)}${aChoisi(ici)?nouv?ligneN(nouv):'':ligneA(ici)}
+  <div class="rl"><div class="ou">${surM===''?'<h2>Les membres</h2><span>jours gagnés ce mois</span>':`<h2>${nomP(surM)}</h2><button class="lien" data-a="marche" data-v="">Tout le monde</button>`}</div>${l.map(x=>ligneR(x,1+L.indexOf(x))).join('')}${court?`<button class="b" data-a="toutL" style="width:100%;margin-top:10px">Voir les ${T.length} membres</button>`:''}</div></div>${villeL()}${accordJ()}
   ${coupe?`<p class="g s" style="margin:14px 0 0;text-align:center">Pas de connexion. ${moi.a?`Les autres sont affichés comme à ${heure(moi.a)}.`:''}</p>`:''}`;
 }
 // Ce qu'il montre. Ce que c'était reste coupé tant qu'il ne l'allume pas lui-même
@@ -1652,6 +1658,7 @@ const actes={
   cote(b){cote=b.dataset.v;try{localStorage.setItem(CLE+'-cote',cote)}catch{}},
   bas(b){bas=b.dataset.v;try{localStorage.setItem(CLE+'-bas',bas)}catch{}vue='accueil';sous=[];compter=true;return'haut'},
   classement(){if(vue!=='profil')surM='';if(!/^(classement|profil)$/.test(vue))vu0=moi?.vf||0;but=null;vue='classement';fait=null;coches=null;occupe=true;moi?poster():compter1();return'haut'},
+  toutL(){toutL=true},
   marche(b){const v=b.dataset.v;surM=v===''||surM===+v?'':+v},
   forcel(b){lui=b.dataset.v;forcer();return'rien'},
   gjeu(b){choisir({...moi.o,g:+b.dataset.v});return'haut'},
