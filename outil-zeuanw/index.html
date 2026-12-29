@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="d2ced9722b">
+<meta name="version" content="a184a8b567">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(/^#code=/.test(location.hash)&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.querySelector('link[rel=manifest]').remove()</script>
@@ -374,7 +374,6 @@ body[data-e=bilan],body[data-e=palier]{background:radial-gradient(90% 60% at 50%
 .ciel [aria-pressed=true]{outline:2px solid #fff;outline-offset:1px}
 .dc{margin-top:14px}.dc .ev>span{position:relative;min-height:36px;padding-left:46px}.dc .met{position:absolute;top:1px;left:0;width:34px}.dc small{overflow-wrap:anywhere}.mli{display:flex;align-items:center;gap:8px}.mli .met{width:24px;stroke-width:3.400}
 .succ{display:grid;place-items:center;width:clamp(120px,24vh,190px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 25%,rgb(255 255 255/.55),transparent 55%),var(--bleu);box-shadow:0 0 50px rgb(var(--lueur)/.5);color:#04121f}.ritv .succ b{color:#04121f;font-size:clamp(56px,11vh,88px);font-weight:700;font-stretch:75%;line-height:1}
-.ritv .hrq{overflow-wrap:anywhere}
 @media(max-height:620px){.ritv.fin .bcl,.ritv .succ{width:78px}.ritv .succ b{font-size:42px}.ritv.fin{gap:8px}}
 .ritv.fin .bcl{width:clamp(130px,27vh,230px)}.ritv.fin h1{font-size:clamp(26px,4.4vh,34px)}
 @media(max-width:350px){.carte.rit{gap:9px;padding-inline:9px;font-size:16px}.carte.rit small{font-size:13px}.carte.rit .bcl{width:34px}.ritv .geste{font-size:16px}}
@@ -985,8 +984,8 @@ function tuiles(S,R,X,m=bas,choix=0){
   semaines(){const w=(midi(auj()).getDay()+6)%7,K=J(28,6-w);return`<div class="gr" role="img" aria-label="Tes 4 dernières semaines, ${pl(K.filter(k=>cl(k)==='x').length,'jour')} sans rechute">${[...'LMMJVSD'].map((x,i)=>`<span${i===w?' class="ce"':''}>${x}</span>`).join('')}${K.map(k=>`<i class="${cl(k)}"${part(k)}></i>`).join('')}</div><div class="co">${trois((t,n,u,v)=>`<div><span>${t}</span><p>${val(n,u)}</p>${v}</div>`)}</div>`}};
   return`<div class="tuiles k-${m}">${dessin[m]()}${choix?`<button class="ouvrebas" data-a="bas" data-v="${m}" aria-pressed="${m===bas}" aria-label="Choisir ${BAS[m].toLowerCase()}"></button>`:''}</div>`;
 }
-// Matin et soir : une météo, ce qu'il ressent avec ses mots, puis son moment délicat et son plan (matin), ou sa journée et sa fierté (soir). Un jour raté ne lui retire rien
-// C.rit[jour] : wm météo du matin, em ressenti, d moment délicat, p plan (le matin est fait) ; ws météo du soir (le soir est fait), es ressenti, s sans rechute, f plan fait, g fierté
+// Matin et soir : une météo, ce qu'il ressent avec ses mots, puis son plan (matin), ou sa journée et sa fierté (soir). Un jour raté ne lui retire rien
+// C.rit[jour] : wm météo du matin, em ressenti, p plan (le matin est fait) ; ws météo du soir (le soir est fait), es ressenti, s sans rechute, f plan fait, g fierté
 // Ses mots restent dans ses notes à lui : rien de tout ça ne part vers le classement
 const METEO={s:['Soleil','Je me sens bien'],n:['Nuages','Fatigué, sans élan'],b:['Brouillard','Je ne sais pas trop ce que je ressens'],v:['Vent','Stressé, ça tourne dans ma tête'],p:['Pluie','Triste, seul'],o:['Orage','En colère, sous tension']};
 const joursDe=k=>`les jours ${k==='o'?'d\'orage':'de '+METEO[k][0].toLowerCase()}`;
@@ -1001,13 +1000,13 @@ const plansDe=(h=risque())=>({t:nuitR(h)?'Téléphone hors de la chambre':'Tél�
 let pose=false;
 // L'anneau du jour : la moitié droite pour le matin, la gauche pour le soir. neuf : la moitié qui s'allume sous ses yeux
 const boucle=(m,s,neuf='')=>`<svg class="bcl" viewBox="0 0 100 100" aria-hidden="true">${Array.from({length:30},(_,i)=>{const w=(i*12-84)*Math.PI/180,x=r=>(50+r*Math.cos(w)).toFixed(1)+' '+(50+r*Math.sin(w)).toFixed(1),d=i<15,o=d?m:s;return`<path class="${o?'o':''}${o&&(neuf==='j'||neuf===(d?'m':'s'))?' nf':''}" style="--i:${neuf==='s'?i-15:i}" d="M${x(38)}L${x(46)}"/>`}).join('')}</svg>`;
-const carteRit=()=>{const q=ritDu();return q?`<button class="carte rit" data-a="${q}">${boucle(rit().p,0)}<span>${q==='matin'?'Commencer':'Terminer'} ma journée<small>Quel temps fait-il chez toi&nbsp;?</small></span>${ic('d')}</button>`:''};
+const carteRit=()=>{const q=ritDu();return q?`<button class="carte rit" data-a="${q}">${boucle(rit().p,0)}<span>${q==='matin'?'Commencer':'Terminer'} ma journée<small>Quel temps fait-il dans ta tête&nbsp;?</small></span>${ic('d')}</button>`:''};
 const cartePlan=()=>{if(demo||moment()!=='matin'||!rit().p)return'';const h=risque();return`<button class="carte rit" data-a="matin">${boucle(1,0)}<span>${plansDe(h)[rit().p]}<small>Ton plan${h<0?' du jour':', '+creneau(h)}</small></span>${ic('d')}</button>`};
 const choixR=(a,v,t,x,p='')=>`<button class="b geste" data-a="${a}" data-v="${v}" aria-pressed="${!!x}"><span>${t}${p?`<small>${p}</small>`:''}</span>${ic('coche')}</button>`;
 // Ouvre le check-in là où il en était. Ses réponses vivent dans ck jusqu'au dernier appui
 const sansOk=()=>!rechutes().has(auj())&&C.depart<=auj();
-const etapesR=()=>ck.q==='matin'?['m','r','d','p']:['m','r',...(sansOk()||rit().p?['j']:[]),'g'];
-function commence(q){const r=rit(),m=q==='matin';if(ck?.q!==q||ck.k!==auj())ck={q,k:auj(),e:0,w:(m?r.wm:r.ws)||'',t:(m?r.em:r.es)||'',d:r.d||'',g:r.g||'',s:false,f:false};if(m&&r.p)ck.e=3;fait=null;pose=false;vue=q}
+const etapesR=()=>ck.q==='matin'?['m','r','p']:['m','r',...(sansOk()||rit().p?['j']:[]),'g'];
+function commence(q){const r=rit(),m=q==='matin';if(ck?.q!==q||ck.k!==auj())ck={q,k:auj(),e:0,w:(m?r.wm:r.ws)||'',t:(m?r.em:r.es)||'',g:r.g||'',s:false,f:false};if(m&&r.p)ck.e=2;fait=null;pose=false;vue=q}
 // La première ouverture du matin et celle du soir tombent directement dessus. Une croix pour passer, et ça ne revient pas tout seul
 function ouvreR(){const q=ritDu();if(!q||q==='matin'&&new Date().getHours()>11)return false;try{const k=CLE+'-checkin',v=auj()+q;if(localStorage.getItem(k)===v)return false;localStorage.setItem(k,v)}catch{return false}commence(q);return true}
 const teteR=(i,n)=>`<div class="hdr"><button class="rond" data-a="recule" aria-label="Revenir à la question d'avant"${i?'':' style="visibility:hidden"'}>${ic('g')}</button><div class="pas" role="img" aria-label="Étape ${i+1} sur ${n}">${Array.from({length:n},(_,j)=>`<i${j<=i?' class="x"':''}></i>`).join('')}</div><button class="rond" data-a="accueil" aria-label="Passer et revenir à l'accueil">${ic('croix')}</button></div>`;
@@ -1015,13 +1014,11 @@ const champR=(c,ex,n,l)=>`<textarea id="mots" data-foc data-r="${c}" rows="2" ma
 const suiteR=(t,off)=>`<button class="b fort" id="suiteR" data-a="${t==='Continuer'?'etapeR':'finjour'}"${off?' disabled':''}>${t}</button>`;
 function checkin(){
   const L=etapesR(),i=ck.e=Math.min(ck.e,L.length-1),q=L[i],r=rit(),m=ck.q==='matin',h=risque(),hr=new Date().getHours();
-  const cit=t=>t?`<p class="hrq">« ${esc(t)} »</p>`:'';
   return teteR(i,L.length)+({
-    m:()=>`<div class="pendant ritv"><h1>Quel temps <span style="white-space:nowrap">fait-il</span> chez toi${m?hr<12?' ce matin':'':' ce soir'}&nbsp;?</h1><div class="w6">${Object.entries(METEO).map(([k,[t,x]])=>`<button data-a="meteo" data-v="${k}" aria-pressed="${ck.w===k}">${met(k)}<b>${t}</b><small>${x}</small></button>`).join('')}</div></div>`,
+    m:()=>`<div class="pendant ritv"><h1>Quel temps <span style="white-space:nowrap">fait-il</span> dans ta tête${m?hr<12?' ce matin':'':' ce soir'}&nbsp;?</h1><div class="w6">${Object.entries(METEO).map(([k,[t,x]])=>`<button data-a="meteo" data-v="${k}" aria-pressed="${ck.w===k}">${met(k)}<b>${t}</b><small>${x}</small></button>`).join('')}</div></div>`,
     r:()=>`<div class="ritv sais"><button class="metc" data-a="recule">${met(ck.w)}<span>${METEO[ck.w][0]}<small>${METEO[ck.w][1]}</small></span></button><h1>Qu'est-ce que tu ressens exactement&nbsp;?</h1>${champR('t',m?'J\'ai mal dormi, je suis à cran':'Vidé, mais content de ma journée',140)}${suiteR('Continuer',mot(ck.t,140).length<3)}<p class="g s">Le groupe ne le voit pas.</p></div>`,
-    d:()=>`<div class="ritv sais"><h1>C'est quoi le moment délicat aujourd'hui&nbsp;?</h1>${h<0?'':`<p class="g">Ton heure à risque, ${creneau(h)}</p>`}${champR('d','Seul à la maison ce soir',100)}${suiteR('Continuer')}</div>`,
-    p:()=>`<div class="pendant ritv">${boucle(r.p,0,pose?'m':'')}<div>${cit(ck.d)}<h1>Ton plan pour ce moment-là</h1></div><div class="pile">${Object.entries(plansDe(h)).map(([k,t])=>choixR('monplan',k,t,r.p===k)).join('')}</div></div>`,
-    j:()=>`<div class="pendant ritv">${boucle(r.p,0)}<div>${r.d?`<p class="g">Ton moment délicat</p>${cit(r.d)}`:''}<h1>Comment ça s'est passé&nbsp;?</h1></div><div class="pile">${sansOk()?choixR('soirc','s','Sans rechute',ck.s):''}${r.p?choixR('soirc','f','Mon plan, je l\'ai fait',ck.f,plansDe()[r.p]):''}</div></div><div class="pile">${suiteR('Continuer')}</div>`,
+    p:()=>`<div class="pendant ritv">${boucle(r.p,0,pose?'m':'')}<div><h1>Ton plan pour aujourd'hui</h1>${h<0?'':`<p class="g">Ton heure à risque, ${creneau(h)}</p>`}</div><div class="pile">${Object.entries(plansDe(h)).map(([k,t])=>choixR('monplan',k,t,r.p===k)).join('')}</div></div>`,
+    j:()=>`<div class="pendant ritv">${boucle(r.p,0)}<h1>Comment s'est passée ta journée&nbsp;?</h1><div class="pile">${sansOk()?choixR('soirc','s','Sans rechute',ck.s):''}${r.p?choixR('soirc','f','Mon plan, je l\'ai fait',ck.f,plansDe()[r.p]):''}</div></div><div class="pile">${suiteR('Continuer')}</div>`,
     g:()=>`<div class="ritv sais"><h1>De quoi tu es fier aujourd'hui&nbsp;?</h1>${champR('g','J\'ai appelé mon frère',140,1)}${suiteR('Terminer ma journée')}</div>`})[q]();
 }
 // Le mois en jours complets : une moitié pour le matin, une moitié pour le soir
@@ -1029,7 +1026,7 @@ const joursM=M=>Array.from({length:new Date(+M.slice(0,4),+M.slice(5),0).getDate
 const plein=k=>rit(k).p&&rit(k).ws,pleins=M=>joursM(M).filter(plein).length,complets=()=>Object.keys(C.rit||{}).filter(plein).length,PALC=[7,30,100];
 // Le ciel du mois : la météo du matin, puis celle du soir. Un jour sans check-in reste vide. Dans le calendrier, un appui rouvre ses mots de ce jour-là
 const leCiel=(M,g)=>`<div class="ciel${g?' gd':''}"${g?'':` role="img" aria-label="${pl(pleins(M),'jour')} complets sur le mois"`}>${joursM(M).map((k,i)=>{const r=rit(k),c=(plein(k)?'o':'')+(k>auj()?' f':''),z=i?'':` style="grid-column:${(midi(k).getDay()+6)%7+1}"`,d=(g?`<em>${i+1}</em>`:'')+`<span>${met(r.wm)}${met(r.ws)}</span>`;return g&&(r.wm||r.ws||r.p)?`<button class="${c}"${z} data-a="ciel" data-v="${k}" aria-pressed="${jc===k}" aria-label="${date(k,{day:'numeric',month:'long'})}, ${[r.wm,r.ws].filter(Boolean).map(x=>METEO[x][0].toLowerCase()).join(' puis ')||'plan choisi'}">${d}</button>`:`<i class="${c}"${z}>${d}</i>`}).join('')}</div>`;
-const detailC=k=>{const r=rit(k),l=(w,t,x)=>w||x?`<div class="ev"><span>${met(w)}<b>${t}${w?`, ${METEO[w][0].toLowerCase()}`:''}</b>${x}</span></div>`:'',p=(t,x)=>x?`<small>${t}${esc(x)}</small>`:'';return`<div class="fiche dc"><h2>${date(k,{weekday:'long',day:'numeric',month:'long'})}</h2>${l(r.wm,'Matin',p('',r.em)+p('Moment délicat : ',r.d)+(r.p?p(r.f?'Plan fait : ':'Plan : ',plansDe()[r.p]):''))}${l(r.ws,'Soir',p('',r.es)+p('Fier de : ',r.g))}</div>`};
+const detailC=k=>{const r=rit(k),l=(w,t,x)=>w||x?`<div class="ev"><span>${met(w)}<b>${t}${w?`, ${METEO[w][0].toLowerCase()}`:''}</b>${x}</span></div>`:'',p=(t,x)=>x?`<small>${t}${esc(x)}</small>`:'';return`<div class="fiche dc"><h2>${date(k,{weekday:'long',day:'numeric',month:'long'})}</h2>${l(r.wm,'Matin',p('',r.em)+(r.p?p(r.f?'Plan fait : ':'Plan : ',plansDe()[r.p]):''))}${l(r.ws,'Soir',p('',r.es)+p('Fier de : ',r.g))}</div>`};
 function complet(){
   const r=rit(),M=auj().slice(0,7),ok=plein(auj()),n=complets(),su=ok&&PALC.includes(n),p=PALC.find(x=>x>n);
   return`${fermer('Revenir à l\'accueil')}<div class="pendant ritv fin">${su?`<div class="succ"><b data-n="${n}">${n}</b></div>`:boucle(r.p,1,ok?'j':'s')}<h1>${su?`${n} jours complets`:ok?'Jour complet':'Journée terminée'}</h1><p class="g">${su?'Ce succès reste à toi.':n?`${pl(n,'jour')} complet${n>1?'s':''}${p?`, prochain succès à ${p}`:''}`:'Demain, commence par ta météo du matin.'}</p>${leCiel(M)}</div>
@@ -1870,7 +1867,7 @@ const actes={
   recule(){if(pose)return'rien';if(ck.e)ck.e--;if(ck.e===1&&!ck.w)ck.e=0;return'haut'},
   etapeR(){if(etapesR()[ck.e]==='r'&&mot(ck.t,140).length<3)return'rien';ck.e++;return'haut'},
   soirc(b){const k=b.dataset.v;ck[k]=!ck[k]},
-  monplan(b){if(pose)return'rien';pose=true;const o={...rit(),p:b.dataset.v},t=mot(ck.t,140),d=mot(ck.d,100);if(ck.w)o.wm=ck.w;if(t)o.em=t;d?o.d=d:delete o.d;(C.rit||={})[auj()]=o;navigator.vibrate?.(18);setTimeout(()=>{if(!pose)return;pose=false;if(vue==='matin'){vue='accueil';voir();scrollTo(0,0);ouvrir()}},1500)},
+  monplan(b){if(pose)return'rien';pose=true;const o={...rit(),p:b.dataset.v},t=mot(ck.t,140);if(ck.w)o.wm=ck.w;if(t)o.em=t;(C.rit||={})[auj()]=o;navigator.vibrate?.(18);setTimeout(()=>{if(!pose)return;pose=false;if(vue==='matin'){vue='accueil';voir();scrollTo(0,0);ouvrir()}},1500)},
   finjour(){const t=mot(ck?.t,140),g=mot(ck?.g,140);if(!ck?.w||t.length<3)return'rien';const o={...rit(ck.k),ws:ck.w,es:t};if(g)o.g=g;if(o.p&&ck.f)o.f=1;if(ck.s&&ck.k===auj()&&sansOk())o.s=1;(C.rit||={})[ck.k]=o;ck=null;navigator.vibrate?.(18);vue='complet';compter=true;return'haut'},
   ciel(b){jc=jc===b.dataset.v?'':b.dataset.v},
   bas(b){bas=b.dataset.v;try{localStorage.setItem(CLE+'-bas',bas)}catch{}vue='accueil';sous=[];compter=true;return'haut'},
