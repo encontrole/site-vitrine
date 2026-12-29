@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="a184a8b567">
+<meta name="version" content="973be154eb">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(/^#code=/.test(location.hash)&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.querySelector('link[rel=manifest]').remove()</script>
@@ -1000,7 +1000,7 @@ const plansDe=(h=risque())=>({t:nuitR(h)?'Téléphone hors de la chambre':'Tél�
 let pose=false;
 // L'anneau du jour : la moitié droite pour le matin, la gauche pour le soir. neuf : la moitié qui s'allume sous ses yeux
 const boucle=(m,s,neuf='')=>`<svg class="bcl" viewBox="0 0 100 100" aria-hidden="true">${Array.from({length:30},(_,i)=>{const w=(i*12-84)*Math.PI/180,x=r=>(50+r*Math.cos(w)).toFixed(1)+' '+(50+r*Math.sin(w)).toFixed(1),d=i<15,o=d?m:s;return`<path class="${o?'o':''}${o&&(neuf==='j'||neuf===(d?'m':'s'))?' nf':''}" style="--i:${neuf==='s'?i-15:i}" d="M${x(38)}L${x(46)}"/>`}).join('')}</svg>`;
-const carteRit=()=>{const q=ritDu();return q?`<button class="carte rit" data-a="${q}">${boucle(rit().p,0)}<span>${q==='matin'?'Commencer':'Terminer'} ma journée<small>Quel temps fait-il dans ta tête&nbsp;?</small></span>${ic('d')}</button>`:''};
+const carteRit=()=>{const q=ritDu();return q?`<button class="carte rit" data-a="${q}">${boucle(rit().p,0)}<span>${q==='matin'?'Commencer':'Terminer'} ma journée<small>Comment tu te sens&nbsp;?</small></span>${ic('d')}</button>`:''};
 const cartePlan=()=>{if(demo||moment()!=='matin'||!rit().p)return'';const h=risque();return`<button class="carte rit" data-a="matin">${boucle(1,0)}<span>${plansDe(h)[rit().p]}<small>Ton plan${h<0?' du jour':', '+creneau(h)}</small></span>${ic('d')}</button>`};
 const choixR=(a,v,t,x,p='')=>`<button class="b geste" data-a="${a}" data-v="${v}" aria-pressed="${!!x}"><span>${t}${p?`<small>${p}</small>`:''}</span>${ic('coche')}</button>`;
 // Ouvre le check-in là où il en était. Ses réponses vivent dans ck jusqu'au dernier appui
@@ -1015,7 +1015,7 @@ const suiteR=(t,off)=>`<button class="b fort" id="suiteR" data-a="${t==='Continu
 function checkin(){
   const L=etapesR(),i=ck.e=Math.min(ck.e,L.length-1),q=L[i],r=rit(),m=ck.q==='matin',h=risque(),hr=new Date().getHours();
   return teteR(i,L.length)+({
-    m:()=>`<div class="pendant ritv"><h1>Quel temps <span style="white-space:nowrap">fait-il</span> dans ta tête${m?hr<12?' ce matin':'':' ce soir'}&nbsp;?</h1><div class="w6">${Object.entries(METEO).map(([k,[t,x]])=>`<button data-a="meteo" data-v="${k}" aria-pressed="${ck.w===k}">${met(k)}<b>${t}</b><small>${x}</small></button>`).join('')}</div></div>`,
+    m:()=>`<div class="pendant ritv"><h1>Comment tu te sens${m?hr<12?' ce matin':'':' ce soir'}&nbsp;?</h1><div class="w6">${Object.entries(METEO).map(([k,[t,x]])=>`<button data-a="meteo" data-v="${k}" aria-pressed="${ck.w===k}">${met(k)}<b>${t}</b><small>${x}</small></button>`).join('')}</div></div>`,
     r:()=>`<div class="ritv sais"><button class="metc" data-a="recule">${met(ck.w)}<span>${METEO[ck.w][0]}<small>${METEO[ck.w][1]}</small></span></button><h1>Qu'est-ce que tu ressens exactement&nbsp;?</h1>${champR('t',m?'J\'ai mal dormi, je suis à cran':'Vidé, mais content de ma journée',140)}${suiteR('Continuer',mot(ck.t,140).length<3)}<p class="g s">Le groupe ne le voit pas.</p></div>`,
     p:()=>`<div class="pendant ritv">${boucle(r.p,0,pose?'m':'')}<div><h1>Ton plan pour aujourd'hui</h1>${h<0?'':`<p class="g">Ton heure à risque, ${creneau(h)}</p>`}</div><div class="pile">${Object.entries(plansDe(h)).map(([k,t])=>choixR('monplan',k,t,r.p===k)).join('')}</div></div>`,
     j:()=>`<div class="pendant ritv">${boucle(r.p,0)}<h1>Comment s'est passée ta journée&nbsp;?</h1><div class="pile">${sansOk()?choixR('soirc','s','Sans rechute',ck.s):''}${r.p?choixR('soirc','f','Mon plan, je l\'ai fait',ck.f,plansDe()[r.p]):''}</div></div><div class="pile">${suiteR('Continuer')}</div>`,
