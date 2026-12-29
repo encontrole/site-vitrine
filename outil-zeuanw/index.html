@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1e171f979b">
+<meta name="version" content="fd2638991e">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1280,7 +1280,7 @@ let moi=null,saisi='',codeOk='',choixN={c:1,y:0,g:1},occupe=false,envoi=0,refair
 const lireCl=()=>{moi=null;try{const x=JSON.parse(localStorage.getItem(CLS));if(x&&/^[a-f0-9]{32}$/.test(x.k)&&typeof x.n==='string'&&Array.isArray(x.l))moi=x}catch{}};lireCl();vu0=moi?.vf||0;
 let avC='',bioS='',cleN='';try{localStorage.removeItem(CLS+'-photos')}catch{}
 function garderCl(x){moi=x;try{x?localStorage.setItem(CLS,JSON.stringify(x)):localStorage.removeItem(CLS)}catch{}if(x)vuCl()}
-// L'écran « Avance avec les autres » vient une seule fois, juste après le compte. Rejoindre ou « Plus tard » le ferme pour de bon
+// L'écran « Avance avec les autres » vient une seule fois, juste après le compte. Rejoindre ou continuer sans le classement le ferme pour de bon
 function vuCl(){try{localStorage.setItem(CLS+'-vu','1')}catch{}}
 const proposerCl=()=>{try{if(moi||!codeOk||demo||!C.depart||!BASE||DANSCLAUDE||localStorage.getItem(CLS+'-vu'))return false}catch{return false}vue='avance';cleD=true;return true};
 // Le code du groupe arrive tout seul par le lien de la leçon. Il n'est jamais demandé
@@ -1522,11 +1522,11 @@ const bonneBio=t=>!t||/^[\p{L}\p{N}][^\n\r<>@]*$/u.test(t)&&!/https?:|www\.|\p{L
 const rejoindreV=()=>!codeOk?haut('Rejoindre le classement')+parLecon():`${haut('Rejoindre le classement')}${champNom('done')}<p class="g s" style="margin:18px 0 8px">Ce que les autres verront</p>${ligneC({...chiffres(),moi:1},0,saisi||'Ton nom')}<div style="height:14px"></div>${choixV(choixN)}
   <button class="b fort" data-a="rejoindre" style="width:100%">J'accepte et je rejoins</button><p class="s" data-i="cl" style="margin-top:10px"></p><p class="g s" style="text-align:center">Tu peux changer ces choix quand tu veux. Supprimer ton compte te retire du classement.</p>`;
 // Au démarrage : le nom suffit. Son calendrier et ce que c'était restent coupés, il les allume dans les Paramètres
-const avanceV=()=>{if(!codeOk)return`<h1 style="margin:14px 0 12px">Prends ta place</h1>${parLecon()}<p style="text-align:center;margin-top:8px"><button class="lien" data-a="fincl">Plus tard</button></p>`;const a=monAv(),n=maMatiere(),j=series().now,L=[...'27aLe0'].filter(d=>d!==a[0]);
+const avanceV=()=>{if(!codeOk)return`<h1 style="margin:14px 0 12px">Prends ta place</h1>${parLecon()}<p style="text-align:center;margin-top:8px"><button class="lien" data-a="fincl">Continuer sans le classement</button></p>`;const a=monAv(),n=maMatiere(),j=series().now,L=[...'27aLe0'].filter(d=>d!==a[0]);
   return`<div class="arr"><h1>Prends ta place</h1><div class="scn"><div class="eqp" aria-hidden="true">${[[-1.02,.46,.5],[1.02,.46,.5],[-.7,.64,.3],[.7,.64,.3]].map(([x,z,d],i)=>dessin(L[i]+'0',0,' omb',` style="--x:${x};--z:${z};--d:${d}s"`)).join('')}${dessin(a,n,' moi',' style="--x:0;--z:1"')}</div><b>${esc(saisi)||'Ton nom'}</b><p>${GRADES[n]}, ${pl(j,'jour')}</p></div>
   <input id="nomc" maxlength="24" autocomplete="off" aria-label="Ton prénom ou un pseudo" placeholder="Ton prénom ou un pseudo" enterkeyhint="done" value="${esc(saisi)}"><p class="s" data-i="nomc"></p>
   <p class="g s dit">Théo et le groupe verront ton nom, ton avatar, tes jours, ton record et combien de fois tu as rechuté. Jamais tes envies ni tes heures.</p>
-  <button class="b fort" data-a="rejoindre" style="width:100%">J'accepte et je rejoins</button><p class="s" data-i="cl" style="margin-top:8px"></p><p><button class="lien" data-a="fincl">Plus tard</button></p></div>`};
+  <button class="b fort" data-a="rejoindre" style="width:100%">J'accepte et je rejoins</button><p class="s" data-i="cl" style="margin-top:8px"></p><p><button class="lien" data-a="fincl">Continuer sans le classement</button></p></div>`};
 // La même clé tant qu'il n'est pas entré : une réponse perdue ne laisse pas une deuxième ligne à son nom
 const neuveCle=()=>cleN||=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
 // Il crée son compte et entre dans le classement du même geste. Son calendrier et ce que c'était restent coupés
@@ -1737,6 +1737,8 @@ async function copierC(voirLa,entre){
 const bientotC=(d=6000,voirLa)=>{if(!K)return;clearTimeout(minC);minC=setTimeout(async()=>{await copierC(voirLa);if(vue==='compte'&&!sur&&!document.activeElement?.matches('input'))redire()},d)};
 // L'écran du compte vient au démarrage, juste après son record. Sans compte, il revient une fois par semaine à l'ouverture
 const possible=()=>FB.k&&BASE&&!DANSCLAUDE&&!!window.crypto?.subtle;
+// Au premier démarrage, le compte fait partie de l'arrivée : pas de « Plus tard ». Une sortie n'apparaît que si le réseau lâche
+const DEB=CPT+'-debut',debut=()=>{try{return !!localStorage.getItem(DEB)&&!(K&&!K.ko)}catch{return false}},poserDebut=x=>{try{x?localStorage.setItem(DEB,'1'):localStorage.removeItem(DEB)}catch{}};
 const proposerCompte=()=>{if(K&&!K.ko||demo||!C.depart||!possible())return false;vue='compte';cleD=true;try{localStorage.setItem(CPT+'-vue',Date.now())}catch{}return true};
 const compteDu=()=>{try{return Date.now()-(+localStorage.getItem(CPT+'-vue')||0)>7*24*H}catch{return false}};
 const ditC='<p class="s" data-i="compte" style="margin-top:10px"></p>',ligneL=l=>`<p style="display:flex;justify-content:center;gap:0 24px;flex-wrap:wrap;margin-top:8px">${l.filter(Boolean).map(([a,t])=>`<button type="button" class="lien" data-a="${a}">${t}</button>`).join('')}</p>`;
@@ -1746,18 +1748,18 @@ const avecCl=()=>!moi&&!!codeOk&&!vieille&&!!C.depart&&!!BASE;
 function compteV(){
   if(K&&!K.ko)return`${haut('Mon compte')}<p style="color:#fff;font-size:19px;font-weight:600;overflow-wrap:anywhere">${esc(K.e)}</p><p class="g s" style="margin-top:4px">${koC?'La dernière copie n\'est pas partie. Elle repartira à la prochaine ouverture.':K.a?`Dernière copie ${nomJour(cle(K.a))} à ${heure(K.a)}.`:''}</p>${grp('',[K.nc&&li('avis','Confirmer mon e-mail','','mail',1),li('cle','Changer mon mot de passe','','oubli'),li('sortir','Me déconnecter',sur==='deconnecter'?'Toucher encore':'','','','deconnecter'),li('efface','Supprimer mon compte','','suppression')])}${ditC}`;
   if(K)return connexionV();
-  return`${cleD?'<h1 style="margin:14px 0 12px">Ton compte, pour ne rien perdre</h1>':haut('Mon compte')}<p>${vieille?'Ton e-mail et un mot de passe remplacent ta clé. Tes chiffres restent.':'Si tu perds ou changes ton téléphone, tu retrouves tout.'}</p><form id="fcompte">${avecCl()?champNom('next'):''}${champMel()}${champMdp(1)}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">${avecCl()?'Je crée mon compte et j\'entre dans le classement':'J\'accepte et je crée mon compte'}</button></form><p class="g s" style="margin-top:12px">${avecCl()?'Le groupe voit ton nom, tes jours, ton record et combien de fois tu as rechuté. Un pseudo suffit. ':''}Ton e-mail et tout ce que tu notes ici, rechutes comprises, sont gardés en ligne chez Google. Théo peut y avoir accès. Tu peux tout supprimer quand tu veux. <a href="https://www.encontrole.fr/confidentialite/" target="_blank" rel="noopener" style="color:inherit">Confidentialité</a></p>${ligneL([avecCl()&&['comptesansclassement','Créer mon compte sans entrer au classement'],['jaicompte','J\'ai déjà un compte'],cleD&&['fincompte','Plus tard']])}`;
+  return`${cleD?'<h1 style="margin:14px 0 12px">Ton compte, pour ne rien perdre</h1>':haut('Mon compte')}<p>${vieille?'Ton e-mail et un mot de passe remplacent ta clé. Tes chiffres restent.':'Si tu perds ou changes ton téléphone, tu retrouves tout.'}</p><form id="fcompte">${avecCl()?champNom('next'):''}${champMel()}${champMdp(1)}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">${avecCl()?'Je crée mon compte et j\'entre dans le classement':'J\'accepte et je crée mon compte'}</button></form><p class="g s" style="margin-top:12px">${avecCl()?'Le groupe voit ton nom, tes jours, ton record et combien de fois tu as rechuté. Un pseudo suffit. ':''}Ton e-mail et tout ce que tu notes ici, rechutes comprises, sont gardés en ligne chez Google. Théo peut y avoir accès. Tu peux tout supprimer quand tu veux. <a href="https://www.encontrole.fr/confidentialite/" target="_blank" rel="noopener" style="color:inherit">Confidentialité</a></p>${ligneL([avecCl()&&['comptesansclassement','Créer mon compte sans entrer au classement'],['jaicompte','J\'ai déjà un compte'],cleD&&!debut()&&['fincompte','Plus tard']])}${cleD&&debut()?'<p id="secours" hidden style="text-align:center"><button type="button" class="lien" data-a="fincompte">Continuer sans compte pour l\'instant</button></p>':''}`;
 }
 const connexionV=()=>`${vue==='compte'&&cleD?'<h1 style="margin:14px 0 12px">Reconnecte-toi</h1>':haut('Me connecter')}<p>${K?.ko?'Ton mot de passe a changé, ou ton compte a été supprimé. Tes chiffres sont toujours sur ce téléphone.':C.depart?'Ce que tu as noté ici reste, et ton compte s\'ajoute.':'Tu retrouves tes jours, ton record et ton nom du classement.'}</p><form id="fconnexion">${champMel()}${champMdp()}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">Me connecter</button></form>${ligneL([['jaioublie','Mot de passe oublié'],!K&&['jaicle','J\'ai une clé'],K?.ko&&vue==='compte'&&cleD&&['fincompte','Plus tard'],K?.ko&&!cleD&&['sanscompte','Continuer sans compte']])}`;
 const oubliV=()=>`${haut(K&&!K.ko?'Changer mon mot de passe':'Mot de passe oublié')}${envoye?`<p>Si un compte existe avec ${esc(mel)}, un e-mail arrive dans quelques minutes, avec un lien pour choisir un nouveau mot de passe.</p><p style="margin-top:12px">Regarde aussi dans tes indésirables.</p><button class="b fort" data-a="revient" style="width:100%;margin-top:22px">C'est bon</button>`:`<p>Tu reçois un e-mail avec un lien pour choisir un nouveau mot de passe.${K&&!K.ko?' Ensuite, tu te reconnectes ici.':''}</p><form id="foubli">${champMel()}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">Recevoir l'e-mail</button></form>`}`;
 // Confirmer son e-mail ne bloque jamais l'entrée. Une adresse mal tapée se voit ici, et se corrige
-const mailV=()=>`${cleD?'<h1 style="margin:14px 0 12px">Confirme ton e-mail</h1>':haut('Confirme ton e-mail')}<p style="color:#fff;font-size:21px;font-weight:600;line-height:1.3;overflow-wrap:anywhere">${esc(K.e)}</p><p style="margin-top:12px">${K.env?'Tu viens de recevoir un lien à cette adresse. Touche-le.':'Tu reçois un lien à cette adresse, tu le touches, c\'est fait.'} Si tu oublies ton mot de passe, c'est là que tu en recevras un nouveau.</p>${K.env?'<p class="g s" style="margin-top:12px">Rien reçu ? Regarde dans tes indésirables.</p>':''}${ditC}<button class="b fort" data-a="${!K.env?'lien':cleD?'fincompte':'confirme'}" style="width:100%;margin-top:14px">${!K.env?'Recevoir le lien':cleD?'Continuer':'C\'est fait'}</button>${ligneL([['corrige','Corriger l\'adresse'],K.env&&['lien','Renvoyer le lien'],!K.env&&cleD&&['fincompte','Plus tard']])}`;
+const mailV=()=>`${cleD?'<h1 style="margin:14px 0 12px">Confirme ton e-mail</h1>':haut('Confirme ton e-mail')}<p style="color:#fff;font-size:21px;font-weight:600;line-height:1.3;overflow-wrap:anywhere">${esc(K.e)}</p><p style="margin-top:12px">${K.env?'Tu viens de recevoir un lien à cette adresse. Touche-le.':'Tu reçois un lien à cette adresse, tu le touches, c\'est fait.'} Si tu oublies ton mot de passe, c'est là que tu en recevras un nouveau.</p>${K.env?'<p class="g s" style="margin-top:12px">Rien reçu ? Regarde dans tes indésirables.</p>':''}${ditC}<button class="b fort" data-a="${!K.env?'lien':cleD?'fincompte':'confirme'}" style="width:100%;margin-top:14px">${!K.env?'Recevoir le lien':cleD?'Continuer':'C\'est fait'}</button>${ligneL([['corrige','Corriger l\'adresse'],K.env&&['lien','Renvoyer le lien'],!K.env&&cleD&&['fincompte','Continuer']])}`;
 const adresseV=()=>`${haut('Corriger mon adresse')}<p>Ton compte passe à la bonne adresse, avec tous tes chiffres. Ton mot de passe reste le même.</p><form id="fadresse">${champMel()}${champMdp()}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">Changer l'adresse</button></form>`;
 const carteMail=()=>K?.nc&&!K.ko?`<button class="carte" data-a="ouvre" data-v="mail"><span>Confirme ton e-mail</span>${ic('d')}</button>`:'';
 const suppressionV=()=>`${haut('Supprimer mon compte')}<p>Ton e-mail et ta copie en ligne sont effacés pour de bon. Tes chiffres restent sur ce téléphone.${moi?' Tu sors aussi du classement.':''}</p><form id="fsuppr"><input type="hidden" name="email" autocomplete="username" value="${esc(K?.e||'')}">${champMdp(0,'Ton mot de passe, pour confirmer')}${ditC}<button class="b" data-a="envoi" style="width:100%;margin-top:6px">Supprimer mon compte</button></form>`;
 const REFC={EMAIL_NOT_FOUND:'mdp',INVALID_PASSWORD:'mdp',INVALID_LOGIN_CREDENTIALS:'mdp',INVALID_EMAIL:'mel',MISSING_EMAIL:'mel',WEAK_PASSWORD:'faible',PASSWORD_DOES_NOT_MEET_REQUIREMENTS:'faible',EMAIL_EXISTS:'existe',TOO_MANY_ATTEMPTS_TRY_LATER:'trop',RESET_PASSWORD_EXCEED_LIMIT:'trop',QUOTA_EXCEEDED:'trop',USER_DISABLED:'ferme'},
   DITC={mdp:'L\'e-mail ou le mot de passe n\'est pas bon.',mel:'Écris ton e-mail en entier.',faible:'Choisis un mot de passe d\'au moins 8 signes.',existe:'Ça ne marche pas avec cet e-mail. Si tu as déjà un compte, touche « J\'ai déjà un compte ».',trop:'Trop d\'essais. Réessaie dans quelques minutes.',ferme:'Ce compte est fermé. Écris à Théo.'};
-const direC=non=>dire('compte',DITC[REFC[non]]||PAS[1]);
+const direC=non=>{if($('secours')&&(!REFC[non]||REFC[non]==='trop'))$('secours').hidden=false;dire('compte',DITC[REFC[non]]||PAS[1])};
 const occuper=(b,t)=>{const x=b.textContent;b.disabled=true;b.textContent=t||'Un instant…';return()=>{b.disabled=false;b.textContent=x}};
 const bonMel=()=>{mel=$('mel').value.trim();return/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mel)};
 async function entrer(b,neuf,seul){
@@ -1902,7 +1904,7 @@ function lancer(k){ // k : le jour de sa dernière rechute
   vue='record';premier=true;date0=false;fait=null;return'haut';
 }
 function finRecord(v){
-  C.recordA=v&&$('reca')?.value||'';C.record=v;if(premier){premier=false;vue='accueil';if(!proposerCompte()&&!proposerCl())compter=true;return'haut'}return reculer();
+  C.recordA=v&&$('reca')?.value||'';C.record=v;if(premier){premier=false;vue='accueil';if(possible()&&!K&&!demo)poserDebut(1);if(!proposerCompte()&&!proposerCl())compter=true;return'haut'}return reculer();
 }
 function gagner(l){
   const L=Math.max(0,...series().avant),s0=series().now;l.forEach(k=>C.jours[k]=1);const s=series().now,E=MES.s[0].filter(x=>x>1&&x>s0&&x<=s).pop();
@@ -1913,7 +1915,7 @@ const actes={
   rappeler(){activerRap();return'rien'},couper(){couperRap();return'rien'},
   ouvre(b){sous.push([vue,scrollY]);vue=b.dataset.v;if(vue==='nom'){saisi=moi.n;const s=moi.l.find(x=>x.moi)||{};bioS=s.b||'';avC=codeA(s)}if(vue==='avatar')avC=monAv();if(vue==='ville')allume=true;premier=false;fait=null;coches=null;return'haut'},
   revient(){return reculer()},
-  fincompte(){cleD=false;sous=[];vue='accueil';if(!proposerCl())compter=true;return'haut'},
+  fincompte(){poserDebut(0);cleD=false;sous=[];vue='accueil';if(!proposerCl())compter=true;return'haut'},
   fincl(){vuCl();cleD=false;sous=[];vue='accueil';compter=true;return'haut'},
   regle(){aide=true;return'haut'},finregle(){aide=false;return'haut'},
   accueil(){
@@ -2114,7 +2116,7 @@ for(const z of['gesturestart','gesturechange'])document.addEventListener(z,e=>e.
 addEventListener('storage',e=>{if(e.key===CLS){lireCl();if(vue==='classement')voir()}if(e.key===CPT){lireK();jet=''};if(e.key===CLE&&!demo){C=lire()||vide();voir()}});
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({vue}));
-function demarrer(r){if(r?.vue==='calendrier')vue=r.vue;else if(vive(cours()))vue='envie';else if(auto());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(!(compteDu()&&proposerCompte())&&!proposerCl())ouvreR();compter=false;voir();
+function demarrer(r){if(r?.vue==='calendrier')vue=r.vue;else if(vive(cours()))vue='envie';else if(auto());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(!((debut()||compteDu())&&proposerCompte())&&!proposerCl())ouvreR();compter=false;voir();
   // Une envie en cours passe avant l'animation. Un toucher la coupe
   const z=$('lance');if(!z)return ouvrir();let f=0;const fin=()=>{if(f++)return;ouvrir();z.classList.add('fin');setTimeout(()=>{z.remove();recevoir();passeFait()},1100)};
   if(vue==='envie')return z.remove();z.onpointerdown=fin;setTimeout(fin,3250)}
