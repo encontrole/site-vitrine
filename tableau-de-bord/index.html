@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="cc91f07da2">
+<meta name="version" content="0135858a91">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(/^#code=/.test(location.hash)&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.querySelector('link[rel=manifest]').remove()</script>
@@ -1065,7 +1065,7 @@ function calendrier(){
 const li=(i,t,val,v,x,a='ouvre')=>`<button class="li" data-a="${a}" data-v="${v}">${ic(i)}<span>${t}</span><em${x?' class="x"':''}>${val}</em>${ic('d')}</button>`;
 const grp=(t,l)=>`${t?`<h2 class="grp">${t}</h2>`:'<div style="height:22px"></div>'}<div class="liste">${l.filter(Boolean).join('')}</div>`;
 const parametres=()=>haut('Paramètres')+grp('Mes données',[li('cle','Mon compte',K?K.ko?'À reconnecter':K.nc?'E-mail à confirmer':koC?'Copie en attente':K.a?`Copie ${nomJour(cle(K.a))}`:'':'À créer','compte',!K||K.ko||K.nc),li('fichier','Copie dans un fichier','','fichier'),li('record','Mon record d\'avant',C.record?C.record+' j':'À noter','record')])
-  +grp('Classement',moi?[li('nom','Mon profil',esc(moi.n),'nom'),li('oeil','Ce que les autres voient',moi.o?'':'À choisir','visible',!moi.o),li('sortir','Quitter le classement','','quitter')]:[li('rang','Rejoindre le classement','','rejoindre')])
+  +grp('Classement',moi?[li('nom','Mon profil',esc(moi.n)+(fant()?', fantôme':''),'nom'),!fant()&&li('oeil','Ce que les autres voient',moi.o?'':'À choisir','visible',!moi.o)]:[li('rang','Rejoindre le classement','','rejoindre')])
   +grp('Affichage',[!moi&&li('nom','Mon avatar','','avatar'),li('bord','Accueil',BAS[bas],'affichage')])
   +grp('Aide',[aPoser()&&li('tel','Mettre sur l\'écran d\'accueil','','installer'),li('aide','C\'est quoi, une rechute&nbsp;?','','','','regle'),li('avis','Écrire à Théo','','avis'),DANSCLAUDE&&li('cal','Un mois d\'exemple','','','','exemple')])
   +grp('',[li('efface','Tout réinitialiser','','effacer')])
@@ -1247,7 +1247,7 @@ function mesMedailles(){
   <section class="t" style="margin-top:9px"><h2>Mon année ${A}</h2><div class="annee"><p class="n"><strong>${an.o}</strong>${an.o>1?'jours gagnés':'jour gagné'}</p><p class="n"><strong>${an.r}</strong>${an.r>1?'rechutes':'rechute'}</p></div></section>${gestesPrives(M)}`;
 }
 // Déjà inscrit avant les EC Games : rien ne part tant qu'il n'a pas répondu
-const accordJ=()=>moi.non?'':!moi.o?`<button class="carte" data-a="ouvre" data-v="visible" style="margin:9px 0 0">Choisis ce que les autres voient${ic('d')}</button>`:moi.o.g===undefined?`<section class="t" style="margin:9px 0 0"><h2>Montrer tes médailles au groupe ?</h2><p class="g s" style="margin:8px 0 14px">Les autres voient la médaille, jamais le nombre de tes envies. Théo peut citer ton résultat du mois.</p><button class="b fort" data-a="gjeu" data-v="1" style="width:100%">Je les montre</button><p style="text-align:center;margin-top:8px"><button class="lien" data-a="gjeu" data-v="0">Je les garde pour moi</button></p></section>`:'';
+const accordJ=()=>moi.non||fant()?'':!moi.o?`<button class="carte" data-a="ouvre" data-v="visible" style="margin:9px 0 0">Choisis ce que les autres voient${ic('d')}</button>`:moi.o.g===undefined?`<section class="t" style="margin:9px 0 0"><h2>Montrer tes médailles au groupe ?</h2><p class="g s" style="margin:8px 0 14px">Les autres voient la médaille, jamais le nombre de tes envies. Théo peut citer ton résultat du mois.</p><button class="b fort" data-a="gjeu" data-v="1" style="width:100%">Je les montre</button><p style="text-align:center;margin-top:8px"><button class="lien" data-a="gjeu" data-v="0">Je les garde pour moi</button></p></section>`:'';
 const direP=p=>p%365?pl(p,'jour'):pl(p/365,'an'),passeJ=x=>{const j=joursC(x);return GROUPES.includes(j)||j>365&&j%365===0};
 // Ce qui se passe aujourd'hui, puis les prochains paliers. Tout se lit dans les dates déjà reçues
 function nouvelles(L){
@@ -1274,14 +1274,16 @@ const maMatiere=()=>matiere({d:debutSerie(series()),moi:1});
 const grilleA=n=>`<div class="gav" role="group" aria-label="Ton avatar">${DESSINS.map((t,i)=>{const d=LETA[i];return`<button data-a="avatar" data-v="${d}" aria-pressed="${avC[0]===d}" >${dessin(d+avC[1],n)}${t}</button>`}).join('')}</div>`;
 const gagnesM=x=>x.M===ceMois()?+x.m||0:0,medsM=x=>[...niveaux(x)].reduce((a,n)=>a+ +n,0);
 const enOrdre=l=>[...l].sort((a,b)=>gagnesM(b)-gagnesM(a)||medsM(b)-medsM(a)||a.d-b.d);
-const tousC=()=>{const s=moi.l.find(x=>x.moi);return enOrdre([...moi.l.filter(x=>!x.moi),{...s,n:moi.n,...chiffres(),...jeuPublic(),moi:1}])};
+// Un fantôme voit le classement sans y être : la feuille le décide, jamais l'outil
+const fant=()=>!!moi?.l.find(x=>x.moi)?.fa;
+const tousC=()=>{const s=moi.l.find(x=>x.moi);if(s?.fa)return enOrdre(moi.l.filter(x=>!x.moi));return enOrdre([...moi.l.filter(x=>!x.moi),{...s,n:moi.n,...chiffres(),...jeuPublic(),moi:1}])};
 const versLui=x=>x.p?`data-a="lui" data-v="${esc(x.p)}"`:'disabled';
 const podium=L=>`<div class="pod">${[1,0,2].map(i=>{const x=L[i],n=x?gagnesM(x):0,r=` data-r="${i+1}"`;return n?`<button class="po p${i+1}${x.moi?' moi':''}" ${versLui(x)} aria-label="${i+1}${i?'e':'er'}, ${esc(x.n)}, ${pl(n,'jour')}">${avatar(x,r)}<b>${esc(x.n)}</b><span class="so"><strong>${n}</strong>${n>1?'jours':'jour'}</span></button>`:`<div class="po p${i+1} vide"><span class="av"${r}></span><b>&nbsp;</b><span class="so"></span></div>`}).join('')}</div><div class="soust"></div>`;
 // La ville du groupe : une fenêtre s'allume à chaque jour sans rechute de n'importe quel membre, et ne s'éteint plus. Les siennes en bleu
 let allume=false,tourV=0;
-const villeN=()=>{const j=x=>Math.max(+x.t||0,joursC(x)),L=tousC(),m=Math.max(total(),j(L.find(x=>x.moi))),a=L.reduce((s,x)=>s+(x.moi?0:j(x)),0);return[Math.max(a+m,moi.v||0),m]};
-const villeL=()=>{const[a,m]=villeN();return`<button class="ville" data-a="ouvre" data-v="ville"><canvas id="ville" aria-hidden="true"></canvas><span><span><b>${a.toLocaleString('fr-FR')}</b> ${a>1?'jours gagnés':'jour gagné'} ensemble</span><em>${m} à toi</em></span></button>`};
-const villeV=()=>{const[a,m]=villeN();return`${tete(`<span></span><button class="rond" data-a="revient" aria-label="Revenir au classement" style="position:relative;z-index:1">${ic('croix')}</button>`)}<div class="nuitv"><canvas id="ville" aria-hidden="true"></canvas><h1><strong>${a.toLocaleString('fr-FR')}</strong>${a>1?'jours gagnés':'jour gagné'} ensemble</h1><p><em>${m} à toi</em></p><p id="parv"></p></div>`};
+const villeN=()=>{const j=x=>Math.max(+x.t||0,joursC(x)),L=tousC(),m=fant()?0:Math.max(total(),j(L.find(x=>x.moi))),a=L.reduce((s,x)=>s+(x.moi?0:j(x)),0);return[Math.max(a+m,moi.v||0),m]};
+const villeL=()=>{const[a,m]=villeN();return`<button class="ville" data-a="ouvre" data-v="ville"><canvas id="ville" aria-hidden="true"></canvas><span><span><b>${a.toLocaleString('fr-FR')}</b> ${a>1?'jours gagnés':'jour gagné'} ensemble</span>${fant()?'':`<em>${m} à toi</em>`}</span></button>`};
+const villeV=()=>{const[a,m]=villeN();return`${tete(`<span></span><button class="rond" data-a="revient" aria-label="Revenir au classement" style="position:relative;z-index:1">${ic('croix')}</button>`)}<div class="nuitv"><canvas id="ville" aria-hidden="true"></canvas><h1><strong>${a.toLocaleString('fr-FR')}</strong>${a>1?'jours gagnés':'jour gagné'} ensemble</h1>${fant()?'':`<p><em>${m} à toi</em></p>`}<p id="parv"></p></div>`};
 function peindre(){
   const z=$('ville'),w=z.clientWidth,h=z.clientHeight,k=Math.min(3,devicePixelRatio||1),grand=vue==='ville',[tous,miens]=villeN(),moiV=++tourV;if(!w||!h)return;
   z.dataset.w=w;z.width=w*k;z.height=h*k;const X=z.getContext('2d'),F=document.createElement('canvas');F.width=z.width;F.height=z.height;const x=F.getContext('2d');X.scale(k,k);x.scale(k,k);
@@ -1330,14 +1332,13 @@ function classement(){
   const L=tousC(),ici=L.find(x=>x.moi),m=occupe,F=force(vu0),M=ceMois(),reste=nbJours(M)-+auj().slice(8),nouv=nouvelles(L.filter(x=>!x.moi)).find(x=>!x[0]),T=surM===''?L:surMarche(L,surM),court=!toutL&&T.length>15,l=court?T.filter((x,i)=>i<10||x.moi):T;occupe=false;allume=m;
   if(force().length)garderCl({...moi,vf:Math.max(...moi.fr.map(x=>x[1]))});if(moi.vn!==auj())garderCl({...moi,vn:auj()});
   return`<div class="${m?'monte':''}"><div class="ecg"><h1>${maj(nomMois(M))}</h1><p>${reste?`Encore ${pl(reste,'jour')}`:'Dernier jour'}</p></div>${F.length?`<p class="recu" style="margin:12px 0 0">${EC}<span>${esc(direForce(F))}</span></p>`:''}
-  ${podium(L)}${escalier(L)}${aChoisi(ici)?nouv?ligneN(nouv):'':ligneA(ici)}
+  ${podium(L)}${escalier(L)}${!ici||aChoisi(ici)?nouv?ligneN(nouv):'':ligneA(ici)}
   <div class="rl"><div class="ou">${surM===''?'<h2>Les membres</h2><span>jours gagnés ce mois</span>':`<h2>${nomP(surM)}</h2><button class="lien" data-a="marche" data-v="">Tout le monde</button>`}</div>${l.map(x=>ligneR(x,1+L.indexOf(x))).join('')}${court?`<button class="b" data-a="toutL" style="width:100%;margin-top:10px">Voir les ${T.length} membres</button>`:''}</div></div>${villeL()}${accordJ()}
   ${coupe?`<p class="g s" style="margin:14px 0 0;text-align:center">Pas de connexion. ${moi.a?`Les autres sont affichés comme à ${heure(moi.a)}.`:''}</p>`:''}`;
 }
 // Ce qu'il montre. Ce que c'était reste coupé tant qu'il ne l'allume pas lui-même
 const choixV=o=>`<p style="margin-bottom:6px">Ton nom, tes jours, ton record et combien de fois tu as rechuté se voient toujours, avec ton avatar et ta phrase si tu en mets une. Le reste, tu choisis.</p>${[['c','Mon calendrier','Quels jours j\'ai rechuté'],['y','Ce que c\'était','Porno, images ou profils, masturbation, escort'],['g','Mes médailles des EC Games','Et mon résultat du mois, que Théo peut citer']].map(([k,t,s])=>`<button class="to" role="switch" aria-checked="${!!o[k]}" data-a="montrer" data-v="${k}"><span><b>${t}</b><small>${s}</small></span><i></i></button>`).join('')}<p class="g s" style="margin:14px 0 20px">Le nombre de tes envies et tes heures ne sont jamais montrés au groupe.</p>`;
 const visibleV=()=>`${haut('Ce que les autres voient')}${choixV(moi.o||choixN)}${moi.o?'<button class="b fort" data-a="revient" style="width:100%">C\'est bon</button>':'<button class="b fort" data-a="accepter" style="width:100%">J\'accepte de montrer ça</button><p style="text-align:center;margin-top:8px"><button class="lien" data-a="refuser">Pas maintenant</button></p>'}<p class="s" data-i="cl" style="margin-top:10px;text-align:center"></p>`;
-const quitterV=()=>`${haut('Quitter le classement')}<p>Ton nom, ton avatar et tes chiffres disparaissent du classement, avec la force que tu as reçue. Ton tableau de bord ne change pas.</p><button class="b" data-a="quitter" style="width:100%;margin-top:22px">Quitter le classement</button><p class="s" data-i="cl" style="margin-top:10px"></p>`;
 // Pas encore inscrit : il devine le classement, et un seul bouton l'y fait entrer
 function floueV(){
   const faux=[['90 jours',112],['30 jours',41],['21 jours',24],['14 jours',16],['7 jours',9]].map(([t,j])=>`<p class="gp"><span>${t}</span></p>${ligneC({n:'Membre',d:Date.now()-j*864e5,r:0})}`).join('');
@@ -1345,7 +1346,7 @@ function floueV(){
 }
 const champNom=f=>`<label class="nomme" for="nomc" style="margin-top:4px">Ton prénom, ton nom ou un pseudo</label><input id="nomc" maxlength="24" autocomplete="off" enterkeyhint="${f}" value="${esc(saisi)}"><p class="s" data-i="nomc"></p>`;
 // Mon profil : un avatar, son nom et sa phrase s'il en veut une
-const nomV=()=>{const n=matiere(tousC().find(x=>x.moi));return`${haut('Mon profil')}<div class="mon">${dessin(avC,n,' moi')}</div>${nomG(n)}
+const nomV=()=>{const n=maMatiere();return`${haut('Mon profil')}<div class="mon">${dessin(avC,n,' moi')}</div>${nomG(n)}
   ${grilleA(n)}
   ${champNom('next')}<label class="nomme" for="bioc" style="margin-top:14px">Pourquoi j'arrête</label><input id="bioc" maxlength="80" autocomplete="off" enterkeyhint="done" placeholder="Une phrase, si tu veux" value="${esc(bioS)}"><p class="s" data-i="bioc"></p><button class="b fort" data-a="rejoindre" style="width:100%;margin-top:22px">Enregistrer</button><p class="s" data-i="cl" style="margin-top:10px"></p>`};
 // La première chose qu'il fait dans l'outil : choisir son avatar, et voir ce qu'il va devenir
@@ -1355,7 +1356,7 @@ const premierV=()=>{if(!avOk(avC))avC=LETA[Math.floor(Math.random()*50)]+'0';ret
 const avatarV=()=>{const n=maMatiere();return`${haut('Mon avatar')}<div class="mon">${dessin(avC,n,' moi')}</div>${nomG(n)}${grilleA(n)}<div class="coller"><button class="b fort" data-a="gardeav" style="width:100%">Enregistrer</button></div>`};
 const bonneBio=t=>!t||/^[\p{L}\p{N}][^\n\r<>@]*$/u.test(t)&&!/https?:|www\.|\p{L}\.\p{L}{2,}|(\d[ .-]?){8,}/iu.test(t);
 const rejoindreV=()=>`${haut('Rejoindre le classement')}${champNom(codeOk?'done':'next')}${champCode()}<p class="g s" style="margin:18px 0 8px">Ce que les autres verront</p>${ligneC({...chiffres(),moi:1},0,saisi||'Ton nom')}<div style="height:14px"></div>${choixV(choixN)}
-  <button class="b fort" data-a="rejoindre" style="width:100%">J'accepte et je rejoins</button><p class="s" data-i="cl" style="margin-top:10px"></p><p class="g s" style="text-align:center">Tu peux changer ou quitter quand tu veux.</p>`;
+  <button class="b fort" data-a="rejoindre" style="width:100%">J'accepte et je rejoins</button><p class="s" data-i="cl" style="margin-top:10px"></p><p class="g s" style="text-align:center">Tu peux changer ces choix quand tu veux. Supprimer ton compte te retire du classement.</p>`;
 // Au démarrage : le nom suffit. Son calendrier et ce que c'était restent coupés, il les allume dans les Paramètres
 const avanceV=()=>`<h1 style="margin:14px 0 8px">Avance avec les autres</h1><p style="margin-bottom:14px">Théo et le groupe voient où tu en es.</p>${champNom(codeOk?'done':'next')}${champCode()}<p class="g s" style="margin:18px 0 8px">Ce qu'ils verront</p>${ligneC({...chiffres(),moi:1},0,saisi||'Ton nom')}<p class="g s" style="margin:12px 0 18px">Ton nom, tes jours, ton record et combien de fois tu as rechuté. Jamais tes envies ni tes heures.</p>
   <button class="b fort" data-a="rejoindre" style="width:100%">J'accepte et je rejoins</button><p class="s" data-i="cl" style="margin-top:10px"></p><p style="text-align:center;margin-top:4px"><button class="lien" data-a="fincl">Plus tard</button></p>`;
@@ -1378,9 +1379,9 @@ async function inscrire(b){
   if(bio!==undefined&&!demo){C.av=avC;sauver()}garderCl({...(nouveau?{o}:moi),k,n,...recu(r)});bientotC();coupe=false;if(nouveau){garderCode(code);cleN=''}codeS='';
   if(vue===de){if(nouveau){sous=[];cleD=false;vue='classement';occupe=true}else reculer();voir();scrollTo(0,0)}
 }
-async function partirCl(b){
-  if(b){b.disabled=true;b.textContent='Un instant…'}let r;try{r=await demander({q:'quitter',k:moi.k})}catch{r={}}
-  if(r.ok){garderCl(null);bientotC()}if(vue==='quitter'){if(r.ok){sous=[];vue='classement'}voir();if(!r.ok)dire(...PAS);else{scrollTo(0,0);compter1()}}return r.ok;
+async function partirCl(){
+  let r;try{r=await demander({q:'quitter',k:moi.k})}catch{r={}}
+  if(r.ok){garderCl(null);bientotC()}return r.ok;
 }
 async function choisir(o){
   garderCl({...moi,o,non:undefined});bientotC();if(vue!=='visible')return poster();
@@ -1508,7 +1509,7 @@ const oubliV=()=>`${haut(K&&!K.ko?'Changer mon mot de passe':'Mot de passe oubli
 const mailV=()=>`${cleD?'<h1 style="margin:14px 0 12px">Confirme ton e-mail</h1>':haut('Confirme ton e-mail')}<p style="color:#fff;font-size:21px;font-weight:600;line-height:1.3;overflow-wrap:anywhere">${esc(K.e)}</p><p style="margin-top:12px">${K.env?'Tu viens de recevoir un lien à cette adresse. Touche-le.':'Tu reçois un lien à cette adresse, tu le touches, c\'est fait.'} Si tu oublies ton mot de passe, c'est là que tu en recevras un nouveau.</p>${K.env?'<p class="g s" style="margin-top:12px">Rien reçu ? Regarde dans tes indésirables.</p>':''}${ditC}<button class="b fort" data-a="${!K.env?'lien':cleD?'fincompte':'confirme'}" style="width:100%;margin-top:14px">${!K.env?'Recevoir le lien':cleD?'Continuer':'C\'est fait'}</button>${ligneL([['corrige','Corriger l\'adresse'],K.env&&['lien','Renvoyer le lien'],!K.env&&cleD&&['fincompte','Plus tard']])}`;
 const adresseV=()=>`${haut('Corriger mon adresse')}<p>Ton compte passe à la bonne adresse, avec tous tes chiffres. Ton mot de passe reste le même.</p><form id="fadresse">${champMel()}${champMdp()}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">Changer l'adresse</button></form>`;
 const carteMail=()=>K?.nc&&!K.ko?`<button class="carte" data-a="ouvre" data-v="mail"><span>Confirme ton e-mail</span>${ic('d')}</button>`:'';
-const suppressionV=()=>`${haut('Supprimer mon compte')}<p>Ton e-mail et ta copie en ligne sont effacés pour de bon. Tes chiffres restent sur ce téléphone.${moi?' Tu restes dans le classement.':''}</p><form id="fsuppr"><input type="hidden" name="email" autocomplete="username" value="${esc(K?.e||'')}">${champMdp(0,'Ton mot de passe, pour confirmer')}${ditC}<button class="b" data-a="envoi" style="width:100%;margin-top:6px">Supprimer mon compte</button></form>`;
+const suppressionV=()=>`${haut('Supprimer mon compte')}<p>Ton e-mail et ta copie en ligne sont effacés pour de bon. Tes chiffres restent sur ce téléphone.${moi?' Tu sors aussi du classement.':''}</p><form id="fsuppr"><input type="hidden" name="email" autocomplete="username" value="${esc(K?.e||'')}">${champMdp(0,'Ton mot de passe, pour confirmer')}${ditC}<button class="b" data-a="envoi" style="width:100%;margin-top:6px">Supprimer mon compte</button></form>`;
 const REFC={EMAIL_NOT_FOUND:'mdp',INVALID_PASSWORD:'mdp',INVALID_LOGIN_CREDENTIALS:'mdp',INVALID_EMAIL:'mel',MISSING_EMAIL:'mel',WEAK_PASSWORD:'faible',PASSWORD_DOES_NOT_MEET_REQUIREMENTS:'faible',EMAIL_EXISTS:'existe',TOO_MANY_ATTEMPTS_TRY_LATER:'trop',RESET_PASSWORD_EXCEED_LIMIT:'trop',QUOTA_EXCEEDED:'trop',USER_DISABLED:'ferme'},
   DITC={mdp:'L\'e-mail ou le mot de passe n\'est pas bon.',mel:'Écris ton e-mail en entier.',faible:'Choisis un mot de passe d\'au moins 8 signes.',existe:'Ça ne marche pas avec cet e-mail. Si tu as déjà un compte, touche « J\'ai déjà un compte ».',trop:'Trop d\'essais. Réessaie dans quelques minutes.',ferme:'Ce compte est fermé. Écris à Théo.'};
 const direC=non=>dire('compte',DITC[REFC[non]]||PAS[1]);
@@ -1596,6 +1597,7 @@ async function deconnecter(b){
 async function supprimerCompte(b){
   const p=$('mdp').value;if(!p)return dire('compte','Écris ton mot de passe.');const libre=occuper(b),e=K.e,u=K.u;
   const r=await compteG('signInWithPassword',{email:e,password:p,returnSecureToken:true});if(!r.ok||r.x.localId!==u){libre();return direC(r.ok?'INVALID_LOGIN_CREDENTIALS':r.non)}
+  if(moi&&!await partirCl()){libre();return dire('compte',PAS[1])}
   while(enC)await new Promise(f=>setTimeout(f,100));enC=true;clearTimeout(minC);poserJ(r.x.idToken,r.x.expiresIn);
   let non='panne';try{const d=await fiche('DELETE');if(d.ok||d.s===404){garderK({...K,v:'',t:''});const x=await compteG('delete',{idToken:r.x.idToken});non=x.ok?'':x.non}}catch{}
   enC=false;if(non){libre();return direC(non)}
@@ -1618,12 +1620,12 @@ async function reprendre(b){
   retenir(null);premier=false;sous=[];vue='accueil';proposerCompte();voir();scrollTo(0,0);$('dit').textContent='Tes chiffres sont de retour.';poster();
 }
 
-const REGL=/^(parametres|compte|mail|adresse|suppression|fichier|avis|effacer|installer|nom|avatar|visible|quitter|rejoindre|avance)$/;
+const REGL=/^(parametres|compte|mail|adresse|suppression|fichier|avis|effacer|installer|nom|avatar|visible|rejoindre|avance)$/;
 function voir(){
   if(/^(suppression|mail|adresse)$/.test(vue)&&(!K||K.ko))vue='compte';if(vue!=='oubli')envoye=false;
-  if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';if(!moi&&/^(nom|visible|quitter|ville)$/.test(vue)||moi&&/^(rejoindre|avance)$/.test(vue)){vue='classement';sous=[];cleD=false}
+  if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';if(!moi&&/^(nom|visible|ville)$/.test(vue)||moi&&/^(rejoindre|avance)$/.test(vue)){vue='classement';sous=[];cleD=false}
   const e=aide?'aide':!plusTard?'poser':!C.depart&&!/^(reprise|connexion|oubli)$/.test(vue)?avOk(C.av)?'depart':'choix':vue,onglet=(/^(accueil|calendrier|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=/^(calendrier|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
-  app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,ville:villeV,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,quitter:quitterV,rejoindre:rejoindreV,avance:avanceV}[e]();
+  app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,ville:villeV,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,rejoindre:rejoindreV,avance:avanceV}[e]();
   app.className=/^(accueil|calendrier|partage|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli|choix)$/.test(e)||REGL.test(e)?'':'plein';
   document.body.toggleAttribute('data-fige',!/^(calendrier|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli|choix)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
   $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':a==='classement'&&duNeuf()?' class="pt"':''}>${ic(i)}${t}</button>`).join('');
@@ -1698,7 +1700,6 @@ const actes={
   confirme(b){verifier(b);return'rien'},
   sanscompte(){garderK(null);sous=[];vue='parametres';return'haut'},
   rejoindre(b){inscrire(b);return'rien'},
-  quitter(b){partirCl(b);return'rien'},
   objectifs(){but=null;vue='objectifs';compter=true;fait=null;coches=null;return'haut'},
   palier(b){const[k,e]=b.dataset.v.split(':');but={k,e:+e,y:scrollY};vue='palier';compter=true;fait=null;return'haut'},
   calendrier(){but=null;vue='calendrier';fait=null;coches=null;mois=sel='';return'haut'},
