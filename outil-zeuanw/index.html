@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="98cd2dce8a">
+<meta name="version" content="d14a874b00">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(/^#code=/.test(location.hash)&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.querySelector('link[rel=manifest]').remove()</script>
@@ -990,7 +990,7 @@ const anneau=x=>{const L=Math.PI*34.5,p=c=>`<circle cx="27" cy="27" r="23" ${c}/
 const dejaE=()=>moi?.eJ===new Date().toDateString()?moi.e||[]:[];
 function ligneC(x,i=0,nomme=''){
   const j=joursC(x),r=x.M===ceMois()?x.r:0,n=suivant(j),t=nomme||!x.p?'div':'button',f=+x.f||0;
-  return`<${t} class="m${x.moi?' moi':''}"${t==='button'?` data-a="lui" data-v="${esc(x.p)}"`:''} style="--i:${i}">${anneau(x)}<span class="qui"><b>${x.moi&&!nomme?'Toi':esc(nomme||x.n)}</b><small data-tps="${+x.d}">${tps(Date.now()-x.d)}</small><small>${x.moi&&!nomme?`Encore ${pl(n-j,'jour')} pour passer à ${n%365?n:pl(n/365,'an')}`:r?pl(+r,'rechute')+' ce mois':'Aucune rechute ce mois'}</small></span>${nomme||!x.p||x.moi&&!f?'':`<span class="fo${dejaE().includes(x.p)?' x':''}" aria-label="${pl(f,'envoi')} de force">${EC}${f||''}</span>`}</${t}>`;
+  return`<${t} class="m${x.moi?' moi':''}"${t==='button'?` data-a="lui" data-v="${esc(x.p)}"`:''} style="--i:${i}">${anneau(x)}<span class="qui"><b>${esc(nomme||x.n)}</b><small data-tps="${+x.d}">${tps(Date.now()-x.d)}</small><small>${x.moi&&!nomme?`Encore ${pl(n-j,'jour')} pour passer à ${n%365?n:pl(n/365,'an')}`:r?pl(+r,'rechute')+' ce mois':'Aucune rechute ce mois'}</small></span>${nomme||!x.p||x.moi&&!f?'':`<span class="fo${dejaE().includes(x.p)?' x':''}" aria-label="${pl(f,'envoi')} de force">${EC}${f||''}</span>`}</${t}>`;
 }
 // Le total du groupe, ce mois-ci. Sa part vient de son téléphone
 const PAL=[50,100,250,500,750,1000,1500,2000,3000,4000,5000];
