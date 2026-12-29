@@ -2,19 +2,20 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="5b372e8ddd">
-<title>Tableau de bord</title>
+<meta name="version" content="1e171f979b">
+<title>EC GAMES</title>
+<script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(/^#code=/.test(location.hash)&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.querySelector('link[rel=manifest]').remove()</script>
-<link rel="apple-touch-icon" href="icone-180.png?v=2">
-<link rel="icon" href="icone-180.png?v=2">
+<link rel="apple-touch-icon" href="icone-180.png?v=3">
+<link rel="icon" href="icone-180.png?v=3">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="En contrôle">
+<meta name="apple-mobile-web-app-title" content="EC GAMES">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="stylesheet" href="/polices/polices.css">
 <style>
@@ -593,6 +594,23 @@ html:has([data-e=classement]){overscroll-behavior-y:none}
 .coller::after{content:"";position:absolute;z-index:-1;inset:0 -10px -60px;background:var(--fond)}.coller{z-index:2}
 .dates{display:grid;gap:13px;margin-top:12px;font-size:16px}.dates p{display:flex;justify-content:space-between;gap:14px;width:100%;max-width:none;margin:0;color:var(--gris)}.dates b{color:#fff;font-weight:600;text-align:right}
 .annee-r{display:block;margin:14px auto 0;color:var(--gris);font-size:15px;text-align:center}.annee-r select{min-height:44px;margin-left:8px;padding:0 12px;border:0;border-radius:12px;background:#1d1f24;color:#fff;font:600 16px Archivo,system-ui,sans-serif}
+.mrq{display:grid;justify-items:center;gap:1px;margin:0 0 20px;color:var(--gris);font-size:15px}.mrq svg{width:92px;margin-bottom:7px}.mrq b{color:#fff;font-size:21px;letter-spacing:.06em}@media(max-height:600px){.mrq{display:none!important}}@media(max-height:700px){.mrq{margin-bottom:12px;font-size:14px}.mrq svg{width:58px;margin-bottom:3px}.mrq b{font-size:17px}}
+/* Son arrivée dans le groupe : lui en pleine lumière, les autres en silhouettes derrière */
+.arr{margin:0 -20px;padding:0 20px;overflow-x:clip;display:flex;flex-direction:column;min-height:calc(100svh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom));text-align:center}
+.arr h1{margin:6px 0 0;font-size:33px;line-height:1.05}
+.scn{position:relative;flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:250px;padding:16px 0 18px}
+.scn::before{content:"";position:absolute;inset:-6% -20px 12%;background:radial-gradient(closest-side,rgb(var(--lueur)/.3),transparent);pointer-events:none}
+.eqp{position:relative;width:100%;height:calc(var(--g)*1.04);--g:min(172px,23svh)}
+.eqp .av{position:absolute;left:50%;top:50%;--t:calc(var(--g)*var(--z));transform:translate(calc(-50% + var(--g)*var(--x)),-50%)}
+.eqp .omb{background:linear-gradient(#24272e,#111216);box-shadow:0 0 0 2px #33363e;--lu:none}.eqp .omb .bu{filter:grayscale(1) brightness(.42)}
+.eqp .moi{--tr:1;--lu:drop-shadow(0 0 3px var(--e));z-index:3;box-shadow:0 0 0 4px var(--dl),0 0 0 11px var(--fond),0 0 46px 8px rgb(var(--lueur)/.42)}
+.scn>b{position:relative;max-width:100%;margin-top:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:25px;line-height:1.35}
+.scn>p{position:relative;margin-top:2px;color:var(--bleu);font-size:17px;font-weight:650}
+.arr input{text-align:center;font-size:18px}.arr .nomme{text-align:center}.arr .dit{margin:14px auto 16px;max-width:36ch;text-wrap:balance;font-size:14.5px;line-height:1.4}
+.eqp .av{animation:arrv .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}@keyframes arrv{from{opacity:0;scale:.86}}
+@media(max-height:700px){.arr h1{font-size:29px}.eqp{--g:19svh}.scn{min-height:0;padding:10px 0 12px}.scn>b{margin-top:14px;font-size:22px}.arr .dit{margin:10px auto 12px}}
+@media(max-height:600px){.eqp{--g:19svh}.scn>p{font-size:15.5px}.arr .dit{font-size:14px;margin:8px auto 10px}}
+@media(prefers-reduced-motion:reduce){.eqp .av{animation:none}}
 /* Mon profil : les 50 avatars et leur nom */
 .mon .av{--t:132px;margin:2px auto 0}.mon .av{box-shadow:0 0 0 4px var(--dl),var(--au,0 0 transparent)}
 .gav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px 6px;margin:22px 0}.gav button{display:grid;justify-items:center;align-content:start;gap:8px;min-width:0;padding:0;background:none;border-radius:12px;color:var(--gris);font-size:13px;font-weight:500;font-stretch:75%;line-height:1.15;letter-spacing:0;white-space:nowrap}.gav [aria-pressed=true]{color:#fff;font-weight:650}
@@ -1203,7 +1221,7 @@ const effacerV=()=>`${haut('Tout réinitialiser')}<p>Tes jours, tes envies, tes 
 const avisV=()=>`${haut('Écrire à Théo')}<label for="avis">Écris ce qui ne marche pas, ou ce que tu aimerais avoir.</label><textarea id="avis" rows="5" style="margin-top:12px"></textarea><button class="b fort" data-a="signaler" style="margin-top:12px;width:100%">Envoyer</button><p class="g s" data-i="avis" style="margin-top:12px">Théo reçoit ton message, sans ton nom et sans tes chiffres. Si tu veux une réponse, écris ton prénom.</p>`;
 const installerV=()=>`${haut('Sur ton écran d\'accueil')}<p>Tu l'ouvres en un geste quand une envie arrive.${IOS?' Et ton iPhone garde tes chiffres.':''}</p>${etapesPose()}`;
 const etapesPose=()=>`<ol class="faire">${IOS?`<li><span>Touche Partager ${ic('partage')} dans Safari. Si tu ne le vois pas, il est dans les 3 points.</span></li><li><span>Choisis « Sur l'écran d'accueil ».</span></li><li><span>Laisse « Ouvrir comme app web » coché, puis touche « Ajouter ».</span></li>`:`<li><span>Touche les 3 points en haut de Chrome.</span></li><li><span>Choisis « Ajouter à l'écran d'accueil ».</span></li>`}<li><span>Ferme cette page et ouvre la nouvelle icône.</span></li></ol>`;
-const poser=()=>`<div class="pendant" style="padding:8px 0"><h1 style="font-size:27px">D'abord, mets l'outil sur ton écran d'accueil.</h1><p class="g" style="margin-top:10px">Tu l'ouvres en un geste quand une envie arrive.${IOS?' Et ton iPhone garde tes chiffres.':''}</p>${etapesPose()}${IOS?'<details style="margin-top:10px;border:0"><summary style="color:var(--gris);font-weight:500">Ça ne marche pas ou Safari est bloqué&nbsp;?</summary><p>Si tu ne vois pas ces choix, ouvre cette page dans Safari. Si tu as bloqué Safari, laisse-le bloqué. Mets cette page en favori dans le navigateur que tu utilises, et ouvre-la toujours là. Sans l\'icône, ton iPhone peut effacer tes chiffres si tu passes une semaine sans ouvrir l\'outil.</p></details>':''}</div><button class="lien" data-a="plustard" style="flex:none">Continuer sans l'icône</button>`;
+const poser=()=>`<div class="pendant" style="padding:8px 0"><div class="mrq"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -2 378 224" aria-hidden="true"><g transform="translate(171.0 110.0) skewX(-9) translate(-171.0 -110.0)"><polygon points="20,0 158,0 148,27 0,27" fill="#ffffff" stroke="#ffffff" stroke-width=".7"/><polygon points="0,27 148,27 138,54 20,54" fill="#b4b7c0" stroke="#b4b7c0" stroke-width=".7"/><polygon points="20,83 126,83 116,110 0,110" fill="#eceef2" stroke="#eceef2" stroke-width=".7"/><polygon points="0,110 116,110 106,137 20,137" fill="#9fa2ac" stroke="#9fa2ac" stroke-width=".7"/><polygon points="20,166 158,166 148,193 0,193" fill="#c9ccd4" stroke="#c9ccd4" stroke-width=".7"/><polygon points="0,193 148,193 138,220 20,220" fill="#70737d" stroke="#70737d" stroke-width=".7"/><polygon points="342,0 216,0 227,27 332,27" fill="#ffffff" stroke="#ffffff" stroke-width=".7"/><polygon points="332,27 227,27 238,54 322,54" fill="#b4b7c0" stroke="#b4b7c0" stroke-width=".7"/><polygon points="216,0 172,44 199,55 227,27" fill="#eef0f3" stroke="#eef0f3" stroke-width=".7"/><polygon points="227,27 199,55 226,66 238,54" fill="#9fa2ac" stroke="#9fa2ac" stroke-width=".7"/><polygon points="172,44 172,176 199,165 199,55" fill="#d2d5dc" stroke="#d2d5dc" stroke-width=".7"/><polygon points="199,55 199,165 226,154 226,66" fill="#8a8d97" stroke="#8a8d97" stroke-width=".7"/><polygon points="172,176 216,220 227,193 199,165" fill="#8f929c" stroke="#8f929c" stroke-width=".7"/><polygon points="199,165 227,193 238,166 226,154" fill="#b4b7c0" stroke="#b4b7c0" stroke-width=".7"/><polygon points="216,220 342,220 332,193 227,193" fill="#70737d" stroke="#70737d" stroke-width=".7"/><polygon points="227,193 332,193 322,166 238,166" fill="#c9ccd4" stroke="#c9ccd4" stroke-width=".7"/></g></svg><b>EC GAMES</b><span>Ton tableau de bord</span></div><h1 style="font-size:27px">D'abord, mets EC GAMES sur ton écran d'accueil.</h1><p class="g" style="margin-top:10px">Tu l'ouvres en un geste quand une envie arrive.${IOS?' Et ton iPhone garde tes chiffres.':''}</p>${etapesPose()}${IOS?'<details style="margin-top:10px;border:0"><summary style="color:var(--gris);font-weight:500">Ça ne marche pas ou Safari est bloqué&nbsp;?</summary><p>Si tu ne vois pas ces choix, ouvre cette page dans Safari. Si tu as bloqué Safari, laisse-le bloqué. Mets cette page en favori dans le navigateur que tu utilises, et ouvre-la toujours là. Sans l\'icône, ton iPhone peut effacer tes chiffres si tu passes une semaine sans ouvrir l\'outil.</p></details>':''}</div><button class="lien" data-a="plustard" style="flex:none">Continuer sans l'icône</button>`;
 
 // Ton mois : 3 chiffres du mois fini, puis une image. Si les jours ont baissé, le chiffre qui a progressé passe en premier
 const nomMois=M=>midi(M+'-01').toLocaleDateString('fr-FR',{month:'long'}),deMois=M=>(/^[aâo]/.test(nomMois(M))?'d\'':'de ')+nomMois(M);
@@ -1258,14 +1276,14 @@ function exemple(dur){
 // Le classement. Il envoie, seulement s'il l'a rejoint, son nom, ses jours, ses rechutes, et le détail qu'il a accepté de montrer.
 // Son identifiant secret reste ici : sans lui, personne ne peut changer sa ligne
 const BASE='https://script.google.com/macros/s/AKfycbwxXtPiEK2z_yqaeMpN32mpidt8v7v5MbToaLf0upAyMry2fFxGjEP4kDHNhrJYhar_2g/exec',CLS=CLE+'-classement';
-let moi=null,saisi='',codeS='',codeOk='',choixN={c:1,y:0,g:1},occupe=false,envoi=0,refaire=false,combien=0,coupe=false,lui='',vu0=0;
+let moi=null,saisi='',codeOk='',choixN={c:1,y:0,g:1},occupe=false,envoi=0,refaire=false,combien=0,coupe=false,lui='',vu0=0;
 const lireCl=()=>{moi=null;try{const x=JSON.parse(localStorage.getItem(CLS));if(x&&/^[a-f0-9]{32}$/.test(x.k)&&typeof x.n==='string'&&Array.isArray(x.l))moi=x}catch{}};lireCl();vu0=moi?.vf||0;
 let avC='',bioS='',cleN='';try{localStorage.removeItem(CLS+'-photos')}catch{}
 function garderCl(x){moi=x;try{x?localStorage.setItem(CLS,JSON.stringify(x)):localStorage.removeItem(CLS)}catch{}if(x)vuCl()}
 // L'écran « Avance avec les autres » vient une seule fois, juste après le compte. Rejoindre ou « Plus tard » le ferme pour de bon
 function vuCl(){try{localStorage.setItem(CLS+'-vu','1')}catch{}}
-const proposerCl=()=>{try{if(moi||demo||!C.depart||!BASE||DANSCLAUDE||localStorage.getItem(CLS+'-vu'))return false}catch{return false}vue='avance';cleD=true;return true};
-// Le code du groupe se tape une seule fois, pour le classement
+const proposerCl=()=>{try{if(moi||!codeOk||demo||!C.depart||!BASE||DANSCLAUDE||localStorage.getItem(CLS+'-vu'))return false}catch{return false}vue='avance';cleD=true;return true};
+// Le code du groupe arrive tout seul par le lien de la leçon. Il n'est jamais demandé
 try{codeOk=localStorage.getItem(CLE+'-code')||''}catch{}
 function garderCode(c){codeOk=c;try{c?localStorage.setItem(CLE+'-code',c):localStorage.removeItem(CLE+'-code')}catch{}}
 // Le lien de la leçon porte le code (#code=…), il n'a rien à taper. Sur iPhone, l'icône ne voit pas les données de Safari : le code y passe par l'adresse gardée, ou par un cookie recopié à l'ajout (iOS 17.2). Un code refusé ne revient pas
@@ -1277,10 +1295,13 @@ function codeDuLien(){try{
   // Sur ordinateur, l'adresse redevient propre. Au téléphone elle reste entière : l'icône ou l'autre navigateur en a besoin
   if(h&&!IOS&&!ANDROID)history.replaceState(history.state,'',location.pathname+location.search);
 }catch{}}
-codeDuLien();addEventListener('hashchange',()=>{codeDuLien();if(codeOk&&$('codec')){saisi=$('nomc')?.value??saisi;voir()}});
-const champCode=()=>codeOk?'':`<label class="nomme" for="codec">Le code du groupe</label><input id="codec" maxlength="30" autocomplete="off" autocapitalize="off" enterkeyhint="done" value="${esc(codeS)}"><p class="g s" data-i="codec" style="margin-top:6px">Il est dans la leçon du tableau de bord, sur Skool.</p>`;
-const codeTape=()=>$('codec')?codeS=$('codec').value.trim():codeOk;
-const codeFaux=()=>{if(!$('codec')){try{localStorage.setItem(CLE+'-code-non',codeOk);biscuit('',0)}catch{}garderCode('');voir()}dire(...REFUS.code)};
+codeDuLien();addEventListener('hashchange',()=>{codeDuLien();if(codeOk&&vue==='rejoindre')voir()});
+const LECON='https://www.skool.com/encontrole/classroom/e8e7c6ee';
+// Un code refusé ne sert plus, et il n'est pas réessayé
+const codeNon=()=>{try{localStorage.setItem(CLE+'-code-non',codeOk);biscuit('',0)}catch{}garderCode('')};
+// Arrivé sans le lien de la leçon : on lui montre par où passer. Sur iPhone, l'icône ne reçoit rien de Safari, il faut la remettre, et son compte garde ses chiffres
+const parLecon=()=>{const ico=IOS&&POSE(),cpt=K&&!K.ko;
+  return`<p>${!ico?'Le classement s\'ouvre depuis la leçon EC GAMES, sur Skool. Touche le lien de la leçon, et tu entres directement.':cpt?'Ton compte garde tes chiffres. Supprime cette icône, remets-la depuis la leçon EC GAMES sur Skool, puis connecte-toi.':'Crée d\'abord ton compte, pour garder tes chiffres. Ensuite, supprime cette icône et remets-la depuis la leçon EC GAMES sur Skool.'}</p>${ico&&!cpt?'<button class="b fort" data-a="ouvre" data-v="compte" style="width:100%;margin-top:22px">Créer mon compte</button>':`<a class="b fort" href="${LECON}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;width:100%;margin-top:22px;text-decoration:none">Ouvrir la leçon</a>`}`};
 const ceMois=()=>auj().slice(0,7);
 const chiffres=()=>{const R=rechutes(),c=compteM(ceMois(),R);return{d:Math.min(Date.now(),debutSerie(series())),m:c.o,t:gagnes(R).length,r:[...R].filter(k=>k>=C.depart&&k.startsWith(ceMois())).length,M:ceMois()}};
 // Le profil : record, début et rechutes, puis le calendrier (o.c) et ce que c'était (o.y) s'il les montre. Un champ vide efface ce que la base avait
@@ -1299,7 +1320,7 @@ function montre(o){
 }
 const mien=()=>({...chiffres(),...(moi?.o?montre(moi.o):{})});
 async function demander(x){const a=new AbortController,m=setTimeout(()=>a.abort(),25000),body=JSON.stringify(x);try{return await(await fetch(BASE,{method:'POST',credentials:'omit',body,signal:a.signal,keepalive:document.hidden&&body.length<6e4})).json()}finally{clearTimeout(m)}}
-const REFUS={nom:['nomc','Écris un prénom ou un pseudo, sans emoji ni signe spécial.'],pris:['nomc','Ce nom est déjà pris. Ajoute une lettre ou un chiffre.'],code:['codec','Ce n\'est pas le bon code. Il est dans la leçon du tableau de bord, sur Skool.']},
+const REFUS={nom:['nomc','Écris un prénom ou un pseudo, sans emoji ni signe spécial.'],pris:['nomc','Ce nom est déjà pris. Ajoute une lettre ou un chiffre.']},
   PAS=['cl','Ça n\'a pas marché. Vérifie ta connexion et réessaie dans une minute.'];
 const recu=r=>({l:r.l,a:Date.now(),g:r.g,v:r.v||0,M:ceMois(),e:r.e||[],eJ:new Date().toDateString(),fr:r.fr||[]});
 // Ses chiffres partent à chaque changement et à chaque ouverture. Une seule demande à la fois, la dernière gagne
@@ -1498,28 +1519,31 @@ const premierV=()=>{if(!avOk(avC))avC=LETA[Math.floor(Math.random()*50)]+'0';ret
   <div class="coller"><button class="b fort" data-a="prendre" style="width:100%">Continuer</button>${K?'':'<p style="text-align:center"><button class="lien" data-a="jaicompte">J\'ai déjà un compte</button></p>'}</div>`};
 const avatarV=()=>{const n=maMatiere();return`${haut('Mon avatar')}<div class="mon">${dessin(avC,n,' moi')}</div>${nomG(n)}${grilleA(n)}<div class="coller"><button class="b fort" data-a="gardeav" style="width:100%">Enregistrer</button></div>`};
 const bonneBio=t=>!t||/^[\p{L}\p{N}][^\n\r<>@]*$/u.test(t)&&!/https?:|www\.|\p{L}\.\p{L}{2,}|(\d[ .-]?){8,}/iu.test(t);
-const rejoindreV=()=>`${haut('Rejoindre le classement')}${champNom(codeOk?'done':'next')}${champCode()}<p class="g s" style="margin:18px 0 8px">Ce que les autres verront</p>${ligneC({...chiffres(),moi:1},0,saisi||'Ton nom')}<div style="height:14px"></div>${choixV(choixN)}
+const rejoindreV=()=>!codeOk?haut('Rejoindre le classement')+parLecon():`${haut('Rejoindre le classement')}${champNom('done')}<p class="g s" style="margin:18px 0 8px">Ce que les autres verront</p>${ligneC({...chiffres(),moi:1},0,saisi||'Ton nom')}<div style="height:14px"></div>${choixV(choixN)}
   <button class="b fort" data-a="rejoindre" style="width:100%">J'accepte et je rejoins</button><p class="s" data-i="cl" style="margin-top:10px"></p><p class="g s" style="text-align:center">Tu peux changer ces choix quand tu veux. Supprimer ton compte te retire du classement.</p>`;
 // Au démarrage : le nom suffit. Son calendrier et ce que c'était restent coupés, il les allume dans les Paramètres
-const avanceV=()=>`<h1 style="margin:14px 0 8px">Avance avec les autres</h1><p style="margin-bottom:14px">Théo et le groupe voient où tu en es.</p>${champNom(codeOk?'done':'next')}${champCode()}<p class="g s" style="margin:18px 0 8px">Ce qu'ils verront</p>${ligneC({...chiffres(),moi:1},0,saisi||'Ton nom')}<p class="g s" style="margin:12px 0 18px">Ton nom, tes jours, ton record et combien de fois tu as rechuté. Jamais tes envies ni tes heures.</p>
-  <button class="b fort" data-a="rejoindre" style="width:100%">J'accepte et je rejoins</button><p class="s" data-i="cl" style="margin-top:10px"></p><p style="text-align:center;margin-top:4px"><button class="lien" data-a="fincl">Plus tard</button></p>`;
+const avanceV=()=>{if(!codeOk)return`<h1 style="margin:14px 0 12px">Prends ta place</h1>${parLecon()}<p style="text-align:center;margin-top:8px"><button class="lien" data-a="fincl">Plus tard</button></p>`;const a=monAv(),n=maMatiere(),j=series().now,L=[...'27aLe0'].filter(d=>d!==a[0]);
+  return`<div class="arr"><h1>Prends ta place</h1><div class="scn"><div class="eqp" aria-hidden="true">${[[-1.02,.46,.5],[1.02,.46,.5],[-.7,.64,.3],[.7,.64,.3]].map(([x,z,d],i)=>dessin(L[i]+'0',0,' omb',` style="--x:${x};--z:${z};--d:${d}s"`)).join('')}${dessin(a,n,' moi',' style="--x:0;--z:1"')}</div><b>${esc(saisi)||'Ton nom'}</b><p>${GRADES[n]}, ${pl(j,'jour')}</p></div>
+  <input id="nomc" maxlength="24" autocomplete="off" aria-label="Ton prénom ou un pseudo" placeholder="Ton prénom ou un pseudo" enterkeyhint="done" value="${esc(saisi)}"><p class="s" data-i="nomc"></p>
+  <p class="g s dit">Théo et le groupe verront ton nom, ton avatar, tes jours, ton record et combien de fois tu as rechuté. Jamais tes envies ni tes heures.</p>
+  <button class="b fort" data-a="rejoindre" style="width:100%">J'accepte et je rejoins</button><p class="s" data-i="cl" style="margin-top:8px"></p><p><button class="lien" data-a="fincl">Plus tard</button></p></div>`};
 // La même clé tant qu'il n'est pas entré : une réponse perdue ne laisse pas une deuxième ligne à son nom
 const neuveCle=()=>cleN||=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
 // Il crée son compte et entre dans le classement du même geste. Son calendrier et ce que c'était restent coupés
 async function entrerCl(n,code){
   const k=neuveCle(),o={c:0,y:0};let r;try{r=await demander({q:'poser',k,n,...chiffres(),...montre(o),pv:monAv(),code})}catch{r={}}
-  if(r.ok){garderCl({o,k,n,...recu(r)});garderCode(code);cleN=codeS='';coupe=false;bientotC()}return r;
+  if(r.ok){garderCl({o,k,n,...recu(r)});garderCode(code);cleN='';coupe=false;bientotC()}return r;
 }
 async function inscrire(b){
-  const n=$('nomc').value.normalize('NFC').trim(),nouveau=!moi,code=codeTape(),de=vue,bio=de==='nom'?$('bioc').value.normalize('NFC').trim():undefined;saisi=n;
+  const n=$('nomc').value.normalize('NFC').trim(),nouveau=!moi,code=codeOk,de=vue,bio=de==='nom'?$('bioc').value.normalize('NFC').trim():undefined;saisi=n;
   if(!/^[\p{L}\p{N}][\p{L}\p{N} .'_-]{0,23}$/u.test(n))return dire(...REFUS.nom);if(bio&&!bonneBio(bio))return dire('bioc','Une phrase toute simple, sans lien ni numéro.');
-  if(nouveau&&!code)return dire('codec','Écris le code. Il est dans la leçon du tableau de bord, sur Skool.');
+  if(nouveau&&!code)return voir();
   const k=moi?.k||neuveCle(),o=de==='avance'?{c:0,y:0}:{...choixN};
   for(const i of ['nomc','bioc','cl'])if(document.querySelector(`[data-i="${i}"]`))dire(i,'');
   b.disabled=true;b.textContent='Un instant…';let r;try{r=await demander({q:'poser',k,n,...(nouveau?{...chiffres(),...montre(o),code}:mien()),...(bio===undefined?nouveau?{pv:monAv()}:{}:{b:bio,pv:avC})})}catch{r={}}
   b.disabled=false;b.textContent=nouveau?'J\'accepte et je rejoins':'Enregistrer';
-  if(!r.ok){if(r.non==='inconnu'){garderCl(null);vue='classement';sous=[];return voir()}return r.non==='code'?codeFaux():dire(...(REFUS[r.non]||PAS))}
-  if(bio!==undefined&&!demo){C.av=avC;sauver()}garderCl({...(nouveau?{o}:moi),k,n,...recu(r)});bientotC();coupe=false;if(nouveau){garderCode(code);cleN=''}codeS='';
+  if(!r.ok){if(r.non==='inconnu'){garderCl(null);vue='classement';sous=[];return voir()}if(r.non==='code'){codeNon();return voir()}return dire(...(REFUS[r.non]||PAS))}
+  if(bio!==undefined&&!demo){C.av=avC;sauver()}garderCl({...(nouveau?{o}:moi),k,n,...recu(r)});bientotC();coupe=false;if(nouveau){garderCode(code);cleN=''}
   if(vue===de){if(nouveau){sous=[];cleD=false;vue='classement';occupe=true}else reculer();voir();scrollTo(0,0)}
 }
 async function partirCl(){
@@ -1602,7 +1626,7 @@ const rapOk=()=>fant()&&!DANSCLAUDE,saitR=()=>'serviceWorker'in navigator&&'Push
 const rappelsV=()=>{
   if(aPoser()&&IOS)return`${haut('Rappels')}<p>D'abord, mets l'outil sur ton écran d'accueil. Ton iPhone n'accepte les rappels que depuis l'icône.</p>${etapesPose()}`;
   if(!saitR())return`${haut('Rappels')}<p>Ton ${IOS?'iPhone':'navigateur'} n'accepte pas les rappels.${IOS?' Il te faut iOS 16.4 ou plus récent.':''}</p>`;
-  if(Notification.permission==='denied')return`${haut('Rappels')}<p>Tu as bloqué les notifications. Dans les réglages de ton téléphone, ouvre Notifications, puis En contrôle, et autorise-les.</p>`;
+  if(Notification.permission==='denied')return`${haut('Rappels')}<p>Tu as bloqué les notifications. Dans les réglages de ton téléphone, ouvre Notifications, puis EC GAMES, et autorise-les.</p>`;
   if(!cleR)chercherCle();
   return`${haut('Rappels')}<p>Un le matin, un à 21 h, seulement si tu n'as pas encore ouvert l'outil. Et un quand tu gagnes un grade ou qu'on t'envoie de la force.</p>
   <h2 class="sj" style="margin-top:24px">Le matin, à</h2><div class="choix" role="group" aria-label="Heure du matin">${HEURES.map(h=>`<button data-a="heure" data-v="${h}" aria-pressed="${h===heureR}">${h} h</button>`).join('')}</div>
@@ -1718,11 +1742,11 @@ const compteDu=()=>{try{return Date.now()-(+localStorage.getItem(CPT+'-vue')||0)
 const ditC='<p class="s" data-i="compte" style="margin-top:10px"></p>',ligneL=l=>`<p style="display:flex;justify-content:center;gap:0 24px;flex-wrap:wrap;margin-top:8px">${l.filter(Boolean).map(([a,t])=>`<button type="button" class="lien" data-a="${a}">${t}</button>`).join('')}</p>`;
 const champMel=()=>`<label class="nomme" for="mel">Ton e-mail</label><input id="mel" type="email" name="email" autocomplete="username" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" value="${esc(mel||K?.e||'')}">`;
 const champMdp=(neuf,t='Ton mot de passe')=>`<label class="nomme" for="mdp">${t}</label><input id="mdp" type="password" name="password" autocomplete="${neuf?'new':'current'}-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"${neuf?' placeholder="8 signes au moins"':''}><p style="text-align:right"><button type="button" class="lien" data-a="voirmdp">Voir ce que j'écris</button></p>`;
-const avecCl=()=>!moi&&!vieille&&!!C.depart&&!!BASE;
+const avecCl=()=>!moi&&!!codeOk&&!vieille&&!!C.depart&&!!BASE;
 function compteV(){
   if(K&&!K.ko)return`${haut('Mon compte')}<p style="color:#fff;font-size:19px;font-weight:600;overflow-wrap:anywhere">${esc(K.e)}</p><p class="g s" style="margin-top:4px">${koC?'La dernière copie n\'est pas partie. Elle repartira à la prochaine ouverture.':K.a?`Dernière copie ${nomJour(cle(K.a))} à ${heure(K.a)}.`:''}</p>${grp('',[K.nc&&li('avis','Confirmer mon e-mail','','mail',1),li('cle','Changer mon mot de passe','','oubli'),li('sortir','Me déconnecter',sur==='deconnecter'?'Toucher encore':'','','','deconnecter'),li('efface','Supprimer mon compte','','suppression')])}${ditC}`;
   if(K)return connexionV();
-  return`${cleD?'<h1 style="margin:14px 0 12px">Ton compte, pour ne rien perdre</h1>':haut('Mon compte')}<p>${vieille?'Ton e-mail et un mot de passe remplacent ta clé. Tes chiffres restent.':'Si tu perds ou changes ton téléphone, tu retrouves tout.'}</p><form id="fcompte">${avecCl()?champNom('next'):''}${champMel()}${champMdp(1)}${avecCl()?champCode():''}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">${avecCl()?'Je crée mon compte et j\'entre dans le classement':'J\'accepte et je crée mon compte'}</button></form><p class="g s" style="margin-top:12px">${avecCl()?'Le groupe voit ton nom, tes jours, ton record et combien de fois tu as rechuté. Un pseudo suffit. ':''}Ton e-mail et tout ce que tu notes ici, rechutes comprises, sont gardés en ligne chez Google. Théo peut y avoir accès. Tu peux tout supprimer quand tu veux. <a href="https://www.encontrole.fr/confidentialite/" target="_blank" rel="noopener" style="color:inherit">Confidentialité</a></p>${ligneL([avecCl()&&['comptesansclassement','Créer mon compte sans entrer au classement'],['jaicompte','J\'ai déjà un compte'],cleD&&['fincompte','Plus tard']])}`;
+  return`${cleD?'<h1 style="margin:14px 0 12px">Ton compte, pour ne rien perdre</h1>':haut('Mon compte')}<p>${vieille?'Ton e-mail et un mot de passe remplacent ta clé. Tes chiffres restent.':'Si tu perds ou changes ton téléphone, tu retrouves tout.'}</p><form id="fcompte">${avecCl()?champNom('next'):''}${champMel()}${champMdp(1)}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">${avecCl()?'Je crée mon compte et j\'entre dans le classement':'J\'accepte et je crée mon compte'}</button></form><p class="g s" style="margin-top:12px">${avecCl()?'Le groupe voit ton nom, tes jours, ton record et combien de fois tu as rechuté. Un pseudo suffit. ':''}Ton e-mail et tout ce que tu notes ici, rechutes comprises, sont gardés en ligne chez Google. Théo peut y avoir accès. Tu peux tout supprimer quand tu veux. <a href="https://www.encontrole.fr/confidentialite/" target="_blank" rel="noopener" style="color:inherit">Confidentialité</a></p>${ligneL([avecCl()&&['comptesansclassement','Créer mon compte sans entrer au classement'],['jaicompte','J\'ai déjà un compte'],cleD&&['fincompte','Plus tard']])}`;
 }
 const connexionV=()=>`${vue==='compte'&&cleD?'<h1 style="margin:14px 0 12px">Reconnecte-toi</h1>':haut('Me connecter')}<p>${K?.ko?'Ton mot de passe a changé, ou ton compte a été supprimé. Tes chiffres sont toujours sur ce téléphone.':C.depart?'Ce que tu as noté ici reste, et ton compte s\'ajoute.':'Tu retrouves tes jours, ton record et ton nom du classement.'}</p><form id="fconnexion">${champMel()}${champMdp()}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">Me connecter</button></form>${ligneL([['jaioublie','Mot de passe oublié'],!K&&['jaicle','J\'ai une clé'],K?.ko&&vue==='compte'&&cleD&&['fincompte','Plus tard'],K?.ko&&!cleD&&['sanscompte','Continuer sans compte']])}`;
 const oubliV=()=>`${haut(K&&!K.ko?'Changer mon mot de passe':'Mot de passe oublié')}${envoye?`<p>Si un compte existe avec ${esc(mel)}, un e-mail arrive dans quelques minutes, avec un lien pour choisir un nouveau mot de passe.</p><p style="margin-top:12px">Regarde aussi dans tes indésirables.</p><button class="b fort" data-a="revient" style="width:100%;margin-top:22px">C'est bon</button>`:`<p>Tu reçois un e-mail avec un lien pour choisir un nouveau mot de passe.${K&&!K.ko?' Ensuite, tu te reconnectes ici.':''}</p><form id="foubli">${champMel()}${ditC}<button class="b fort" data-a="envoi" style="width:100%;margin-top:6px">Recevoir l'e-mail</button></form>`}`;
@@ -1740,8 +1764,8 @@ async function entrer(b,neuf,seul){
   const p=$('mdp').value,de=vue,o=neuf?new Date().toISOString():'';
   if(!bonMel())return direC('INVALID_EMAIL');if(!p)return dire('compte','Écris ton mot de passe.');if(neuf&&p.length<8)return direC('WEAK_PASSWORD');
   // Son nom et le code sont regardés avant de créer le compte
-  const cl=neuf&&!seul&&$('nomc'),nom=cl?$('nomc').value.normalize('NFC').trim():'',code=cl?codeTape():'';
-  if(cl){for(const i of ['nomc'])dire(i,'');saisi=nom;if(!/^[\p{L}\p{N}][\p{L}\p{N} .'_-]{0,23}$/u.test(nom))return dire(...REFUS.nom);if(!code)return dire('codec','Écris le code. Il est dans la leçon du tableau de bord, sur Skool.')}
+  const cl=neuf&&!seul&&$('nomc'),nom=cl?$('nomc').value.normalize('NFC').trim():'',code=codeOk;
+  if(cl){for(const i of ['nomc'])dire(i,'');saisi=nom;if(!/^[\p{L}\p{N}][\p{L}\p{N} .'_-]{0,23}$/u.test(nom))return dire(...REFUS.nom)}
   dire('compte','');const libre=occuper(b),q={email:mel,password:p,returnSecureToken:true};
   let r=await compteG(neuf?'signUp':'signInWithPassword',q),connu=!neuf;
   // Il avait déjà un compte et a tapé le bon mot de passe : il entre
@@ -1754,13 +1778,13 @@ async function entrer(b,neuf,seul){
   // Téléphone vide et copie pas arrivée : on n'entre pas, sinon il croirait avoir tout perdu
   if(vierge&&non){garderK(avant?.ko?avant:null);libre();return vue===de&&dire('compte',PAS[1])}
   if(!non&&vieille)effacerVieille();
-  // Le compte existe. Si le nom est pris ou le code faux, il corrige sur l'écran d'après, sans refaire son compte
-  let rate=null;if(cl&&!moi&&C.depart){const x=await entrerCl(nom,code);if(!x.ok)rate=x}if(seul)vuCl();
+  // Le compte existe. Si le nom est pris, il corrige sur l'écran d'après, sans refaire son compte
+  let rate=null;if(cl&&!moi&&C.depart){const x=await entrerCl(nom,code);if(x.non==='code')codeNon();else if(!x.ok)rate=x}if(seul)vuCl();
   mel='';retenir(null);premier=cleD=false;sous=[];vue='accueil';info='';
   if(!C.depart){voir();scrollTo(0,0);return dire('sauve','Tu es connecté.')}
   // Nouveau compte : il voit son adresse en grand, et il la confirme quand il veut
   if(!connu){await envoyerLien();garderK({...K,nc:1})}
-  if(rate){fait=null;saisi=nom;vue='avance';cleD=true;voir();scrollTo(0,0);if(rate.non==='code')codeFaux();else dire(...(REFUS[rate.non]||PAS));return}
+  if(rate){fait=null;saisi=nom;vue='avance';cleD=true;voir();scrollTo(0,0);dire(...(REFUS[rate.non]||PAS));return}
   if(!connu){fait=null;vue='mail';cleD=true;voir();scrollTo(0,0);return poster()}
   verifier();
   fait={a:0,dit:connu?'Tes chiffres sont de retour.':'Ton compte est créé.'};if(proposerCl())fait=null;voir();scrollTo(0,0);ouvrir();if(fait)$('dit').textContent=fait.dit;poster();
@@ -2018,8 +2042,8 @@ document.addEventListener('click',e=>{
   if(info)dire(...info);
 });
 // Il écrit son record : le cadran se remplit sous ses yeux
-document.addEventListener('input',e=>{if(e.target.id==='nomc'){saisi=e.target.value.trim();const b=document.querySelector('.moi .qui b');if(b)b.textContent=saisi||'Ton nom'}else if(e.target.id==='bioc')bioS=e.target.value});
-document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const f=e.target.closest('#fcompte');if(f&&e.target.id!=='nomc')return;const s=e.target.id==='nomc'&&(f?$('mel'):$('bioc')||$('codec'));if(s){e.preventDefault();s.focus()}else if(/^(nomc|bioc|codec)$/.test(e.target.id)){e.preventDefault();document.querySelector('button[data-a="rejoindre"]').click()}});
+document.addEventListener('input',e=>{if(e.target.id==='nomc'){saisi=e.target.value.trim();const b=document.querySelector('.moi .qui b,.scn>b');if(b)b.textContent=saisi||'Ton nom'}else if(e.target.id==='bioc')bioS=e.target.value});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const f=e.target.closest('#fcompte');if(f&&e.target.id!=='nomc')return;const s=e.target.id==='nomc'&&(f?$('mel'):$('bioc'));if(s){e.preventDefault();s.focus()}else if(/^(nomc|bioc)$/.test(e.target.id)){e.preventDefault();document.querySelector('button[data-a="rejoindre"]').click()}});
 document.addEventListener('input',e=>{if(e.target.id==='rec')app.querySelectorAll('.rec .tr').forEach((x,i)=>x.classList.toggle('o',i<(parseInt(e.target.value)||0)))});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rec')document.querySelector('[data-a="noterecord"]').click()});
 document.addEventListener('input',e=>{const c=e.target.dataset?.r;if(!c||!ck)return;ck[c]=e.target.value;if(c==='t')$('suiteR').disabled=mot(ck.t,140).length<3});

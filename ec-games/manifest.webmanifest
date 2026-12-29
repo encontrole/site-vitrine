@@ -1,0 +1,22 @@
+{
+ "name": "EC GAMES",
+ "short_name": "EC GAMES",
+ "lang": "fr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b0b0d",
+ "theme_color": "#0b0b0d",
+ "icons": [
+  {
+   "src": "icone-180.png?v=3",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-512.png?v=3",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
