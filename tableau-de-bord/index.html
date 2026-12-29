@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="7377dcd6a4">
+<meta name="version" content="ee8aae9048">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(/^#code=/.test(location.hash)&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.querySelector('link[rel=manifest]').remove()</script>
@@ -208,6 +208,7 @@ button:disabled{cursor:default}
 .moi .fo{background:#0f2033}
 .monte .ann .v{animation:rempli .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*45ms)}
 @keyframes rempli{from{stroke-dasharray:0 999}}
+.ensj .bl i{height:10px}
 .monte .bl .x{animation:tr .3s backwards;animation-delay:calc(var(--i)*18ms)}
 /* Ce qu'il montre */
 .to{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;width:100%;padding:13px 0;border-bottom:1px solid #26282e;border-radius:0;text-align:left;color:var(--gris)}
@@ -468,6 +469,48 @@ ol.faire .ic{width:21px;height:21px;vertical-align:-4px}
 .viz{height:18px}.viz.hautes{height:38px}.viz.vingt{height:22px}.viz.jrs{height:38px;gap:8px}.jrs i{font-size:15px}.k-cases{gap:14px;padding:0}.c{padding:18px 20px}.c h2,.c .p,.c .ligne,.hd,.trois,.co,.gr{font-size:16px}.c .n{font-size:17px;margin-top:9px}.c .n strong{font-size:52px}.c>.viz.vingt{height:22px}.hd b{font-size:18px}.ax{height:18px;font-size:14px}.trois span,.co p{font-size:16px}.trois strong,.co strong{font-size:42px}.k-journee,.k-semaines{padding:20px 26px}.k-semaines{gap:32px}.gr{gap:8px}.co .viz{height:12px}.co .viz.hautes{height:22px}
 [data-e=affichage] main{max-width:1140px}.modeles{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Le groupe : tous les hommes sur un même cadran, de 0 à 1 an */
+.gd{position:relative;flex:0 1 auto;width:100%;max-width:min(400px,54vh);aspect-ratio:320/256;margin:12px auto 0}
+.gd svg{display:block;width:100%;height:100%}
+.gd .rail{fill:none;stroke:#1c1f26;stroke-width:34;stroke-linecap:round}
+.gd .fait{fill:none;stroke:#1a3a57;stroke-width:34;stroke-linecap:round}
+.gd .cr{stroke:#3c4049;stroke-width:1.5}
+.gd .cr.o{stroke:var(--bleu)}
+.gd text{fill:#8f929a;font:600 12.5px Archivo,system-ui,sans-serif;text-anchor:middle}
+.gd text.o{fill:#cfe7ff}
+.pion{position:absolute;display:grid;place-items:center;width:8.8%;aspect-ratio:1;min-height:0;transform:translate(-50%,-50%);border-radius:50%;background:#3a3e48;box-shadow:0 0 0 2px #0b0b0d;color:#fff;font-size:12.5px;font-weight:650;line-height:1}
+.pion::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+.pion.cap{background:#e9ebef;color:#0b0b0d}
+.pion.moi{z-index:1;width:12.5%;background:var(--bleu);color:#04121f;font-size:15px;font-weight:700;box-shadow:0 0 0 3px #0b0b0d,0 0 26px 4px rgb(88 180 255/.55)}
+.pion.petit{width:5%;font-size:0}
+.pion.mini{width:3.4%;box-shadow:none}
+.pion.petit::after{inset:-2px}
+.monte .pion{animation:pose .45s cubic-bezier(.2,.9,.3,1.25) backwards;animation-delay:min(calc(var(--i)*45ms),.9s)}
+@keyframes pose{from{opacity:0;transform:translate(-50%,-50%) scale(.2)}}
+.gd .mil{position:absolute;left:0;right:0;top:57%;transform:translateY(-50%);display:grid;justify-items:center;color:var(--gris);font-size:16px;line-height:1.25;pointer-events:none}
+.gd .mil strong{color:#fff;font-size:76px;line-height:.9;font-weight:700;font-stretch:75%;letter-spacing:-.02em}
+.gd .mil sup{font-size:.42em;vertical-align:.85em;line-height:0}
+.vise{margin:4px 0 0;text-align:center;color:#fff;font-size:17px;font-weight:600}
+.ensj{margin:auto 0;padding:12px 2px;color:#c5d6e6;font-size:15px;line-height:1.3}
+.ensj p{display:flex;justify-content:space-between;align-items:baseline}.ensj b{font-size:17px}.ensj .bl{margin:7px 0 0}
+.gv{flex:1;min-height:0;display:flex;flex-direction:column}
+.nvs{display:grid;gap:8px}
+.nvs h2{margin:0 2px}
+.nv{display:grid;grid-template-columns:minmax(0,1fr) 52px;align-items:center;border-radius:17px;background:linear-gradient(#1b1d22,#131417);box-shadow:inset 0 1px rgb(255 255 255/.06)}
+.nv>:first-child{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:center;min-height:60px;padding:0 0 0 12px;text-align:left}
+.nv .pion{position:static;width:38px;transform:none;box-shadow:none;font-size:14px;animation:none}
+.nv .pion.moi{width:38px}
+.nv b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;line-height:1.25}
+.nv small{display:block;color:var(--gris);font-size:14px;line-height:1.3}
+.fz{display:grid;place-items:center;width:44px;min-height:44px;border-radius:50%;background:#2a2d35}
+.fz .ec{width:20px;height:20px;fill:#fff}
+.fz:disabled{background:#183149}.fz:disabled .ec{fill:var(--bleu)}
+.tous{width:100%;margin-top:10px;min-height:52px}
+.nav .pt{position:relative}
+.nav .pt::after{content:"";position:absolute;top:7px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:var(--bleu)}
+@media(max-height:760px){.ensj{display:none}.nvs{margin-top:auto}}
+@media(max-height:700px){.nv:nth-of-type(n+3){display:none}.gd .mil strong{font-size:60px}}
 
 /* EC Games */
 .vues{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 0;padding:4px;border-radius:16px;background:var(--plan)}
@@ -1023,9 +1066,13 @@ function ligneC(x,i=0,nomme=''){
 }
 // Le total du groupe, ce mois-ci. Sa part vient de son téléphone
 const PAL=[50,100,250,500,750,1000,1500,2000,3000,4000,5000];
+const casesE=({g,b})=>`<div class="bl" aria-hidden="true">${Array.from({length:25},(_,i)=>`<i${i<Math.floor(25*g/b)?' class="x"':''} style="--i:${i}"></i>`).join('')}</div>`;
+function totalE(){
+  const M=ceMois(),s=moi.l.find(x=>x.moi),c=chiffres().m,g=c+Math.max(0,moi.M===M&&Number.isFinite(moi.g)?moi.g-(s?.M===M?s.m:0):moi.l.reduce((a,x)=>a+(!x.moi&&x.M===M?+x.m:0),0)),b=PAL.find(x=>x>g)||(Math.floor(g/5000)+1)*5000;return{M,g,b};
+}
 function ensemble(){
-  const M=ceMois(),s=moi.l.find(x=>x.moi),c=chiffres().m,g=c+Math.max(0,moi.M===M&&Number.isFinite(moi.g)?moi.g-(s?.M===M?s.m:0):moi.l.reduce((a,x)=>a+(!x.moi&&x.M===M?+x.m:0),0)),b=PAL.find(x=>x>g)||(Math.floor(g/5000)+1)*5000;
-  return`<section class="ens"><p>Ensemble en ${nomMois(M)}</p><p class="n"><strong>${g}</strong>${g>1?'jours':'jour'} sans rechute</p><div class="bl" aria-hidden="true">${Array.from({length:25},(_,i)=>`<i${i<Math.floor(25*g/b)?' class="x"':''} style="--i:${i}"></i>`).join('')}</div><p>Encore ${b-g} et le groupe passe ${b}</p></section>`;
+  const{M,g,b}=totalE();
+  return`<section class="ens"><p>Ensemble en ${nomMois(M)}</p><p class="n"><strong>${g}</strong>${g>1?'jours':'jour'} sans rechute</p>${casesE({g,b})}<p>Encore ${b-g} et le groupe passe ${b}</p></section>`;
 }
 // La force reçue depuis sa dernière visite du classement
 const force=(d=moi?.vf||0)=>(moi?.fr||[]).filter(x=>x[1]>d);
@@ -1085,16 +1132,53 @@ function jeuV(recu){
   ${debut?'':`<div style="height:16px"></div>${avant}`}
   <section class="t" style="margin-top:${debut?16:0}px"><h2>Ton année ${A}</h2><div class="annee"><p class="n"><strong>${an.o}</strong>${an.o>1?'jours gagnés':'jour gagné'}</p><p class="n"><strong>${an.r}</strong>${an.r>1?'rechutes':'rechute'}</p></div></section>${gestesPrives(M)}`;
 }
-const vuesCl=()=>`<div class="vues">${[['jeu','EC Games'],['temps','En ce moment']].map(([v,t])=>`<button data-a="vuecl" data-v="${v}" aria-pressed="${vueCl===v}">${t}</button>`).join('')}</div>`;
-let vueCl='jeu';
+const vuesCl=()=>`<div class="vues">${[['jour','Le groupe'],['jeu','EC Games']].map(([v,t])=>`<button data-a="vuecl" data-v="${v}" aria-pressed="${vueCl===v}">${t}</button>`).join('')}</div>`;
+let vueCl='jour';
+// Le cadran du groupe : la même distance entre deux paliers, 30 jours tout en haut
+const CRANS=[0,...GROUPES],aDe=x=>{const j=(Date.now()-x.d)/864e5,i=CRANS.filter(n=>n<=j).length-1;return i>5?1:(i+(j-CRANS[i])/(CRANS[i+1]-CRANS[i]))/6};
+const sigle=n=>{const m=n.split(/[ ._'-]+/).filter(Boolean);return(m[1]?[...m[0]][0]+[...m[1]][0]:[...n].slice(0,2).join('')).toUpperCase()};
+const direP=p=>p%365?pl(p,'jour'):pl(p/365,'an'),passeJ=x=>{const j=joursC(x);return GROUPES.includes(j)||j>365&&j%365===0};
+// Chacun a sa place sur le rail. Si elle est prise, il se range en dessous, sinon juste à côté. Les nombres du cadran restent lisibles
+function pions(L){
+  const T=L.length>60?2:L.length>16?1:0,rp=[14,8,5.5][T],rangs=[[118,88,146],[126,109,92],[129,117,105,93]][T];
+  const pris=CRANS.map((n,i)=>[...pointC(146,i/6).split(' ').map(Number),11]);
+  return[...L].sort((a,b)=>(b.moi||0)-(a.moi||0)).map((x,i)=>{
+    const a=aDe(x),R=x.moi?20:rp;let P=pointC(118,a).split(' ').map(Number);
+    if(!x.moi)chercher:for(let k=0;k<60;k++)for(const z of k?[a-k*.008,a+k*.008]:[a]){if(z<0||z>1)continue;for(const r of rangs){const Q=pointC(r,z).split(' ').map(Number);if(pris.every(q=>Math.hypot(q[0]-Q[0],q[1]-Q[1])>=R+q[2]+1)){P=Q;break chercher}}}
+    pris.push([...P,R]);const c=`pion${x.moi?' moi':T?' petit'+(T>1?' mini':''):''}${passeJ(x)&&!x.moi?' cap':''}`,s=`style="left:${(P[0]/3.2).toFixed(1)}%;top:${((P[1]+8)/2.56).toFixed(1)}%;--i:${i}"`;
+    return x.p?`<button class="${c}" ${s} data-a="lui" data-v="${esc(x.p)}" aria-label="${esc(x.n)}, ${pl(joursC(x),'jour')}">${esc(sigle(x.n))}</button>`:`<span class="${c}" ${s}>${esc(sigle(x.n))}</span>`}).join('');
+}
+function cadranG(L,g){
+  const s=L.find(x=>x.moi),a=aDe(s),arc=(r,z)=>`M${pointC(r,0)}A${r} ${r} 0 ${260*z>180?1:0} 1 ${pointC(r,z)}`;
+  return`<div class="gd"><svg viewBox="0 -8 320 256" aria-hidden="true"><path class="rail" d="${arc(118,1)}"/><path class="fait" d="${arc(118,Math.max(a,.001))}"/>${CRANS.map((n,i)=>{const o=i/6<=a?' o':'',[x,y]=pointC(146,i/6).split(' ');return`<path class="cr${o}" d="M${pointC(101,i/6)}L${pointC(135,i/6)}"/><text class="${o}" x="${x}" y="${+y+4}">${n===365?'1 an':n}</text>`}).join('')}</svg>${pions(L)}<p class="mil"><strong>${g}<sup>${g>1?'e':'er'}</sup></strong>sur ${L.length}</p></div>`;
+}
+// Ce qui se passe aujourd'hui, puis les prochains paliers. Tout se lit dans les dates déjà reçues
+function nouvelles(L){
+  const R=[];for(const x of L){const j=joursC(x),n=suivant(j)-j;
+    if(passeJ(x))R.push([0,x,x.moi?`Tu passes ${direP(j)}`:`${x.n} passe ${direP(j)}`,'Aujourd\'hui']);
+    else if(x.moi)continue;
+    else if(!j&&x.M===ceMois()&&+x.r)R.push([1,x,`${x.n} a rechuté`,+x.t?`Il garde ses ${pl(+x.t,'jour')} au total`:'Il recommence aujourd\'hui']);
+    else if(!j)R.push([1,x,`${x.n} vient d'arriver`,'Son premier jour']);
+    else R.push([1+n,x,`${x.n} passe ${direP(j+n)}`,n===1?'Demain':`Dans ${n} jours`]);}
+  return R.sort((a,b)=>a[0]-b[0]);
+}
+const duNeuf=()=>!!moi&&!moi.non&&moi.vn!==auj()&&nouvelles(moi.l.filter(x=>!x.moi)).some(x=>x[0]<2);
+function groupeV(L,g,F,m){
+  const E=totalE(),s=L.find(x=>x.moi),j=joursC(s),n=suivant(j)-j,N=nouvelles(L).slice(0,F.length?2:3);
+  return`${cadranG(L,g)}<p class="vise">Encore ${pl(n,'jour')} pour passer à ${(j+n)%365?j+n:direP(j+n)}</p>
+  <section class="ensj"><p><span><b>${pl(E.g,'jour')}</b> ensemble en ${nomMois(ceMois())}</span><span>${E.b}</span></p>${casesE(E)}</section>
+  <div class="nvs">${F.length?`<p class="recu" style="margin:0">${EC}<span>${esc(direForce(F))}</span></p>`:''}${N.map(([,x,t,q])=>`<section class="nv"><button data-a="lui" data-v="${esc(x.p||'')}"><span class="pion${x.moi?' moi':passeJ(x)?' cap':''}">${esc(sigle(x.n))}</span><span><b>${esc(t)}</b><small>${q}</small></span></button>${x.moi||!x.p?'':`<button class="fz" data-a="forcel" data-v="${esc(x.p)}" aria-label="Envoyer de la force à ${esc(x.n)}"${dejaE().includes(x.p)?' disabled':''}>${EC}</button>`}</section>`).join('')}</div>
+  <button class="b tous" data-a="vuecl" data-v="temps">${L.length>1?`Voir les ${L.length} hommes`:'Voir ma ligne'}</button>`;
+}
 function classement(){
   if(!moi)return floueV();
   // Sa ligne vient de son téléphone, elle est donc toujours juste, même hors connexion
   const s=moi.l.find(x=>x.moi),L=[...moi.l.filter(x=>!x.moi),{...s,n:moi.n,...chiffres(),moi:1}].sort((a,b)=>a.d-b.d),g=1+L.findIndex(x=>x.moi),m=occupe,F=force(vu0);occupe=false;
   if(force().length)garderCl({...moi,vf:Math.max(...moi.fr.map(x=>x[1]))});
   if(enJeu()&&vueCl==='jeu')return vuesCl()+jeuV(`${F.length?`<p class="recu">${EC}<span>${esc(direForce(F))}</span></p>`:''}`);
+  if(vueCl!=='temps'){if(moi.vn!==auj())garderCl({...moi,vn:auj()});return`${enJeu()?vuesCl():''}<div class="gv${m?' monte':''}">${groupeV(L,g,F,m)}</div>`}
   let i=0;
-  return`${enJeu()?vuesCl():''}<div class="${m?'monte':''}"><div class="cl-t"><h1>Classement</h1><p class="place"><strong>${g}<sup>${g>1?'e':'er'}</sup></strong>sur ${L.length}</p></div>
+  return`<div class="${m?'monte':''}"><div class="cl-t"><button class="rond" data-a="vuecl" data-v="jour" aria-label="Revenir au cadran" style="margin-left:-12px">${ic('g')}</button><h1 style="flex:1">Classement</h1><p class="place"><strong>${g}<sup>${g>1?'e':'er'}</sup></strong>sur ${L.length}</p></div>
   ${F.length?`<p class="recu">${EC}<span>${esc(direForce(F))}</span></p>`:''}${moi.o||moi.non?'':`<button class="carte" data-a="ouvre" data-v="visible" style="margin:0 0 12px">Choisis ce que les autres voient${ic('d')}</button>`}${ensemble()}
   ${[...GROUPES,0].sort((a,b)=>b-a).map(p=>{const l=L.filter(x=>groupe(joursC(x))===p);return l.length?`<h2 class="gp"><span>${p===365?'1 an':p?p+' jours':'Moins de 7 jours'}</span><em>${pl(l.length,'homme')}</em></h2>${l.map(x=>ligneC(x,i++)).join('')}`:''}).join('')}</div>
   ${coupe||L.length<2?`<p class="g s" style="margin:14px 0 0;text-align:center">${coupe?`Pas de connexion. ${moi.a?`Les autres sont affichés comme à ${heure(moi.a)}.`:''}`:'Tu es le premier. Les autres vont arriver.'}</p>`:''}`;
@@ -1158,7 +1242,7 @@ function forcer(){
   const p=lui,x=moi.l.find(x=>x.p===p),av=dejaE(),f=+x.f||0;if(av.includes(p))return;
   x.f=f+1;garderCl({...moi,e:[...av,p],eJ:new Date().toDateString()});navigator.vibrate?.([20,40,30]);redire();
   demander({q:'force',k:moi.k,p}).then(r=>{if(!r.ok)throw 0;if(moi){const y=moi.l.find(x=>x.p===p);if(y)y.f=r.f;garderCl({...moi,e:r.e})}})
-    .catch(()=>{if(!moi)return;const y=moi.l.find(x=>x.p===p);if(y)y.f=f;garderCl({...moi,e:dejaE().filter(z=>z!==p)});if(vue==='profil'&&lui===p){redire();dire('force','Ce n\'est pas parti. Vérifie ta connexion et réessaie.')}});
+    .catch(()=>{if(!moi)return;const y=moi.l.find(x=>x.p===p);if(y)y.f=f;garderCl({...moi,e:dejaE().filter(z=>z!==p)});if(vue==='classement')redire();if(vue==='profil'&&lui===p){redire();dire('force','Ce n\'est pas parti. Vérifie ta connexion et réessaie.')}});
 }
 setInterval(()=>{if(!document.hidden&&/^(classement|profil)$/.test(vue)&&moi)poster()},60000);
 
@@ -1356,8 +1440,8 @@ function voir(){
   const e=aide?'aide':!plusTard?'poser':!C.depart&&!/^(reprise|connexion|oubli)$/.test(vue)?'depart':vue,onglet=(/^(accueil|calendrier|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=/^(calendrier|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
   app.innerHTML={aide:aideV,poser,depart:departV,record:recordV,cause,accueil,envie:pendant,calendrier,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,quitter:quitterV,rejoindre:rejoindreV,avance:avanceV}[e]();
   app.className=/^(accueil|calendrier|partage|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli)$/.test(e)||REGL.test(e)?'':'plein';
-  document.body.toggleAttribute('data-fige',!/^(calendrier|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
-  $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':''}>${ic(i)}${t}</button>`).join('');
+  document.body.toggleAttribute('data-fige',!/^(calendrier|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli)$/.test(e)&&!REGL.test(e)||e==='classement'&&!!moi&&vueCl==='jour');document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
+  $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':a==='classement'&&duNeuf()?' class="pt"':''}>${ic(i)}${t}</button>`).join('');
   if($('im'))dessiner();
   document.body.dataset.e=e;
 }
@@ -1402,8 +1486,9 @@ const actes={
     vue='accueil';if(p){const M=aVoir();if(M>vuMois())ouvrirMois(M)}return'haut'},
   cote(){cote=cote==='t'?'s':'t';vire=true},
   bas(b){bas=b.dataset.v;try{localStorage.setItem(CLE+'-bas',bas)}catch{}vue='accueil';sous=[];compter=true;return'haut'},
-  classement(){if(!/^(classement|profil)$/.test(vue))vu0=moi?.vf||0;but=null;vue='classement';fait=null;coches=null;occupe=true;moi?poster():compter1();return'haut'},
+  classement(){if(vue!=='profil')vueCl='jour';if(!/^(classement|profil)$/.test(vue))vu0=moi?.vf||0;but=null;vue='classement';fait=null;coches=null;occupe=true;moi?poster():compter1();return'haut'},
   vuecl(b){vueCl=b.dataset.v;return'haut'},
+  forcel(b){lui=b.dataset.v;forcer();return'rien'},
   gjeu(b){choisir({...moi.o,g:+b.dataset.v});return'haut'},
   lui(b){lui=b.dataset.v;vue='profil';return'haut'},
   force(){forcer();return'rien'},
