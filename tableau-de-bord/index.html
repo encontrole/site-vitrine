@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="c3b3d80010">
+<meta name="version" content="cc865abf6e">
 <title>Tableau de bord</title>
 <link rel="manifest" href="manifest.webmanifest">
 <script>if(/^#code=/.test(location.hash)&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.querySelector('link[rel=manifest]').remove()</script>
@@ -1030,8 +1030,8 @@ const force=(d=moi?.vf||0)=>(moi?.fr||[]).filter(x=>x[1]>d);
 const direForce=l=>{const n=[...new Set(l.map(x=>x[0]))];return n.length>2?`${n[0]} et ${n.length-1} autres t'ont envoyé de la force`:`${n.join(' et ')} ${n.length>1?'t\'ont':'t\'a'} envoyé de la force`};
 const carteForce=()=>{const l=force();return l.length?`<button class="carte" id="force" data-a="classement"><span>${esc(direForce(l))}</span>${EC}</button>`:''};
 
-// EC Games : visibles à partir de janvier 2027. Du 1er au dernier jour du mois. Tout se relit dans ses notes, donc une correction du calendrier corrige aussi ses médailles
-const JEU0='2027-01',MED=[['Jours gagnés','jour'],['Plus longue série','jour'],['Envies passées','envie'],['Progrès','']],METAL=['','le bronze','l\'argent','l\'or'];
+// EC Games : ouverts en décembre 2026. Du 1er au dernier jour du mois. Tout se relit dans ses notes, donc une correction du calendrier corrige aussi ses médailles
+const JEU0='2026-12',MED=[['Jours gagnés','jour'],['Plus longue série','jour'],['Envies passées','envie'],['Progrès','']],METAL=['','le bronze','l\'argent','l\'or'];
 const seuils=M=>[[15,21,nbJours(M)],[3,7,21],[5,15,30]],niveau=(n,S)=>S.filter(x=>n>=x).length;
 function jeu(M){
   const R=rechutes(),c=compteM(M,R),P=avantM(M),nb=nbJours(M),V={};let n=0,serie=0;
@@ -1055,7 +1055,7 @@ const pastilles=t=>`<span class="eg" role="img" aria-label="${MED.map(([a],i)=>a
 function medaille(i,g){
   const n=g.N[i],L=2*Math.PI*38;let v,part,dit;
   if(i<3){v=[g.o,g.serie,g.v][i];const S=g.S[i],b=S[n];part=b?Math.min(1,v/b):1;dit=b?`Encore ${b-v} pour ${METAL[n+1]}`:'Médaille d\'or'}
-  else{v=g.r;part=g.fini?+!!n:0;dit=g.p===null?`À partir de ${nomMois(plus(g.M+'-28',9).slice(0,7))}`:g.fini?`${pl(g.p,'rechute')} le mois d'avant`:`Contre ${g.p} en ${nomMois(avantM(g.M))}`}
+  else{v=g.r;part=g.fini?+!!n:0;dit=g.p===null?`À partir de ${nomMois(plus(g.M+'-28',cle(C.debut)>g.M+'-15'?40:9).slice(0,7))}`:g.fini?`${pl(g.p,'rechute')} le mois d'avant`:`Contre ${g.p} en ${nomMois(avantM(g.M))}`}
   return`<div class="med n${n}"><svg viewBox="0 0 84 84" aria-hidden="true"><circle class="piste" cx="42" cy="42" r="38"/>${part?`<circle class="va" cx="42" cy="42" r="38" transform="rotate(-90 42 42)" stroke-dasharray="${L*part} 999"/>`:''}<circle class="disque" cx="42" cy="42" r="30"/><text x="42" y="51.500">${v}</text></svg><b>${i===3?(g.r>1?'Rechutes':'Rechute'):MED[i][0]}</b><small>${dit}</small></div>`;
 }
 // À égalité, même place. Tant que personne n'a de jour gagné, il n'y a pas de place
