@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="61bf24135f">
+<meta name="version" content="0a3d484b70">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -145,6 +145,8 @@ button:disabled{cursor:default}
 .defaire{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;color:var(--gris);font-size:15px}
 .jour.long{display:block;padding:16px}
 .puces{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:7px;margin:12px 0}
+.calr{display:grid;grid-template-columns:repeat(7,1fr);gap:8px 4px;margin-top:20px}.calr button{position:relative;display:grid;place-items:center;height:46px;color:#dfe1e6}.calr b{display:grid;place-items:center;width:min(42px,11.4vw);aspect-ratio:1;border-radius:50%;background:#1b1d22;font-size:17px;font-weight:600}.calr small{position:absolute;top:-14px;font-size:11.5px;color:var(--gris)}.calr [aria-pressed=true] b{background:#fff;color:#0b0b0d}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .puces button{border-radius:12px;background:#e3e4e8;color:#0b0b0d;font-size:16px}
 .puces [aria-pressed=true]{background:#0b0b0d;color:#fff;font-weight:600}
 .deux{display:grid;grid-template-columns:auto 1fr;gap:8px}
@@ -953,7 +955,7 @@ let garde=true;try{localStorage.setItem(CLE+'-essai','1');localStorage.removeIte
 let demo=null,pas=0,duMois='',compter=false;
 let C=lire()||vide(),vue='accueil',fait=null,coches=null,sur='',sel='',mois='',modif=0,date0=false,info='',premier=false,but=null,aide=false;
 // La dernière chose qu'il a faite reste annulable pendant 2 jours, même après avoir fermé l'outil
-const FAITS={partir:'C\'est parti',datee:'C\'est parti',oui:'Sans rechute, noté',non:'Rechute notée',valider:'Rechute notée',rechute:'Rechute notée',passee:'Envie passée, notée',met:'Jour corrigé',noterecord:'Record noté',sansrecord:'Record laissé vide',suppr:'C\'est supprimé',pensee:'Pensée notée',supprp:'C\'est supprimé',detail:'Détail changé',vider:'Tout est effacé',monplan:'Plan choisi',finjour:'Journée terminée',auto:'Sans rechute, noté'};
+const FAITS={partir:'C\'est parti',datee:'C\'est parti',oui:'Sans rechute, noté',non:'Rechute notée',valider:'Rechute notée',rechute:'Rechute notée',passee:'Envie passée, notée',met:'Jour corrigé',noterecord:'Record noté',sansrecord:'Record laissé vide',retN:'Sans rechute, noté',retV:'Rechute notée',suppr:'C\'est supprimé',pensee:'Pensée notée',supprp:'C\'est supprimé',detail:'Détail changé',vider:'Tout est effacé',monplan:'Plan choisi',finjour:'Journée terminée',auto:'Sans rechute, noté'};
 let dernier=null;try{const x=JSON.parse(localStorage.getItem(CLE+'-annuler'));if(x&&Date.now()-x.a<48*H&&FAITS[x.q]&&propre(JSON.parse(x.avant)))dernier=x;else localStorage.removeItem(CLE+'-annuler')}catch{}
 function retenir(x){if(demo)return;dernier=x;try{x?localStorage.setItem(CLE+'-annuler',JSON.stringify(x)):localStorage.removeItem(CLE+'-annuler')}catch{}}
 function sauver(){if(demo)return;try{localStorage.setItem(CLE,JSON.stringify(C));garde=true}catch{garde=false}}
@@ -1128,12 +1130,22 @@ const cause=()=>{const l=aDire();return`${fermer('Revenir à l\'accueil, répond
   ${l.length>1?'<p class="g s" style="margin-top:14px">Si c\'était différent selon les jours, change-le dans le calendrier.</p>':''}
   ${sansHeure(l)?`<h2 style="margin-top:24px">Vers quelle heure&nbsp;?</h2><div class="tranches">${TRANCHES.map(h=>`<button data-a="tranche" data-v="${h}" aria-pressed="${tranche===h}">${creneau(h)}</button>`).join('')}</div>`:''}</div>
   <div class="pile"><button class="b fort" data-a="cause"${gestes||tranche!==undefined?'':' disabled'}>Valider</button><button class="lien" data-a="passer">Passer</button></div>`};
+// Il revient après 3 jours ou plus : une question avant tout le reste. Son chiffre attend sa réponse, chez lui comme chez les autres
+let jR=null;
+const dueR=()=>!demo&&attente().length>2,joursR=()=>[...attente().slice(-112),...rechutes().has(auj())?[]:[auj()]];
+const quandR=()=>`Depuis ${nomJour(attente()[0])}, tu as rechuté&nbsp;?`;
+function revenu(){
+  const g=gradeN(series().now),f=fermer('Revenir à l\'accueil, répondre plus tard');
+  if(!jR)return`${f}<div class="pendant seul">${dessin(monAv(),g,' moi')}<h1>${quandR()}</h1></div><div class="duo"><button class="b" data-a="retO">Oui</button><button class="b" data-a="retN">Non</button></div>`;
+  const l=joursR(),m=l[0].slice(0,7)!==l.at(-1).slice(0,7),d=(midi(l[0]).getDay()+6)%7;
+  return`${f}<div class="pendant"><h1>Quels jours <span style="white-space:nowrap">as-tu</span> rechuté&nbsp;?</h1><div class="sem" aria-hidden="true">${[...'LMMJVSD'].map(x=>`<span>${x}</span>`).join('')}</div><div class="calr">${l.map((k,i)=>`<button data-a="retJ" data-v="${k}" aria-pressed="${jR.has(k)}" aria-label="${date(k,{weekday:'long',day:'numeric',month:'long'})}"${i?'':` style="grid-column:${d+1}"`}>${m&&(!i||k.endsWith('-01'))?`<small>${date(k,{month:'short'})}</small>`:''}<b>${+k.slice(8)}</b></button>`).join('')}</div></div><div class="duo"><button class="b" data-a="retB">Retour</button><button class="b fort" data-a="retV"${jR.size?'':' disabled'}>Valider</button></div>`;
+}
 function bandeau(){
   if(coches){const a=attente().slice(-14);return`<div class="jour long"><h2>Quels jours as-tu rechuté&nbsp;?</h2><div class="puces">${a.map(k=>`<button data-a="puce" data-v="${k}" aria-pressed="${coches.has(k)}">${date(k,{weekday:'short',day:'numeric'})}</button>`).join('')}</div><div class="deux"><button class="b" data-a="retour">Retour</button><button class="b fort" data-a="valider"${coches.size?'':' disabled'}>Valider</button></div></div>`}
   if(fait)return`<div class="jour"><p><b>${esc(fait.dit)}</b></p></div>`;
   const l=aDire();if(l.length)return`<div class="jour"><h2>${titreDire(l)}&nbsp;?</h2><button class="b fort" data-a="repondre">Répondre</button></div>`;
   const c=cours();if(c&&!vive(c))return`<div class="jour"><h2>Ton envie ${ecart(cle(c.t))?'d\'hier':'de'} ${ecart(cle(c.t))?'à ':''}${heure(c.t)} est passée&nbsp;?</h2><button class="b fort" data-a="passee">Oui</button><button class="b" data-a="rechute">Non</button></div>`;
-  const a=attente();if(a.length)return`<div class="jour"><h2>${a.length===1?'Hier':'Depuis '+nomJour(a[0])}, sans rechute&nbsp;?</h2><button class="b fort" data-a="oui">Oui</button><button class="b" data-a="non">Non</button></div>`;
+  const a=attente();if(dueR())return`<div class="jour"><h2>${quandR()}</h2><button class="b fort" data-a="ouvre" data-v="revenu">Répondre</button></div>`;if(a.length)return`<div class="jour"><h2>${a.length===1?'Hier':'Depuis '+nomJour(a[0])}, sans rechute&nbsp;?</h2><button class="b fort" data-a="oui">Oui</button><button class="b" data-a="non">Non</button></div>`;
   return garde?'':'<div class="jour"><p><b>Ce navigateur bloque l\'enregistrement.</b> Tu perdras tes chiffres en fermant la page.</p></div>';
 }
 const frais=()=>fait&&Date.now()-fait.a<900;
@@ -1157,8 +1169,10 @@ const depuis=()=>Math.max(...C.e.filter(rech).map(finR));
 const heures=S=>{const h=Math.floor((Date.now()-depuis())/H);return S.now>2||!(h>=0&&h<96)?-1:h};
 // Le départ de sa série en cours, à la seconde. Si ses jours notés et l'horloge ne disent pas la même chose (anciennes notes, jour effacé), ses jours notés gagnent
 // Les jours finis depuis un départ : le jour de la rechute et la journée en cours n'y sont pas, comme dans ses jours notés. Un départ à 4 h pile est le début de son premier jour
-const joursFinis=d=>Number.isFinite(d)?Math.max(0,Math.round((midi(auj())-midi(cle(d-1)))/(24*H))-1):0;
+const joursFinis=(d,k=auj())=>Number.isFinite(d)?Math.max(0,Math.round((midi(k)-midi(cle(d-1)))/(24*H))-1):0;
 const debutSerie=S=>{const d=depuis();return Number.isFinite(d)&&joursFinis(d)===S.now+attente().length-(C.jours[auj()]&&S.now?1:0)?d:new Date(auj()+'T04:00')-S.now*24*H};
+// Ce que les autres reçoivent : seulement les jours qu'il a confirmés, comme sur son accueil. Tant qu'il n'a pas répondu, son chiffre ne bouge pas chez eux
+const debutSur=S=>{const d=depuis();return!attente().length?debutSerie(S):Number.isFinite(d)&&joursFinis(d)===S.now?d:new Date(auj()+'T04:00')-S.now*24*H};
 const duree=(ms,sj)=>{const s=Math.max(0,Math.floor(ms/1000)),j=Math.floor(s/86400),h=Math.floor(s/3600)%24;return`${j&&!sj?j+' j ':''}${j||h?h+' h ':''}${Math.floor(s/60)%60} min ${deux(s%60)} s`};
 // Tant que son total est à 0, le tableau de bord compte en heures : il voit son chiffre monter dès le premier jour
 const debutH=()=>total()?-1:heures(series());
@@ -1661,7 +1675,7 @@ const ceMois=()=>auj().slice(0,7),cetAn=()=>auj().slice(0,4);
 const TRO0='2027-01',meteosM=M=>joursM(M).reduce((n,k)=>n+(matinF(k)?1:0)+(rit(k).ws?1:0),0),minM=M=>minutesR(k=>k.startsWith(M));
 const rcMoi=R=>{const M=ceMois(),P=avantM(M),A=affilee(R),f=Object.keys(A).filter(k=>k.startsWith(P)).sort().pop();
   return`${M}:${minM(M)}:${meteosM(M)}`+(P>=TRO0&&P>=String(C.depart||'9').slice(0,7)?`,${P}:${f?A[f]:0}:${compteM(P,R).o}:${minM(P)}:${meteosM(P)}`:'')+Object.keys(C.tro||{}).filter(k=>k<P).sort().slice(-24).map(k=>`,T${k.slice(2,4)+k.slice(5)}${C.tro[k]}`).join('')};
-const chiffres=()=>{const R=rechutes(),c=compteM(ceMois(),R);return{d:Math.min(Date.now(),debutSerie(series())),m:c.o,t:gagnes(R).length,r:[...R].filter(k=>k>=C.depart&&k.startsWith(ceMois())).length,M:ceMois(),a:`${cetAn()}:${compteM(cetAn(),R).o}`,rc:rcMoi(R)}};
+const chiffres=()=>{const R=rechutes(),c=compteM(ceMois(),R);return{d:Math.min(Date.now(),debutSur(series())),m:c.o,t:gagnes(R).length,r:[...R].filter(k=>k>=C.depart&&k.startsWith(ceMois())).length,M:ceMois(),a:`${cetAn()}:${compteM(cetAn(),R).o}`,rc:rcMoi(R)}};
 // Le profil : record, début et rechutes, puis le calendrier (o.c) et ce que c'était (o.y) s'il les montre. Un champ vide efface ce que la base avait
 // Son record en dates : « début/fin », « début/ » s'il est en cours, une année s'il date d'avant l'outil, « avant » s'il ne l'a pas dite
 function dateRecord(){
@@ -1698,15 +1712,16 @@ async function compter1(){let ok=false;try{combien=(await(await fetch(BASE,{cred
 const direCombien=()=>combien>2?`${combien} hommes<br>y sont déjà`:'Vois où en sont<br>les autres';
 const tps=ms=>{const s=Math.max(0,Math.floor(ms/1000)),j=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;return j?`${j} j ${h} h ${deux(m)} min`:h?`${h} h ${deux(m)} min`:`${m} min`};
 // Les groupes : on y monte avec ses propres jours, on n'en descend qu'avec une rechute
-const GROUPES=[3,7,21,30,90,180,365],MARCHES=GROUPES.slice(1),joursC=x=>x.moi?series().now:joursFinis(+x.d);
+const GROUPES=[3,7,21,30,90,180,365],MARCHES=GROUPES.slice(1),// Il n'est pas venu aujourd'hui : ses jours restent à ceux de sa dernière venue, puisque personne ne sait ce qui s'est passé depuis
+  absent=x=>!x.moi&&/^\d{4}-\d\d-\d\d$/.test(x.vj||'')&&x.vj<auj(),joursC=x=>x.moi?series().now:joursFinis(+x.d,absent(x)?x.vj:auj());
 const groupe=j=>GROUPES.filter(x=>x<=j).pop()||0,suivant=j=>GROUPES.find(x=>x>j)||(Math.floor(j/365)+1)*365;
-const partG=x=>{const j=joursC(x)+Math.min(.99,Math.max(0,(Date.now()-new Date(auj()+'T04:00'))/864e5)),b=suivant(Math.floor(j)),a=b>365?b-365:groupe(j);return Math.max(.02,Math.min(1,(j-a)/(b-a)))};
+const partG=x=>{const j=joursC(x)+(absent(x)?0:1)*Math.min(.99,Math.max(0,(Date.now()-new Date(auj()+'T04:00'))/864e5)),b=suivant(Math.floor(j)),a=b>365?b-365:groupe(j);return Math.max(.02,Math.min(1,(j-a)/(b-a)))};
 const EC='<svg class="ec" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 2 4 14h6.500L9 22l10-12.500h-6.800z"/></svg>';
 const anneau=x=>{const L=Math.PI*34.5,p=c=>`<circle cx="27" cy="27" r="23" ${c}/>`,j=joursC(x);return`<span class="ann"><svg viewBox="0 0 54 54" aria-hidden="true"><g transform="rotate(135 27 27)">${p(`stroke-dasharray="${L} 999"`)}${p(`class="v" stroke-dasharray="${L*partG(x)} 999"`)}</g></svg><u${j>99?' class="gros"':''}>${j}</u></span>`};
 const dejaE=()=>moi?.eJ===new Date().toDateString()?moi.e||[]:[];
 function ligneC(x,i=0,nomme=''){
   const j=joursC(x),r=x.M===ceMois()?x.r:0,n=suivant(j),t=nomme||!x.p?'div':'button',f=+x.f||0;
-  return`<${t} class="m${x.moi?' moi':''}"${t==='button'?` data-a="lui" data-v="${esc(x.p)}"`:''} style="--i:${i}">${anneau(x)}<span class="qui"><b>${esc(nomme||x.n)}</b>${j?`<small>${j>1?'jours':'jour'} d'affilée</small>`:`<small data-tps="${+x.d}">${tps(Date.now()-x.d)}</small>`}<small>${x.moi&&!nomme?`Encore ${pl(n-j,'jour')} pour passer à ${n}`:r?pl(+r,'rechute')+' ce mois':'Aucune rechute ce mois'}</small></span>${nomme||!x.p||x.moi&&!f?'':`<span class="fo${dejaE().includes(x.p)?' x':''}" aria-label="${pl(f,'envoi')} de force">${EC}${f||''}</span>`}</${t}>`;
+  return`<${t} class="m${x.moi?' moi':''}"${t==='button'?` data-a="lui" data-v="${esc(x.p)}"`:''} style="--i:${i}">${anneau(x)}<span class="qui"><b>${esc(nomme||x.n)}</b>${j?`<small>${j>1?'jours':'jour'} d'affilée</small>`:absent(x)?'<small>Nouveau départ</small>':`<small data-tps="${+x.d}">${tps(Date.now()-x.d)}</small>`}<small>${x.moi&&!nomme?`Encore ${pl(n-j,'jour')} pour passer à ${n}`:r?pl(+r,'rechute')+' ce mois':'Aucune rechute ce mois'}</small></span>${nomme||!x.p||x.moi&&!f?'':`<span class="fo${dejaE().includes(x.p)?' x':''}" aria-label="${pl(f,'envoi')} de force">${EC}${f||''}</span>`}</${t}>`;
 }
 // Son noyau : la force reçue plus celle qu'il a envoyée. Elle ne fait que monter, une rechute n'y change rien
 const NIVF=[1,5,10,20,30,60,100,150,220,300],forceT=x=>(+x?.f||0)+(+x?.fe||0),nivF=n=>NIVF.filter(q=>n>=q).length;
@@ -1857,7 +1872,7 @@ const accordJ=()=>moi.non||fant()?'':!moi.o?`<button class="carte" data-a="ouvre
 const direP=p=>pl(p,'jour'),passeJ=x=>{const j=joursC(x);return GROUPES.includes(j)||j>365&&j%365===0};
 // Ce qui se passe aujourd'hui, puis les prochains paliers. Tout se lit dans les dates déjà reçues
 function nouvelles(L){
-  const R=[];for(const x of L){const j=joursC(x),n=suivant(j)-j;
+  const R=[];for(const x of L){if(absent(x))continue;const j=joursC(x),n=suivant(j)-j;
     if(passeJ(x))R.push([0,x,x.moi?`Tu passes ${direP(j)}`:`${x.n} passe ${direP(j)}`,'Aujourd\'hui']);
     else if(x.moi)continue;
     else if(!j&&x.M===ceMois()&&+x.r)R.push([1,x,`${x.n} a rechuté`,+x.t?`Il garde ses ${pl(+x.t,'jour')} au total`:'Il recommence aujourd\'hui']);
@@ -2041,7 +2056,7 @@ const venu=x=>{if(x.moi)return'';if(+x.la&&Date.now()-moi.a<3e5)return'<p class=
 // Le profil d'un membre. Le sien montre exactement ce que les autres voient
 function profil(){
   const s=moi.l.find(x=>x.p===lui),x=s.moi?{...s,n:moi.n,...mien(),...(moi.o?{}:{R:'',D:'',x:'',c:'',y:''})}:s,j=joursC(x),nb=v=>v===''||v===undefined||!Number.isFinite(+v)?null:+v,R=nb(x.R),X=nb(x.x),E=dejaE().includes(x.p),son=s.moi?'Mes':'Ses';
-  const D=/^\d{4}-\d\d-\d\d$/.test(x.D)?x.D:'',y=/^\d+(,\d+){3}$/.test(x.y)?x.y.split(',').map(Number):[],h=Math.floor((Date.now()-x.d)/H),Y=Math.max(...y,1);
+  const D=/^\d{4}-\d\d-\d\d$/.test(x.D)?x.D:'',y=/^\d+(,\d+){3}$/.test(x.y)?x.y.split(',').map(Number):[],h=absent(x)?0:Math.floor((Date.now()-x.d)/H),Y=Math.max(...y,1);
   const stat=[R===null?null:[Math.max(R,j)+' j','Record'],[Math.max(+x.t||0,j)+' j','Au total'],X===null?[x.M===ceMois()?+x.r:0,'Rechutes ce mois']:[X,X>1?'Rechutes':'Rechute']].filter(Boolean);
   const L=tousC().sort((a,b)=>joursC(b)-joursC(a)||a.d-b.d),n=1+L.findIndex(z=>z.p===lui),q=joursC(x)&&n<4?n:0,T=matiere(x),nu=t=>t.replace(/<section class="t"[^>]*><h2>.*?<\/h2>/,'').replace(/<\/section>$/,'');
   const mm=s.moi?mesMedailles():[];
@@ -2358,15 +2373,15 @@ const REGL=/^(parametres|compte|mail|adresse|suppression|fichier|avis|effacer|in
 let tN=0;
 $('amb').innerHTML='<i></i><i></i>'+Array.from({length:16},(_,i)=>`<b style="--x:${(i*37+11)%100}%;--d:${[3,4,6,3,5][i%5]}px;--o:${[.5,.35,.6,.42][i%4]};--t:${13+i*7%11}s;--r:${-(i*5%19)}s;--y:${(i*23%60)-30}px"></b>`).join('');
 function voir(){
-  if(/^(suppression|mail|adresse)$/.test(vue)&&(!K||K.ko))vue='compte';if(vue!=='oubli')envoye=false;if(vue==='rappels'&&!rapOk())vue='parametres';
+  if(/^(suppression|mail|adresse)$/.test(vue)&&(!K||K.ko))vue='compte';if(vue!=='revenu')jR=null;else if(!dueR())vue='accueil';if(vue!=='oubli')envoye=false;if(vue==='rappels'&&!rapOk())vue='parametres';
   if(vue==='seance'&&!sea)vue='recentrage';if(vue==='binome'&&!binOk())vue='parametres';if(vue==='engage'&&!monB())vue=binOk()?'binome':'accueil';if(vue==='soutien'&&(!monB()?.al||monB().al.moi))vue='accueil';if(vue==='pensee'&&!(C.pen||[]).some(x=>x.id===penI))vue='accueil';if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';if(!moi&&/^(nom|visible|ville)$/.test(vue)||moi&&/^(rejoindre|avance)$/.test(vue)){vue='classement';sous=[];cleD=false}
   const e=aide?'aide':!plusTard?'poser':!C.depart&&!/^(reprise|connexion|oubli|ancienne)$/.test(vue)?avOk(C.av)?'depart':'choix':vue,onglet=(/^(accueil|calendrier|recentrage|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=/^(calendrier|recentrage|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
-  app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,ville:villeV,depart:departV,record:recordV,cause,accueil,envie:pendant,matin:checkin,soir:checkin,complet,calendrier,pensee:penseeV,recentrage:recentrageV,seance:seanceV,seancefin:seancefinV,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,rejoindre:rejoindreV,avance:avanceV,rappels:rappelsV,personne:personneV,binome:binomeV,engage:engageV,soutien:soutienV,ancienne:ancienneV}[e]();
+  app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,ville:villeV,depart:departV,record:recordV,cause,accueil,envie:pendant,matin:checkin,soir:checkin,complet,calendrier,pensee:penseeV,recentrage:recentrageV,seance:seanceV,seancefin:seancefinV,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,rejoindre:rejoindreV,avance:avanceV,rappels:rappelsV,personne:personneV,binome:binomeV,engage:engageV,soutien:soutienV,revenu,ancienne:ancienneV}[e]();
   app.className=/^(accueil|calendrier|recentrage|partage|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli|choix|ancienne)$/.test(e)||REGL.test(e)?'':'plein';
   document.body.toggleAttribute('data-fige',!app.querySelector('[data-foc]')&&!/^(calendrier|recentrage|objectifs|classement|aide|affichage|reprise|connexion|oubli|choix|ancienne)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
   $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['recentrage','souf','Recentrage'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':a==='classement'&&duNeuf()?' class="pt"':''}>${ic(i)}${t}</button>`).join('');
   if($('im'))dessiner();if($('ville'))peindre();app.querySelector('.sal,.cih')?.getAnimations({subtree:true}).forEach(a=>a.startTime=0);
-  if(fait)passeFait();if(e==='accueil'&&force().length&&!document.getElementById('lance'))setTimeout(recevoir,500);document.body.toggleAttribute('data-vit',/^(accueil|connexion|compte|oubli|mail|adresse|reprise|choix|avatar|nom|depart|avance|record|poser|classement|recentrage|pensee|seance|seancefin)$/.test(e));if(document.body.dataset.e!==e){clearTimeout(tN);document.body.dataset.neuf='';tN=setTimeout(()=>delete document.body.dataset.neuf,1500);if(e==='choix')setTimeout(defiler,900)}document.body.dataset.e=e;document.body.dataset.g=C.depart?gradeN(series().now):'';
+  if(fait)passeFait();if(e==='accueil'&&force().length&&!document.getElementById('lance'))setTimeout(recevoir,500);document.body.toggleAttribute('data-vit',/^(accueil|connexion|compte|oubli|mail|adresse|reprise|choix|avatar|nom|depart|avance|record|poser|classement|recentrage|pensee|seance|seancefin|revenu)$/.test(e));if(document.body.dataset.e!==e){clearTimeout(tN);document.body.dataset.neuf='';tN=setTimeout(()=>delete document.body.dataset.neuf,1500);if(e==='choix')setTimeout(defiler,900)}document.body.dataset.e=e;document.body.dataset.g=C.depart?gradeN(series().now):'';
   if(actu&&e!=='classement')finTir();animer();if(sea)scR=SCS[sea.s];scener();if(e==='seance')calerR(1);if(e==='envie')setTimeout(prepareS,900);
 }
 
@@ -2500,6 +2515,9 @@ const actes={
   sansrecord(){return finRecord(0)},
   oui(){if(frais())return'rien';const a=atteints();gagner(attente());const e=nouveau(a,'st');if(e)return fete(e);const M=aVoir();if(M>vuMois())ouvrirMois(M)},
   non(){if(frais())return'rien';const a=attente();if(a.length>1){coches=new Set;return}noterJours(a);return'haut'},
+  retO(){jR=new Set;return'haut'},retB(){jR=null;return'haut'},retJ(b){const k=b.dataset.v;jR.has(k)?jR.delete(k):jR.add(k)},
+  retN(){vue='accueil';sous=[];jR=null;return actes.oui()||'haut'},
+  retV(){if(!jR?.size)return'rien';const a=atteints(),l=[...jR].sort();for(const k of joursR())if(k<auj()&&!jR.has(k))C.jours[k]=1;sous=[];jR=null;noterJours(l);but=nouveau(a,'st');return'haut'},
   puce(b){const k=b.dataset.v;coches.has(k)?coches.delete(k):coches.add(k)},
   retour(){coches=null},
   valider(){const a=atteints();for(const k of attente().slice(-14))if(!coches.has(k))C.jours[k]=1;noterJours([...coches]);coches=null;but=nouveau(a,'st');return'haut'},
@@ -2557,7 +2575,7 @@ const actes={
   ouvrir(){$('copie').click();return'rien'}
 };
 function repondu(g,h){if(frais())return'rien';const l=aDire(),s=sansHeure(l);for(const x of l){delete x.q;if(g)x.g=g;if(s&&h!==undefined)x.b=h}if(but)return fete(but);vue='accueil';fait={a:0,dit:'C\'est noté.'+restent()};return'haut'}
-function noterJours(l){gestes='';tranche=undefined;const q=Date.now();for(const k of l){sansS(k);C.e.push({id:uid(),t:+midi(k),k:'rechute',s:'',note:'',sh:true,q})}vue='cause';fait={a:Date.now(),dit:'C\'est noté.'+restent()}}
+function noterJours(l){gestes='';tranche=undefined;const q=Date.now();for(const k of l){sansS(k);C.e.push({id:uid(),t:+midi(k),k:'rechute',s:'',note:'',sh:true,q,...(k===auj()?{t2:q}:{})})}vue='cause';fait={a:Date.now(),dit:'C\'est noté.'+restent()}}
 // La copie part dans un fichier texte : partage du téléphone, sinon téléchargement
 async function garderCopie(){
   const n=`mes-notes-${auj()}.txt`,f=new File([photo()],n,{type:'text/plain'});
@@ -2602,7 +2620,7 @@ document.addEventListener('change',async e=>{
   if(!remettre(t))return dire('sauve','Ce fichier n\'est pas une copie de tes chiffres.');sauver();bientot();const y=scrollY;voir();scrollTo(0,y);dire(...info);
 });
 // Il revient dans l'outil : une envie en cours s'ouvre tout de suite sur son chrono
-const revenir=()=>{if(sea){eveil();if(!finirS()&&vue!=='seance'){vue='seance';voir()}return}if(/^(pensee|seancefin|soutien)$/.test(vue))return;if(/^(bilan|palier|reprise|connexion|oubli|record)$/.test(vue)||REGL.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;pose=false;if(vue==='complet'||/^(matin|soir)$/.test(vue)&&(vue!==moment()||ck?.k!==auj()))vue='accueil';if(vive(cours()))vue='envie';else if(auto());else if(ancienneDue());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(vue==='accueil')ouvreR();voir();ouvrir()};
+const revenir=()=>{if(sea){eveil();if(!finirS()&&vue!=='seance'){vue='seance';voir()}return}if(/^(pensee|seancefin|soutien)$/.test(vue)||vue==='revenu'&&dueR())return;if(/^(bilan|palier|reprise|connexion|oubli|record)$/.test(vue)||REGL.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;pose=false;if(vue==='complet'||/^(matin|soir)$/.test(vue)&&(vue!==moment()||ck?.k!==auj()))vue='accueil';if(vive(cours()))vue='envie';else if(auto());else if(dueR())vue='revenu';else if(ancienneDue());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(vue==='accueil')ouvreR();voir();ouvrir()};
 document.addEventListener('visibilitychange',()=>{animer();scener();if(!document.hidden&&vue!=='pensee'&&!document.activeElement?.matches('textarea,input')){revenir();aJour();poster();bientotC(1500,true);verifier();verifierRap()}else if(document.hidden&&K){clearTimeout(minC);copierC()}});
 // Le téléphone garde la page ouverte des jours : si le site a une version plus récente, elle se charge toute seule. Une seule tentative par version, jamais au milieu d'une saisie. Ses chiffres sont déjà enregistrés
 const ver=t=>/<meta name="version" content="(\w+)">/.exec(t)?.[1];
@@ -2659,7 +2677,7 @@ for(const z of['gesturestart','gesturechange'])document.addEventListener(z,e=>e.
 addEventListener('storage',e=>{if(e.key===CLS){lireCl();if(vue==='classement')voir()}if(e.key===CPT){lireK();jet=''};if(e.key===CLE&&!demo){C=lire()||vide();voir()}});
 
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({vue}));
-function demarrer(r){if(sea){if(!finirS())vue='seance'}else if(r?.vue==='calendrier')vue=r.vue;else if(vive(cours()))vue='envie';else if(auto());else if(ancienneDue());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(!((debut()||compteDu())&&proposerCompte())&&!proposerCl())ouvreR();compter=false;voir();
+function demarrer(r){if(sea){if(!finirS())vue='seance'}else if(r?.vue==='calendrier')vue=r.vue;else if(vive(cours()))vue='envie';else if(auto());else if(dueR())vue='revenu';else if(ancienneDue());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(!((debut()||compteDu())&&proposerCompte())&&!proposerCl())ouvreR();compter=false;voir();
   // Une envie en cours passe avant l'animation. Un toucher la coupe
   const z=$('lance');if(!z)return ouvrir();let f=0;const fin=()=>{if(f++)return;ouvrir();z.classList.add('fin');setTimeout(()=>{z.remove();recevoir();passeFait()},1100)};
   if(/^(envie|seance)$/.test(vue))return z.remove();z.onpointerdown=fin;setTimeout(fin,3250)}
