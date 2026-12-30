@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="d987ebff45">
+<meta name="version" content="12a5a1fe6f">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -500,7 +500,7 @@ body[data-e=bilan],body[data-e=palier]{background:radial-gradient(90% 60% at 50%
 .ritv{gap:clamp(10px,2.4vh,20px);padding:4px 0 12px;text-align:center}.ritv .bcl{width:clamp(78px,17vh,150px);margin:0 auto}.ritv .bcl path{stroke-width:3.6}
 .ritv h1{font-size:clamp(21px,3.4vh,27px)}.ritv .hrq{margin:2px 0 clamp(6px,1.6vh,14px);color:var(--bleu);font-size:clamp(20px,3.2vh,25px);font-weight:700;line-height:1.2}
 .ritv .geste{min-height:clamp(48px,7.4vh,60px)}
-.hdr{display:flex;flex:none;align-items:center;gap:10px;margin:0 -10px}.hdr .pas{flex:1;margin:0}.hdr .pas .x{background:var(--bleu)}
+.hdr{display:flex;flex:none;align-items:center;gap:10px;margin:0 -10px}.hdr .pas{flex:1;margin:0}.hdr .pas .x{background:var(--bleu)}.hdr .pas .mi{background:linear-gradient(90deg,var(--bleu) 50%,#33363d 50%)}
 .met{display:block;width:44px;aspect-ratio:1;fill:none;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}.met .n{stroke:#e4e6ea;fill:#2a2d34}.met path.n:not([transform]){fill:none}.met .a{stroke:var(--bleu)}.met .p{fill:rgb(var(--lueur)/.3)}
 .w6{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px;margin-top:clamp(6px,2vh,18px)}
 .w6 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:clamp(96px,17.5vh,152px);padding:9px 8px;border-radius:20px;background:linear-gradient(#1f2126,#15161a);box-shadow:inset 0 1px rgb(255 255 255/.08);color:#fff;transition:transform .12s}
@@ -508,6 +508,8 @@ body[data-e=bilan],body[data-e=palier]{background:radial-gradient(90% 60% at 50%
 .w6 .met{width:clamp(40px,7.4vh,60px)}.w6 b{font-size:17px;font-weight:650;line-height:1.2}.w6 small{color:#b4b7be;font-size:13.500px;line-height:1.25;text-wrap:balance}
 .sais{display:grid;padding-top:14px}.sais h1{margin-top:2px}.sais textarea{margin:0;min-height:110px;max-height:max(150px,34vh);overflow-y:auto;resize:none;padding:14px 16px;border:1.500px solid rgb(var(--lueur)/.5);border-radius:18px;background:#1b1e24;font-size:19px;line-height:1.35;text-align:left}
 .sais textarea:focus{outline:3px solid rgb(var(--lueur)/.3);border-color:var(--bleu)}.sais .b:disabled{opacity:.38}
+.sais .sgn{width:clamp(44px,7.4vh,60px);margin:0 auto}.rapi{display:grid;gap:2px;margin:0;padding:11px 16px;border-radius:18px;background:#1c1e23;font-size:17px;line-height:1.35;text-align:left}.rapi small{color:#b4b7be;font-size:13.500px}.rapi span{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow-wrap:anywhere;white-space:pre-line}
+.evm small em{display:block;margin-top:6px;color:#e4e6ea;font-size:13.500px;font-style:normal;font-weight:650}
 .metc{display:flex;align-items:center;gap:10px;justify-self:center;min-height:52px;padding:4px 18px 4px 9px;border-radius:18px;background:#1c1e23;color:#fff;font-size:17px;font-weight:650;line-height:1.2;text-align:left}.metc small{display:block;color:#b4b7be;font-size:13.500px;font-weight:400}
 .ciel{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:min(100%,300px);margin:6px auto 0}
 .ciel>*{display:grid;place-content:center;justify-items:center;min-height:0;padding:0;aspect-ratio:1;border-radius:10px;background:#1b1d21;font-style:normal}
@@ -649,6 +651,10 @@ ol.faire .ic{width:21px;height:21px;vertical-align:-4px}
 @media(max-height:760px){.sommet{width:min(100%,43vh);margin-top:4px}.sommet h1{font-size:16px}.but1 .dit{font-size:17.5px}.route{margin:14px 0 7px}.route li{width:40px;height:40px;font-size:15px}.ecran h1{font-size:23px}.ecran h1 strong{font-size:min(40vw,24vh)}.ecran h1 strong.gros{font-size:min(32vw,19vh)}.ecran .dit{margin-top:8px;font-size:18px}.vue{margin-bottom:22px}.jours{width:min(100%,27vh);gap:4px}.jours i{border-radius:5px}}
 @media(max-height:600px){.but1:not(.proche) .sommet{width:37vh}.but1:not(.proche) .sommet h1{font-size:13.5px}}
 /* Téléphone couché : le cadran à gauche, les chiffres à droite */
+/* 30/12 : vertical seulement. Un iPhone ne laisse pas une appli web bloquer l'écran : à l'horizontale, cet écran couvre tout, et rien n'est perdu dessous */
+.droit{display:none}
+@media(max-height:500px) and (min-width:560px) and (pointer:coarse){.droit{position:fixed;z-index:99;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 42%,rgb(var(--lueur)/.16),transparent 58%),#0b0b0d;color:#fff;font-size:21px}.droit svg{width:92px;fill:rgb(var(--lueur)/.14);stroke:var(--bleu);stroke-width:2.200;stroke-linecap:round;animation:droit 1.5s .25s cubic-bezier(.6,0,.2,1) both}}
+@keyframes droit{from{transform:rotate(-90deg)}}
 @media(max-height:500px) and (min-width:560px){.part,.part.gch{right:auto;left:-8px}.part.roue{top:50px}[data-fige][data-nav] main{max-width:none;padding-inline:max(16px,env(safe-area-inset-left))}.bord{display:grid;grid-template:1fr auto/1fr 1.4fr;gap:0 16px}.gauche{grid-area:1/1/3;height:100%}.gauche .but{display:none}.tuiles{align-self:center;height:min(100%,180px);margin:0}.l.fin,.gr i:nth-of-type(-n+14){display:grid}.k-cases .demi,.co .viz{display:flex}.co>:last-child{display:block}.k-journee svg,.ax{display:block}.dock{margin:6px 0}}
 @media(max-width:380px){.c{padding-inline:9px}.c h2,.c .p{font-size:13px}.k-semaines{gap:13px}}
 @media(max-width:370px){.c .p{font-size:12px;letter-spacing:-.01em}}
@@ -930,6 +936,7 @@ if(Date.now()-d<2e4||matchMedia('(prefers-reduced-motion:reduce)').matches)z.rem
 <g id="aN"><path class="zl" d="M50 -5L58 12L56 22L50 24L44 22L42 12L50 -5Z"/><path class="zd" d="M80 40L100 30L95 52L80 60ZM20 40L0 30L5 52L20 60Z"/><path class="zm" d="M50 11C73 11 85 27 84 48L80 72L65 90L50 94L35 90L20 72L16 48C15 27 27 11 50 11Z"/><path class="zd" d="M50 72L79 66L80 72L65 90L50 94L35 90L20 72L21 66L50 72Z"/><path class="zd" d="M50 24C66 24 78 30 82 42L78 48C70 36 62 33 50 33C38 33 30 36 22 48L18 42C22 30 34 24 50 24Z"/><path class="zk" d="M50 32C64 32 73 40 77 48C71 58 62 64 50 64C38 64 29 58 23 48C27 40 36 32 50 32Z"/><path class="zk" d="M50 75L70 71L65 80L50 82L35 80L30 71L50 75Z"/><path class="zl" d="M57 81L63 80L61 73ZM43 81L37 80L39 73Z"/><path class="zo" d="M50 -5L58 12 56 22 50 24ZM80 40L100 30 95 52 80 60ZM50 11C73 11 85 27 84 48L80 72 65 90 50 94ZM50 72L79 66 80 72 65 90 50 94ZM50 24C66 24 78 30 82 42L78 48C70 36 62 33 50 33ZM57 81L63 80 61 73Z"/><path class="ze" d="M50 37C59 37 64 42 64 48C64 54 59 59 50 59L50 53C54 53 56 51 56 48C56 45 54 43 50 43C46 43 44 45 44 48C44 51 46 53 50 53L50 59C41 59 36 54 36 48C36 42 41 37 50 37Z"/></g></defs></svg>
 <div id="amb" aria-hidden="true"></div>
 <main id="app"></main>
+<div class="droit" role="status"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4.500"/><path d="M21.500 38h5"/></svg><b>Remets ton téléphone droit</b></div>
 <nav id="nav" class="nav" aria-label="Menu" hidden></nav>
 <div id="gain" role="status"></div>
 <script src="/cle-compte.js"></script>
@@ -968,7 +975,7 @@ function propre(d){
   const K=/^\d{4}-\d\d-\d\d$/,j=d.jours&&typeof d.jours==='object'?d.jours:{},a=auj(),jours=Object.fromEntries(Object.keys(j).filter(k=>K.test(k)&&k<a&&j[k]&&Number.isFinite(+midi(k))).map(k=>[k,1]));
   const t=[...Object.keys(jours),...e.map(x=>cle(x.t))].sort()[0],depart=K.test(d.depart)&&Number.isFinite(+midi(d.depart))?d.depart:Object.keys(jours).length?t:'';
   const rit={};for(const[k,x]of Object.entries(d.rit&&typeof d.rit==='object'?d.rit:{}))if(K.test(k)&&k<=a&&x&&typeof x==='object'){const o={};if(/^[tma]$/.test(x.p))o.p=x.p;if(x.s)o.s=1;if(x.f)o.f=1;if(/^[snbvpo]$/.test(x.wm))o.wm=x.wm;
-    const w=x.ws||({c:'s',f:'n',t:'v',s:'p',k:'o',n:'n'})[x.h];if(/^[snbvpo]$/.test(w))o.ws=w;for(const[c,n]of[['em'],['d',100],['es'],['g',140]]){const t=mot(x[c],n);if(t)o[c]=t}if(o.p||o.wm||o.ws)rit[k]=o}
+    const w=x.ws||({c:'s',f:'n',t:'v',s:'p',k:'o',n:'n'})[x.h];if(/^[snbvpo]$/.test(w))o.ws=w;for(const[c,n]of[['em'],['d',100],['es'],['g',140],['gr'],['it'],['di'],['vi']]){const t=mot(x[c],n);if(t)o[c]=t}if(o.p||o.wm||o.ws)rit[k]=o}
   const suite=(l,o)=>{const x=(Array.isArray(l)?l:[]).filter(x=>x&&Number.isFinite(x.t)).map(x=>({id:/^[a-z0-9]{4,30}$/.test(x.id)?x.id:uid(),t:x.t,...o(x)}));return x.length?x:undefined};
   const tro=Object.fromEntries(Object.entries(d.tro||{}).filter(([k,v])=>/^20\d\d-(0[1-9]|1[0-2])$/.test(k)&&/^[0-3]{4}$/.test(v)));
   const fs=Object.fromEntries(Object.entries(d.fs&&typeof d.fs==='object'?d.fs:{}).filter(([k,n])=>K.test(k)&&Number.isInteger(n)&&n>0&&n<7));
@@ -1244,8 +1251,8 @@ function tuiles(S,R,X,m=bas,choix=0){
   semaines(){const w=(midi(auj()).getDay()+6)%7,K=J(28,6-w);return`<div class="gr" role="img" aria-label="Tes 4 dernières semaines, ${pl(K.filter(k=>cl(k)==='x').length,'jour')} sans rechute">${[...'LMMJVSD'].map((x,i)=>`<span${i===w?' class="ce"':''}>${x}</span>`).join('')}${K.map(k=>`<i class="${cl(k)}"${part(k)}></i>`).join('')}</div><div class="co">${trois((t,n,u,v)=>`<div><span>${t}</span><p>${val(n,u)}</p>${v}</div>`)}</div>`}};
   return`<div class="tuiles k-${m}">${dessin[m]()}${choix?`<button class="ouvrebas" data-a="bas" data-v="${m}" aria-pressed="${m===bas}" aria-label="Choisir ${BAS[m].toLowerCase()}"></button>`:''}</div>`;
 }
-// Matin et soir : une météo, puis ce qu'il ressent avec ses mots, et rien d'autre (30/12 : le plan est retiré). Un jour raté ne lui retire rien
-// C.rit[jour] : wm météo du matin (le matin est fait), em ressenti ; ws météo du soir (le soir est fait), es ressenti. Anciens jours : p plan, f plan fait, s sans rechute, g fierté
+// Matin et soir en 3 phases (30/12). Matin : météo et ressenti, gratitude, intention. Soir : météo et ressenti, le difficile, la victoire. Les phases 2 et 3 se passent. Un jour raté ne lui retire rien
+// C.rit[jour] : wm météo du matin (le matin est fait), em ressenti ; gr gratitude, it intention ; ws météo du soir (le soir est fait), es ressenti, di difficile, vi victoire. Anciens jours : p plan, f plan fait, s sans rechute, g fierté
 // Ses mots restent dans ses notes à lui : rien de tout ça ne part vers le classement
 const METEO={s:['Soleil','Je me sens bien'],n:['Nuages','Fatigué, sans élan'],b:['Brouillard','Je ne sais pas trop ce que je ressens'],v:['Vent','Stressé, ça tourne dans ma tête'],p:['Pluie','Triste, seul'],o:['Orage','En colère, sous tension']};
 const joursDe=k=>`les jours ${k==='o'?'d\'orage':'de '+METEO[k][0].toLowerCase()}`;
@@ -1261,20 +1268,30 @@ let pose=false;
 const boucle=(m,s,neuf='')=>`<svg class="bcl" viewBox="0 0 100 100" aria-hidden="true">${Array.from({length:30},(_,i)=>{const w=(i*12-84)*Math.PI/180,x=r=>(50+r*Math.cos(w)).toFixed(1)+' '+(50+r*Math.sin(w)).toFixed(1),d=i<15,o=d?m:s;return`<path class="${o?'o':''}${o&&(neuf==='j'||neuf===(d?'m':'s'))?' nf':''}" style="--i:${neuf==='s'?i-15:i}" d="M${x(38)}L${x(46)}"/>`}).join('')}</svg>`;
 const carteRit=()=>{const q=ritDu();return q?`<button class="carte rit" data-a="${q}">${boucle(matinF(),0)}<span>${q==='matin'?'Commencer':'Terminer'} ma journée<small>Comment tu te sens&nbsp;?</small></span>${ic('d')}</button>`:''};
 // Ouvre le check-in là où il en était. Ses réponses vivent dans ck jusqu'au dernier appui
-function commence(q){const r=rit(),m=q==='matin';if(ck?.q!==q||ck.k!==auj())ck={q,k:auj(),e:0,w:(m?r.wm:r.ws)||'',t:(m?r.em:r.es)||''};fait=null;pose=false;vue=q}
+function commence(q){const r=rit(),m=q==='matin';if(ck?.q!==q||ck.k!==auj())ck={q,k:auj(),e:0,w:(m?r.wm:r.ws)||'',t:(m?r.em:r.es)||'',gr:r.gr||'',it:r.it||'',di:r.di||'',vi:r.vi||''};fait=null;pose=false;vue=q}
 // La première ouverture du matin et celle du soir tombent directement dessus. Une croix pour passer, et ça ne revient pas tout seul
 function ouvreR(){const q=ritDu();if(!q||q==='matin'&&new Date().getHours()>11)return false;try{const k=CLE+'-checkin',v=auj()+q;if(localStorage.getItem(k)===v)return false;localStorage.setItem(k,v)}catch{return false}commence(q);return true}
-const teteR=(i,n)=>`<div class="hdr"><button class="rond" data-a="recule" aria-label="Revenir à la question d'avant"${i?'':' style="visibility:hidden"'}>${ic('g')}</button><div class="pas" role="img" aria-label="Étape ${i+1} sur ${n}">${Array.from({length:n},(_,j)=>`<i${j<=i?' class="x"':''}></i>`).join('')}</div><button class="rond" data-a="accueil" aria-label="Passer et revenir à l'accueil">${ic('croix')}</button></div>`;
+// La météo et le ressenti font la 1re phase : son trait est à moitié plein sur la météo
+const teteR=(i,n)=>`<div class="hdr"><button class="rond" data-a="recule" aria-label="Revenir à la question d'avant"${i?'':' style="visibility:hidden"'}>${ic('g')}</button><div class="pas" role="img" aria-label="Étape ${Math.max(i,1)} sur ${n}">${Array.from({length:n},(_,j)=>`<i${j<Math.max(i,1)?` class="x${i?'':' mi'}"`:''}></i>`).join('')}</div><button class="rond" data-a="accueil" aria-label="Passer et revenir à l'accueil">${ic('croix')}</button></div>`;
 // 30/12 : ni limite de longueur, ni phrase d'exemple. La case grandit avec son texte, Entrée va à la ligne
 const champR=c=>`<textarea id="mots" data-foc data-r="${c}" rows="3" aria-label="Ta réponse">${esc(ck[c])}</textarea>`;
 const grandir=()=>{const z=$('mots');if(z){z.style.height='auto';z.style.height=z.scrollHeight+3+'px'}};
-const suiteR=(t,off)=>`<button class="b fort" id="suiteR" data-a="${ck.q==='matin'?'debjour':'finjour'}"${off?' disabled':''}>${t}</button>`;
+const suiteR=(t,off,a='phase')=>`<button class="b fort" id="suiteR" data-a="${a}"${off?' disabled':''}>${t}</button>`;
+const PHASES={matin:['gr','it'],soir:['di','vi']};
+const SIGNES={gr:'<path class="a p" d="M24 40C11 31 6 24.500 6 17.500a9.300 9.300 0 0 1 18-3.300 9.300 9.300 0 0 1 18 3.300C42 24.500 37 31 24 40Z"/>',it:'<circle class="n" cx="24" cy="24" r="18"/><path class="a p" d="M32 16l-4.500 11.500L16 32l4.500-11.500Z"/>',di:'<path class="n" d="M4 40 19 13l8.500 15 4.500-7 12 19Z"/><path class="a" d="M13.500 23l3.800 3.200 3.200-2.600 3.700 1.400"/>',vi:'<path class="n" d="M14 43V6"/><path class="a p" d="M14 8h23l-6.500 8 6.500 8H14Z"/>'};
+// Garde ce qu'il vient d'écrire. Sa météo est notée dès la 1re phase : s'il s'arrête ensuite, rien n'est perdu
+function noterR(){const o={...rit(ck.k)},m=ck.q==='matin';o[m?'wm':'ws']=ck.w;o[m?'em':'es']=mot(ck.t);for(const c of PHASES[ck.q]){const t=mot(ck[c]);if(t)o[c]=t;else delete o[c]}(C.rit||={})[ck.k]=o}
 function checkin(){
-  const L=['m','r'],i=ck.e=Math.min(ck.e,1),q=L[i],m=ck.q==='matin',hr=new Date().getHours();
+  const L=['m','r',...PHASES[ck.q]],i=ck.e=Math.min(ck.e,3),q=L[i],m=ck.q==='matin',hr=new Date().getHours(),it=m?'':rit(ck.k).it;
+  const phase=(h,avant='')=>`<div class="ritv sais">${avant||`<svg class="met sgn" viewBox="0 0 48 48" aria-hidden="true">${SIGNES[q]}</svg>`}<h1>${h}&nbsp;?</h1>${champR(q)}${i<3?suiteR(mot(ck[q])?'Continuer':'Passer'):suiteR(m?'Commencer ma journée':'Terminer ma journée',false,m?'debjour':'finjour')}</div>`;
   if(pose)return`<div class="pendant ritv fin parti"><div class="cent">${boucle(1,0,'m')}${met(ck.w)}</div><h1>Bonne journée</h1></div>`;
-  return teteR(i,L.length)+({
+  return teteR(i,3)+({
     m:()=>`<div class="pendant ritv"><h1>Comment tu te sens${m?hr<12?' ce matin':'':' ce soir'}&nbsp;?</h1><div class="w6">${Object.entries(METEO).map(([k,[t,x]])=>`<button data-a="meteo" data-v="${k}" aria-pressed="${ck.w===k}">${met(k)}<b>${t}</b><small>${x}</small></button>`).join('')}</div></div>`,
-    r:()=>`<div class="ritv sais"><button class="metc" data-a="recule">${met(ck.w)}<span>${METEO[ck.w][0]}<small>${METEO[ck.w][1]}</small></span></button><h1>Qu'est-ce que tu ressens exactement&nbsp;?</h1>${champR('t')}${suiteR(m?'Commencer ma journée':'Terminer ma journée',mot(ck.t).length<3)}<p class="g s">Le groupe ne le voit pas.</p></div>`})[q]();
+    r:()=>`<div class="ritv sais"><button class="metc" data-a="recule">${met(ck.w)}<span>${METEO[ck.w][0]}<small>${METEO[ck.w][1]}</small></span></button><h1>Qu'est-ce que tu ressens exactement&nbsp;?</h1>${champR('t')}${suiteR('Continuer',mot(ck.t).length<3)}<p class="g s">Le groupe ne le voit pas.</p></div>`,
+    gr:()=>phase(`De quoi tu es reconnaissant ${hr<12?'ce matin':'aujourd\'hui'}`),
+    it:()=>phase('Quelle est ton intention pour aujourd\'hui'),
+    di:()=>phase('Qu\'est-ce qui a été difficile aujourd\'hui'),
+    vi:()=>phase('Quelle est ta victoire du jour',it?`<p class="rapi"><small>Ton intention du jour</small><span>${esc(it)}</span></p>`:'')})[q]();
 }
 // Le mois en jours complets : une moitié pour le matin, une moitié pour le soir
 const joursM=M=>Array.from({length:new Date(+M.slice(0,4),+M.slice(5),0).getDate()},(_,i)=>`${M}-${deux(i+1)}`);
@@ -1282,7 +1299,7 @@ const plein=k=>matinF(k)&&!!rit(k).ws,pleins=M=>joursM(M).filter(plein).length,c
 // Le ciel du mois : la météo du matin, puis celle du soir. Un jour sans check-in reste vide
 const leCiel=M=>`<div class="ciel" role="img" aria-label="${pl(pleins(M),'jour')} avec météo du matin et du soir sur le mois">${joursM(M).map((k,i)=>{const r=rit(k);return`<i class="${plein(k)?'o':''}${k>auj()?' f':''}"${i?'':` style="grid-column:${(midi(k).getDay()+6)%7+1}"`}><span>${met(r.wm)}${met(r.ws)}</span></i>`}).join('')}</div>`;
 // Sa météo et ses mots d'un jour, dans la carte de ce jour
-const motsDe=k=>{const r=rit(k),l=(w,t,x)=>w||x?`<div class="ev evm"><span>${met(w)}<b>${t}${w?`, ${METEO[w][0].toLowerCase()}`:''}</b>${x}</span></div>`:'',p=(t,x)=>x?`<small>${t}${esc(x)}</small>`:'';return l(r.wm,'Matin',p('',r.em))+l(r.ws,'Soir',p('',r.es)+p('Fier de : ',r.g))};
+const motsDe=k=>{const r=rit(k),l=(w,t,x)=>w||x?`<div class="ev evm"><span>${met(w)}<b>${t}${w?`, ${METEO[w][0].toLowerCase()}`:''}</b>${x}</span></div>`:'',p=(t,x)=>x?`<small>${t?`<em>${t}</em>`:''}${esc(x)}</small>`:'';return l(r.wm,'Matin',p('',r.em)+p('Gratitude',r.gr)+p('Intention',r.it))+l(r.ws,'Soir',p('',r.es)+p('Difficile',r.di)+p('Victoire',r.vi)+p('Fier de',r.g))};
 function complet(){
   const M=auj().slice(0,7),ok=plein(auj()),n=complets(),su=ok&&PALC.includes(n),p=PALC.find(x=>x>n);
   return`${fermer('Revenir à l\'accueil')}<div class="pendant ritv fin">${su?`<div class="succ"><b data-n="${n}">${n}</b></div>`:boucle(matinF(),1,ok?'j':'s')}<h1>${su?`${n} jours de météo`:ok?'Matin et soir, c\'est noté':'Journée terminée'}</h1><p class="g">${su?'Ce succès reste à toi.':n?`${pl(n,'jour')} noté${n>1?'s':''} matin et soir${p?`, prochain succès à&nbsp;${p}`:''}`:'Demain, commence par ta météo du matin.'}</p>${leCiel(M)}</div>
@@ -1820,6 +1837,7 @@ function montreF(q,n){
 }
 function gainF(e){
   if(demo||!C.depart)return;majF();if(C.fm===undefined){C.fm=fgA;sauver();return}
+  if(/^(matin|soir)$/.test(vue)&&!pose)return;// jamais au milieu de ses questions
   if(fgA<=C.fm||/^(cause|palier|seance|depart|choix|poser|aide|revenu)$/.test(e))return;
   const q=fgA-C.fm;C.fm=fgA;sauver();bientot();montreF(q,forceT(moiF()));
 }
@@ -2564,12 +2582,13 @@ const actes={
     if(vue==='palier'&&frais())return'rien';
     const p=/^pa/.test(vue)&&but;but=null;premier=false;if(demo){C=demo;demo=null}fait=p&&p.neuf&&donE?{a:0,dit:donE,don:true}:null;donE='';coches=null;
     if(p&&!p.neuf){vue='objectifs';return p.y}
-    if(/^(matin|soir)$/.test(vue))compter=true;vue='accueil';if(p){const M=aVoir();if(M>vuMois())ouvrirMois(M)}return'haut'},
+    if(/^(matin|soir)$/.test(vue)){compter=true;if(ck?.e>1&&!pose)noterR()}vue='accueil';if(p){const M=aVoir();if(M>vuMois())ouvrirMois(M)}return'haut'},
   matin(){commence('matin');return'haut'},soir(){commence('soir');return'haut'},
   meteo(b){ck.w=b.dataset.v;ck.e=1;return'haut'},
   recule(){if(pose)return'rien';if(ck.e)ck.e--;if(ck.e===1&&!ck.w)ck.e=0;return'haut'},
-  debjour(){const t=mot(ck?.t);if(pose||!ck?.w||t.length<3)return'rien';const o={...rit(ck.k),wm:ck.w,em:t};(C.rit||={})[ck.k]=o;pose=true;navigator.vibrate?.(18);setTimeout(()=>{if(!pose)return;pose=false;if(vue==='matin'){ck=null;vue='accueil';voir();scrollTo(0,0);ouvrir()}},1700);return'haut'},
-  finjour(){const t=mot(ck?.t);if(!ck?.w||t.length<3)return'rien';(C.rit||={})[ck.k]={...rit(ck.k),ws:ck.w,es:t};ck=null;navigator.vibrate?.(18);vue='complet';compter=true;return'haut'},
+  phase(){if(pose||!ck?.w||mot(ck.t).length<3||ck.e>2)return'rien';ck.e++;noterR();navigator.vibrate?.(10);return'haut'},
+  debjour(){if(pose||!ck?.w||mot(ck.t).length<3)return'rien';noterR();pose=true;navigator.vibrate?.(18);setTimeout(()=>{if(!pose)return;pose=false;if(vue==='matin'){ck=null;vue='accueil';voir();scrollTo(0,0);ouvrir()}},1700);return'haut'},
+  finjour(){if(!ck?.w||mot(ck.t).length<3)return'rien';noterR();ck=null;navigator.vibrate?.(18);vue='complet';compter=true;return'haut'},
   bas(b){bas=b.dataset.v;try{localStorage.setItem(CLE+'-bas',bas)}catch{}vue='accueil';sous=[];compter=true;return'haut'},
   classement(){if(vue!=='profil'){surM='';per='s'}if(!/^(classement|profil)$/.test(vue)){vu0=moi?.vf||0;entC=moi?.vn===auj()?0:Date.now()}but=null;vue='classement';fait=null;coches=null;occupe=true;moi?poster():compter1();return'haut'},
   toutL(){toutL=true},
@@ -2714,7 +2733,7 @@ document.addEventListener('input',e=>{if(e.target.id==='nomc'){saisi=e.target.va
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const f=e.target.closest('#fcompte');if(f&&e.target.id!=='nomc')return;const s=e.target.id==='nomc'&&(f?$('mel'):$('bioc'));if(s){e.preventDefault();s.focus()}else if(/^(nomc|bioc)$/.test(e.target.id)){e.preventDefault();document.querySelector('button[data-a="rejoindre"]').click()}});
 document.addEventListener('input',e=>{if(e.target.id==='rec')app.querySelectorAll('.rec .tr').forEach((x,i)=>x.classList.toggle('o',i<(parseInt(e.target.value)||0)))});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rec')document.querySelector('[data-a="noterecord"]').click()});
-document.addEventListener('input',e=>{const c=e.target.dataset?.r;if(!c||!ck)return;ck[c]=e.target.value;grandir();if(c==='t')$('suiteR').disabled=mot(ck.t).length<3});
+document.addEventListener('input',e=>{const c=e.target.dataset?.r;if(!c||!ck)return;ck[c]=e.target.value;grandir();const b=$('suiteR');if(c==='t')b.disabled=mot(ck.t).length<3;else if(ck.e<3)b.textContent=mot(ck[c])?'Continuer':'Passer'});
 // Les formulaires partent d'ici, sans jamais quitter la page. Une clé collée d'un coup part toute seule
 document.addEventListener('submit',e=>{e.preventDefault();const b=e.target.querySelector('[data-a=envoi]');if(!b||b.disabled)return;({fcompte:b=>entrer(b,true),fconnexion:b=>entrer(b),foubli:oublie,fadresse:corriger,fsuppr:supprimerCompte,frep:reprendre})[e.target.id]?.(b)});
 let avantK=0;document.addEventListener('input',e=>{if(e.target.id!=='maclef')return;const n=nette(e.target.value).length,d=n-avantK;avantK=n;if(n===24&&d>12)setTimeout(()=>{const f=$('frep');if(f&&nette($('maclef').value).length===24)f.requestSubmit()},250)});
@@ -2726,7 +2745,7 @@ document.addEventListener('change',async e=>{
 });
 // Il revient dans l'outil : une envie en cours s'ouvre tout de suite sur son chrono
 const revenir=()=>{if(sea){eveil();if(!finirS()&&vue!=='seance'){vue='seance';voir()}return}if(/^(pensee|seancefin|soutien)$/.test(vue)||vue==='revenu'&&dueR())return;if(/^(bilan|palier|reprise|connexion|oubli|record)$/.test(vue)||REGL.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;pose=false;if(vue==='complet'||/^(matin|soir)$/.test(vue)&&(vue!==moment()||ck?.k!==auj()))vue='accueil';if(vive(cours()))vue='envie';else if(auto());else if(dueR())vue='revenu';else if(ancienneDue());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(vue==='accueil')ouvreR();voir();ouvrir()};
-document.addEventListener('visibilitychange',()=>{animer();scener();if(!document.hidden&&vue!=='pensee'&&!document.activeElement?.matches('textarea,input')){revenir();aJour();poster();bientotC(1500,true);verifier();verifierRap()}else if(document.hidden&&K){clearTimeout(minC);copierC()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&/^(matin|soir)$/.test(vue)&&ck?.e>1){noterR();sauver()}animer();scener();if(!document.hidden&&vue!=='pensee'&&!document.activeElement?.matches('textarea,input')){revenir();aJour();poster();bientotC(1500,true);verifier();verifierRap()}else if(document.hidden&&K){clearTimeout(minC);copierC()}});
 // Le téléphone garde la page ouverte des jours : si le site a une version plus récente, elle se charge toute seule. Une seule tentative par version, jamais au milieu d'une saisie. Ses chiffres sont déjà enregistrés
 const ver=t=>/<meta name="version" content="(\w+)">/.exec(t)?.[1];
 async function aJour(){
