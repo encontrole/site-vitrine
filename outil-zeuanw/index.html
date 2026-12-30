@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="289fe0a169">
+<meta name="version" content="d4be020d1d">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -332,6 +332,28 @@ button:disabled{cursor:default}
 .semr .a{box-shadow:inset 0 0 0 2px var(--bleu);color:#fff}.semr .o{background:var(--bleu);box-shadow:0 0 14px rgb(var(--lueur)/.4);color:#04121f}.semr .ic{width:60%;stroke-width:2.6}
 .sean .semr{max-width:330px}
 @media(max-height:640px){.penz,.sean{gap:10px}.penz h1{font-size:20px}.penz .souf{width:min(40vw,18vh)}.sean .souf{width:min(70vw,36vh)}.sean h1{font-size:23px}}
+/* Les 3 séances guidées : chacune a son décor, qui bouge pour de vrai */
+.cars{display:grid;gap:10px;width:100%}
+.car{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;width:100%;height:clamp(84px,17.4vh,150px);padding:0 18px 14px;border-radius:20px;overflow:hidden;isolation:isolate;text-align:left;background:#0b0c0f}
+.car canvas{position:absolute;z-index:-2;inset:0;width:100%;height:100%}
+.car::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:20px;background:linear-gradient(transparent 20%,rgb(5 6 8/.62));box-shadow:inset 0 0 0 1px rgb(255 255 255/.1)}
+.car b{display:block;font-size:21px;line-height:1.2}.car small{display:block;margin-top:2px;color:#d3d6dc;font-size:15px;line-height:1.25}
+.car em{color:#fff;font:700 condensed 34px/1 Archivo,system-ui,sans-serif;white-space:nowrap}.car em i{margin-left:4px;color:#d3d6dc;font:500 15px/1 Inter,system-ui,sans-serif}
+.minl{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;margin-top:10px;padding:0 18px;border-radius:16px;background:var(--plan2);color:#fff;font-size:17px;font-weight:600}.minl span{color:#b3b6be;font-size:15px;font-weight:400}
+.moir{display:grid;gap:7px;width:100%;margin-top:14px}.moir p{display:flex;justify-content:space-between;gap:10px;color:#c4c7ce;font-size:15.5px;line-height:1.2}.moir p b{font-weight:650}
+.moir>span{height:6px;border-radius:3px;overflow:hidden;background:#2b2e35}.moir>span i{display:block;height:100%;border-radius:3px;background:var(--bleu);transform-origin:0 0;transform:scaleX(var(--b));animation:monte 1.8s .7s cubic-bezier(.3,0,.2,1) backwards}@keyframes monte{from{transform:scaleX(var(--a))}}
+/* Pendant la séance : le décor prend tout l'écran, le cercle est sa lumière */
+#amb>.decr{animation:venirs 1.8s ease-out}@keyframes venirs{from{opacity:0}}
+[data-scn] #amb>:not(.decr){display:none}[data-scn] #amb{background:#050608}
+.dit2{position:relative;display:grid;width:100%;height:1.2em;font-size:calc(var(--w)*.1);font-weight:600;color:#fff;text-align:center}.dit2>*{grid-area:1/1;animation:dit2 10s infinite}.dit2>:last-child{animation-name:dit3}
+@keyframes dit2{0%,42%,100%{opacity:0}7%,33%{opacity:1}}@keyframes dit3{0%,40%,97%,100%{opacity:0}48%,86%{opacity:1}}
+[data-scn] .sean h1,[data-scn] .sean .g{text-shadow:0 1px 14px #000,0 0 3px rgb(0 0 0/.6)}[data-scn] .sean .g{color:#e3e5ea;min-height:4.2em}
+[data-scn] .pile .b:not(.fort){background:rgb(20 21 25/.72);box-shadow:inset 0 0 0 1px rgb(255 255 255/.12)}
+.finr .moir{max-width:330px;margin:0}.finr .souf>p{font-size:14.5px}.finr .moir p{color:#e3e5ea;text-shadow:0 1px 10px #000}.finr .semr li:not(.o){background:rgb(10 11 14/.5);color:#c4c7ce}[data-scn] .pile .g{color:#e3e5ea;text-shadow:0 1px 10px #000}
+.lienz{display:flex;justify-content:center;gap:26px}
+@media(max-height:700px){.car{height:15vh}.car b{font-size:19px}.car small{font-size:14px}.car{padding-bottom:10px}.car em{font-size:29px}.rece+.t{margin-top:10px!important;padding:11px 14px}.rece+.t .semr{margin-top:8px}.rece+.t .moir{margin-top:10px}}
+@media(max-height:640px){[data-e=envie] .pile+.g.s{display:none}.car{height:78px}.cars{gap:8px}.minl{min-height:44px;margin-top:8px}.rece+.t h2{display:none}.rece+.t .semr{margin-top:0}.semr li{max-width:34px}.lienz{gap:18px}.finr .semr{max-width:270px}}
+@media(prefers-reduced-motion:reduce){.moir>span i,#amb>.decr{animation:none}}
 /* Les rappels : une ligne par moment, son heure, oui ou non */
 .rapl{display:flex;align-items:center;gap:14px;min-height:72px;border-bottom:1px solid #26282e}.rapl b{flex:1;color:#fff;font-size:17px;font-weight:600}.rapl .to{width:auto;padding:8px 0;border:0}.rapl select{min-height:44px;padding:0 10px;border:0;border-radius:12px;background:var(--plan2);color:#fff;font:inherit;font-size:16px}
 
@@ -1260,7 +1282,7 @@ function pendant(){
   const c=cours(),M=reperes(),d=Date.now()-c.t,z=`<div class="chrono${d>=H?' long':''}" data-chrono="${c.t}" role="timer">${horloge(d)}</div>`,lui=dessin(monAv(),maMatiere(),' envie',` data-lum="${c.t}" style="--q:${lumiere(d)}"`);
   return`${fermer('Revenir à l\'accueil, le chrono continue')}<div class="pendant${M.length?' avec':' seul'}">${M.length?`<div class="cadran arc" data-arc="${c.t}" data-k="${cran(d,M)}">${arcEnvie(d,M)}${lui}<p class="g">${M.length>1?'Tes dernières envies':'Ta dernière envie'}, en min</p></div>`:lui}<p class="g" style="margin-top:10px">Ton envie dure depuis</p>${z}${M.length?`<p id="de" style="margin-top:10px;font-size:19px;color:#fff">${direEnvie(d,M)}</p>`:''}
   <p class="g" style="margin-top:${M.length?6:16}px;font-size:18px">Pose ton téléphone et change de pièce.${M.length?'':' Le chrono continue sans toi.'}</p>${prevenir()}${derriere()}</div>
-  <div class="pile"><button class="b fort" data-a="passee" style="min-height:66px">Elle est passée</button><button class="b" data-a="rechute">J'ai rechuté</button><button class="lien" data-a="erreur">J'ai appuyé par erreur</button></div>${C.e.filter(x=>x.k==='envie').length<4&&!derriere()?`<p class="g s" style="margin-top:10px">Une pensée qui te traverse, tu la laisses passer. Si elle te pousse à regarder ou à te masturber, c'est une envie.</p>`:''}`;
+  <div class="pile"><button class="b fort" data-a="passee" style="min-height:66px">Elle est passée</button><button class="b" data-a="guide" data-v="e">Respirer 3 min</button><div class="lienz"><button class="lien" data-a="rechute">J'ai rechuté</button><button class="lien" data-a="erreur">Appuyé par erreur</button></div></div>${C.e.filter(x=>x.k==='envie').length<4&&!derriere()?`<p class="g s" style="margin-top:10px">Une pensée qui te traverse, tu la laisses passer. Si elle te pousse à regarder ou à te masturber, c'est une envie.</p>`:''}`;
 }
 
 // Il part dans ses pensées : dès qu'il touche, c'est noté. Une ligne facultative pour la nommer, puis il revient à ce qu'il faisait
@@ -1322,33 +1344,81 @@ function objectifs(){
   <section class="t an"><div class="entete"><p class="n"><strong>365 jours</strong>sans porno</p><b>${L<365?`${an} sur 365`:'Tu l\'as fait'}</b></div><svg viewBox="0 0 250 150" role="img" aria-label="${an} jours d'affilée sur 365${rec>an?`, record de ${rec}`:''}"><path d="${pts(rec,364)}"/><path class="r" d="${pts(an,rec)}"/><path class="o" d="${pts(0,an)}"/><circle cx="145" cy="145" r="4.6"${rec>364?' class="o"':''}/></svg><p class="p">1 point = 1 jour</p></section>`;
 }
 
-// Le recentrage : un minuteur, un son, sa respiration. Seules les séances finies comptent, 60 min par jour au plus pour le classement
+// Le recentrage : un minuteur, un son, sa respiration. Les minutes faites comptent, même s'il arrête avant la fin ; 60 min par jour au plus pour le classement
 const RECK=CLE+'-recentrage',SEAK=CLE+'-seance',SONS={s:'Silence',p:'Pluie',f:'Forêt',m:'Musique'},MAXR=60;
-let rg={d:10,s:'p'},libreR=false,sea=null,arr=false,dureeF=0;
+// GUI : les 3 séances toutes prêtes. SCS : le décor de chaque son. INS : le temps de s'installer, un souffle entier avant que les minutes partent
+const GUI={e:['J\'ai une envie','Laisse-la passer en respirant',3,'p'],m:['Le matin','Démarre ta journée au calme',5,'f'],n:['Avant de dormir','Endors-toi tranquille',10,'m']},SCS={p:'e',f:'m',m:'n',s:'n'},INS=1e4;
+let rg={d:10,s:'p'},libreR=false,minR=false,sea=null,arr=false,bilR=null,scR='n';
 try{const x=JSON.parse(localStorage.getItem(RECK));if(x&&Number.isInteger(x.d)&&x.d>0&&x.d<=MAXR&&SONS[x.s])rg={d:x.d,s:x.s}}catch{}
-try{const x=JSON.parse(localStorage.getItem(SEAK));if(x&&Number.isInteger(x.d)&&x.d>0&&x.d<=MAXR&&x.t<=Date.now()&&Date.now()-x.t<x.d*6e4+3*H&&/^[a-z0-9]{4,30}$/.test(x.id))sea=x;else localStorage.removeItem(SEAK)}catch{}
+try{const x=JSON.parse(localStorage.getItem(SEAK));if(x&&Number.isInteger(x.d)&&x.d>0&&x.d<=MAXR&&x.t<=Date.now()+INS&&Date.now()-x.t<x.d*6e4+3*H&&/^[a-z0-9]{4,30}$/.test(x.id))sea=x;else localStorage.removeItem(SEAK)}catch{}
 const minutesR=(f=()=>true)=>{const J={};for(const x of C.rec||[]){const k=cle(x.t);if(f(k))J[k]=Math.min(MAXR,(J[k]||0)+x.d)}return Object.values(J).reduce((a,b)=>a+b,0)};
 const dureeR=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+deux(m%60):'');
-const resteR=()=>{const m=Math.ceil((sea.t+sea.d*6e4-Date.now())/6e4);return m>1?`Encore ${m} min`:'Encore 1 min'};
+const faitesR=()=>Math.min(sea.d,Math.max(0,Math.floor((Date.now()-sea.t)/6e4)));
+const resteR=()=>{if(Date.now()<sea.t)return'Installe-toi';const m=Math.ceil((sea.t+sea.d*6e4-Date.now())/6e4);return m>1?`Encore ${m} min`:'Encore 1 min'};
 function semaineR(){
   const a=auj(),l=plus(a,-((midi(a).getDay()+6)%7)),F=new Set((C.rec||[]).map(x=>cle(x.t)));
   return`<ul class="semr">${[...'LMMJVSD'].map((x,i)=>{const k=plus(l,i),o=F.has(k);return`<li${o?' class="o"':k===a?' class="a"':''} aria-label="${date(k,{weekday:'long'})}${o?', fait':''}">${o?ic('coche'):x}</li>`}).join('')}</ul>`;
 }
-function recentrageV(){setTimeout(()=>{if(vue==='recentrage'&&rg.s!=='s')sonsF(rg.s)},400);
-  const M=auj().slice(0,7),m=minutesR(k=>k.startsWith(M)),li=libreR||![5,10,15].includes(rg.d);
-  return`<div class="rece">${souffle('min(64vw,30vh,250px)',`<p><strong>${rg.d}</strong>min</p>`)}
+// Ses minutes du mois, et ce qu'il lui reste de séances avant le prochain palier. De a à b : la barre avance quand une séance vient de finir
+const moisR=()=>minutesR(k=>k.startsWith(auj().slice(0,7)));
+function versR(n,av=n){const p=apres('r',av),a=[0,...MES.r[0]].filter(x=>x<=av).pop(),q=x=>Math.min(1,Math.max(.02,(x-a)/(p-a))).toFixed(3),r=p-n;
+  return`<span><i style="--a:${q(av)};--b:${q(n)}"></i></span><p><span>${r<=0?`Objectif atteint, ${pl(p,'séance')}`:p>1?`Encore ${pl(r,'séance')} pour arriver à ${p}`:'Encore 1 séance avant ton premier objectif'}</span></p>`}
+function recentrageV(){
+  const m=moisR(),n=(C.rec||[]).length,li=libreR||![5,10,15].includes(rg.d);setTimeout(prepareS,500);
+  if(minR)return`${fermer('Revenir aux séances')}<div class="rece">${souffle('min(64vw,30vh,250px)',`<p><strong>${rg.d}</strong>min</p>`)}
   <div class="choix" role="group" aria-label="Durée">${li?[-5,-1,1,5].map(x=>`<button data-a="durplus" data-v="${x}" aria-label="${Math.abs(x)} min de ${x>0?'plus':'moins'}"${rg.d+x<1||rg.d+x>MAXR?' disabled':''}>${x>0?'+':'\u2212'}${Math.abs(x)}</button>`).join(''):[5,10,15].map(x=>`<button data-a="duree" data-v="${x}" aria-pressed="${rg.d===x}">${x} min</button>`).join('')}</div>
   <button class="lien" data-a="libre">${li?'Revenir à 5, 10 ou 15 min':'Autre durée'}</button>
   <div class="choix" role="group" aria-label="Son">${Object.keys(SONS).map(k=>`<button data-a="son" data-v="${k}" aria-pressed="${rg.s===k}">${SONS[k]}</button>`).join('')}</div>
-  <button class="b fort" data-a="seance">Commencer</button></div>
-  <section class="t" style="margin-top:16px"><h2>Cette semaine</h2>${semaineR()}${m?`<p class="n" style="margin-top:14px"><strong>${m}</strong>min en ${nomMois(M)}</p>`:''}</section>`;
+  <button class="b fort" data-a="seance">Commencer</button></div>`.replace('data-a="accueil"','data-a="recentrage"');
+  return`<div class="rece" style="gap:0"><div class="cars">${Object.entries(GUI).map(([k,[t,u,d]])=>`<button class="car" data-a="guide" data-v="${k}"><canvas data-sc="${k}" aria-hidden="true"></canvas><span><b>${t}</b><small>${u}</small></span><em>${d}<i>min</i></em></button>`).join('')}</div>
+  <button class="minl" data-a="minuteur">Minuteur libre<span>${rg.d} min, ${SONS[rg.s].toLowerCase()}</span></button></div>
+  <section class="t" style="margin-top:14px"><h2>Cette semaine</h2>${semaineR()}<div class="moir">${versR(n)}${m?`<p><span>En ${nomMois(auj().slice(0,7))}</span><b>${dureeR(m)}</b></p>`:''}</div></section>`;
 }
-const seanceV=()=>`<div class="sean">${souffle('min(82vw,44vh,340px)')}<h1 data-fin="1">${resteR()}</h1><p class="g">Suis ta respiration. Quand une pensée arrive, laisse-la passer et reviens à ton souffle.</p></div>
-  <div class="pile">${arr?'<p class="g" style="text-align:center">Elle ne sera pas comptée.</p><button class="b fort" data-a="continuer">Continuer</button><button class="b" data-a="stop">Arrêter quand même</button>':`${sea.s!=='s'&&!sonne()?'<button class="b" data-a="resonner">Remettre le son</button>':''}<button class="b" data-a="arreter">Arrêter</button>`}</div>`;
-const seancefinV=()=>`<div class="sean">${souffle('min(56vw,30vh,230px)',dessin(monAv(),maMatiere()))}<h1>${dureeF} min avec toi-même</h1>${semaineR()}</div><div class="pile"><button class="b fort" data-a="recentrage">Continuer</button></div>`;
+const phraseR=()=>Date.now()<sea.t?sea.s==='s'?'Suis le cercle. Il grandit, tu inspires. Il se referme, tu expires.':'Ferme les yeux. Quand le son monte, tu inspires. Quand il descend, tu expires.':'Quand une pensée arrive, laisse-la passer et reviens à ton souffle.';
+const seanceV=()=>{const m=faitesR();return`<div class="sean">${souffle('min(80vw,42vh,330px)','<p class="dit2"><span>Inspire</span><span>Expire</span></p>')}<h1 data-fin="1">${resteR()}</h1><p class="g" data-phr="1">${phraseR()}</p></div>
+  <div class="pile">${arr?`<p class="g" style="text-align:center;min-height:0">${m?`Tu gardes ${m>1?`tes ${m} min`:'ta minute'}.`:'Moins d\'1 min, ça ne compte pas encore.'}</p><button class="b fort" data-a="continuer">Continuer</button><button class="b" data-a="stop">Arrêter ici</button>`:`${sea.s!=='s'&&!sonne()?'<button class="b" data-a="resonner">Remettre le son</button>':''}<button class="b" data-a="arreter">Arrêter</button>`}</div>`};
+const seancefinV=()=>{const f=bilR,M=auj().slice(0,7);return`<div class="sean finr">${souffle('min(64vw,33vh,260px)',`<p><strong data-monte="${f.av}">${f.ap}</strong>min en ${nomMois(M)}</p>`)}<h1>${f.d} min avec toi-même</h1>${semaineR()}<div class="moir">${versR(f.n,f.n-1)}</div></div><div class="pile">${f.env&&vive(cours())?'<button class="b fort" data-a="passee">Mon envie est passée</button><button class="b" data-a="encore">Elle est encore là</button>':'<button class="b fort" data-a="finr">Continuer</button>'}</div>`};
+// Ses minutes du mois montent sous ses yeux
+function monteR(){const z=document.querySelector('[data-monte]');if(!z||calme.matches)return;const a=+z.dataset.monte,b=+z.textContent,t0=performance.now()+700;z.textContent=a;const p=t=>{if(!z.isConnected)return;const q=Math.min(1,Math.max(0,(t-t0)/1800));z.textContent=Math.round(a+(b-a)*(1-(1-q)**3));if(q<1)requestAnimationFrame(p)};requestAnimationFrame(p)}
+
+// Les décors : pluie sur la ville (e), jour qui se lève (m), nuit sur le lac (n). Peints en direct, tout naît au hasard : aucune boucle à voir. La lumière suit le souffle
+const scener=(()=>{
+  const al=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)},on=(t,a,f)=>(Math.sin(t/a+f)+Math.sin(t/a*1.618+f*2.3))/2;
+  const fond=(x,w,h,c)=>{const g=x.createLinearGradient(0,0,0,h);c.forEach(([k,p])=>g.addColorStop(p,k));x.fillStyle=g;x.fillRect(0,0,w,h)};
+  const rond=(x,X,Y,r,l,a,e=1)=>{if(a<=.004)return;x.save();x.translate(X,Y);x.scale(1,e);const g=x.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,`rgba(${l},${a})`);g.addColorStop(.45,`rgba(${l},${a*.38})`);g.addColorStop(1,`rgba(${l},0)`);x.fillStyle=g;x.fillRect(-r,-r,2*r,2*r);x.restore()};
+  const crete=(x,w,h,y,a,U,f,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(0,h);for(let i=0;i<=w+4;i+=4){const u=i/U/120+f;x.lineTo(i,y-a*(.55*Math.sin(u)+.3*Math.sin(u*2.3+f)+.13*Math.sin(u*5.1+f*3)+.05*Math.sin(u*13)))}x.lineTo(w,h);x.fill()};
+  const S={
+    m(x,w,h,t,b,U,lu,Y){fond(x,w,h,[['#07080b',0],['#15181e',.38],['#343942',.64],['#0b0c10',1]]);const hz=h*.64;rond(x,w/2,hz,w*.85,lu,.3+.2*b,.8);rond(x,w/2,hz,w*.42,'255,255,255',.2+.16*b,.7);
+      [['#2a2e36',.66,30],['#1c1f25',.735,34],['#111317',.82,30],['#08090b',.92,26]].forEach(([c,p,a],i)=>{crete(x,w,h,h*p,a*U,U,i*7.7+1.3,c);if(i<3)for(let j=0;j<2;j++)rond(x,w*(.5+.62*on(t,38+17*i+11*j,i*2+j*3)),h*(p+.05),w*(.5+.14*j),'214,222,236',(.1+.045*on(t,9+i*4,j+i))*(1+.35*b),.16)})},
+    n(x,w,h,t,b,U,lu,Y){fond(x,w,h,[['#030406',0],['#0b0d12',.5],['#1b1f27',.7],['#0a0b0e',.72],['#040507',1]]);const hz=h*.71;
+      for(let i=0;i<(U<1?46:130);i++){const s=.5+.5*on(t,.7+2.6*al(i+3),i);x.globalAlpha=(.16+.6*al(i+7)**2)*(.35+.65*s);x.fillStyle='#fff';const r=(.5+.75*al(i+11)**3)*(U<1?.85:1);x.beginPath();x.arc(w*al(i+.5),hz*.95*al(i+90),r,0,7);x.fill()}x.globalAlpha=1;
+      const k=Math.floor(t/19),q=(t-k*19-3-9*al(k))/.9;if(al(k+40)>.4&&q>0&&q<1){const X=w*(.12+.6*al(k+5))+q*150*U,V=h*(.05+.16*al(k+6))+q*62*U,g=x.createLinearGradient(X,V,X-54*U,V-22*U);g.addColorStop(0,`rgba(255,255,255,${.8*Math.sin(q*3.14)})`);g.addColorStop(1,'rgba(255,255,255,0)');x.strokeStyle=g;x.lineWidth=1.3;x.beginPath();x.moveTo(X,V);x.lineTo(X-54*U,V-22*U);x.stroke()}
+      const L=U<1?w*.67:w/2;if(U<1){rond(x,L,h*.34,h*.62,lu,.36+.1*b);x.fillStyle='#e9edf4';x.beginPath();x.arc(L,h*.34,h*.105,0,7);x.fill()}else rond(x,L,Y,w*.8,lu,.12+.17*b);
+      crete(x,w,hz+1,hz-5*U,17*U,U,4.1,'#0c0e12');fondo(x,w,h,hz);
+      for(let i=0;i<54;i++){const p=al(i+200)**1.5,y=hz+3+(h-hz)*p,s=on(t,.9+1.5*al(i+210),i*1.7),l=(5+34*p*al(i+220))*(U<1?.7:1);x.globalAlpha=Math.max(0,.05+.3*s)*(.55+.7*b)*(1-.55*p);x.fillStyle=`rgb(${lu})`;x.fillRect(L-l/2+(al(i+230)-.5)*w*(.05+.2*p)+4*on(t,2.3,i),y,l,U<1?1:1.5)}x.globalAlpha=1},
+    e(x,w,h,t,b,U,lu,Y){fond(x,w,h,[['#06070a',0],['#12151a',.55],['#1a1d23',.78],['#0a0b0e',1]]);if(U===1)rond(x,w/2,Y,w*.85,lu,.1+.15*b);
+      for(let i=0;i<17;i++){const r=(11+30*al(i+1))*(U<1?.62:1.15),c=i%3?'224,229,238':lu,X=w*al(i+20)+3*on(t,7,i),V=h*(.5+.42*al(i+30)),a=(.07+.13*al(i+40))*(.8+.2*on(t,1.4+3*al(i),i));const G=x.createRadialGradient(X,V,0,X,V,r);G.addColorStop(0,`rgba(${c},${a})`);G.addColorStop(.62,`rgba(${c},${a*.8})`);G.addColorStop(1,`rgba(${c},0)`);x.fillStyle=G;x.fillRect(X-r,V-r,2*r,2*r)}
+      for(let i=0;i<(U<1?46:120);i++){const p=.35+.65*al(i+300),v=(420+620*p)*(U<1?.55:1),H2=h+90,c=(t*v+al(i+310)*H2*7)/H2,k=Math.floor(c),y=(c-k)*H2-50,l=(12+26*p)*(U<1?.6:1),X=w*1.1*al(i*3.7+k*1.31);x.strokeStyle=`rgba(214,224,240,${.05+.2*p*p})`;x.lineWidth=p>.85?1.3:.8;x.beginPath();x.moveTo(X,y);x.lineTo(X-l*.13,y+l);x.stroke()}
+      for(let i=0;i<(U<1?5:9);i++){const T=9+13*al(i+400),c=t/T+al(i+410),k=Math.floor(c),q=c-k,y=(q+.05*Math.sin(q*21+i)+.02*Math.sin(q*53))*1.15*h-20,X=w*al(i*5.3+k*2.17)+3*Math.sin(q*17+i),r=(1.5+1.5*al(i+k))*(U<1?.75:1.1),g=x.createLinearGradient(0,y-70*U,0,y);g.addColorStop(0,'rgba(226,233,245,0)');g.addColorStop(1,'rgba(226,233,245,.2)');x.fillStyle=g;x.fillRect(X-r*.45,y-70*U,r*.9,70*U);x.fillStyle='rgba(236,241,250,.62)';x.beginPath();x.ellipse(X,y,r*.85,r*1.25,0,0,7);x.fill()}}
+  };
+  const fondo=(x,w,h,y)=>{const g=x.createLinearGradient(0,y,0,h);g.addColorStop(0,'#15181e');g.addColorStop(1,'#050608');x.fillStyle=g;x.fillRect(0,y,w,h-y)};
+  let id=0,der=0,lu='200,214,236',dl=0;const t0=Math.random()*900;
+  const pas=m=>{id=0;const L=document.hidden?[]:document.querySelectorAll('canvas[data-sc]');if(!L.length)return;
+    if(m-der>30){der=m;if(m-dl>900||!dl){dl=m;lu=getComputedStyle(document.body).getPropertyValue('--lueur').trim().split(/\s+/).join()||lu}
+      const Z=document.querySelector('.sean .souf')?.getBoundingClientRect();
+      L.forEach((z,i)=>{const w=z.clientWidth,h=z.clientHeight;if(!w||!h)return;const g=z.classList.contains('decr'),k=Math.min(devicePixelRatio||1,g?1.5:2);if(z.width!==Math.round(w*k)||z.height!==Math.round(h*k)){z.width=Math.round(w*k);z.height=Math.round(h*k)}
+        const x=z.getContext('2d'),t=t0+m/1e3+i*130;x.setTransform(k,0,0,k,0,0);S[z.dataset.sc](x,w,h,t,g?sea?air(phaseR()/1e3):.7:.5+.5*on(t,3.1,i),g?1:.45,lu,Z?Z.top+Z.height/2:h*.4)})}
+    if(!calme.matches)id=requestAnimationFrame(pas)};
+  return()=>{const q=/^(seance|seancefin)$/.test(document.body.dataset.e)?scR:'',a=$('amb').querySelector('.decr');if(a&&a.dataset.sc!==q)a.remove();if(q&&a?.dataset.sc!==q){const z=document.createElement('canvas');z.className='decr';z.dataset.sc=q;$('amb').append(z)}document.body.toggleAttribute('data-scn',!!q);if(!id){der=0;id=requestAnimationFrame(pas)}};
+})();
+// Un souffle dure 10 s : 4 pour inspirer, 6 pour expirer. Le son mène ; les cercles et les mots se calent dessus
+const air=s=>{const q=s<4?s/4:1-(s-4)/6;return q*q*(3-2*q)};
+const phaseR=()=>(sonne()&&lecteur.currentTime>.2?lecteur.currentTime*1e3:Date.now()-sea.t+INS)%1e4;
+function calerR(f){const z=document.querySelector('.sean .souf');if(!sea||!z)return;const p=phaseR();for(const a of z.getAnimations({subtree:true})){if(!/^(souf|dit2|dit3)$/.test(a.animationName))continue;const e=Math.abs(((a.currentTime||0)-p)%1e4);if(f||Math.min(e,1e4-e)>250)a.currentTime=p+1e4}}
+
 // Les sons sont fabriqués ici, sans fichier : ni droits, ni attente. Chaque boucle s'éteint à ses 2 bouts, on n'entend pas où elle reprend
-const sonsF=(()=>{
-  const F=22050,cache={},TS=Float32Array.from({length:8192},(_,i)=>Math.sin(i*Math.PI/4096)),si=x=>TS[(x*1303.7972938|0)&8191];
+const fabrique=()=>{
+  const F=22050,TS=Float32Array.from({length:8192},(_,i)=>Math.sin(i*Math.PI/4096)),si=x=>TS[(x*1303.7972938|0)&8191];
   const bruit=()=>{let s=1+Math.floor(Math.random()*2147483646);return()=>{s=s*16807%2147483647;return s/1073741823.5-1}};
   const lisse=(n,a,b)=>{const p=[[Math.random()*6,a],[Math.random()*6,b],[Math.random()*6,a*2.7]];return i=>p.reduce((s,[f,d])=>s+si(f+i/F*6.2832/d),0)/3};
   const note=(o,t,f,d,v,m=1)=>{const a=Math.floor(t*F),n=Math.min(o.length-a,Math.floor(d*F)),w=6.2832*f/F;for(let i=0;i<n;i++){const q=i/n,e=Math.min(1,i/F/(.12*d))*(1-q)*(1-q);o[a+i]+=v*e*(si(w*i)+.22*m*si(2*w*i)+.07*m*si(3*w*i))}};
@@ -1362,25 +1432,35 @@ const sonsF=(()=>{
       for(let t=5;t<T-8;t+=3.2+Math.random()*5)note(o,t,H1[Math.floor(Math.random()*6)],6,.035)},
     g(o){for(const[f,v,d]of[[196,.3,7],[293.7,.16,5.5],[392.6,.12,5],[529,.06,3.4],[786,.03,2]]){const w=6.2832*f/F;for(let i=0;i<Math.min(o.length,d*F);i++)o[i]+=v*Math.min(1,i/F/.03)*Math.exp(-3.6*i/F/d)*si(w*i)}}
   };
-  return k=>{if(cache[k])return cache[k];const n=Math.floor(F*(k==='g'?7.2:k==='m'?132:96)),o=new Float32Array(n);F1[k](o);
-    const b=k==='g'?.02:3.2;let mx=0;for(let i=0;i<n;i++){const q=Math.min(1,i/F/(k==='g'?.001:b),(n-i)/F/(k==='g'?.8:b));o[i]*=q*(2-q);const v=Math.abs(o[i]);if(v>mx)mx=v}
+  // Le souffle posé sur le son : un air qui monte et s'éclaircit 4 s, puis redescend 6 s. Il est nul à chaque reprise, la boucle ne s'entend pas
+  const souffler=o=>{let e=0;for(let i=0;i<o.length;i+=7)e+=o[i]*o[i];const v=2.1*Math.sqrt(e/(o.length/7)),b=bruit();let a=0,c=0,d=0,ph=0;
+    for(let i=0;i<o.length;i++){const s=i/F%10,q=s<4?s/4:1-(s-4)/6,m=q*q*(3-2*q),f=2*Math.sin(3.1416*(170+(s<4?760:520)*m)/F),x=b();c+=f*d;const h=x-c-.9*d;d+=f*h;a+=.3*(d-a);ph+=6.2832*(98+49*m)/F;if(ph>6.2832)ph-=6.2832;o[i]=o[i]*(.36+.64*m)+v*m*(1.5*a+.3*(si(ph)+.6*si(2*ph)+.35*si(3*ph)))}};
+  return k=>{const n=Math.round(F*(k==='g'?7.2:k==='m'?130:100)),o=new Float32Array(n);F1[k](o);
+    const b=k==='g'?.02:3.2;let mx=0;for(let i=0;i<n;i++){const q=Math.min(1,i/F/(k==='g'?.001:b),(n-i)/F/(k==='g'?.8:b));o[i]*=q*(2-q)}
+    if(k!=='g')souffler(o);for(let i=0;i<n;i++){const v=Math.abs(o[i]);if(v>mx)mx=v}
     const w=new DataView(new ArrayBuffer(44+2*n)),e=(p,s)=>[...s].forEach((c,i)=>w.setUint8(p+i,c.charCodeAt(0)));e(0,'RIFF');w.setUint32(4,36+2*n,true);e(8,'WAVEfmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);w.setUint32(24,F,true);w.setUint32(28,2*F,true);w.setUint16(32,2,true);w.setUint16(34,16,true);e(36,'data');w.setUint32(40,2*n,true);
-    const g=.6*32767/(mx||1);for(let i=0;i<n;i++)w.setInt16(44+2*i,o[i]*g,true);return cache[k]=URL.createObjectURL(new Blob([w.buffer],{type:'audio/wav'}))};
-})();
+    const g=.6*32767/(mx||1);for(let i=0;i<n;i++)w.setInt16(44+2*i,o[i]*g,true);return w.buffer};
+};
+// Fabriqués à l'écart, un par un, pour que la page ne se fige jamais. S'il part avant la fin, le son se fait sur-le-champ
+const sonsF=(()=>{const A={};let fab,w,file=[];const garde=(k,b)=>A[k]||=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
+  const f=k=>A[k]||garde(k,(fab||=fabrique())(k));
+  f.avance=l=>{file=l.filter(k=>!A[k]);if(w||!file.length)return;try{const u=URL.createObjectURL(new Blob([`const f=(${fabrique})();onmessage=e=>{const b=f(e.data);postMessage([e.data,b],[b])}`],{type:'text/javascript'}));w=new Worker(u);const va=()=>{file=file.filter(k=>!A[k]);if(file.length)w.postMessage(file[0]);else{w.terminate();w=null;URL.revokeObjectURL(u)}};w.onmessage=e=>{garde(...e.data);va()};w.onerror=()=>{w=null};va()}catch{w=null}};return f})();
+const prepareS=()=>{if(/^(recentrage|envie)$/.test(vue))sonsF.avance([...new Set(vue==='envie'?['p','g']:minR?[rg.s==='s'?'g':rg.s,'g']:['p','f','m','g'])])};
 let lecteur=null,veille=null;
 const sonne=()=>!!lecteur&&!lecteur.paused&&lecteur.loop;
 function jouer(k,b){try{lecteur||=new Audio;lecteur.src=sonsF(k);lecteur.loop=b;lecteur.play().catch(()=>{});lecteur.ontimeupdate=finirS;if(navigator.mediaSession&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:'Recentrage',artist:'EC GAMES'})}catch{}}
 const taire=()=>{try{lecteur?.pause()}catch{}};
 const eveil=async()=>{try{if(sea&&!veille&&navigator.wakeLock&&!document.hidden){veille=await navigator.wakeLock.request('screen');veille.onrelease=()=>veille=null}}catch{}};
 const poserS=x=>{sea=x;arr=false;try{x?localStorage.setItem(SEAK,JSON.stringify(x)):localStorage.removeItem(SEAK)}catch{}if(!x){veille?.release?.().catch?.(()=>{})}};
+function lancerR(d,s,e,z){poserS({id:uid(),t:Date.now()+INS,d,s,...e?{e:1}:{},...z?{z:1}:{}});jouer(s==='s'?'g':s,s!=='s');eveil();vue='seance'}
 const reglerR=()=>{try{localStorage.setItem(RECK,JSON.stringify(rg))}catch{}};
 // La fin se lit à l'horloge : même si le téléphone s'est endormi entre-temps, la séance compte quand il revient
-function finirS(){
-  if(!sea||Date.now()<sea.t+sea.d*6e4)return false;
-  const x=sea,a=atteints();poserS(null);jouer('g',false);navigator.vibrate?.([80,120,80]);dureeF=x.d;
-  if(!(C.rec||[]).some(y=>y.id===x.id))C.rec=[...C.rec||[],{id:x.id,t:x.t,d:x.d}];
-  sauver();if(!demo)bientot();const e=nouveau(a,'r');if(e)fete(e);else vue='seancefin';
-  voir();scrollTo(0,0);if(compter){compter=false;ouvrir()}return true;
+function finirS(){if(!sea||Date.now()<sea.t+sea.d*6e4)return false;terminer(sea.d);return true}
+// d : les minutes faites. La séance compte, même arrêtée avant la fin. Avant de dormir : ni gong ni vibration au bout, il dort peut-être
+function terminer(d){
+  const x=sea,a=atteints(),av=moisR();poserS(null);if(x.z&&d>=x.d)try{lecteur?.pause()}catch{}else{jouer('g',false);navigator.vibrate?.([80,120,80])}
+  if(!(C.rec||[]).some(y=>y.id===x.id))C.rec=[...C.rec||[],{id:x.id,t:x.t,d}];
+  sauver();if(!demo)bientot();bilR={d,av,ap:moisR(),n:C.rec.length,env:!!x.e,p:nouveau(a,'r')};vue='seancefin';voir();scrollTo(0,0);monteR();
 }
 
 // L'image à partager : seulement ce qui fait avancer. Ni rechute, ni heure, ni « porno » dessus
@@ -2203,7 +2283,7 @@ function voir(){
   $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['recentrage','souf','Recentrage'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':a==='classement'&&duNeuf()?' class="pt"':''}>${ic(i)}${t}</button>`).join('');
   if($('im'))dessiner();if($('ville'))peindre();app.querySelector('.sal,.cih')?.getAnimations({subtree:true}).forEach(a=>a.startTime=0);
   if(fait)passeFait();if(e==='accueil'&&force().length&&!document.getElementById('lance'))setTimeout(recevoir,500);document.body.toggleAttribute('data-vit',/^(accueil|connexion|compte|oubli|mail|adresse|reprise|choix|avatar|nom|depart|avance|record|poser|classement|recentrage|pensee|seance|seancefin)$/.test(e));if(document.body.dataset.e!==e){clearTimeout(tN);document.body.dataset.neuf='';tN=setTimeout(()=>delete document.body.dataset.neuf,1500);if(e==='choix')setTimeout(defiler,900)}document.body.dataset.e=e;document.body.dataset.g=C.depart?gradeN(series().now):'';
-  if(actu&&e!=='classement')finTir();animer();
+  if(actu&&e!=='classement')finTir();animer();if(sea)scR=SCS[sea.s];scener();if(e==='seance')calerR(1);if(e==='envie')setTimeout(prepareS,900);
 }
 
 // Le Classement vit : quelques lumières discrètes montent des 3 hommes du podium, à la couleur de leur grade (jamais sur les grades du bas), les faisceaux et les avatars du podium bougent. Tout naît au hasard : aucune boucle à voir. Ne tourne que sur cette page, affichée
@@ -2229,7 +2309,7 @@ addEventListener('resize',()=>{const z=$('ville');if(z&&z.clientWidth!==+z.datas
 setInterval(()=>{
   if(sea&&finirS())return;
   if(document.hidden)return;
-  if(sea){const z=document.querySelector('[data-fin]');if(z&&z.textContent!==resteR())z.textContent=resteR()}
+  if(sea){const z=document.querySelector('[data-fin]');if(z&&z.textContent!==resteR())z.textContent=resteR();const y=document.querySelector('[data-phr]');if(y&&y.textContent!==phraseR())y.textContent=phraseR();calerR()}
   document.querySelectorAll('[data-chrono]').forEach(x=>{const d=Date.now()-x.dataset.chrono;x.textContent=horloge(d);if(d>=H&&x.classList.contains('chrono'))x.classList.add('long')});
   document.querySelectorAll('[data-lum]').forEach(x=>x.style.setProperty('--q',lumiere(Date.now()-x.dataset.lum)));
   const f=document.querySelector('[data-defile]');if(f){const d=Date.now()-f.dataset.defile;if(Math.floor(d/H)>+f.dataset.h)voir();else f.textContent=minSec(d)}
@@ -2331,13 +2411,18 @@ const actes={
   puce(b){const k=b.dataset.v;coches.has(k)?coches.delete(k):coches.add(k)},
   retour(){coches=null},
   valider(){const a=atteints();for(const k of attente().slice(-14))if(!coches.has(k))C.jours[k]=1;noterJours([...coches]);coches=null;but=nouveau(a,'st');return'haut'},
-  recentrage(){but=null;vue='recentrage';fait=null;coches=null;taire();return'haut'},
+  recentrage(){minR=false;but=null;vue='recentrage';fait=null;coches=null;taire();return'haut'},
   duree(b){rg.d=+b.dataset.v;reglerR()},durplus(b){rg.d=Math.min(MAXR,Math.max(1,rg.d+ +b.dataset.v));reglerR()},
   libre(){if(libreR||![5,10,15].includes(rg.d)){libreR=false;if(![5,10,15].includes(rg.d))rg.d=[5,10,15].sort((a,b)=>Math.abs(a-rg.d)-Math.abs(b-rg.d))[0]}else libreR=true;reglerR()},
   son(b){rg.s=b.dataset.v;reglerR()},
-  seance(){poserS({id:uid(),t:Date.now(),d:rg.d,s:rg.s});jouer(rg.s==='s'?'g':rg.s,rg.s!=='s');eveil();vue='seance';return'haut'},
+  minuteur(){minR=true;return'haut'},
+  seance(){lancerR(rg.d,rg.s)},
+  // « J'ai une envie » note l'envie si elle ne l'est pas déjà : le chrono tourne pendant qu'il respire
+  guide(b){const k=b.dataset.v,g=GUI[k];if(!g)return;if(k==='e'&&!vive(cours()))actes.envie();lancerR(g[2],g[3],k==='e',k==='n');return'haut'},
+  finr(){const e=bilR?.p;bilR=null;if(e)return fete(e);return actes.recentrage()},
+  encore(){bilR=null;vue='envie';return'haut'},
   resonner(){jouer(sea.s,true);eveil();setTimeout(()=>{if(vue==='seance')voir()},400)},
-  arreter(){arr=true},continuer(){arr=false},stop(){poserS(null);taire();vue='recentrage';return'haut'},
+  arreter(){arr=true},continuer(){arr=false},stop(){const m=faitesR();if(m){terminer(m);return}const e=sea.e&&vive(cours());poserS(null);taire();vue=e?'envie':'recentrage';return'haut'},
   envie(){const c=cours();if(!vive(c)){if(c)c.s='oubli';C.e.push({id:uid(),t:Date.now(),k:'envie',s:'cours',note:''})}fait=null;coches=null;vue='envie';return'haut'},
   passee(){const c=cours();if(!c)return;const a=atteints(),v=vive(c);c.s='passee';if(v)c.f=Date.now();const d=v?c.f-c.t:0,n=C.e.filter(passe).length,e=nouveau(a,'v');if(e)return fete(e);
     vue='accueil';fait={a:0,dit:`${d>=6e4&&d<=2*H?`Passée en ${Math.round(d/6e4)} min.`:'C\'est noté.'} ${n>1?`Tu as laissé passer ${n} envies.`:'C\'est la première que tu laisses passer ici.'}`};return'haut'},
@@ -2428,7 +2513,7 @@ document.addEventListener('change',async e=>{
 });
 // Il revient dans l'outil : une envie en cours s'ouvre tout de suite sur son chrono
 const revenir=()=>{if(sea){eveil();if(!finirS()&&vue!=='seance'){vue='seance';voir()}return}if(/^(pensee|seancefin)$/.test(vue))return;if(/^(bilan|palier|reprise|connexion|oubli|record)$/.test(vue)||REGL.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;pose=false;if(vue==='complet'||/^(matin|soir)$/.test(vue)&&(vue!==moment()||ck?.k!==auj()))vue='accueil';if(vive(cours()))vue='envie';else if(auto());else if(ancienneDue());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(vue==='accueil')ouvreR();voir();ouvrir()};
-document.addEventListener('visibilitychange',()=>{animer();if(!document.hidden&&vue!=='pensee'&&!document.activeElement?.matches('textarea,input')){revenir();aJour();poster();bientotC(1500,true);verifier();verifierRap()}else if(document.hidden&&K){clearTimeout(minC);copierC()}});
+document.addEventListener('visibilitychange',()=>{animer();scener();if(!document.hidden&&vue!=='pensee'&&!document.activeElement?.matches('textarea,input')){revenir();aJour();poster();bientotC(1500,true);verifier();verifierRap()}else if(document.hidden&&K){clearTimeout(minC);copierC()}});
 // Le téléphone garde la page ouverte des jours : si le site a une version plus récente, elle se charge toute seule. Une seule tentative par version, jamais au milieu d'une saisie. Ses chiffres sont déjà enregistrés
 const ver=t=>/<meta name="version" content="(\w+)">/.exec(t)?.[1];
 async function aJour(){
