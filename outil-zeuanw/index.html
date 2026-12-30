@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="4d024e70c4">
+<meta name="version" content="289fe0a169">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -182,9 +182,9 @@ button:disabled{cursor:default}
 @keyframes nyh{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.08)}}@keyframes nyb{0%,100%{transform:scale(.95)}50%{transform:scale(1.05)}}@keyframes nyt{to{transform:rotate(1turn)}}@keyframes nyo{0%{transform:none;opacity:0}18%{opacity:.75}100%{transform:scale(var(--z));opacity:0}}
 .pf{flex:none;width:calc(3px + 1.2px*var(--k));height:calc(3px + 1.2px*var(--k));border-radius:50%;background:radial-gradient(circle,#fff 12%,#a9d8ff 42%,#3f8fd8);box-shadow:0 0 calc(2px + 1.1px*var(--k)) var(--force),0 0 0 calc(.27px*(var(--k) - 1)) rgb(88 180 255/.28)}
 .rg b.nf{display:flex;align-items:center;gap:calc(5px + .5px*var(--k))}.nf u{overflow:hidden;text-overflow:ellipsis;text-decoration:none}
-.t.fcl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 14px;align-items:center;margin-bottom:10px;padding:10px 15px 10px 10px}
-.fcl .ny{--n:104px}.fcl h2{margin:0}.fcl strong{display:block;color:#fff;font-size:38px;line-height:1.05;font-weight:700;font-stretch:75%;font-variant-numeric:tabular-nums}.fcl p{color:var(--gris);font-size:14.5px;line-height:1.35}
-.fcl .jf{height:5px;margin:9px 0 7px;border-radius:3px;background:#24374a;overflow:hidden}.fcl .jf i{display:block;height:100%;border-radius:3px;background:var(--force);transition:width .8s}
+.t.fcl{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:0 13px;align-items:center;margin:0;padding:7px 17px 7px 9px}
+.fcl .ny{--n:62px}.fcl h2{margin:0;font-size:16px}.fcl strong{color:#fff;font-size:33px;line-height:1;font-weight:700;font-stretch:75%;font-variant-numeric:tabular-nums}.fcl p{margin:0;color:var(--gris);font-size:14px;line-height:1.3}.fcl>div:last-child{grid-column:2/-1}
+.fcl .jf{height:5px;margin:6px 0 5px;border-radius:3px;background:#24374a;overflow:hidden}.fcl .jf i{display:block;height:100%;border-radius:3px;background:var(--force);transition:width .8s}
 .carte#force span{flex:1}.carte#force small{display:block;margin-top:2px;color:#b9cfe3;font-size:14.5px;font-weight:400}.carte#force .ny{--n:58px;margin:-6px -4px -6px 0}
 .dos{display:flex;align-items:center;gap:10px;margin:14px auto 0;max-width:340px;color:#fff;font-size:17px;font-weight:600;line-height:1.25;text-align:left;animation:dosa 1.6s .5s backwards}.dos .ny{--n:74px;animation:dosn 2.4s .5s cubic-bezier(.2,.7,.2,1) backwards}
 @keyframes dosa{from{opacity:0}}@keyframes dosn{from{transform:scale(.25);filter:brightness(2)}}
@@ -324,7 +324,7 @@ button:disabled{cursor:default}
 .souf .av{width:46%}.souf p{text-align:center;color:#c4c7ce;font-size:calc(var(--w)*.075);line-height:1.1}.souf strong{display:block;color:#fff;font:700 condensed calc(var(--w)*.26)/1 Archivo,system-ui,sans-serif}
 .penz,.sean{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%;text-align:center}
 .penz h1{font-size:24px;line-height:1.25;animation:venir 1.4s 3.2s ease-out backwards}@keyframes venir{from{opacity:0;transform:translateY(8px)}}
-.penz label{font-size:18px;color:#c4c7ce}.penz input{width:100%;text-align:center;margin-top:-6px}
+.penz label{font-size:18px;color:#c4c7ce}.penz input{width:100%;text-align:center;margin-top:-6px}.penz .seulm{margin-top:-8px;color:var(--gris);font-size:13.5px;line-height:1.3}
 .sean h1{font-size:26px}.sean .g{max-width:320px;font-size:17px}
 .rece{display:grid;justify-items:center;gap:8px}.rece .choix{width:100%;margin-top:6px}.rece .choix button{min-height:48px;padding:6px 1px;font-size:min(16px,4.4vw)}.rece .choix button:disabled{opacity:.35}.rece .b{width:100%;margin-top:12px;min-height:58px}.rece .lien{min-height:40px}
 .semr{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;width:100%;margin:12px 0 0;padding:0;list-style:none}
@@ -751,6 +751,20 @@ html:has([data-e=classement]){overscroll-behavior-y:none}
 .suc{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:13px;text-align:center}.suc p{color:var(--gris);font-size:12.5px;line-height:1.2;white-space:nowrap}
 .suc .av{--t:min(100%,48px);margin:0 auto 7px;opacity:.3}.suc .x{color:#fff}.suc .x .av{opacity:1}
 .but1 .av{--t:76px;margin:0 auto 10px}
+/* La fiche d'un membre : tout sur un écran, rien à faire défiler */
+.fim{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(9px,1.7svh,15px)}
+.tef{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center;padding:8px 0 0 6px}.tef .rond{position:absolute;top:0;right:-8px}
+.fim .tetep{--w:clamp(84px,14svh,118px);width:var(--w);margin:0}.fim .tetep .av{--t:calc(var(--w)*.824);inset:calc(var(--w)*.088)}.fim .tetep em{right:-3px;bottom:-2px;min-width:30px;height:30px;font-size:15px;line-height:30px}
+.fim .idp{margin:0;text-align:left}.fim .idp h1{margin:0;padding-right:34px;font-size:27px;line-height:1.1;overflow-wrap:anywhere}.fim .idp h1.long{font-size:22px}.fim .idp .gra{margin:4px 0 0;text-align:left}.fim .idp .bio{margin:5px 0 0;font-size:15px;line-height:1.3}
+.fim .ch{margin:0}.fim .ch strong{font-size:clamp(25px,3.7svh,31px)}
+.pan{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;margin:0!important;padding:12px 13px 14px}.pan h2{margin:0 0 2px}.pac{min-height:0;margin:0 -4px;overflow:hidden auto;overscroll-behavior:contain;padding:12px 4px 0}.pac>:first-child{margin-top:0}
+.onp{display:flex;flex:none;gap:2px;padding:3px;border-radius:14px;background:rgb(255 255 255/.07)}.onp button{flex:1 1 auto;min-height:40px;padding:0 4px;border-radius:11px;background:none;color:#c4c7ce;font-size:min(14.5px,3.75vw);font-weight:600;letter-spacing:-.01em;white-space:nowrap}.onp [aria-pressed=true]{background:#f1f2f4;color:#121316}.fim .leg span:not(.r)::before{background:#f1f2f4}@media(max-width:350px){.onp{gap:0;margin:0 -7px}.onp button{padding:0 3px;font-size:11.4px;letter-spacing:-.02em}}
+.pac .dates{gap:8px;margin-top:14px;font-size:15px}.pac .passes{gap:9px;margin-top:0}.pmo{margin:0 0 8px;color:#fff;font-weight:600}.pac .trs{margin-top:0}
+.k-m>h2{margin:0 0 9px!important;font-size:16px}.k-m .meds{gap:7px;margin:0}.k-m .med{grid-template-columns:50px minmax(0,1fr);gap:0 9px;justify-items:start;align-items:center;padding:8px;border-radius:15px;font-size:13px;text-align:left}.k-m .med svg{width:50px;height:50px;grid-row:1/3}.k-m .med b{margin:0;align-self:end;font-size:14.5px;line-height:1.15}.k-m .med small{align-self:start;min-height:0;font-size:12.5px;line-height:1.2}.k-a .t{margin:0!important;padding:0;background:none;box-shadow:none}.k-a .t+.t{margin-top:16px!important}
+.fim .coller{position:relative;bottom:auto;flex:none;margin:auto 0 0;text-align:center}.fim .coller::after{content:none}.fim .coller .b{width:100%}.fim .coller .s{margin:8px 0 0;text-align:center}.fim .coller .s:empty{display:none}.fim .coller .lien{min-height:40px;margin-top:2px}
+@media(max-height:700px){.fim .coller:has(.lien){display:grid;grid-template-columns:1fr 1fr;gap:8px}.fim .coller:has(.lien)>*{margin:0;min-height:52px;padding:0 6px;font-size:14.5px;line-height:1.2}.k-m .med svg{width:42px;height:42px}.k-m .med{grid-template-columns:42px minmax(0,1fr);padding:6px 7px}.pac .sm{grid-template-rows:auto repeat(7,11px)}}
+@media(max-height:600px){.fim .tetep{--w:72px}.fim{gap:8px}.fcl .ny{--n:50px}.t.fcl{grid-template-columns:50px minmax(0,1fr) auto;padding-block:4px}.fim .idp h1{font-size:23px}.fim .idp .bio{font-size:14px;line-height:1.25}.onp button{min-height:34px}.fim .coller .b{min-height:50px}.pan{padding-block:8px 10px}.pac{padding-top:9px}}
+@media(min-height:740px){.pan .suc{grid-template-columns:repeat(4,1fr);gap:12px 6px}.pan .suc .av{--t:min(100%,58px)}}
 .suc.huit{grid-template-columns:repeat(8,1fr);gap:5px;margin:16px 0 6px}
 /* Un nouveau palier : l'avatar passe d'une matière à l'autre, doucement */
 .mue{position:relative;width:min(56vw,27vh,250px);aspect-ratio:1;margin:20px auto 18px}.mue .av{--t:100%;position:absolute;inset:0;margin:0}
@@ -1253,7 +1267,7 @@ function pendant(){
 let penI='',penA=null,supP=false,toutP=false;
 const souffle=(w,z='')=>`<div class="souf" style="--w:${w}"><i></i><i></i><i></i>${z}</div>`;
 const penseeV=()=>`${fermer('Revenir à l\'accueil')}<div class="penz">${souffle('min(52vw,27vh,220px)',dessin(monAv(),maMatiere()))}<h1>C'est vu.<br>Reviens à ce que tu faisais.</h1>
-  <label for="penm">Là, je pense à…</label><input id="penm" maxlength="60" autocomplete="off" enterkeyhint="done" value="${esc((C.pen||[]).find(x=>x.id===penI)?.m||'')}">${(C.pen||[]).length<4?'<p class="g s">Au début, tu en remarques plus. C\'est normal, tu les vois plus tôt.</p>':''}</div>
+  <label for="penm">Là, je pense à…</label><input id="penm" maxlength="60" autocomplete="off" enterkeyhint="done" value="${esc((C.pen||[]).find(x=>x.id===penI)?.m||'')}"><p class="seulm">Toi seul vois ce que tu écris, personne d'autre.</p></div>
   <div class="pile"><button class="b fort" data-a="penvu">C'est bon</button><button class="b" data-a="envie">J'ai une envie</button></div>`;
 // Le suivi, dans le calendrier du mois en cours : 7 jours contre les 7 d'avant, le moment où elles viennent, et ses mots
 const MOMP=[['Le matin',5,12],['L\'après-midi',12,18],['Le soir',18,23],['La nuit',23,29]];
@@ -1526,7 +1540,7 @@ function exemple(dur){
 // Le classement. Il envoie, seulement s'il l'a rejoint, son nom, ses jours, ses rechutes, et le détail qu'il a accepté de montrer.
 // Son identifiant secret reste ici : sans lui, personne ne peut changer sa ligne
 const BASE='https://script.google.com/macros/s/AKfycbwxXtPiEK2z_yqaeMpN32mpidt8v7v5MbToaLf0upAyMry2fFxGjEP4kDHNhrJYhar_2g/exec',CLS=CLE+'-classement';
-let moi=null,saisi='',codeOk='',choixN={c:1,y:0,g:1},occupe=false,envoi=0,refaire=false,combien=0,coupe=false,lui='',duB=false,vu0=0;
+let moi=null,saisi='',codeOk='',choixN={c:1,y:0,g:1},occupe=false,envoi=0,refaire=false,combien=0,coupe=false,lui='',duB=false,ongP='p',vu0=0;
 const lireCl=()=>{moi=null;try{const x=JSON.parse(localStorage.getItem(CLS));if(x&&/^[a-f0-9]{32}$/.test(x.k)&&typeof x.n==='string'&&Array.isArray(x.l))moi=x}catch{}};lireCl();vu0=moi?.vf||0;
 let avC='',bioS='',cleN='';try{localStorage.removeItem(CLS+'-photos')}catch{}
 function garderCl(x){moi=x;try{x?localStorage.setItem(CLS,JSON.stringify(x)):localStorage.removeItem(CLS)}catch{}if(x)vuCl()}
@@ -1622,7 +1636,7 @@ const nomF=x=>{const k=nivF(forceT(x));return k?`<b class="nf" style="--k:${k}">
 const suiteF=n=>{const s=NIVF[nivF(n)];return s?`Encore ${s-n} pour le niveau ${nivF(n)+1}`:'Niveau 10, le plus haut'};
 function carteF(x){
   const n=forceT(x),k=nivF(n),a=k?NIVF[k-1]:0,s=NIVF[k],r=+x.f||0,e=+x.fe||0;
-  return`<section class="t fcl">${noyau(k)}<div><h2>${x.moi?'Ma':'Sa'} force</h2>${n?`<strong>${n}</strong><p>${pl(r,'reçue')}, ${pl(e,'envoyée')}</p><div class="jf"><i style="width:${s?Math.max(4,100*(n-a)/(s-a)):100}%"></i></div><p>${suiteF(n)}</p>`:`<p style="margin-top:4px;color:#fff">${x.moi?'Envoie de la force à un homme du groupe et ton noyau s\'allume.':'Sois le premier à lui en envoyer.'}</p>`}</div></section>`;
+  return`<section class="t fcl">${noyau(k)}<div>${n?`<h2>${x.moi?'Ma':'Sa'} force</h2><div class="jf"><i style="width:${s?Math.max(4,100*(n-a)/(s-a)):100}%"></i></div><p>${x.moi?suiteF(n):`${pl(r,'reçue')}, ${pl(e,'envoyée')}`}</p>`:`<p>${x.moi?'Envoie de la force à un homme du groupe et ton noyau s\'allume.':'Sois le premier à lui en envoyer.'}</p>`}</div>${n?`<strong>${n}</strong>`:''}</section>`;
 }
 // Sur l'accueil : sa boule, et dessous le nombre de fois où il a reçu de la force. Elle ouvre son profil
 const luiC=()=>!demo&&moi?.l?.find(x=>x.moi)||null;
@@ -1672,8 +1686,8 @@ function gestesPrives(M){
 function mesMedailles(){
   const M=ceMois(),g=jeu(M),A=M.slice(0,4),R=rechutes(),an=compteM(A,R),passes=[];
   for(let P=avantM(M);P>=JEU0;P=avantM(P)){const x=compteM(P,R);if(x.o+x.r)passes.push(P)}
-  return`<h2 style="margin:22px 2px 11px">Mes médailles ${deMois(M)}</h2><div class="meds">${MED.map((_,i)=>medaille(i,g)).join('')}</div>${passes.length?`<section class="t"><h2>Mes médailles d'avant</h2><div class="passes">${passes.map(P=>`<p>${maj(nomMois(P))}${pastilles(jeu(P).N.join(''))}</p>`).join('')}</div></section>`:''}
-  <section class="t" style="margin-top:9px"><h2>Mon année ${A}</h2><div class="annee"><p class="n"><strong>${an.o}</strong>${an.o>1?'jours gagnés':'jour gagné'}</p><p class="n"><strong>${an.r}</strong>${an.r>1?'rechutes':'rechute'}</p></div></section>${gestesPrives(M)}`;
+  return[`<h2>Mes médailles ${deMois(M)}</h2><div class="meds">${MED.map((_,i)=>medaille(i,g)).join('')}</div>`,`${passes.length?`<section class="t"><h2>Mes médailles d'avant</h2><div class="passes">${passes.map(P=>`<p>${maj(nomMois(P))}${pastilles(jeu(P).N.join(''))}</p>`).join('')}</div></section>`:''}
+  <section class="t" style="margin-top:9px"><h2>Mon année ${A}</h2><div class="annee"><p class="n"><strong>${an.o}</strong>${an.o>1?'jours gagnés':'jour gagné'}</p><p class="n"><strong>${an.r}</strong>${an.r>1?'rechutes':'rechute'}</p></div></section>${gestesPrives(M)}`];
 }
 // Déjà inscrit avant les EC Games : rien ne part tant qu'il n'a pas répondu
 const accordJ=()=>moi.non||fant()?'':!moi.o?`<button class="carte" data-a="ouvre" data-v="visible" style="margin:9px 0 0">Choisis ce que les autres voient${ic('d')}</button>`:moi.o.g===undefined?`<section class="t" style="margin:9px 0 0"><h2>Montrer tes médailles au groupe ?</h2><p class="g s" style="margin:8px 0 14px">Les autres voient la médaille, jamais le nombre de tes envies. Théo peut citer ton résultat du mois.</p><button class="b fort" data-a="gjeu" data-v="1" style="width:100%">Je les montre</button><p style="text-align:center;margin-top:8px"><button class="lien" data-a="gjeu" data-v="0">Je les garde pour moi</button></p></section>`:'';
@@ -1864,14 +1878,21 @@ function profil(){
   const s=moi.l.find(x=>x.p===lui),x=s.moi?{...s,n:moi.n,...mien(),...(moi.o?{}:{R:'',D:'',x:'',c:'',y:''})}:s,j=joursC(x),nb=v=>v===''||v===undefined||!Number.isFinite(+v)?null:+v,R=nb(x.R),X=nb(x.x),E=dejaE().includes(x.p),son=s.moi?'Mes':'Ses';
   const D=/^\d{4}-\d\d-\d\d$/.test(x.D)?x.D:'',y=/^\d+(,\d+){3}$/.test(x.y)?x.y.split(',').map(Number):[],h=Math.floor((Date.now()-x.d)/H),Y=Math.max(...y,1);
   const stat=[R===null?null:[Math.max(R,j)+' j','Record'],[Math.max(+x.t||0,j)+' j','Au total'],X===null?[x.M===ceMois()?+x.r:0,'Rechutes ce mois']:[X,X>1?'Rechutes':'Rechute']].filter(Boolean);
-  return`${tete(`<span></span><button class="rond" data-a="${duB?'accueil':'classement'}" aria-label="Revenir ${duB?'à l\'accueil':'au classement'}">${ic('croix')}</button>`)}
-  ${(()=>{const L=tousC().sort((a,b)=>joursC(b)-joursC(a)||a.d-b.d),n=1+L.findIndex(z=>z.p===lui),q=joursC(x)&&n<4?n:0,T=matiere(x);return`<div class="tetep"><svg viewBox="0 0 148 148" aria-hidden="true"><circle cx="74" cy="74" r="70"/><circle class="v" cx="74" cy="74" r="70" pathLength="100" stroke-dasharray="${100*partG(x)} 100"/></svg>${avatar(x)}${q?`<em style="--k:${['#f0c65c','#d3d9e2','#cf8f5b'][q-1]}" aria-label="${q}${q>1?'e':'er'} du classement">${q}</em>`:''}</div>
-  <div class="idp"><h1>${esc(x.n)}</h1>${nomG(T)}${x.b?`<p class="bio">${esc(x.b)}</p>`:''}</div>
+  const L=tousC().sort((a,b)=>joursC(b)-joursC(a)||a.d-b.d),n=1+L.findIndex(z=>z.p===lui),q=joursC(x)&&n<4?n:0,T=matiere(x),nu=t=>t.replace(/<section class="t"[^>]*><h2>.*?<\/h2>/,'').replace(/<\/section>$/,'');
+  const mm=s.moi?mesMedailles():[];
+  // Un seul écran : ce qu'il a de plus se range dans des onglets, et un onglet vide n'existe pas
+  const O=[['p','Paliers',`<div class="suc">${GROUPES.map((p,i)=>`<p${T>i?' class="x"':''}>${dessin(codeA(x),i+1)}${p+' j'}</p>`).join('')}</div>${nu(datesP(x,j,R,D))}`],
+    ['t','Trophées',nu(tropheesV(x))],
+    ['m','EC Games',s.moi?mm[0]:niveaux(x)?`<p class="pmo">${maj(nomMois(ceMois()))}</p><div class="passes">${MED.map(([t],i)=>`<p>${t}<span class="eg" role="img" aria-label="${+x.jm[i]?METAL[x.jm[i]]:'pas encore'}"><i class="n${x.jm[i]}"></i></span></p>`).join('')}</div>`:''],
+    ['a','Avant',s.moi?mm[1]:''],
+    ['c','3 mois',nu(troisMois(x.c,son))],
+    ['r','Rechutes',y.some(Boolean)?`<ul class="gestes">${Object.values(GESTES).map(([t],i)=>[y[i],t]).filter(x=>x[0]).map(([v,t])=>`<li><span>${t}</span><b>${pl(v,'jour')}</b><i><u style="width:${100*v/Y}%"></u></i></li>`).join('')}</ul>`:'']].filter(o=>o[2]),o=O.find(o=>o[0]===ongP)||O[0];
+  return`<div class="fim"><div class="tef"><div class="tetep"><svg viewBox="0 0 148 148" aria-hidden="true"><circle cx="74" cy="74" r="70"/><circle class="v" cx="74" cy="74" r="70" pathLength="100" stroke-dasharray="${100*partG(x)} 100"/></svg>${avatar(x)}${q?`<em style="--k:${['#f0c65c','#d3d9e2','#cf8f5b'][q-1]}" aria-label="${q}${q>1?'e':'er'} du classement">${q}</em>`:''}</div>
+  <div class="idp"><h1${x.n.length>11?' class="long"':''}>${esc(x.n)}</h1>${nomG(T)}${x.b?`<p class="bio">${esc(x.b)}</p>`:''}</div><button class="rond" data-a="${duB?'accueil':'classement'}" aria-label="Revenir ${duB?'à l\'accueil':'au classement'}">${ic('croix')}</button></div>
   <div class="ch" style="grid-template-columns:repeat(${stat.length+1},1fr)">${[[j||(h>0?h+' h':'0'),'D\'affilée'],...stat].map(([v,t])=>`<p><strong>${v}</strong>${t}</p>`).join('')}</div>
-  ${carteF(x)}${tropheesV(x)}
-  <section class="t"><h2>${son==='Mes'?'Mes':'Ses'} paliers</h2><div class="suc">${GROUPES.map((p,i)=>`<p${T>i?' class="x"':''}>${dessin(codeA(x),i+1)}${p+' j'}</p>`).join('')}</div></section>${datesP(x,j,R,D)}`})()}
-  ${s.moi?mesMedailles():niveaux(x)?`<section class="t" style="margin-top:10px"><h2>EC Games ${deMois(ceMois())}</h2><div class="passes">${MED.map(([t],i)=>`<p>${t}<span class="eg" role="img" aria-label="${+x.jm[i]?METAL[x.jm[i]]:'pas encore'}"><i class="n${x.jm[i]}"></i></span></p>`).join('')}</div></section>`:''}${troisMois(x.c,son)}${y.some(Boolean)?`<section class="t" style="margin-top:10px"><h2>${son} rechutes</h2><ul class="gestes">${Object.values(GESTES).map(([t],i)=>[y[i],t]).filter(x=>x[0]).map(([v,t])=>`<li><span>${t}</span><b>${pl(v,'jour')}</b><i><u style="width:${100*v/Y}%"></u></i></li>`).join('')}</ul></section>`:''}
-  <div class="coller">${s.moi?'<button class="b" data-a="ouvre" data-v="nom" style="width:100%">Modifier mon profil</button><p style="text-align:center"><button class="lien" data-a="ouvre" data-v="visible">Ce que les autres voient</button></p>':`<button class="b${E?'':' bleu'}" data-a="force" style="width:100%"${E?' disabled':''}>${EC}${E?'Force envoyée':'Envoyer de la force'}</button>`}<p class="s" data-i="force" style="text-align:center;margin-top:8px"></p></div>`;
+  ${carteF(x)}
+  <section class="t pan">${O.length>1?`<div class="onp" role="group" aria-label="Sa fiche">${O.map(([k,t])=>`<button data-a="ongp" data-v="${k}" aria-pressed="${k===o[0]}">${t}</button>`).join('')}</div>`:`<h2>${son} paliers</h2>`}<div class="pac k-${o[0]}">${o[2]}</div></section>
+  <div class="coller">${s.moi?'<button class="b" data-a="ouvre" data-v="nom">Modifier mon profil</button><button class="lien" data-a="ouvre" data-v="visible">Ce que les autres voient</button>':`<button class="b${E?'':' bleu'}" data-a="force"${E?' disabled':''}>${EC}${E?'Force envoyée':'Envoyer de la force'}</button>`}<p class="s" data-i="force"></p></div></div>`;
 }
 // 13 semaines, une colonne par semaine, du lundi au dimanche
 function troisMois(c,son){
@@ -1980,7 +2001,8 @@ const lireK=()=>{K=null;try{const x=JSON.parse(localStorage.getItem(CPT));if(x&&
 try{const x=JSON.parse(localStorage.getItem(CLK));if(x&&/^[2-9A-HJ-NP-Z]{24}$/.test(x.c))vieille=x.c}catch{}
 function garderK(x){K=x;if(!x){jet='';finJ=0;koC=false}try{x?localStorage.setItem(CPT,JSON.stringify(x)):localStorage.removeItem(CPT)}catch{}}
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),sha=t=>crypto.subtle.digest('SHA-256',oct.encode(t)),empreinte=async t=>hex(await sha(t)).slice(0,12);
-const contenu=()=>JSON.stringify({c:C,m:moi?{k:moi.k,n:moi.n,o:moi.o,non:moi.non}:undefined});
+// Les mots de ses pensées restent sur son téléphone : la copie du compte garde l'heure, jamais ce qu'il a écrit
+const contenu=()=>JSON.stringify({c:{...C,pen:C.pen?.map(({m,...x})=>x)},m:moi?{k:moi.k,n:moi.n,o:moi.o,non:moi.non}:undefined});
 const reunir=c=>{const ok=remettre(JSON.stringify(c));info='';if(ok)sauver();return ok};
 async function parler(u,o){const a=new AbortController,m=setTimeout(()=>a.abort(),25000);try{const r=await fetch(u,{credentials:'omit',signal:a.signal,...o});let x={};try{x=await r.json()}catch{}return{ok:r.ok,s:r.status,x,non:r.ok?'':(/^[A-Z_]+/.exec(x.error?.message)||[])[0]||x.error?.status||'panne'}}catch{return{s:0,x:{},non:'panne'}}finally{clearTimeout(m)}}
 const compteG=(q,c)=>parler(`${COMPTES}${q}?key=${FB.k}`,{method:'POST',headers:{'Content-Type':'application/json','X-Firebase-Locale':'fr'},body:JSON.stringify(c)});
@@ -2021,7 +2043,7 @@ async function copierC(voirLa,entre){
         if(K.z)garderK({...K,t:T,o});
         else if(!plein||pareil||entre&&d.c.depart&&debute()){
           if(pareil&&T===K.t){non='';break}
-          const seul=!plein||pareil,x=propre(d.c);if(!x)break;C=x;sauver();retenir(null);poserMoi(d.m,seul);neuf=true;
+          const seul=!plein||pareil,x=propre(d.c);if(!x)break;const mots=new Map((C.pen||[]).map(z=>[z.id,z.m]));x.pen?.forEach(z=>z.m||=mots.get(z.id)||'');C=x;sauver();retenir(null);poserMoi(d.m,seul);neuf=true;
           garderK({...K,t:T,o,v:await empreinte(contenu()),a:Date.now()});non='';break;
         }else{if(!reunir(d.c))break;poserMoi(d.m);neuf=true;garderK({...K,t:T,o});continue}
       }
@@ -2177,7 +2199,7 @@ function voir(){
   const e=aide?'aide':!plusTard?'poser':!C.depart&&!/^(reprise|connexion|oubli|ancienne)$/.test(vue)?avOk(C.av)?'depart':'choix':vue,onglet=(/^(accueil|calendrier|recentrage|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=/^(calendrier|recentrage|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
   app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,ville:villeV,depart:departV,record:recordV,cause,accueil,envie:pendant,matin:checkin,soir:checkin,complet,calendrier,pensee:penseeV,recentrage:recentrageV,seance:seanceV,seancefin:seancefinV,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,rejoindre:rejoindreV,avance:avanceV,rappels:rappelsV,personne:personneV,ancienne:ancienneV}[e]();
   app.className=/^(accueil|calendrier|recentrage|partage|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli|choix|ancienne)$/.test(e)||REGL.test(e)?'':'plein';
-  document.body.toggleAttribute('data-fige',!app.querySelector('[data-foc]')&&!/^(calendrier|recentrage|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli|choix|ancienne)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
+  document.body.toggleAttribute('data-fige',!app.querySelector('[data-foc]')&&!/^(calendrier|recentrage|objectifs|classement|aide|affichage|reprise|connexion|oubli|choix|ancienne)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
   $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['recentrage','souf','Recentrage'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':a==='classement'&&duNeuf()?' class="pt"':''}>${ic(i)}${t}</button>`).join('');
   if($('im'))dessiner();if($('ville'))peindre();app.querySelector('.sal,.cih')?.getAnimations({subtree:true}).forEach(a=>a.startTime=0);
   if(fait)passeFait();if(e==='accueil'&&force().length&&!document.getElementById('lance'))setTimeout(recevoir,500);document.body.toggleAttribute('data-vit',/^(accueil|connexion|compte|oubli|mail|adresse|reprise|choix|avatar|nom|depart|avance|record|poser|classement|recentrage|pensee|seance|seancefin)$/.test(e));if(document.body.dataset.e!==e){clearTimeout(tN);document.body.dataset.neuf='';tN=setTimeout(()=>delete document.body.dataset.neuf,1500);if(e==='choix')setTimeout(defiler,900)}document.body.dataset.e=e;document.body.dataset.g=C.depart?gradeN(series().now):'';
@@ -2267,8 +2289,9 @@ const actes={
   marche(b){const v=b.dataset.v;surM=v===''||surM===+v?'':+v},
   forcel(b){lui=b.dataset.v;forcer();return'rien'},
   gjeu(b){choisir({...moi.o,g:+b.dataset.v});return'haut'},
-  maf(){lui=luiC().p;duB=true;vue='profil';return'haut'},
-  lui(b){duB=false;lui=b.dataset.v;vue='profil';return'haut'},
+  maf(){lui=luiC().p;duB=true;ongP='p';vue='profil';return'haut'},
+  ongp(b){if(ongP===b.dataset.v)return'rien';ongP=b.dataset.v},
+  lui(b){duB=false;ongP='p';lui=b.dataset.v;vue='profil';return'haut'},
   force(){forcer();return'rien'},
   montrer(b){const k=b.dataset.v,v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);if(moi?.o)choisir({...moi.o,[k]:+v});else choixN[k]=+v;return'rien'},
   accepter(){sous=[];vue='classement';occupe=true;choisir({...choixN});return'haut'},
@@ -2368,7 +2391,7 @@ function remettre(t){
   let r=null;try{r=propre(JSON.parse(t))}catch{}if(!r)return false;
   const a=new Set(C.e.map(x=>x.id)),q=[C.record,r.record].filter(Number.isInteger),dep=[C.depart,r.depart].filter(Boolean).sort()[0]||'';
   const rits={...r.rit,...C.rit};for(const k in rits)rits[k]={...r.rit?.[k],...C.rit?.[k]};
-  C={...r,...C,...(r.tro||C.tro?{tro:{...r.tro,...C.tro}}:{}),rit:Object.keys(rits).length?rits:undefined,depart:dep,jours:{...r.jours,...C.jours},debut:Math.min(C.debut,r.debut),record:q.length?Math.max(...q):undefined,recordA:((r.record||0)>(C.record||0)?r.recordA:C.recordA||(r.record===C.record?r.recordA:''))||'',plan:C.plan||r.plan||null,e:[...C.e,...r.e.filter(x=>!a.has(x.id))],...Object.fromEntries(['pen','rec'].map(k=>{const l=C[k]||[],a=new Set(l.map(x=>x.id)),u=[...l,...(r[k]||[]).filter(x=>!a.has(x.id))];return[k,u.length?u:undefined]}))};
+  C={...r,...C,...(r.tro||C.tro?{tro:{...r.tro,...C.tro}}:{}),rit:Object.keys(rits).length?rits:undefined,depart:dep,jours:{...r.jours,...C.jours},debut:Math.min(C.debut,r.debut),record:q.length?Math.max(...q):undefined,recordA:((r.record||0)>(C.record||0)?r.recordA:C.recordA||(r.record===C.record?r.recordA:''))||'',plan:C.plan||r.plan||null,e:[...C.e,...r.e.filter(x=>!a.has(x.id))],...Object.fromEntries(['pen','rec'].map(k=>{const l=C[k]||[],a=new Set(l.map(x=>x.id)),ma=new Map((r[k]||[]).map(x=>[x.id,x.m])),u=[...l.map(x=>x.m===''&&ma.get(x.id)?{...x,m:ma.get(x.id)}:x),...(r[k]||[]).filter(x=>!a.has(x.id))];return[k,u.length?u:undefined]}))};
   info=['sauve','Tes notes et tes jours sont en place.'];return true;
 }
 document.addEventListener('click',e=>{
