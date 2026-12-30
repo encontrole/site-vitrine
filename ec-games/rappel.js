@@ -2,8 +2,8 @@
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('push',e=>{
-  let t='';try{t=e.data.json().t}catch{}
-  e.waitUntil(self.registration.showNotification(typeof t==='string'&&t?t:'Ouvre EC GAMES.',{icon:'icone-180.png',lang:'fr',tag:'rappel'}));
+  let t='',k='';try{({t,k}=e.data.json())}catch{}
+  e.waitUntil(self.registration.showNotification(typeof t==='string'&&t?t:'Ouvre EC GAMES.',{icon:'icone-180.png',lang:'fr',...(k==='binome'?{tag:k,renotify:true}:{tag:'rappel'})}));
 });
 self.addEventListener('notificationclick',e=>{
   e.notification.close();const ici=self.registration.scope;

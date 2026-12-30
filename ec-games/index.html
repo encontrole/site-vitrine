@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="d4be020d1d">
+<meta name="version" content="61bf24135f">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -324,7 +324,6 @@ button:disabled{cursor:default}
 .souf .av{width:46%}.souf p{text-align:center;color:#c4c7ce;font-size:calc(var(--w)*.075);line-height:1.1}.souf strong{display:block;color:#fff;font:700 condensed calc(var(--w)*.26)/1 Archivo,system-ui,sans-serif}
 .penz,.sean{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%;text-align:center}
 .penz h1{font-size:24px;line-height:1.25;animation:venir 1.4s 3.2s ease-out backwards}@keyframes venir{from{opacity:0;transform:translateY(8px)}}
-.penz label{font-size:18px;color:#c4c7ce}.penz input{width:100%;text-align:center;margin-top:-6px}.penz .seulm{margin-top:-8px;color:var(--gris);font-size:13.5px;line-height:1.3}
 .sean h1{font-size:26px}.sean .g{max-width:320px;font-size:17px}
 .rece{display:grid;justify-items:center;gap:8px}.rece .choix{width:100%;margin-top:6px}.rece .choix button{min-height:48px;padding:6px 1px;font-size:min(16px,4.4vw)}.rece .choix button:disabled{opacity:.35}.rece .b{width:100%;margin-top:12px;min-height:58px}.rece .lien{min-height:40px}
 .semr{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;width:100%;margin:12px 0 0;padding:0;list-style:none}
@@ -643,6 +642,13 @@ ol.faire .ic{width:21px;height:21px;vertical-align:-4px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Le groupe : tous les hommes sur un même cadran, de 0 à 1 an */
+.duo{margin-top:6px;padding:20px 14px 14px;border-radius:20px;background:linear-gradient(#1c1d22,#131417);box-shadow:inset 0 1px rgb(255 255 255/.07)}
+.dd{display:grid;grid-template-columns:1fr clamp(20px,9vw,44px) 1fr;align-items:center;text-align:center}.dd .av{--t:min(25vw,15vh,104px);margin:0 auto 10px}.dd b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:18px;line-height:1.25}.dd small{color:var(--gris);font-size:14.5px}.dd i{height:2px;margin-bottom:52px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--bleu),transparent)}
+.duo .pres{margin:14px 0 12px;text-align:center;color:#fff;font-size:16.5px}.duo .b{width:100%}.duo .b.bleu{background:var(--force)}.duo .b:disabled{background:#183149;color:#fff}.duo .b:disabled .ec{fill:var(--force)}
+.eng{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;font-size:16.5px;line-height:1.3;color:#fff}.eng+.eng{border-top:1px solid #26282e}.eng small{display:block;color:var(--gris);font-size:14px}.eng .ic{width:22px;height:22px;color:var(--bleu)}.eng .deux{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.eng .deux .b{min-height:46px;font-size:16px}
+.pb{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:8px;padding:9px 10px;border-radius:17px;background:linear-gradient(#1b1d22,#131417);box-shadow:inset 0 1px rgb(255 255 255/.06)}.pb .av{--t:48px}.pb b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;line-height:1.25}.pb small{color:var(--gris);font-size:14.5px}.pb .b{min-height:44px;padding:6px 15px;font-size:16px}
+.venu{display:flex;align-items:center;gap:7px;margin:4px 0 0;color:var(--gris);font-size:14.5px}.la1{color:#fff}.la1::before{content:'';width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff}
+.carte.cb{justify-content:flex-start;gap:12px;padding-left:10px}.carte.cb .av{--t:42px;flex:0 0 42px;width:42px;height:42px}.carte.cb>span:last-child{flex:1;min-width:0}.sout .av{--t:min(46vw,24vh);margin:0 auto 18px;--tr:1}.sout h1{font-size:28px;line-height:1.2}.sout{text-align:center}.la{color:#fff;font-weight:600}.prvs{min-height:44px;display:flex;align-items:center;justify-content:center;margin-top:4px}button.prv:disabled{opacity:.6}
 .fz{display:grid;place-items:center;width:44px;min-height:44px;border-radius:50%;background:#2a2d35}
 .fz .ec{width:20px;height:20px;fill:#fff}
 .fz:disabled{background:#183149}.fz:disabled .ec{fill:var(--force)}
@@ -939,7 +945,7 @@ function propre(d){
     const w=x.ws||({c:'s',f:'n',t:'v',s:'p',k:'o',n:'n'})[x.h];if(/^[snbvpo]$/.test(w))o.ws=w;for(const[c,n]of[['em',140],['d',100],['es',140],['g',140]]){const t=mot(x[c],n);if(t)o[c]=t}if(o.p||o.wm||o.ws)rit[k]=o}
   const suite=(l,o)=>{const x=(Array.isArray(l)?l:[]).filter(x=>x&&Number.isFinite(x.t)).map(x=>({id:/^[a-z0-9]{4,30}$/.test(x.id)?x.id:uid(),t:x.t,...o(x)}));return x.length?x:undefined};
   const tro=Object.fromEntries(Object.entries(d.tro||{}).filter(([k,v])=>/^20\d\d-(0[1-9]|1[0-2])$/.test(k)&&/^[0-3]{4}$/.test(v)));
-  return{...d,tro:Object.keys(tro).length?tro:undefined,pen:suite(d.pen,x=>({m:mot(x.m,60)})),rec:suite(d.rec,x=>({d:Math.min(60,Math.max(1,Math.round(x.d)||1))})),rit:Object.keys(rit).length?rit:undefined,v:1,record:Number.isInteger(d.record)&&d.record>=0&&d.record<=7300?d.record:undefined,debut:Number.isFinite(d.debut)?d.debut:Date.now(),depart,jours,e};
+  return{...d,tro:Object.keys(tro).length?tro:undefined,pen:suite(d.pen,()=>({})),rec:suite(d.rec,x=>({d:Math.min(60,Math.max(1,Math.round(x.d)||1))})),rit:Object.keys(rit).length?rit:undefined,v:1,record:Number.isInteger(d.record)&&d.record>=0&&d.record<=7300?d.record:undefined,debut:Number.isFinite(d.debut)?d.debut:Date.now(),depart,jours,e};
 }
 const vide=()=>({v:1,debut:Date.now(),depart:'',jours:{},e:[]});
 function lire(){try{return propre(JSON.parse(localStorage.getItem(CLE)))}catch{return null}}
@@ -1263,8 +1269,8 @@ const carteMois=()=>{const M=+auj().slice(8)<8&&aVoir();return(M?`<button class=
 const partageable=()=>total()||debutH()>=0;
 function accueil(){
   const S=series(),R=rechutes(),X=calculs(R),c=cours(),n=notees();
-  return`<div class="bord">${partageable()?`<button class="rond part gch" data-a="partage" aria-label="Partager">${ic('partage')}</button>`:''}<button class="rond part roue${K&&!K.ko&&!K.nc?'':' pt'}" data-a="ouvre" data-v="parametres" aria-label="Paramètres${K?K.ko?', ton compte est à reconnecter':K.nc?', ton e-mail est à confirmer':'':', ton compte est à créer'}">${ic('roue')}</button><div class="gauche"><div class="scene">${cadran(R)}</div>${bandeau()||carteForce()||carteRit()||carteMois()||carteMail()||`<p class="but">${lecture(S,R,X)}</p>`}${debutH()>=0&&n?`<p class="g s plus">${pl(n,'rechute')} depuis que tu as commencé</p>`:''}</div>${coches?'':`${tuiles(S,R,X)}
-  <div class="dock"><button class="b" data-a="rechute">J'ai rechuté</button><button class="b fort" data-a="envie">${vive(c)?`Envie en cours <span data-chrono="${c.t}">${horloge(Date.now()-c.t)}</span>`:'J\'ai une envie'}</button><button class="pens" data-a="pensee">Je pars dans mes pensées</button></div>`}</div>`;
+  return`<div class="bord">${partageable()?`<button class="rond part gch" data-a="partage" aria-label="Partager">${ic('partage')}</button>`:''}<button class="rond part roue${K&&!K.ko&&!K.nc?'':' pt'}" data-a="ouvre" data-v="parametres" aria-label="Paramètres${K?K.ko?', ton compte est à reconnecter':K.nc?', ton e-mail est à confirmer':'':', ton compte est à créer'}">${ic('roue')}</button><div class="gauche"><div class="scene">${cadran(R)}</div>${alerteB()?carteB():bandeau()||carteB()||carteForce()||carteRit()||carteMois()||carteMail()||`<p class="but">${lecture(S,R,X)}</p>`}${debutH()>=0&&n?`<p class="g s plus">${pl(n,'rechute')} depuis que tu as commencé</p>`:''}</div>${coches?'':`${tuiles(S,R,X)}
+  <div class="dock"><button class="b" data-a="rechute">J'ai rechuté</button><button class="b fort" data-a="envie">${vive(c)?`Envie en cours <span data-chrono="${c.t}">${horloge(Date.now()-c.t)}</span>`:'J\'ai une envie'}</button><button class="pens" data-a="pensee">J'ai eu une pensée</button></div>`}</div>`;
 }
 // À l'ouverture, les chiffres se calculent sous ses yeux, une seule fois
 let tour=0;
@@ -1281,24 +1287,23 @@ const lumiere=d=>{const M=reperes();return Math.min(1,d/6e4/Math.max(3,M.length?
 function pendant(){
   const c=cours(),M=reperes(),d=Date.now()-c.t,z=`<div class="chrono${d>=H?' long':''}" data-chrono="${c.t}" role="timer">${horloge(d)}</div>`,lui=dessin(monAv(),maMatiere(),' envie',` data-lum="${c.t}" style="--q:${lumiere(d)}"`);
   return`${fermer('Revenir à l\'accueil, le chrono continue')}<div class="pendant${M.length?' avec':' seul'}">${M.length?`<div class="cadran arc" data-arc="${c.t}" data-k="${cran(d,M)}">${arcEnvie(d,M)}${lui}<p class="g">${M.length>1?'Tes dernières envies':'Ta dernière envie'}, en min</p></div>`:lui}<p class="g" style="margin-top:10px">Ton envie dure depuis</p>${z}${M.length?`<p id="de" style="margin-top:10px;font-size:19px;color:#fff">${direEnvie(d,M)}</p>`:''}
-  <p class="g" style="margin-top:${M.length?6:16}px;font-size:18px">Pose ton téléphone et change de pièce.${M.length?'':' Le chrono continue sans toi.'}</p>${prevenir()}${derriere()}</div>
+  <p class="g" style="margin-top:${M.length?6:16}px;font-size:18px">Pose ton téléphone et change de pièce.${M.length?'':' Le chrono continue sans toi.'}</p>${ligneB()}${derriere()}</div>
   <div class="pile"><button class="b fort" data-a="passee" style="min-height:66px">Elle est passée</button><button class="b" data-a="guide" data-v="e">Respirer 3 min</button><div class="lienz"><button class="lien" data-a="rechute">J'ai rechuté</button><button class="lien" data-a="erreur">Appuyé par erreur</button></div></div>${C.e.filter(x=>x.k==='envie').length<4&&!derriere()?`<p class="g s" style="margin-top:10px">Une pensée qui te traverse, tu la laisses passer. Si elle te pousse à regarder ou à te masturber, c'est une envie.</p>`:''}`;
 }
 
-// Il part dans ses pensées : dès qu'il touche, c'est noté. Une ligne facultative pour la nommer, puis il revient à ce qu'il faisait
+// Une pensée lui est venue : dès qu'il touche, c'est noté, sans dire laquelle, et il revient à ce qu'il faisait
 let penI='',penA=null,supP=false,toutP=false;
 const souffle=(w,z='')=>`<div class="souf" style="--w:${w}"><i></i><i></i><i></i>${z}</div>`;
-const penseeV=()=>`${fermer('Revenir à l\'accueil')}<div class="penz">${souffle('min(52vw,27vh,220px)',dessin(monAv(),maMatiere()))}<h1>C'est vu.<br>Reviens à ce que tu faisais.</h1>
-  <label for="penm">Là, je pense à…</label><input id="penm" maxlength="60" autocomplete="off" enterkeyhint="done" value="${esc((C.pen||[]).find(x=>x.id===penI)?.m||'')}"><p class="seulm">Toi seul vois ce que tu écris, personne d'autre.</p></div>
+const penseeV=()=>`${fermer('Revenir à l\'accueil')}<div class="penz">${souffle('min(52vw,27vh,220px)',dessin(monAv(),maMatiere()))}<h1>C'est noté.<br>Reviens à ce que tu faisais.</h1></div>
   <div class="pile"><button class="b fort" data-a="penvu">C'est bon</button><button class="b" data-a="envie">J'ai une envie</button></div>`;
-// Le suivi, dans le calendrier du mois en cours : 7 jours contre les 7 d'avant, le moment où elles viennent, et ses mots
+// Le suivi, dans le calendrier du mois en cours : 7 jours contre les 7 d'avant et le moment où elles viennent
 const MOMP=[['Le matin',5,12],['L\'après-midi',12,18],['Le soir',18,23],['La nuit',23,29]];
 function penseesV(M){
   const L=[...C.pen||[]].sort((a,b)=>b.t-a.t);if(!L.length||M!==auj().slice(0,7))return'';
   const j=7*24*H,n=Date.now(),a=L.filter(x=>n-x.t<j).length,b=L.filter(x=>n-x.t>=j&&n-x.t<2*j).length,l=L.filter(x=>n-x.t<30*24*H),
     q=MOMP.map(([t,d,f])=>[t,l.filter(x=>{const h=(new Date(x.t).getHours()+19)%24+5;return h>=d&&h<f}).length]).filter(x=>x[1]),V=toutP?L.slice(0,100):L.slice(0,3);
   return`<section class="t" style="margin-top:18px"><h2>Tes pensées repérées</h2><p class="n"><strong>${a}</strong>en 7 jours</p>${n-L.at(-1).t>=j?`<p class="p">${b} les 7 jours d'avant</p>`:''}${l.length>4?`<ul class="gestes">${q.map(([t,v])=>`<li><span>${t}</span><b>${v}</b><i><u style="width:${100*v/l.length}%"></u></i></li>`).join('')}</ul>`:''}
-  <div style="margin-top:${l.length>4?14:6}px">${V.map(x=>`<div class="ev"><span>${x.m?esc(x.m):'Sans mot'}<small>${maj(date(cle(x.t),{weekday:'long',day:'numeric',month:'long'}))} à ${heure(x.t)}</small></span><button class="lien" data-a="supprp" data-v="${x.id}">${sur===x.id?'Confirmer':'Supprimer'}</button></div>`).join('')}</div>${L.length>3?`<button class="lien" data-a="toutp" style="margin-top:10px">${toutP?'En voir moins':'Tout voir'}</button>`:''}</section>`;
+  <div style="margin-top:${l.length>4?14:6}px">${V.map(x=>`<div class="ev"><span>${maj(date(cle(x.t),{weekday:'long',day:'numeric',month:'long'}))} à ${heure(x.t)}</span><button class="lien" data-a="supprp" data-v="${x.id}">${sur===x.id?'Confirmer':'Supprimer'}</button></div>`).join('')}</div>${L.length>3?`<button class="lien" data-a="toutp" style="margin-top:10px">${toutP?'En voir moins':'Tout voir'}</button>`:''}</section>`;
 }
 
 // Un objectif atteint : un seul écran, le chiffre en grand. but.neuf : il vient de l'atteindre, sinon il le rouvre depuis le calendrier
@@ -1545,7 +1550,7 @@ const numP=t=>{const x=String(t).replace(/[^\d+]/g,'').replace(/^00/,'+');return
 const lireP=()=>{prv=null;try{const x=JSON.parse(localStorage.getItem(PRV));if(x&&typeof x.n==='string'&&x.n&&numP(x.t))prv={n:x.n.slice(0,24),t:numP(x.t),w:x.w?1:0}}catch{}};lireP();
 function garderP(x){prv=x;try{x?localStorage.setItem(PRV,JSON.stringify(x)):localStorage.removeItem(PRV)}catch{}}
 const lienP=()=>{const m=encodeURIComponent(MSGP);return prv.w?`https://wa.me/${prv.t.slice(1)}?text=${m}`:`sms:${prv.t}?&body=${m}`};
-const prevenir=()=>prv&&!demo?`<a class="lien prv" href="${lienP()}"${prv.w?' target="_blank" rel="noopener noreferrer"':''}>Prévenir ${esc(prv.n)}</a>`:'';
+const prevenir=t=>prv&&!demo?`<a class="lien prv" href="${lienP()}"${prv.w?' target="_blank" rel="noopener noreferrer"':''}>${t?`${t}, préviens`:'Prévenir'} ${esc(prv.n)}</a>`:'';
 const personneV=()=>`${haut('La personne à prévenir')}<p>Pendant une envie, tu touches son prénom et ton message est déjà écrit&nbsp;: «&nbsp;${MSGP.replace(" ?","&nbsp;?")}&nbsp;». C'est toi qui l'envoies.</p>
   <label class="nomme" for="prvn" style="margin-top:18px">Son prénom</label><input id="prvn" maxlength="24" autocomplete="off" enterkeyhint="next" value="${esc(prv?.n||'')}">
   <label class="nomme" for="prvt" style="margin-top:14px">Son numéro</label><input id="prvt" type="tel" inputmode="tel" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="+33 6 12 34 56 78" value="${esc(prv?.t||'')}">
@@ -1555,7 +1560,7 @@ const personneV=()=>`${haut('La personne à prévenir')}<p>Pendant une envie, tu
 const parametres=()=>haut('Paramètres')+grp('Mes données',[li('cle','Mon compte',K?K.ko?'À reconnecter':K.nc?'E-mail à confirmer':koC?'Copie en attente':K.a?`Copie ${nomJour(cle(K.a))}`:'':'À créer','compte',!K||K.ko||K.nc),li('fichier','Copie dans un fichier','','fichier'),li('record','Mon record d\'avant',C.record?C.record+' j':'À noter','record')])
   +grp('Classement',moi?[li('nom','Mon profil',esc(moi.n)+(fant()?', fantôme':''),'nom'),!fant()&&li('oeil','Ce que les autres voient',moi.o?'':'À choisir','visible',!moi.o)]:[li('rang','Rejoindre le classement','','rejoindre')])
   +grp('Affichage',[!moi&&li('nom','Mon avatar','','avatar'),li('bord','Accueil',BAS[bas],'affichage'),rapOk()&&li('cloche','Rappels',rap?ditH(litH(rap.h))||'Activés':'Coupés','rappels')])
-  +grp('Pendant une envie',[li('cloche','La personne à prévenir',prv?esc(prv.n):'Personne','personne')])
+  +grp('Pendant une envie',[li('cloche','La personne à prévenir',monB()?esc(monB().n):prv?esc(prv.n):'Personne',binOk()?'binome':'personne')])
   +grp('Aide',[aPoser()&&li('tel','Mettre sur l\'écran d\'accueil','','installer'),li('aide','C\'est quoi, une rechute&nbsp;?','','','','regle'),li('avis','Écrire à Théo','','avis'),DANSCLAUDE&&li('cal','Un mois d\'exemple','','','','exemple')])
   +grp('',[li('efface','Tout réinitialiser','','effacer')])
   +`<p class="g s" style="margin:16px 4px 0">${K&&!K.ko?'Tes chiffres sont copiés dans ton compte.':'Tes chiffres restent sur cet appareil.'}${moi?' Le classement reçoit seulement ce que tu montres.':''}</p>`;
@@ -1675,15 +1680,16 @@ const mien=()=>({...chiffres(),...(moi?.o?montre(moi.o):{})});
 async function demander(x){const a=new AbortController,m=setTimeout(()=>a.abort(),25000),body=JSON.stringify(x);try{return await(await fetch(BASE,{method:'POST',credentials:'omit',body,signal:a.signal,keepalive:document.hidden&&body.length<6e4})).json()}finally{clearTimeout(m)}}
 const REFUS={nom:['nomc','Écris un prénom ou un pseudo, sans emoji ni signe spécial.'],pris:['nomc','Ce nom est déjà pris. Ajoute une lettre ou un chiffre.']},
   PAS=['cl','Ça n\'a pas marché. Vérifie ta connexion et réessaie dans une minute.'];
-const recu=r=>({l:r.l,a:Date.now(),g:r.g,v:r.v||0,M:ceMois(),e:r.e||[],eJ:new Date().toDateString(),fr:r.fr||[]});
+const recu=r=>({l:r.l,a:Date.now(),g:r.g,v:r.v||0,M:ceMois(),e:r.e||[],eJ:new Date().toDateString(),fr:r.fr||[],bi:bq?moi?.bi:r.bi});
 // Ses chiffres partent à chaque changement et à chaque ouverture. Une seule demande à la fois, la dernière gagne
 async function poster(){
   if(!BASE||!moi||demo||!C.depart)return;if(envoi){refaire=true;return}
   envoi=1;const k=moi.k;
   try{const r=await demander({q:'poser',k,n:moi.n,...mien()});
-    if(moi?.k===k){if(r.ok){coupe=false;garderCl({...moi,...recu(r)});garderT()}else if(r.non==='inconnu')garderCl(null);else coupe=true}}
+    if(moi?.k===k){if(r.ok){coupe=false;const b0=JSON.stringify(moi.bi);garderCl({...moi,...recu(r)});garderT();if(JSON.stringify(moi.bi)!==b0)neufB=true}else if(r.non==='inconnu')garderCl(null);else coupe=true}}
   catch{coupe=true}
   envoi=0;if(refaire){refaire=false;poster()}
+  if(neufB){neufB=false;if(montreB())return}
   if(!sur&&!document.hidden&&(vue==='classement'||vue==='profil'||vue==='accueil'&&!fait&&!coches&&(force().length&&!$('force')||(+luiC()?.f||0)!==+($('maf')?.textContent||0))))doigt?attend=true:redire();
 }
 let minute=0;const bientot=()=>{clearTimeout(minute);minute=setTimeout(poster,1200);bientotC()};
@@ -1728,6 +1734,83 @@ const force=(d=moi?.vf||0)=>(moi?.fr||[]).filter(x=>x[1]>d);
 const direForce=l=>{const n=[...new Set(l.map(x=>x[0]))];return n.length>2?`${n[0]} et ${n.length-1} autres t'ont envoyé de la force`:`${n.join(' et ')} ${n.length>1?'t\'ont':'t\'a'} envoyé de la force`};
 const grandit=q=>{const n=forceT(moi.l?.find(x=>x.moi));return n?`<small>${nivF(n)>nivF(n-q)?`Ton noyau passe au niveau ${nivF(n)}`:suiteF(n)}</small>`:''};
 const carteForce=()=>{const l=force();return l.length?`<button class="carte" id="force" data-a="classement"><span>${esc(direForce(l))}${grandit(l.length)}</span>${noyau(Math.max(1,nivF(forceT(moi.l?.find(x=>x.moi)))))}</button>`:''};
+
+// Le binôme : 2 membres qui avancent ensemble. bi vient de la base : b son binôme, s sa demande partie, r celles qu'il a reçues, x la dernière nouvelle. Tant que la base ne l'envoie pas, rien ne s'affiche
+const PIN='https://script.google.com/macros/s/AKfycbyaQtInI-1f1JHzgK1eQScSL_RT3Ed-j3nCkCF0iOyAlF-YtXcasyqa5SLcCn79o2lmDQ/exec',SKOOL='https://www.skool.com/encontrole',ENG=['Téléphone hors de la chambre la nuit','Pas de téléphone aux toilettes','Pas de réseaux au lit','Instagram coupé toute la semaine','Bouger 30 minutes par jour','Météo matin et soir','Un recentrage par jour','Prévenir son binôme à chaque envie'];
+const BNON={pris:'Il a déjà un binôme. Choisis un autre membre.',encours:'Tu as déjà une demande en attente.',repos:'Il t\'a dit non il y a peu. Choisis un autre membre.',attente:'Tu l\'as déjà prévenu plusieurs fois. Écris au groupe.',demande:'Cette demande n\'est plus valable.',inconnu:PAS[1]};
+let bq='',neufB=false,vuAl=0;
+const binOk=()=>!!moi?.bi&&!demo&&!fant(),monB=()=>binOk()&&moi.bi.b||null,ouvreA=a=>!!a&&!a.f&&Date.now()-a.t<H,alerteB=()=>{const a=monB()?.al;return ouvreA(a)&&!a.moi&&!a.r?a:null};
+const membreB=x=>moi.l.find(y=>y.p===x.p)||null,avB=x=>avatar(membreB(x)||{p:x.p,n:x.n,d:Date.now()}),joursB=x=>{const y=membreB(x);return y?pl(joursC(y),'jour'):''};
+const absB=b=>Math.max(0,Math.round((midi(auj())-midi(cle(b.vu)))/864e5)),presB=b=>{const n=absB(b);return`${esc(b.n)} est passé ${n?n>1?`il y a ${n} jours`:'hier':`aujourd'hui à ${heure(b.vu)}`}`};
+// L'engagement : « lundi:numéro », puis « :1 » fait ou « :0 ». Il se note le dimanche ou la semaine d'après
+const lunB=(k=auj())=>plus(k,-((midi(k).getDay()+6)%7)),litE=g=>{const x=/^(\d{4}-\d\d-\d\d):(\d+)(?::([01]))?$/.exec(g||'');return x&&ENG[x[2]]?{l:x[1],n:+x[2],r:x[3]}:null};
+const aNoter=()=>{const e=litE(monB()?.g);return e&&e.r===undefined&&(e.l<lunB()||midi(auj()).getDay()===0)?e:null};
+function garderB(b){if(!moi)return false;const n=JSON.stringify(b)!==JSON.stringify(moi.bi);if(n)garderCl({...moi,bi:b});return n}
+// Son binôme vient d'envoyer un message : l'écran s'ouvre seul depuis l'accueil, une fois
+function montreB(){
+  const a=alerteB();if(document.hidden||sur||fait||coches)return false;
+  if(a&&vuAl!==a.t&&vue==='accueil'){vuAl=a.t;vue='soutien';voir();return true}
+  if(/^(accueil|binome|engage|soutien|envie|classement|profil)$/.test(vue)){redire();return true}return false;
+}
+async function binC(g,z={}){
+  const lit=g==='lire';if(!binOk()||bq)return;const k=moi.k;if(!lit)bq=g;let r;try{r=await demander({q:'binome',k,g,...z})}catch{}
+  if(!lit)bq='';if(moi?.k!==k)return;const n=r?.ok&&garderB(r.bi);if(lit)return n&&montreB();
+  if(r?.ok&&PIN&&/^(demander|oui|prevenir|repondre|passee)$/.test(g))fetch(PIN,{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,body:'b'}).catch(()=>{});
+  if(/^(binome|engage|soutien|envie|profil)$/.test(vue))redire();if(!r?.ok)dire('bi',BNON[r?.non]||PAS[1]);
+}
+const cb=(a,v,x,t,s)=>`<button class="carte rit cb" data-a="${a}" data-v="${v}">${avB(x)}<span>${t}<small>${s}</small></span></button>`;
+function carteB(){
+  if(!binOk())return'';const{b,r,x}=moi.bi;
+  if(alerteB())return cb('soutien','',b,`${esc(b.n)} a une envie`,'Réponds-lui en une touche');
+  if(!b&&r?.length)return cb('ouvre','binome',r[0],`${esc(r[0].n)} veut être ton binôme`,'Voir sa demande');
+  if(b&&moi.bv!==b.d)return cb('ouvre','binome',b,`${esc(b.n)} est ton binôme`,'Voir votre page');
+  if(!b&&x&&moi.bv!==x.d)return cb('ouvre','binome',x,direX(x),'Choisis un autre membre');
+  return aNoter()?cb('ouvre','binome',b,`Ta semaine avec ${esc(b.n)}`,'Dis-lui si tu l\'as fait'):'';
+}
+const direX=x=>x.e==='non'?`${esc(x.n)} n'est pas disponible`:`${esc(x.n)} a arrêté votre binôme`;
+const bandB=()=>{if(!binOk())return'';const{b,s,r}=moi.bi;
+  if(b)return`<div class="nw"><button data-a="ouvre" data-v="binome">${avB(b)}<span><b>${esc(b.n)}, ton binôme</b><small>${presB(b).slice(esc(b.n).length+5).replace(/^./,c=>c.toUpperCase())}</small></span></button><button class="fz" data-a="forcel" data-v="${esc(b.p)}" aria-label="Envoyer de la force à ${esc(b.n)}"${dejaE().includes(b.p)?' disabled':''}>${EC}</button></div>`;
+  const x=r?.[0]||s,l=luiC();return x||l?`<div class="nw"><button data-a="ouvre" data-v="binome">${x?avB(x):avatar(l)}<span><b>${r?.length?`${esc(x.n)} veut être ton binôme`:s?`Demande envoyée à ${esc(s.n)}`:'Choisis ton binôme'}</b><small>${r?.length?'Voir sa demande':s?'En attente de sa réponse':'Avance à deux'}</small></span></button>${ic('d')}</div>`:''};
+const lienB=x=>{if(!binOk()||x.fa)return'';const{b,s,r}=moi.bi,p=esc(x.p),v=t=>`<button class="lien" data-a="ouvre" data-v="binome">${t}</button>`;
+  return b?b.p===x.p?v('Voir votre page de binôme'):'':r?.some(y=>y.p===x.p)?v('Il veut être ton binôme'):s?s.p===x.p?v('Demande envoyée'):'':`<button class="lien" data-a="demB" data-v="${p}">Lui proposer d'être ton binôme</button>`};
+const VOITB='<p class="g s" style="margin-top:14px">Ton binôme voit quand tu passes sur l\'appli et ton engagement de la semaine. Il peut te prévenir à toute heure.</p>';
+const prvL=t=>`<div class="liste" style="margin-top:14px">${li('cloche',t,prv?esc(prv.n):'','personne')}</div>`;
+function binomeV(){
+  const{b,s,r,x}=moi.bi,d=(b||x)?.d,err='<p class="s" data-i="bi" style="margin-top:10px;text-align:center"></p>',off=bq?' disabled':'';if(d&&moi.bv!==d)garderCl({...moi,bv:d});
+  if(!b){
+    const L=s||r?.length?[]:tousC().filter(y=>!y.moi&&y.p&&!y.fa).sort((p,q)=>Math.abs(joursC(p)-series().now)-Math.abs(joursC(q)-series().now)).slice(0,3),pb=(y,z)=>`<div class="pb">${avB(y)}<span><b>${esc(y.n)}</b><small>${joursB(y)}</small></span>${z}</div>`;
+    return`${haut('Ton binôme')}<p>${r?.length?'Vous avancez à deux. Pendant une envie, tu le préviens en une touche, et lui aussi.':x&&!s?direX(x)+'. Choisis un autre membre.':s?`${esc(s.n)} voit ta demande en ouvrant l'appli.`:'Avance avec un autre membre. Pendant une envie, tu le préviens en une touche.'}</p>
+    ${r?.length?r.map(y=>`<div style="margin-top:14px">${pb(y,'')}<div class="pile" style="margin-top:8px"><button class="b fort" data-a="ouiB" data-v="${esc(y.p)}"${off}>Accepter</button><button class="b" data-a="nonB" data-v="${esc(y.p)}"${off}>Non merci</button></div></div>`).join(''):s?`<div style="margin-top:14px">${pb(s,'')}</div><p style="text-align:center;margin-top:8px"><button class="lien" data-a="annB"${off}>Annuler ma demande</button></p>`:`<h2 class="grp">Ils en sont au même point que toi</h2>${L.map(y=>pb(y,`<button class="b" data-a="demB" data-v="${esc(y.p)}"${off}>Demander</button>`)).join('')}<p style="text-align:center;margin-top:8px"><button class="lien" data-a="classement">Voir tous les membres</button></p>`}${err}${VOITB}${prvL('Quelqu\'un d\'autre')}`;
+  }
+  const moiC=luiC(),e=litE(b.g),f=litE(b.gl),n=aNoter(),S=lunB(),E=dejaE().includes(b.p),j=absB(b),mien1=e&&(e.l===S||n);
+  const rs=z=>z.r===undefined?'':z.r==='1'?ic('coche'):'<small>Pas cette fois</small>';
+  return`${haut('Ton binôme')}<div class="duo"><div class="dd"><p>${avatar({...moiC,moi:1})}<b>${esc(moi.n)}</b><small>${pl(series().now,'jour')}</small></p><i></i><p>${avB(b)}<b>${esc(b.n)}</b><small>${joursB(b)}</small></p></div><p class="pres">${presB(b)}${j>=7?'. Tu peux en choisir un autre.':''}</p><button class="b bleu" data-a="forcel" data-v="${esc(b.p)}"${E||!membreB(b)?' disabled':''}>${EC}${E?'Force envoyée':'Envoyer de la force'}</button></div>
+  <section class="t" style="margin-top:12px"><h2>${n&&n.l<S?'La semaine dernière':'Cette semaine'}</h2><div class="eng"><span><small>Toi</small>${mien1?ENG[e.n]:'Choisis une seule chose à faire'}</span>${mien1?rs(e):'<button class="lien" data-a="ouvre" data-v="engage">Choisir</button>'}${n?`<div class="deux"><button class="b fort" data-a="faitE" data-v="1"${off}>C'est fait</button><button class="b" data-a="faitE" data-v="0"${off}>Pas cette fois</button></div>`:''}</div><div class="eng"><span><small>${esc(b.n)}</small>${f&&(f.l===S||n&&f.l===n.l)?ENG[f.n]:'Rien de choisi pour l\'instant'}</span>${f&&(f.l===S||n&&f.l===n.l)?rs(f):''}</div></section>${err}
+  <div class="liste" style="margin-top:12px">${rapOk()&&!rap?li('cloche',`Être prévenu par ${esc(b.n)}`,'À activer','rappels',1):''}${li('mail',`Si ${esc(b.n)} ne répond pas`,prv?esc(prv.n):'Le groupe','personne')}</div>${b.no?'':`<p class="g s" style="margin-top:10px">${esc(b.n)} n'a pas activé ses rappels. Il verra ton message en ouvrant l'appli.</p>`}
+  <p style="text-align:center;margin-top:12px"><button class="lien" data-a="finB"${off}>${sur==='finB'?'Toucher encore pour arrêter':'Arrêter le binôme'}</button></p>`;
+}
+const engageV=()=>`${haut('Cette semaine')}<p>Choisis une seule chose, jusqu'à dimanche. ${esc(monB()?.n||'')} voit ton choix.</p><div class="liste" style="margin-top:14px">${ENG.map((t,i)=>`<button class="li" data-a="engage" data-v="${i}"><span style="flex:1">${t.replace('son binôme',esc(monB()?.n||''))}</span>${ic('d')}</button>`).join('')}</div>`;
+// Pendant son envie, une seule ligne : son binôme d'abord, puis la personne qu'il a notée, sinon le groupe
+const RETARD=18e4,groupeB=t=>`<a class="lien prv" href="${SKOOL}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+function ligneB(){
+  const b=monB();if(!b)return prevenir();const a=b.al?.moi&&ouvreA(b.al)?b.al:null,N=esc(b.n),err='<p class="s" data-i="bi"></p>';
+  if(!a)return`<button class="lien prv" data-a="prevB"${bq?' disabled':''}>${bq?'Ton message part…':`Prévenir ${N}`}</button>${err}`;
+  if(a.r)return a.r===2?groupeB(`${N} est là, écris-lui sur Skool`):`<p class="prvs la">${N} ${a.r===3?'est là, appelle-le.':'est avec toi.'}</p>`;
+  const tard=Date.now()-a.t>RETARD||!b.no;
+  if(tard){const d=b.no?`${N} n'a pas répondu`:`${N} n'a pas activé ses rappels`;return prevenir(d)||groupeB(`${d}, écris au groupe`)}
+  return`<p class="prvs" data-tard="${a.t+RETARD}">${N} est prévenu.</p>`;
+}
+function soutienV(){
+  const b=monB(),a=b.al,N=esc(b.n),fin='<div class="pile"><button class="b fort" data-a="accueil">C\'est bon</button></div>';
+  if(!ouvreA(a))return`${fermer('Revenir à l\'accueil')}<div class="pendant sout">${avB(b)}<h1>${a.f?`${N} a laissé passer son envie.`:`${N} t'a prévenu à ${heure(a.t)}.`}</h1>${a.f&&a.r?'<p style="margin-top:12px;font-size:19px">Tu étais là pour lui.</p>':''}</div>${fin}`;
+  return`${fermer('Revenir à l\'accueil')}<div class="pendant sout">${avB(b)}<h1>${N} a une envie.</h1><p class="g" style="margin-top:10px;font-size:18px">${a.r?`${N} sait que tu es là.${a.r===3?' Garde ton téléphone près de toi.':''}`:`Il t'a prévenu à ${heure(a.t)}.`}</p>${a.r===2?groupeB('Ouvrir Skool'):''}<p class="s" data-i="bi" style="margin-top:10px"></p></div>
+  ${a.r?fin:`<div class="pile">${['Je suis avec toi','Écris-moi sur Skool','Appelle-moi'].map((t,i)=>`<button class="b${i?'':' fort'}" data-a="repB" data-v="${i+1}"${bq?' disabled':''}>${t}</button>`).join('')}</div>`}`;
+}
+// Tant qu'une envie est partagée, la réponse arrive en 10 s. Le reste du temps, une lecture par minute sur l'accueil et sa page
+let tB=0;setInterval(()=>{
+  if(document.hidden||!monB())return;const z=document.querySelector('[data-tard]');if(z&&Date.now()>z.dataset.tard)redire();
+  const vif=/^(envie|soutien)$/.test(vue)&&ouvreA(monB().al);if(!vif&&!/^(accueil|binome)$/.test(vue)||Date.now()-tB<(vif?1e4:6e4))return;tB=Date.now();binC('lire');
+},2000);
 
 // EC Games : ouverts en décembre 2026. Du 1er au dernier jour du mois. Tout se relit dans ses notes, donc une correction du calendrier corrige aussi ses médailles
 const JEU0='2026-12',MED=[['Jours gagnés','jour'],['Plus longue série','jour'],['Envies passées','envie'],['Progrès','']],METAL=['','le bronze','l\'argent','l\'or'];
@@ -1876,7 +1959,7 @@ function classement(){
   const te=Date.now()-entC,en=te<620;if(en)requestAnimationFrame(defileJ);
   return`<div class="${en?'entre':m?'monte':''}" style="--av:${-Math.min(te,620)}ms"><div class="salle">${salle}<div class="cla" role="group" aria-label="Les 4 classements">${CLA.map(([v,i,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v||an&&v==='m'}">${ic(i)}${n}</button>`).join('')}</div>
   <div class="ecg">${/[ma]/.test(per)?`<div class="per" role="group" aria-label="Le mois ou l'année">${[['m',maj(nomMois(M))],['a',anC()]].map(([v,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v}">${n}</button>`).join('')}</div>`:`<p class="mo">${maj(nomMois(M))}</p>`}<p>${bientotA?'Départ le 1er janvier':reste?`Encore ${pl(reste,'jour')}`:'Dernier jour'}</p></div>${F.length?`<p class="recu" style="margin:12px 0 0">${EC}<span>${esc(direForce(F))}</span></p>`:''}
-  ${podium(L)}</div>${gT.length?`<button class="gt" data-a="lui" data-v="${esc(ici.p)}"><span>${gT.map(x=>coupeT(x[1],x[2])).join('')}</span><b>${gT.length>1?'Tes trophées':'Ton trophée'} ${deMois(avantM(M))}</b></button>`:''}${per==='s'?escalier(L):''}${!ici||aChoisi(ici)?nouv?ligneN(nouv):'':ligneA(ici)}
+  ${podium(L)}</div>${gT.length?`<button class="gt" data-a="lui" data-v="${esc(ici.p)}"><span>${gT.map(x=>coupeT(x[1],x[2])).join('')}</span><b>${gT.length>1?'Tes trophées':'Ton trophée'} ${deMois(avantM(M))}</b></button>`:''}${per==='s'?escalier(L):''}${!ici||aChoisi(ici)?bandB()+(nouv&&nouv[1].p!==moi.bi?.b?.p?ligneN(nouv):''):ligneA(ici)}
   ${bientotA&&surM===''?'':`<div class="rl"><div class="ou">${surM===''?`<h2>Les membres</h2><span>${{s:'jours d\'affilée',m:'jours gagnés ce mois',a:'jours gagnés cette année',r:'minutes ce mois',w:'météos ce mois'}[per]}</span>`:`<h2>${nomP(surM)}</h2><button class="lien" data-a="marche" data-v="">Tout le monde</button>`}</div>${l.map(x=>ligneR(x,1+L.indexOf(x))).join('')}${court?`<button class="b" data-a="toutL" style="width:100%;margin-top:10px">Voir les ${T.length} membres</button>`:''}</div>`}</div>${villeL()}${accordJ()}
   ${coupe?`<p class="g s" style="margin:14px 0 0;text-align:center">Pas de connexion. ${moi.a?`Les autres sont affichés comme à ${heure(moi.a)}.`:''}</p>`:''}`;
 }
@@ -1953,6 +2036,8 @@ function datesP(x,j,R,D){
   const l=[[`Record de ${pl(R||0,'jour')}`,rec],['Rechutes comptées depuis',D&&enDate(D)],['Inscrit le',ok(x.I)&&enDate(x.I)]].filter(z=>z[1]);
   return l.length?`<section class="t" style="margin-top:10px"><h2>${x.moi?'Mes':'Ses'} dates</h2><div class="dates">${l.map(([t,v])=>`<p><span>${t}</span><b>${v}</b></p>`).join('')}</div></section>`:'';
 }
+// Sa dernière venue : le jour seulement. L'heure exacte reste entre binômes, pour que personne n'hésite à ouvrir l'appli la nuit
+const venu=x=>{if(x.moi)return'';if(+x.la&&Date.now()-moi.a<3e5)return'<p class="venu la1">En ligne</p>';if(!/^\d{4}-\d\d-\d\d$/.test(x.vj||''))return'';const n=Math.max(0,Math.round((midi(auj())-midi(x.vj))/864e5));return`<p class="venu">Vu ${n?n>1?`il y a ${n} jours`:'hier':'aujourd\'hui'}</p>`};
 // Le profil d'un membre. Le sien montre exactement ce que les autres voient
 function profil(){
   const s=moi.l.find(x=>x.p===lui),x=s.moi?{...s,n:moi.n,...mien(),...(moi.o?{}:{R:'',D:'',x:'',c:'',y:''})}:s,j=joursC(x),nb=v=>v===''||v===undefined||!Number.isFinite(+v)?null:+v,R=nb(x.R),X=nb(x.x),E=dejaE().includes(x.p),son=s.moi?'Mes':'Ses';
@@ -1968,11 +2053,11 @@ function profil(){
     ['c','3 mois',nu(troisMois(x.c,son))],
     ['r','Rechutes',y.some(Boolean)?`<ul class="gestes">${Object.values(GESTES).map(([t],i)=>[y[i],t]).filter(x=>x[0]).map(([v,t])=>`<li><span>${t}</span><b>${pl(v,'jour')}</b><i><u style="width:${100*v/Y}%"></u></i></li>`).join('')}</ul>`:'']].filter(o=>o[2]),o=O.find(o=>o[0]===ongP)||O[0];
   return`<div class="fim"><div class="tef"><div class="tetep"><svg viewBox="0 0 148 148" aria-hidden="true"><circle cx="74" cy="74" r="70"/><circle class="v" cx="74" cy="74" r="70" pathLength="100" stroke-dasharray="${100*partG(x)} 100"/></svg>${avatar(x)}${q?`<em style="--k:${['#f0c65c','#d3d9e2','#cf8f5b'][q-1]}" aria-label="${q}${q>1?'e':'er'} du classement">${q}</em>`:''}</div>
-  <div class="idp"><h1${x.n.length>11?' class="long"':''}>${esc(x.n)}</h1>${nomG(T)}${x.b?`<p class="bio">${esc(x.b)}</p>`:''}</div><button class="rond" data-a="${duB?'accueil':'classement'}" aria-label="Revenir ${duB?'à l\'accueil':'au classement'}">${ic('croix')}</button></div>
+  <div class="idp"><h1${x.n.length>11?' class="long"':''}>${esc(x.n)}</h1>${nomG(T)}${venu(x)}${x.b?`<p class="bio">${esc(x.b)}</p>`:''}</div><button class="rond" data-a="${duB?'accueil':'classement'}" aria-label="Revenir ${duB?'à l\'accueil':'au classement'}">${ic('croix')}</button></div>
   <div class="ch" style="grid-template-columns:repeat(${stat.length+1},1fr)">${[[j||(h>0?h+' h':'0'),'D\'affilée'],...stat].map(([v,t])=>`<p><strong>${v}</strong>${t}</p>`).join('')}</div>
   ${carteF(x)}
   <section class="t pan">${O.length>1?`<div class="onp" role="group" aria-label="Sa fiche">${O.map(([k,t])=>`<button data-a="ongp" data-v="${k}" aria-pressed="${k===o[0]}">${t}</button>`).join('')}</div>`:`<h2>${son} paliers</h2>`}<div class="pac k-${o[0]}">${o[2]}</div></section>
-  <div class="coller">${s.moi?'<button class="b" data-a="ouvre" data-v="nom">Modifier mon profil</button><button class="lien" data-a="ouvre" data-v="visible">Ce que les autres voient</button>':`<button class="b${E?'':' bleu'}" data-a="force"${E?' disabled':''}>${EC}${E?'Force envoyée':'Envoyer de la force'}</button>`}<p class="s" data-i="force"></p></div></div>`;
+  <div class="coller">${s.moi?'<button class="b" data-a="ouvre" data-v="nom">Modifier mon profil</button><button class="lien" data-a="ouvre" data-v="visible">Ce que les autres voient</button>':`<button class="b${E?'':' bleu'}" data-a="force"${E?' disabled':''}>${EC}${E?'Force envoyée':'Envoyer de la force'}</button>${lienB(x)}`}<p class="s" data-i="force"></p></div></div>`;
 }
 // 13 semaines, une colonne par semaine, du lundi au dimanche
 function troisMois(c,son){
@@ -2010,7 +2095,7 @@ function noyauVu(monte){
 }
 function forcer(){
   const p=lui,x=moi.l.find(x=>x.p===p),av=dejaE(),f=+x.f||0;if(av.includes(p))return;
-  const sien=moi.l.find(x=>x.moi),k0=nivF(forceT(x));x.f=f+1;if(sien)sien.fe=(+sien.fe||0)+1;garderCl({...moi,e:[...av,p],eJ:new Date().toDateString()});navigator.vibrate?.(15);const B=document.querySelector(vue==='profil'?'[data-a=force]':`[data-a=forcel][data-v="${p}"]`),de=B?.getBoundingClientRect();redire();volForce(de,vue==='profil'?noyauVu(nivF(forceT(x))>k0):document.querySelector(`[data-a=forcel][data-v="${p}"]`)?.closest('.nw')?.querySelector('.av'));
+  const sien=moi.l.find(x=>x.moi),k0=nivF(forceT(x));x.f=f+1;if(sien)sien.fe=(+sien.fe||0)+1;garderCl({...moi,e:[...av,p],eJ:new Date().toDateString()});navigator.vibrate?.(15);const B=document.querySelector(vue==='profil'?'[data-a=force]':`[data-a=forcel][data-v="${p}"]`),de=B?.getBoundingClientRect();redire();volForce(de,vue==='profil'?noyauVu(nivF(forceT(x))>k0):document.querySelector(`[data-a=forcel][data-v="${p}"]`)?.closest('.nw,.duo')?.querySelector('.av:not(.moi)'));
   demander({q:'force',k:moi.k,p}).then(r=>{if(!r.ok)throw 0;if(moi){const y=moi.l.find(x=>x.p===p);if(y)y.f=r.f;const z=moi.l.find(x=>x.moi);if(z&&r.fe!==undefined)z.fe=r.fe;garderCl({...moi,e:r.e})}})
     .catch(()=>{if(!moi)return;const y=moi.l.find(x=>x.p===p);if(y)y.f=f;const z=moi.l.find(x=>x.moi);if(z)z.fe=Math.max(0,(+z.fe||0)-1);garderCl({...moi,e:dejaE().filter(z=>z!==p)});if(vue==='classement')redire();if(vue==='profil'&&lui===p){redire();dire('force','Ce n\'est pas parti. Vérifie ta connexion et réessaie.')}});
 }
@@ -2081,8 +2166,7 @@ const lireK=()=>{K=null;try{const x=JSON.parse(localStorage.getItem(CPT));if(x&&
 try{const x=JSON.parse(localStorage.getItem(CLK));if(x&&/^[2-9A-HJ-NP-Z]{24}$/.test(x.c))vieille=x.c}catch{}
 function garderK(x){K=x;if(!x){jet='';finJ=0;koC=false}try{x?localStorage.setItem(CPT,JSON.stringify(x)):localStorage.removeItem(CPT)}catch{}}
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),sha=t=>crypto.subtle.digest('SHA-256',oct.encode(t)),empreinte=async t=>hex(await sha(t)).slice(0,12);
-// Les mots de ses pensées restent sur son téléphone : la copie du compte garde l'heure, jamais ce qu'il a écrit
-const contenu=()=>JSON.stringify({c:{...C,pen:C.pen?.map(({m,...x})=>x)},m:moi?{k:moi.k,n:moi.n,o:moi.o,non:moi.non}:undefined});
+const contenu=()=>JSON.stringify({c:C,m:moi?{k:moi.k,n:moi.n,o:moi.o,non:moi.non}:undefined});
 const reunir=c=>{const ok=remettre(JSON.stringify(c));info='';if(ok)sauver();return ok};
 async function parler(u,o){const a=new AbortController,m=setTimeout(()=>a.abort(),25000);try{const r=await fetch(u,{credentials:'omit',signal:a.signal,...o});let x={};try{x=await r.json()}catch{}return{ok:r.ok,s:r.status,x,non:r.ok?'':(/^[A-Z_]+/.exec(x.error?.message)||[])[0]||x.error?.status||'panne'}}catch{return{s:0,x:{},non:'panne'}}finally{clearTimeout(m)}}
 const compteG=(q,c)=>parler(`${COMPTES}${q}?key=${FB.k}`,{method:'POST',headers:{'Content-Type':'application/json','X-Firebase-Locale':'fr'},body:JSON.stringify(c)});
@@ -2123,7 +2207,7 @@ async function copierC(voirLa,entre){
         if(K.z)garderK({...K,t:T,o});
         else if(!plein||pareil||entre&&d.c.depart&&debute()){
           if(pareil&&T===K.t){non='';break}
-          const seul=!plein||pareil,x=propre(d.c);if(!x)break;const mots=new Map((C.pen||[]).map(z=>[z.id,z.m]));x.pen?.forEach(z=>z.m||=mots.get(z.id)||'');C=x;sauver();retenir(null);poserMoi(d.m,seul);neuf=true;
+          const seul=!plein||pareil,x=propre(d.c);if(!x)break;C=x;sauver();retenir(null);poserMoi(d.m,seul);neuf=true;
           garderK({...K,t:T,o,v:await empreinte(contenu()),a:Date.now()});non='';break;
         }else{if(!reunir(d.c))break;poserMoi(d.m);neuf=true;garderK({...K,t:T,o});continue}
       }
@@ -2270,14 +2354,14 @@ async function reprendre(b){
   retenir(null);premier=false;sous=[];vue='accueil';proposerCompte();voir();scrollTo(0,0);$('dit').textContent='Tes chiffres sont de retour.';poster();
 }
 
-const REGL=/^(parametres|compte|mail|adresse|suppression|fichier|avis|effacer|installer|nom|avatar|visible|rejoindre|avance|rappels|personne)$/;
+const REGL=/^(parametres|compte|mail|adresse|suppression|fichier|avis|effacer|installer|nom|avatar|visible|rejoindre|avance|rappels|personne|binome|engage)$/;
 let tN=0;
 $('amb').innerHTML='<i></i><i></i>'+Array.from({length:16},(_,i)=>`<b style="--x:${(i*37+11)%100}%;--d:${[3,4,6,3,5][i%5]}px;--o:${[.5,.35,.6,.42][i%4]};--t:${13+i*7%11}s;--r:${-(i*5%19)}s;--y:${(i*23%60)-30}px"></b>`).join('');
 function voir(){
   if(/^(suppression|mail|adresse)$/.test(vue)&&(!K||K.ko))vue='compte';if(vue!=='oubli')envoye=false;if(vue==='rappels'&&!rapOk())vue='parametres';
-  if(vue==='seance'&&!sea)vue='recentrage';if(vue==='pensee'&&!(C.pen||[]).some(x=>x.id===penI))vue='accueil';if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';if(!moi&&/^(nom|visible|ville)$/.test(vue)||moi&&/^(rejoindre|avance)$/.test(vue)){vue='classement';sous=[];cleD=false}
+  if(vue==='seance'&&!sea)vue='recentrage';if(vue==='binome'&&!binOk())vue='parametres';if(vue==='engage'&&!monB())vue=binOk()?'binome':'accueil';if(vue==='soutien'&&(!monB()?.al||monB().al.moi))vue='accueil';if(vue==='pensee'&&!(C.pen||[]).some(x=>x.id===penI))vue='accueil';if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';if(!moi&&/^(nom|visible|ville)$/.test(vue)||moi&&/^(rejoindre|avance)$/.test(vue)){vue='classement';sous=[];cleD=false}
   const e=aide?'aide':!plusTard?'poser':!C.depart&&!/^(reprise|connexion|oubli|ancienne)$/.test(vue)?avOk(C.av)?'depart':'choix':vue,onglet=(/^(accueil|calendrier|recentrage|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=/^(calendrier|recentrage|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
-  app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,ville:villeV,depart:departV,record:recordV,cause,accueil,envie:pendant,matin:checkin,soir:checkin,complet,calendrier,pensee:penseeV,recentrage:recentrageV,seance:seanceV,seancefin:seancefinV,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,rejoindre:rejoindreV,avance:avanceV,rappels:rappelsV,personne:personneV,ancienne:ancienneV}[e]();
+  app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,ville:villeV,depart:departV,record:recordV,cause,accueil,envie:pendant,matin:checkin,soir:checkin,complet,calendrier,pensee:penseeV,recentrage:recentrageV,seance:seanceV,seancefin:seancefinV,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,rejoindre:rejoindreV,avance:avanceV,rappels:rappelsV,personne:personneV,binome:binomeV,engage:engageV,soutien:soutienV,ancienne:ancienneV}[e]();
   app.className=/^(accueil|calendrier|recentrage|partage|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli|choix|ancienne)$/.test(e)||REGL.test(e)?'':'plein';
   document.body.toggleAttribute('data-fige',!app.querySelector('[data-foc]')&&!/^(calendrier|recentrage|objectifs|classement|aide|affichage|reprise|connexion|oubli|choix|ancienne)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
   $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['recentrage','souf','Recentrage'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':a==='classement'&&duNeuf()?' class="pt"':''}>${ic(i)}${t}</button>`).join('');
@@ -2336,11 +2420,19 @@ function gagner(l){
   const L=Math.max(0,...series().avant),s0=series().now;l.forEach(k=>C.jours[k]=1);const s=series().now,E=MES.s[0].filter(x=>x>1&&x>s0&&x<=s).pop();
   navigator.vibrate?.(18);fait={a:Date.now(),plus:Math.min(l.length,30),dit:L&&s0<=L&&s>L?'Tu viens de battre ton record.':E?`${E} jours d'affilée.`:`${pl(l.length,'jour')} de plus.`};
 }
+// Son envie est passée : son binôme l'apprend. Après une rechute, rien ne part
+const finA=()=>{const a=monB()?.al;if(a?.moi&&ouvreA(a))binC('passee')};
 const actes={
   ouiR(b){const k=b.dataset.v;hR[k]=hR[k]?0:derR[k];if(rap)changerRap()},
   rappeler(){activerRap();return'rien'},couper(){couperRap();return'rien'},
   ouvre(b){sous.push([vue,scrollY]);vue=b.dataset.v;if(vue==='nom'){saisi=moi.n;const s=moi.l.find(x=>x.moi)||{};bioS=s.b||'';avC=codeA(s)}if(vue==='avatar')avC=monAv();if(vue==='personne')wP=prv?prv.w:1;if(vue==='ville')allume=true;premier=false;fait=null;coches=null;return'haut'},
   revient(){return reculer()},
+  soutien(){vue='soutien';return'haut'},prevB(){binC('prevenir')},repB(b){binC('repondre',{r:+b.dataset.v})},
+  demB(b){if(vue!=='binome'){sous.push([vue,scrollY]);vue='binome'}binC('demander',{p:b.dataset.v});return'haut'},
+  ouiB(b){binC('oui',{p:b.dataset.v})},nonB(b){binC('non',{p:b.dataset.v})},annB(){binC('annuler')},
+  finB(){if(sur!=='finB'){sur='finB';return'garde'}binC('finir')},
+  engage(b){binC('engager',{v:lunB()+':'+b.dataset.v});return reculer()},
+  faitE(b){const e=litE(monB()?.g);if(e)binC('engager',{v:`${e.l}:${e.n}:${b.dataset.v}`})},
   voieP(b){wP=+b.dataset.v;document.querySelectorAll('[data-a=voieP]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===wP));return'rien'},
   noterP(){const n=$('prvn').value.trim(),t=numP($('prvt').value);
     if(!n||!t){info=['prv',n?'Vérifie son numéro.':'Écris son prénom.'];$(n?'prvt':'prvn').focus();return'rien'}
@@ -2424,7 +2516,7 @@ const actes={
   resonner(){jouer(sea.s,true);eveil();setTimeout(()=>{if(vue==='seance')voir()},400)},
   arreter(){arr=true},continuer(){arr=false},stop(){const m=faitesR();if(m){terminer(m);return}const e=sea.e&&vive(cours());poserS(null);taire();vue=e?'envie':'recentrage';return'haut'},
   envie(){const c=cours();if(!vive(c)){if(c)c.s='oubli';C.e.push({id:uid(),t:Date.now(),k:'envie',s:'cours',note:''})}fait=null;coches=null;vue='envie';return'haut'},
-  passee(){const c=cours();if(!c)return;const a=atteints(),v=vive(c);c.s='passee';if(v)c.f=Date.now();const d=v?c.f-c.t:0,n=C.e.filter(passe).length,e=nouveau(a,'v');if(e)return fete(e);
+  passee(){const c=cours();if(!c)return;finA();const a=atteints(),v=vive(c);c.s='passee';if(v)c.f=Date.now();const d=v?c.f-c.t:0,n=C.e.filter(passe).length,e=nouveau(a,'v');if(e)return fete(e);
     vue='accueil';fait={a:0,dit:`${d>=6e4&&d<=2*H?`Passée en ${Math.round(d/6e4)} min.`:'C\'est noté.'} ${n>1?`Tu as laissé passer ${n} envies.`:'C\'est la première que tu laisses passer ici.'}`};return'haut'},
   rechute(){if(fait?.r&&Date.now()-fait.a<2500)return'rien';but=null;const c=cours();sansS(cle(c?c.t:Date.now()));if(c){c.s='rechute';c.q=Date.now();if(vive(c))c.t2=Date.now()}else C.e.push({id:uid(),t:Date.now(),k:'rechute',s:'',note:'',q:Date.now()});
     vue='cause';gestes='';tranche=undefined;coches=null;fait={r:1,a:Date.now(),dit:'C\'est noté.'+restent()};return'haut'},
@@ -2435,15 +2527,15 @@ const actes={
   passer(){return repondu()},
   repondre(){fait=null;gestes='';tranche=undefined;vue='cause';return'haut'},
   detail(b){const[i,k]=b.dataset.v.split(':'),x=C.e.find(x=>x.id===i);if(!x)return'rien';delete x.q;const g=x.g||'';x.g=range(g.includes(k)?g.replace(k,''):g+k)},
-  erreur(){const c=cours();if(c)C.e=C.e.filter(x=>x!==c);vue='accueil';return'haut'},
+  erreur(){finA();const c=cours();if(c)C.e=C.e.filter(x=>x!==c);vue='accueil';return'haut'},
   annuler(){if(!dernier)return'rien';C=propre(JSON.parse(dernier.avant));fait=null;info=['annule','C\'est annulé.']},
   modif(){modif=modif?0:Date.now()},
   mois(b){const v=b.dataset.v,x=midi(mois+'-01');modif=0;if(v.length>2)mois=v;else{x.setMonth(x.getMonth()+ +v);mois=cle(+x).slice(0,7)}sel=mois===auj().slice(0,7)?auj():' '},
   sel(b){sel=b.dataset.v;modif=0;requestAnimationFrame(()=>$('fj')?.scrollIntoView({block:'nearest',behavior:calme.matches?'auto':'smooth'}))},
   met(b){const v=b.dataset.v,R=rechutes();sansS(sel);if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee',g:undefined,q:undefined}]:[]);delete C.jours[sel];
     if(v==='o')C.jours[sel]=1;if(v==='r'&&!R.has(sel))C.e.push({id:uid(),t:+midi(sel),k:'rechute',s:'',note:'',sh:true,...(sel===auj()?{t2:Date.now()}:{})});if(v&&sel<C.depart)C.depart=sel},
-  pensee(){penA=atteints();penI=uid();C.pen=[...C.pen||[],{id:penI,t:Date.now(),m:''}];fait=null;coches=null;vue='pensee';return'haut'},
-  penvu(){const e=penA&&nouveau(penA,'p');penA=null;document.activeElement?.blur?.();if(e)return fete(e);vue='accueil';return'haut'},
+  pensee(){penA=atteints();penI=uid();C.pen=[...C.pen||[],{id:penI,t:Date.now()}];fait=null;coches=null;vue='pensee';return'haut'},
+  penvu(){const e=penA&&nouveau(penA,'p');penA=null;if(e)return fete(e);vue='accueil';return'haut'},
   supprp(b){const i=b.dataset.v;if(sur!==i){sur=i;return'garde'}C.pen=C.pen.filter(x=>x.id!==i);if(!C.pen.length)delete C.pen},
   toutp(){toutP=!toutP},
   suppr(b){const i=b.dataset.v;if(sur!==i){sur=i;return'garde'}C.e=C.e.filter(x=>x.id!==i)},
@@ -2476,7 +2568,7 @@ function remettre(t){
   let r=null;try{r=propre(JSON.parse(t))}catch{}if(!r)return false;
   const a=new Set(C.e.map(x=>x.id)),q=[C.record,r.record].filter(Number.isInteger),dep=[C.depart,r.depart].filter(Boolean).sort()[0]||'';
   const rits={...r.rit,...C.rit};for(const k in rits)rits[k]={...r.rit?.[k],...C.rit?.[k]};
-  C={...r,...C,...(r.tro||C.tro?{tro:{...r.tro,...C.tro}}:{}),rit:Object.keys(rits).length?rits:undefined,depart:dep,jours:{...r.jours,...C.jours},debut:Math.min(C.debut,r.debut),record:q.length?Math.max(...q):undefined,recordA:((r.record||0)>(C.record||0)?r.recordA:C.recordA||(r.record===C.record?r.recordA:''))||'',plan:C.plan||r.plan||null,e:[...C.e,...r.e.filter(x=>!a.has(x.id))],...Object.fromEntries(['pen','rec'].map(k=>{const l=C[k]||[],a=new Set(l.map(x=>x.id)),ma=new Map((r[k]||[]).map(x=>[x.id,x.m])),u=[...l.map(x=>x.m===''&&ma.get(x.id)?{...x,m:ma.get(x.id)}:x),...(r[k]||[]).filter(x=>!a.has(x.id))];return[k,u.length?u:undefined]}))};
+  C={...r,...C,...(r.tro||C.tro?{tro:{...r.tro,...C.tro}}:{}),rit:Object.keys(rits).length?rits:undefined,depart:dep,jours:{...r.jours,...C.jours},debut:Math.min(C.debut,r.debut),record:q.length?Math.max(...q):undefined,recordA:((r.record||0)>(C.record||0)?r.recordA:C.recordA||(r.record===C.record?r.recordA:''))||'',plan:C.plan||r.plan||null,e:[...C.e,...r.e.filter(x=>!a.has(x.id))],...Object.fromEntries(['pen','rec'].map(k=>{const l=C[k]||[],a=new Set(l.map(x=>x.id)),u=[...l,...(r[k]||[]).filter(x=>!a.has(x.id))];return[k,u.length?u:undefined]}))};
   info=['sauve','Tes notes et tes jours sont en place.'];return true;
 }
 document.addEventListener('click',e=>{
@@ -2493,8 +2585,6 @@ document.addEventListener('click',e=>{
   }
   if(info)dire(...info);
 });
-document.addEventListener('input',e=>{if(e.target.id!=='penm')return;const x=(C.pen||[]).find(x=>x.id===penI);if(x){x.m=mot(e.target.value,60);sauver();if(!demo)bientot()}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='penm'){e.preventDefault();document.querySelector('[data-a=penvu]').click()}});
 // Il écrit son record : le cadran se remplit sous ses yeux
 document.addEventListener('input',e=>{if(e.target.id==='nomc'){saisi=e.target.value.trim();const b=document.querySelector('.moi .qui b,.scn>b');if(b)b.textContent=saisi||'Ton nom'}else if(e.target.id==='bioc')bioS=e.target.value});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const f=e.target.closest('#fcompte');if(f&&e.target.id!=='nomc')return;const s=e.target.id==='nomc'&&(f?$('mel'):$('bioc'));if(s){e.preventDefault();s.focus()}else if(/^(nomc|bioc)$/.test(e.target.id)){e.preventDefault();document.querySelector('button[data-a="rejoindre"]').click()}});
@@ -2512,7 +2602,7 @@ document.addEventListener('change',async e=>{
   if(!remettre(t))return dire('sauve','Ce fichier n\'est pas une copie de tes chiffres.');sauver();bientot();const y=scrollY;voir();scrollTo(0,y);dire(...info);
 });
 // Il revient dans l'outil : une envie en cours s'ouvre tout de suite sur son chrono
-const revenir=()=>{if(sea){eveil();if(!finirS()&&vue!=='seance'){vue='seance';voir()}return}if(/^(pensee|seancefin)$/.test(vue))return;if(/^(bilan|palier|reprise|connexion|oubli|record)$/.test(vue)||REGL.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;pose=false;if(vue==='complet'||/^(matin|soir)$/.test(vue)&&(vue!==moment()||ck?.k!==auj()))vue='accueil';if(vive(cours()))vue='envie';else if(auto());else if(ancienneDue());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(vue==='accueil')ouvreR();voir();ouvrir()};
+const revenir=()=>{if(sea){eveil();if(!finirS()&&vue!=='seance'){vue='seance';voir()}return}if(/^(pensee|seancefin|soutien)$/.test(vue))return;if(/^(bilan|palier|reprise|connexion|oubli|record)$/.test(vue)||REGL.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;pose=false;if(vue==='complet'||/^(matin|soir)$/.test(vue)&&(vue!==moment()||ck?.k!==auj()))vue='accueil';if(vive(cours()))vue='envie';else if(auto());else if(ancienneDue());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(vue==='accueil')ouvreR();voir();ouvrir()};
 document.addEventListener('visibilitychange',()=>{animer();scener();if(!document.hidden&&vue!=='pensee'&&!document.activeElement?.matches('textarea,input')){revenir();aJour();poster();bientotC(1500,true);verifier();verifierRap()}else if(document.hidden&&K){clearTimeout(minC);copierC()}});
 // Le téléphone garde la page ouverte des jours : si le site a une version plus récente, elle se charge toute seule. Une seule tentative par version, jamais au milieu d'une saisie. Ses chiffres sont déjà enregistrés
 const ver=t=>/<meta name="version" content="(\w+)">/.exec(t)?.[1];
