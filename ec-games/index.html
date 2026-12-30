@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="83e88920ff">
+<meta name="version" content="8174c7abc8">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -332,6 +332,15 @@ button.t.fcl{width:100%;text-align:left;color:inherit}
 .souf .av{width:46%}.souf p{text-align:center;color:#c4c7ce;font-size:calc(var(--w)*.075);line-height:1.1}.souf strong{display:block;color:#fff;font:700 condensed calc(var(--w)*.26)/1 Archivo,system-ui,sans-serif}
 .penz,.sean{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%;text-align:center}
 .penz h1{font-size:24px;line-height:1.25;animation:venir 1.4s 3.2s ease-out backwards}@keyframes venir{from{opacity:0;transform:translateY(8px)}}
+/* Après une pensée : 3 respirations. Le point de lumière, c'est sa pensée : il s'éloigne à chaque expiration et disparaît à la dernière. --p : le temps déjà passé, pour reprendre au bon endroit si la page se redessine */
+.pen3{--d:calc(2.6s - var(--p,0ms))}.pen3 .souf>i{animation-delay:var(--d);animation-fill-mode:backwards}.pen3 .souf>i:nth-child(2){animation-delay:calc(var(--d) + .18s)}.pen3 .souf>i:nth-child(3){animation-delay:calc(var(--d) + .36s)}
+.pen3 .lum{position:absolute;z-index:2;left:50%;top:50%;width:calc(var(--w)*.46);aspect-ratio:1;margin:calc(var(--w)*-.23);opacity:0;pointer-events:none;animation:lum 30s var(--d) both}
+.pen3 .lum b{display:block;height:100%;border-radius:50%;background:radial-gradient(closest-side,#fff 0 15%,rgb(255 255 255/.6) 22%,rgb(var(--lueur)/.42) 40%,rgb(var(--lueur)/.13) 68%,transparent);animation:naitre 2.2s calc(var(--d) - 2.3s) cubic-bezier(.2,.7,.3,1) backwards,flotte 3.7s ease-in-out infinite alternate}
+@keyframes naitre{from{opacity:0;transform:scale(.2)}}@keyframes flotte{from{translate:-3% 4%}40%{translate:4% -2%}to{translate:1% -6%}}
+@keyframes lum{0%,13.3%{opacity:1;transform:translate(0,calc(var(--w)*-.25));animation-timing-function:cubic-bezier(.45,0,.35,1)}33.3%{opacity:.85;transform:translate(calc(var(--w)*.15),calc(var(--w)*-.4)) scale(.8);animation-timing-function:ease-in-out}46.6%{opacity:.85;transform:translate(calc(var(--w)*.12),calc(var(--w)*-.42)) scale(.8);animation-timing-function:cubic-bezier(.45,0,.35,1)}66.6%{opacity:.55;transform:translate(calc(var(--w)*-.09),calc(var(--w)*-.62)) scale(.52);animation-timing-function:ease-in-out}80%{opacity:.55;transform:translate(calc(var(--w)*-.07),calc(var(--w)*-.64)) scale(.52);animation-timing-function:cubic-bezier(.45,0,.35,1)}100%{opacity:0;transform:translate(calc(var(--w)*.06),calc(var(--w)*-.86)) scale(.2)}}
+.penz.pen3 h1{display:grid;place-items:center;width:100%;min-height:2.5em;margin-top:6px;font-size:27px;animation:none}.pen3 h1 span{grid-area:1/1;opacity:0;animation:3s calc(var(--d) - 2.6s) both mot1}.pen3 h1 .ins,.pen3 h1 .exp{animation:dit2 10s var(--d) 3 both}.pen3 h1 .exp{animation-name:dit3}.pen3 h1 span:last-child{font-size:25px;animation:mot4 1.4s calc(var(--d) + 30s) ease-out both}
+@keyframes mot1{0%,100%{opacity:0}14%,78%{opacity:1}}@keyframes mot4{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pen3+.pile .fort{animation:clair 1s calc(2.6s - var(--p,0ms) + 30s) backwards}@keyframes clair{from{background:var(--plan2);color:#fff}}
 .sean h1{font-size:26px}.sean .g{max-width:320px;font-size:17px}
 .rece{display:grid;justify-items:center;gap:8px}.rece .choix{width:100%;margin-top:6px}.rece .choix button{min-height:48px;padding:6px 1px;font-size:min(16px,4.4vw)}.rece .choix button:disabled{opacity:.35}.rece .b{width:100%;margin-top:12px;min-height:58px}.rece .lien{min-height:40px}
 .semr{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;width:100%;margin:12px 0 0;padding:0;list-style:none}
@@ -1314,9 +1323,16 @@ function pendant(){
 }
 
 // Une pensée lui est venue : dès qu'il touche, c'est noté, sans dire laquelle, et il revient à ce qu'il faisait
-let penI='',penA=null,supP=false,toutP=false;
+let penI='',penA=null,penV=0,supP=false,toutP=false;
 const souffle=(w,z='')=>`<div class="souf" style="--w:${w}"><i></i><i></i><i></i>${z}</div>`;
-const penseeV=()=>`${fermer('Revenir à l\'accueil')}<div class="penz">${souffle('min(52vw,27vh,220px)',dessin(monAv(),maMatiere()))}<h1>C'est noté.<br>Reviens à ce que tu faisais.</h1></div>
+const penseeV=()=>calme.matches?penseeC():pensee3();
+function pensee3(){
+  const p=`--p:${Math.max(0,Date.now()-((C.pen||[]).find(x=>x.id===penI)?.t||0))}ms`;
+  return`${fermer('Revenir à l\'accueil')}<div class="penz pen3" style="${p}">${souffle('min(66vw,32vh,276px)',dessin(monAv(),maMatiere())+'<span class="lum"><b></b></span>')}<h1 aria-label="C'est noté. Respire 3 fois, puis reviens à ce que tu faisais."><span>C'est noté.</span><span class="ins">Inspire</span><span class="exp">Expire</span><span>Reviens à ce que tu faisais.</span></h1></div>
+  <div class="pile" style="${p}"><button class="b fort" data-a="penvu">C'est bon</button><button class="b" data-a="envie">J'ai une envie</button></div>`;
+}
+// Réglage « réduire les animations » du téléphone : l'écran simple, sans respiration
+const penseeC=()=>`${fermer('Revenir à l\'accueil')}<div class="penz">${souffle('min(52vw,27vh,220px)',dessin(monAv(),maMatiere()))}<h1>C'est noté.<br>Reviens à ce que tu faisais.</h1></div>
   <div class="pile"><button class="b fort" data-a="penvu">C'est bon</button><button class="b" data-a="envie">J'ai une envie</button></div>`;
 // Le suivi, dans le calendrier du mois en cours : 7 jours contre les 7 d'avant et le moment où elles viennent
 const MOMP=[['Le matin',5,12],['L\'après-midi',12,18],['Le soir',18,23],['La nuit',23,29]];
@@ -1477,7 +1493,8 @@ let lecteur=null,veille=null;
 const sonne=()=>!!lecteur&&!lecteur.paused&&lecteur.loop;
 function jouer(k,b){try{lecteur||=new Audio;lecteur.src=sonsF(k);lecteur.loop=b;lecteur.play().catch(()=>{});lecteur.ontimeupdate=finirS;if(navigator.mediaSession&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:'Recentrage',artist:'EC GAMES'})}catch{}}
 const taire=()=>{try{lecteur?.pause()}catch{}};
-const eveil=async()=>{try{if(sea&&!veille&&navigator.wakeLock&&!document.hidden){veille=await navigator.wakeLock.request('screen');veille.onrelease=()=>veille=null}}catch{}};
+// L'écran reste allumé pendant une séance, et le temps des 3 respirations
+const eveil=async()=>{try{if((sea||vue==='pensee')&&!veille&&navigator.wakeLock&&!document.hidden){veille=await navigator.wakeLock.request('screen');veille.onrelease=()=>veille=null}}catch{}};
 const poserS=x=>{sea=x;arr=false;try{x?localStorage.setItem(SEAK,JSON.stringify(x)):localStorage.removeItem(SEAK)}catch{}if(!x){veille?.release?.().catch?.(()=>{})}};
 function lancerR(d,s,e,z){poserS({id:uid(),t:Date.now()+INS,d,s,...e?{e:1}:{},...z?{z:1}:{}});jouer(s==='s'?'g':s,s!=='s');eveil();vue='seance'}
 const reglerR=()=>{try{localStorage.setItem(RECK,JSON.stringify(rg))}catch{}};
@@ -2605,7 +2622,7 @@ const actes={
   sel(b){sel=b.dataset.v;modif=0;requestAnimationFrame(()=>$('fj')?.scrollIntoView({block:'nearest',behavior:calme.matches?'auto':'smooth'}))},
   met(b){const v=b.dataset.v,R=rechutes();sansS(sel);if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee',g:undefined,q:undefined}]:[]);delete C.jours[sel];
     if(v==='o')C.jours[sel]=1;if(v==='r'&&!R.has(sel))C.e.push({id:uid(),t:+midi(sel),k:'rechute',s:'',note:'',sh:true,...(sel===auj()?{t2:Date.now()}:{})});if(v&&sel<C.depart)C.depart=sel},
-  pensee(){penA=atteints();penI=uid();C.pen=[...C.pen||[],{id:penI,t:Date.now()}];fait=null;coches=null;vue='pensee';return'haut'},
+  pensee(){penA=atteints();penI=uid();C.pen=[...C.pen||[],{id:penI,t:Date.now()}];fait=null;coches=null;vue='pensee';eveil();clearTimeout(penV);penV=setTimeout(()=>{if(!sea)veille?.release?.().catch?.(()=>{})},35e3);return'haut'},
   penvu(){const e=penA&&nouveau(penA,'p');penA=null;if(e)return fete(e);vue='accueil';return'haut'},
   supprp(b){const i=b.dataset.v;if(sur!==i){sur=i;return'garde'}C.pen=C.pen.filter(x=>x.id!==i);if(!C.pen.length)delete C.pen},
   toutp(){toutP=!toutP},
