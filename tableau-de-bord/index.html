@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="ef974e3cdd">
+<meta name="version" content="763a5d13c3">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1083,7 +1083,9 @@ const finR=x=>x.t2||(x.sh?new Date(plus(cle(x.t),1)+'T00:00').getTime():x.t);
 const depuis=()=>Math.max(...C.e.filter(rech).map(finR));
 const heures=S=>{const h=Math.floor((Date.now()-depuis())/H);return S.now>2||!(h>=0&&h<96)?-1:h};
 // Le départ de sa série en cours, à la seconde. Si ses jours notés et l'horloge ne disent pas la même chose (anciennes notes, jour effacé), ses jours notés gagnent
-const debutSerie=S=>{const d=depuis(),j=Math.floor((Date.now()-d)/(24*H));return Number.isFinite(d)&&Math.abs(j-S.now-attente().length)<2?d:new Date(auj()+'T04:00')-S.now*24*H};
+// Les jours finis depuis un départ : le jour de la rechute et la journée en cours n'y sont pas, comme dans ses jours notés. Un départ à 4 h pile est le début de son premier jour
+const joursFinis=d=>Number.isFinite(d)?Math.max(0,Math.round((midi(auj())-midi(cle(d-1)))/(24*H))-1):0;
+const debutSerie=S=>{const d=depuis();return Number.isFinite(d)&&joursFinis(d)===S.now+attente().length-(C.jours[auj()]&&S.now?1:0)?d:new Date(auj()+'T04:00')-S.now*24*H};
 const duree=(ms,sj)=>{const s=Math.max(0,Math.floor(ms/1000)),j=Math.floor(s/86400),h=Math.floor(s/3600)%24;return`${j&&!sj?j+' j ':''}${j||h?h+' h ':''}${Math.floor(s/60)%60} min ${deux(s%60)} s`};
 // Tant que son total est à 0, le tableau de bord compte en heures : il voit son chiffre monter dès le premier jour
 const debutH=()=>total()?-1:heures(series());
@@ -1482,15 +1484,15 @@ async function compter1(){let ok=false;try{combien=(await(await fetch(BASE,{cred
 const direCombien=()=>combien>2?`${combien} hommes<br>y sont déjà`:'Vois où en sont<br>les autres';
 const tps=ms=>{const s=Math.max(0,Math.floor(ms/1000)),j=Math.floor(s/86400),h=Math.floor(s/3600)%24,m=Math.floor(s/60)%60;return j?`${j} j ${h} h ${deux(m)} min`:h?`${h} h ${deux(m)} min`:`${m} min`};
 // Les groupes : on y monte avec ses propres jours, on n'en descend qu'avec une rechute
-const GROUPES=[3,7,21,30,90,180,365],MARCHES=GROUPES.slice(1),joursC=x=>Math.max(0,Math.floor((Date.now()-x.d)/864e5));
+const GROUPES=[3,7,21,30,90,180,365],MARCHES=GROUPES.slice(1),joursC=x=>x.moi?series().now:joursFinis(+x.d);
 const groupe=j=>GROUPES.filter(x=>x<=j).pop()||0,suivant=j=>GROUPES.find(x=>x>j)||(Math.floor(j/365)+1)*365;
-const partG=x=>{const j=(Date.now()-x.d)/864e5,b=suivant(Math.floor(j)),a=b>365?b-365:groupe(j);return Math.max(.02,Math.min(1,(j-a)/(b-a)))};
+const partG=x=>{const j=joursC(x)+Math.min(.99,Math.max(0,(Date.now()-new Date(auj()+'T04:00'))/864e5)),b=suivant(Math.floor(j)),a=b>365?b-365:groupe(j);return Math.max(.02,Math.min(1,(j-a)/(b-a)))};
 const EC='<svg class="ec" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 2 4 14h6.500L9 22l10-12.500h-6.800z"/></svg>';
 const anneau=x=>{const L=Math.PI*34.5,p=c=>`<circle cx="27" cy="27" r="23" ${c}/>`,j=joursC(x);return`<span class="ann"><svg viewBox="0 0 54 54" aria-hidden="true"><g transform="rotate(135 27 27)">${p(`stroke-dasharray="${L} 999"`)}${p(`class="v" stroke-dasharray="${L*partG(x)} 999"`)}</g></svg><u${j>99?' class="gros"':''}>${j}</u></span>`};
 const dejaE=()=>moi?.eJ===new Date().toDateString()?moi.e||[]:[];
 function ligneC(x,i=0,nomme=''){
   const j=joursC(x),r=x.M===ceMois()?x.r:0,n=suivant(j),t=nomme||!x.p?'div':'button',f=+x.f||0;
-  return`<${t} class="m${x.moi?' moi':''}"${t==='button'?` data-a="lui" data-v="${esc(x.p)}"`:''} style="--i:${i}">${anneau(x)}<span class="qui"><b>${esc(nomme||x.n)}</b><small data-tps="${+x.d}">${tps(Date.now()-x.d)}</small><small>${x.moi&&!nomme?`Encore ${pl(n-j,'jour')} pour passer à ${n}`:r?pl(+r,'rechute')+' ce mois':'Aucune rechute ce mois'}</small></span>${nomme||!x.p||x.moi&&!f?'':`<span class="fo${dejaE().includes(x.p)?' x':''}" aria-label="${pl(f,'envoi')} de force">${EC}${f||''}</span>`}</${t}>`;
+  return`<${t} class="m${x.moi?' moi':''}"${t==='button'?` data-a="lui" data-v="${esc(x.p)}"`:''} style="--i:${i}">${anneau(x)}<span class="qui"><b>${esc(nomme||x.n)}</b>${j?`<small>${j>1?'jours':'jour'} d'affilée</small>`:`<small data-tps="${+x.d}">${tps(Date.now()-x.d)}</small>`}<small>${x.moi&&!nomme?`Encore ${pl(n-j,'jour')} pour passer à ${n}`:r?pl(+r,'rechute')+' ce mois':'Aucune rechute ce mois'}</small></span>${nomme||!x.p||x.moi&&!f?'':`<span class="fo${dejaE().includes(x.p)?' x':''}" aria-label="${pl(f,'envoi')} de force">${EC}${f||''}</span>`}</${t}>`;
 }
 // Son noyau : la force reçue plus celle qu'il a envoyée. Elle ne fait que monter, une rechute n'y change rien
 const NIVF=[1,5,10,20,30,60,100,150,220,300],forceT=x=>(+x?.f||0)+(+x?.fe||0),nivF=n=>NIVF.filter(q=>n>=q).length;
@@ -1585,9 +1587,11 @@ const avatar=(x,a='')=>dessin(codeA(x),matiere(x),x.moi?' moi':'',a);
 const monAv=()=>{const s=moi?.l.find(x=>x.moi),h=Math.floor(C.debut/1e3)%288;return aChoisi(s)?s.pv:avOk(C.av)?C.av:s?codeA(s):(h%24).toString(36)+Math.floor(h/24).toString(36)};
 const maMatiere=()=>matiere({d:debutSerie(series()),moi:1});
 const grilleA=n=>`<div class="gav" role="group" aria-label="Ton avatar">${DESSINS.map((t,i)=>{const d=LETA[i];return`<button data-a="avatar" data-v="${d}" aria-pressed="${avC[0]===d}" >${dessin(d+avC[1],n)}${t}</button>`}).join('')}</div>`;
-const gagnesM=x=>x.M===ceMois()?+x.m||0:0,medsM=x=>[...niveaux(x)].reduce((a,n)=>a+ +n,0);
+// Ses jours d'affilée avancent seuls, ses jours du mois arrivent quand il ouvre l'appli. Le mois n'affiche donc jamais moins que la part de sa série qui est dedans
+const auMoins=(x,n,k)=>x.moi?n:Math.max(n,Math.min(joursC(x),Math.max(0,Math.round((midi(auj())-midi(k))/864e5))));
+const gagnesM=x=>auMoins(x,x.M===ceMois()?+x.m||0:0,ceMois()+'-01'),medsM=x=>[...niveaux(x)].reduce((a,n)=>a+ +n,0);
 // Le classement de l'année : les jours gagnés depuis le 1er janvier, le premier en 2027. a : « année:jours ». Tant qu'un membre ne l'a pas envoyé, ses jours du mois comptent
-const AN0='2027',anC=()=>cetAn()<AN0?AN0:cetAn(),gagnesA=x=>{const[y,n]=String(x.a||'').split(':');return y===anC()?+n||0:x.M?.startsWith(anC())?+x.m||0:0};
+const AN0='2027',anC=()=>cetAn()<AN0?AN0:cetAn(),gagnesA=x=>{const[y,n]=String(x.a||'').split(':');return auMoins(x,y===anC()?+n||0:x.M?.startsWith(anC())?+x.m||0:0,anC()+'-01-01')};
 let per='m';const gagnesP=x=>per==='a'?gagnesA(x):gagnesM(x),parAn=l=>[...l].sort((a,b)=>gagnesA(b)-gagnesA(a)||a.d-b.d);
 const enOrdre=l=>[...l].sort((a,b)=>gagnesM(b)-gagnesM(a)||medsM(b)-medsM(a)||a.d-b.d);
 // Un fantôme voit le classement sans y être : la feuille le décide, jamais l'outil
@@ -1647,7 +1651,7 @@ const ligneN=([,x,t])=>`<div class="nw"><button ${versLui(x)}>${avatar(x)}<span>
 // L'escalier : une marche par palier, le nombre d'hommes dessus. Aussi lisible à 300 qu'à 10
 const surMarche=(L,p)=>L.filter(x=>(MARCHES.filter(q=>q<=joursC(x)).pop()||0)===p),nomP=p=>p?p+' jours':'Moins de 7 jours';
 const escalier=L=>`<div class="ou"><h2>Les grades du groupe</h2><span>jours d'affilée</span></div><div class="esc">${[0,...MARCHES].map((p,i)=>{const l=surMarche(L,p),m=l.find(x=>x.moi),x=m||[...l].sort((a,b)=>a.d-b.d)[0];return`<button data-a="marche" data-v="${p}" aria-pressed="${surM===p}" style="--i:${i}" class="mt${gradeN(p)}${m?' ici':''}"${x?'':' disabled'} aria-label="${nomP(p)} : ${pl(l.length,'homme')}">${x?avatar(x):''}<i>${l.length||''}</i><u>${p||'Départ'}</u></button>`}).join('')}</div>`;
-const ligneR=(x,n)=>{const j=joursC(x),r=per==='m'&&x.M===ceMois()?+x.r:0;return`<button class="rg mt${matiere(x)}${x.moi?' moi':''}" style="--w:${Math.min(n,9)}" ${versLui(x)}><span class="no">${n}</span>${avatar(x)}<span>${nomF(x)}<small>${j?`${pl(j,'jour')} d'affilée`:'Il repart aujourd\'hui'}${r&&j?`, ${pl(r,'rechute')}`:''}</small></span><strong>${gagnesP(x)}</strong></button>`};
+const ligneR=(x,n)=>{const j=joursC(x),r=per==='m'&&x.M===ceMois()?+x.r:0;return`<button class="rg mt${matiere(x)}${x.moi?' moi':''}" style="--w:${Math.min(n,9)}" ${versLui(x)}><span class="no">${n}</span>${avatar(x)}<span>${nomF(x)}<small>${j?`${pl(j,'jour')} d'affilée`:'Nouveau départ'}${r&&j?`, ${pl(r,'rechute')}`:''}</small></span><strong>${gagnesP(x)}</strong></button>`};
 function classement(){
   if(!moi)return floueV();
   const an=per==='a',L=an?parAn(tousC()):tousC(),bientotA=an&&cetAn()<AN0,ici=L.find(x=>x.moi),m=occupe,F=force(vu0),M=ceMois(),reste=an?Math.round((midi(anC()+'-12-31')-midi(auj()))/864e5):nbJours(M)-+auj().slice(8),nouv=nouvelles(L.filter(x=>!x.moi)).find(x=>!x[0]),T=surM===''?L:surMarche(L,surM),court=!toutL&&T.length>15,l=court?T.filter((x,i)=>i<10||x.moi):T;occupe=false;allume=m;
