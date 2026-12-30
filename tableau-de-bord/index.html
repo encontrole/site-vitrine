@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="12934e0150">
+<meta name="version" content="6ea51bc6c6">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -319,7 +319,7 @@ button:disabled{cursor:default}
 /* L'arrivée : le grand cadran s'allume, la question est posée dessus */
 #amb{position:fixed;z-index:-1;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(120% 420px at 50% 0,#202227,transparent) no-repeat}
 :is([data-e=depart],[data-e=record],[data-e=accueil],[data-e=matin],[data-e=soir],[data-e=complet]) #amb{background:radial-gradient(95% 52% at 50% 33%,rgb(var(--lueur)/.2),transparent)}
-#amb>*{display:none;position:absolute;border-radius:50%}[data-vit] #amb>*{display:block}
+#amb>*{display:none;position:absolute;border-radius:50%}#amb>canvas{inset:0;width:100%;height:100%;border-radius:0}[data-vit] #amb>*{display:block}
 #amb i{width:120vmax;height:120vmax;margin:-60vmax;background:radial-gradient(closest-side,rgb(var(--lueur)/.17),transparent)}
 #amb i:nth-child(1){left:8%;top:12%;animation:halo1 19s ease-in-out infinite alternate}
 #amb i:nth-child(2){left:96%;top:88%;animation:halo2 24s ease-in-out infinite alternate}
@@ -529,7 +529,7 @@ body[data-e=bilan],body[data-e=palier]{background:radial-gradient(90% 60% at 50%
 .cal .up:not(.deb)::before{left:50%}
 .cal .o>i,.cal .f>i{right:50%}
 .cal .deb::before{border-top-left-radius:20px;border-bottom-left-radius:20px;left:2px}.cal .fin::before{border-top-right-radius:20px;border-bottom-right-radius:20px;right:2px}
-.cal .up .av{--t:46px;z-index:1;margin:-3px 0;--tr:1}
+.cal .up .av{--t:46px;z-index:1;margin:-3px 0;--tr:1}.cal .f .av{box-shadow:0 0 0 2.5px var(--dl),0 0 20px 3px color-mix(in srgb,var(--gm) 55%,transparent)}
 .cal .up em{position:absolute;z-index:2;right:calc(50% - 27px);top:29px;min-width:20px;padding:0 4px;border-radius:10px;background:#0b0b0d;color:#fff;font-size:12px;font-style:normal;font-weight:650;line-height:18px;text-align:center}
 .cal .r>b,.cal .auj>b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-weight:600}
 .cal .r>b{background:#0b0b0d;box-shadow:inset 0 0 0 2px #6d7078;color:#c3c5ca}
@@ -638,21 +638,19 @@ html:has([data-e=classement]){overscroll-behavior-y:none}
 .mt7{--gl:#f3c9ff;--gm:#b650f5;--gd:#6317a6;--dl:#da92ff;--dm:#8f31d6;--dd:#440d78;--e:#fff}
 .av{--tr:0}.po .av,.tetep .av,.mon .av,.but1 .av,.pendant .av{--tr:1}.po .av,.tetep .av,.mon .av,.but1 .av{--lu:drop-shadow(0 0 3px var(--e))}.av.mt0{--lu:none!important}
 
-.ecg{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:14px 2px 0}.ecg h1{font-size:27px}.ecg p{color:var(--gris);font-size:15px;white-space:nowrap}
+.ecg{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0}.ecg p{color:var(--gris);font-size:15px;white-space:nowrap}
+.per{display:flex;gap:2px;padding:3px;border-radius:15px;background:rgb(255 255 255/.07)}.per button{min-height:42px;padding:0 15px;border-radius:12px;background:none;color:#c4c7ce;font-size:17px;font-weight:600}.per [aria-pressed=true]{background:#f1f2f4;color:#121316}
 .pod{--or:#f0c65c;--ar:#d3d9e2;--br:#cf8f5b;position:relative;display:grid;grid-template-columns:1fr 1.16fr 1fr;align-items:end;gap:7px;margin:20px 0 0}
-/* La salle du podium : trois faisceaux qui balaient doucement, de la brume, de la poussière dorée. Derrière, jamais devant */
+/* La salle du podium : trois faisceaux qui bougent sans jamais refaire le même trajet (animer), de la brume. Derrière, jamais devant */
 .salle{--h:calc(8px + env(safe-area-inset-top));position:relative;isolation:isolate;margin:calc(-1*var(--h)) -20px 0;padding:calc(var(--h) + .1px) 20px 0;overflow:clip}
 .sal{position:absolute;z-index:-1;inset:0;pointer-events:none;-webkit-mask:linear-gradient(#000 calc(100% - 78px),transparent calc(100% - 4px));mask:linear-gradient(#000 calc(100% - 78px),transparent calc(100% - 4px))}
 .sal svg{position:absolute;left:50%;bottom:0;width:max(100%,430px);height:auto;transform:translateX(-50%)}
-.sal i{position:absolute;left:50%;top:-70px;width:360px;height:calc(100% + 60px);margin-left:-180px;transform-origin:50% 0;background:conic-gradient(from 156deg at 50% 0,transparent,rgb(255 222 160/.2) 13deg,rgb(255 236 200/.5) 24deg,rgb(255 222 160/.2) 35deg,transparent 48deg);-webkit-mask:linear-gradient(#000 18%,transparent 96%);mask:linear-gradient(#000 18%,transparent 96%);animation:faisc 31s ease-in-out infinite alternate}
+.sal i{position:absolute;left:50%;top:-70px;width:360px;height:calc(100% + 60px);margin-left:-180px;transform-origin:50% 0;background:conic-gradient(from 156deg at 50% 0,transparent,rgb(255 222 160/.2) 13deg,rgb(255 236 200/.5) 24deg,rgb(255 222 160/.2) 35deg,transparent 48deg);-webkit-mask:linear-gradient(#000 18%,transparent 96%);mask:linear-gradient(#000 18%,transparent 96%);transform:rotate(var(--a,0deg))}
 .sal i:nth-of-type(2),.sal i:nth-of-type(3){background:conic-gradient(from 160deg at 50% 0,transparent,rgb(196 212 245/.12) 11deg,rgb(214 226 250/.27) 20deg,rgb(196 212 245/.12) 29deg,transparent 40deg)}
-.sal i:nth-of-type(2){left:9%;--a:-19deg;--z:-6deg;animation-duration:37s}.sal i:nth-of-type(3){left:91%;--a:19deg;--z:6deg;animation-duration:43s}
-@keyframes faisc{from{transform:rotate(var(--a,-2.5deg))}to{transform:rotate(var(--z,2.5deg))}}
+.sal i:nth-of-type(2){left:9%;--a:-12deg}.sal i:nth-of-type(3){left:91%;--a:12deg}
 .sal u{position:absolute;left:-40%;bottom:-24px;width:180%;height:120px;background:radial-gradient(closest-side at 28% 60%,rgb(170 182 205/.2),transparent),radial-gradient(closest-side at 66% 55%,rgb(220 200 150/.16),transparent);animation:brume 53s ease-in-out infinite alternate}
 .sal u+u{bottom:20px;opacity:.6;animation-duration:67s;animation-direction:alternate-reverse}
 @keyframes brume{from{transform:translateX(-13%)}to{transform:translateX(13%)}}
-.sal b{position:absolute;left:var(--x);bottom:var(--b);width:var(--d);height:var(--d);border-radius:50%;background:#ffe3a0;opacity:.12;animation:pouX var(--t) var(--r) ease-in-out infinite alternate,pouY calc(var(--t)*1.37) var(--r) ease-in-out infinite alternate,pouO calc(var(--t)*.61) var(--r) ease-in-out infinite alternate}
-@keyframes pouX{to{translate:var(--y) 0}}@keyframes pouY{to{transform:translateY(-70px)}}@keyframes pouO{to{opacity:.7}}
 [data-e=classement] #amb i{opacity:.5}[data-e=classement] #amb b{display:none}
 /* L'entrée : une seule fois par jour, et courte. Les autres fois, tout est là tout de suite. --av la reprend où elle en était si la page se redessine */
 .entre .po .so{animation:hisse .42s calc(var(--q)*1s + var(--av)) cubic-bezier(.2,.8,.2,1) backwards}
@@ -692,11 +690,11 @@ html:has([data-e=classement]){overscroll-behavior-y:none}
 .rg .no{color:var(--gris);font-size:16px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
 .rg b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;line-height:1.25}.rg small{display:block;color:var(--gris);font-size:14px}
 .rg strong{color:var(--gl);font-size:27px;font-stretch:75%;font-weight:700;font-variant-numeric:tabular-nums}
-.rg.moi{position:sticky;z-index:3;top:calc(8px + env(safe-area-inset-top));bottom:calc(61px + env(safe-area-inset-bottom));background:linear-gradient(rgb(var(--lueur)/.2),rgb(var(--lueur)/.2)),#14161a;box-shadow:inset 0 0 0 1.5px rgb(var(--lueur)/.75),0 6px 24px rgb(0 0 0/.55)}.rg.moi small,.rg.moi .no{color:#d2d4d9}
+.rg.moi{position:sticky;z-index:3;top:calc(8px + env(safe-area-inset-top));bottom:calc(58px + env(safe-area-inset-bottom));background:linear-gradient(rgb(var(--lueur)/.2),rgb(var(--lueur)/.2)),#14161a;box-shadow:inset 0 0 0 1.5px rgb(var(--lueur)/.75),0 6px 24px rgb(0 0 0/.55)}.rg.moi small,.rg.moi .no{color:#d2d4d9}
+@media(max-height:610px){.rg.moi{bottom:calc(50px + env(safe-area-inset-bottom))}}
 /* Le profil : son avatar dans son anneau, sa phrase, ses chiffres, ses paliers */
 .tetep{position:relative;width:148px;margin:0 auto}.tetep>svg{display:block;width:100%;transform:rotate(-90deg);fill:none;stroke-width:5}.tetep circle{stroke:#26282e}.tetep .v{stroke:var(--bleu);stroke-linecap:round;filter:drop-shadow(0 0 6px rgb(var(--lueur)/.6))}
 /* Rien ne dépasse sous ce qui reste collé en bas */
-.rg.moi::after{content:"";position:absolute;inset:100% 0 auto;height:5px;background:var(--fond)}
 .coller::after{content:"";position:absolute;z-index:-1;inset:-26px -20px -60px;background:linear-gradient(transparent,var(--fond) 30px)}.coller{z-index:2}[data-nav] .coller{bottom:calc(72px + env(safe-area-inset-bottom))}
 .dates{display:grid;gap:13px;margin-top:12px;font-size:16px}.dates p{display:flex;justify-content:space-between;gap:14px;width:100%;max-width:none;margin:0;color:var(--gris)}.dates b{color:#fff;font-weight:600;text-align:right}
 .annee-r{display:block;margin:14px auto 0;color:var(--gris);font-size:15px;text-align:center}.annee-r select{min-height:44px;margin-left:8px;padding:0 12px;border:0;border-radius:12px;background:#1d1f24;color:#fff;font:600 16px Archivo,system-ui,sans-serif}
@@ -1318,7 +1316,7 @@ function calendrier(){
   const l=C.e.filter(x=>cle(x.t)===sel).sort((x,y)=>x.t-y.t);
   const quoi=x=>rech(x)?`Rechute${x.sh?'':' à '+heure(x.t)}`:x.s==='cours'?`Envie en cours depuis ${heure(x.t)}`:x.s==='oubli'?`Envie à ${heure(x.t)}`:`Envie à ${heure(x.t)}, passée${x.f&&x.f-x.t>=6e4&&x.f-x.t<=2*H?` en ${Math.round((x.f-x.t)/6e4)} min`:''}`;
   const jour=(k,i)=>{
-    const c=i+dec,s=` style="--i:${i}${i?'':`;grid-column:${dec+1}`}"`;if(k>a){const n=P.n(k),g=gradeN(n),up=GROUPES.includes(n),d=c%7===0||!i||k===plus(a,1);return`<span class="f mt${g}${d?' deb':''}${c%7===6||k===K.at(-1)?' fin':''}${up?' up':''}"${s}>${up&&!d?`<i class="mt${g-1}"></i>`:''}${up?`${dessin(av,g)}<em>${i+1}</em>`:`<b>${i+1}</b>`}</span>`}
+    const c=i+dec,s=` style="--i:${i}${i?'':`;grid-column:${dec+1}`}"`;if(k>a){const n=P.n(k),g=gradeN(n),up=GROUPES.includes(n),d=c%7===0||!i||k===plus(a,1);return`<span class="f mt${gradeN(series().now)}${d?' deb':''}${c%7===6||k===K.at(-1)?' fin':''}${up?' up':''}"${s}>${up&&!d?'<i></i>':''}${up?`${dessin(av,g)}<em>${i+1}</em>`:`<b>${i+1}</b>`}</span>`}
     const e=et(k),g=G(k),hier=plus(k,-1),bord=c%7===0||!i||et(hier)!=='o',bout=c%7===6||k===K.at(-1)||et(plus(k,1))!=='o',up=e==='o'&&GROUPES.includes(N[k]),w=rit(k);
     return`<button class="${e}${e==='o'?` mt${g}${bord?' deb':''}${bout?' fin':''}${up?' up':''}`:''}${k===a&&!e?' auj':''}"${s} data-a="sel" data-v="${k}" aria-pressed="${k===sel}" aria-label="${date(k,{day:'numeric',month:'long'})}, ${{r:'rechute',o:'sans rechute'}[e]||'vide'}${up?`, passé ${GRADES[g]}`:''}">${up&&!bord?`<i class="mt${g-1}"></i>`:''}${up?`${dessin(av,g)}<em>${i+1}</em>`:`<b>${i+1}</b>`}${met(w.ws||w.wm)}</button>`};
   const S=sel.startsWith(mois)?sel:'',eS=S&&et(S),nS=S===a&&!eS?series().now:N[S]||0,gS=gradeN(nS),ouv=modif||S<a&&!eS&&!l.length;
@@ -1446,8 +1444,8 @@ const ancienne=()=>!demo&&!DANSCLAUDE&&POSE()&&/^\/(tableau-de-bord|outil-zeuanw
 const ancienneDue=()=>{if(!ancienne())return false;try{const k=CLE+'-ancienne';if(localStorage.getItem(k)===auj())return false;localStorage.setItem(k,auj())}catch{}vue='ancienne';return true};
 const ancienneV=()=>{const seul=!ANDROID&&!!C.depart&&(!K||K.ko);
   return`<h1 style="margin:14px 0 12px">L'appli s'appelle maintenant EC GAMES</h1><p>Ton icône est l'ancienne. ${seul?`Avant de la remplacer, ${K?'reconnecte-toi':'crée ton compte'}, sinon tu perds tes chiffres.`:'Remplace-la, ça prend une minute.'}</p>${seul?`<button class="b fort" data-a="ouvre" data-v="${K?'connexion':'compte'}" style="width:100%;margin-top:22px">${K?'Me reconnecter':'Créer mon compte'}</button>`:`<ol class="faire">${['Ouvre la leçon EC GAMES sur Skool et touche le lien','Ajoute la nouvelle icône à ton écran d\'accueil',ANDROID?'Ouvre-la, tes chiffres y sont':C.depart?'Ouvre-la, touche «&nbsp;J\'ai déjà un&nbsp;compte&nbsp;»':'Ouvre-la et commence','Quand tu vois tes chiffres, supprime l\'ancienne'].slice(0,C.depart?4:3).map(x=>`<li><span>${x}</span></li>`).join('')}</ol>${koC?'<p class="s" style="margin-top:12px">Ta dernière copie n\'est pas partie. Attends d\'avoir du réseau.</p>':''}<a class="b fort" href="${LECON}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;width:100%;margin-top:22px;text-decoration:none">Ouvrir la leçon</a>`}<p style="text-align:center;margin-top:6px"><button class="lien" data-a="garde">Continuer sur l'ancienne</button></p>`};
-const ceMois=()=>auj().slice(0,7);
-const chiffres=()=>{const R=rechutes(),c=compteM(ceMois(),R);return{d:Math.min(Date.now(),debutSerie(series())),m:c.o,t:gagnes(R).length,r:[...R].filter(k=>k>=C.depart&&k.startsWith(ceMois())).length,M:ceMois()}};
+const ceMois=()=>auj().slice(0,7),cetAn=()=>auj().slice(0,4);
+const chiffres=()=>{const R=rechutes(),c=compteM(ceMois(),R);return{d:Math.min(Date.now(),debutSerie(series())),m:c.o,t:gagnes(R).length,r:[...R].filter(k=>k>=C.depart&&k.startsWith(ceMois())).length,M:ceMois(),a:`${cetAn()}:${compteM(cetAn(),R).o}`}};
 // Le profil : record, début et rechutes, puis le calendrier (o.c) et ce que c'était (o.y) s'il les montre. Un champ vide efface ce que la base avait
 // Son record en dates : « début/fin », « début/ » s'il est en cours, une année s'il date d'avant l'outil, « avant » s'il ne l'a pas dite
 function dateRecord(){
@@ -1587,16 +1585,19 @@ const monAv=()=>{const s=moi?.l.find(x=>x.moi),h=Math.floor(C.debut/1e3)%288;ret
 const maMatiere=()=>matiere({d:debutSerie(series()),moi:1});
 const grilleA=n=>`<div class="gav" role="group" aria-label="Ton avatar">${DESSINS.map((t,i)=>{const d=LETA[i];return`<button data-a="avatar" data-v="${d}" aria-pressed="${avC[0]===d}" >${dessin(d+avC[1],n)}${t}</button>`}).join('')}</div>`;
 const gagnesM=x=>x.M===ceMois()?+x.m||0:0,medsM=x=>[...niveaux(x)].reduce((a,n)=>a+ +n,0);
+// Le classement de l'année : les jours gagnés depuis le 1er janvier, le premier en 2027. a : « année:jours ». Tant qu'un membre ne l'a pas envoyé, ses jours du mois comptent
+const AN0='2027',anC=()=>cetAn()<AN0?AN0:cetAn(),gagnesA=x=>{const[y,n]=String(x.a||'').split(':');return y===anC()?+n||0:x.M?.startsWith(anC())?+x.m||0:0};
+let per='m';const gagnesP=x=>per==='a'?gagnesA(x):gagnesM(x),parAn=l=>[...l].sort((a,b)=>gagnesA(b)-gagnesA(a)||a.d-b.d);
 const enOrdre=l=>[...l].sort((a,b)=>gagnesM(b)-gagnesM(a)||medsM(b)-medsM(a)||a.d-b.d);
 // Un fantôme voit le classement sans y être : la feuille le décide, jamais l'outil
 const fant=()=>!!moi?.l.find(x=>x.moi)?.fa;
 const tousC=()=>{const s=moi.l.find(x=>x.moi);if(s?.fa)return enOrdre(moi.l.filter(x=>!x.moi));return enOrdre([...moi.l.filter(x=>!x.moi),{...s,n:moi.n,...chiffres(),...jeuPublic(),moi:1}])};
 const versLui=x=>x.p?`data-a="lui" data-v="${esc(x.p)}"`:'disabled';
 let entC=0;
-const salle=`<div class="sal" aria-hidden="true"><svg viewBox="0 0 430 300"><defs><linearGradient id="sa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2e36" stop-opacity="0"/><stop offset=".45" stop-color="#2c2e36" stop-opacity=".75"/><stop offset="1" stop-color="#17181c"/></linearGradient><radialGradient id="sb" cx=".5" cy="1" r=".75"><stop offset="0" stop-color="#6b5426" stop-opacity=".75"/><stop offset="1" stop-color="#6b5426" stop-opacity="0"/></radialGradient></defs><path fill="url(#sb)" d="M0 0h430v300H0z"/>${[[0,46],[62,34],[334,34],[384,46]].map(([x,l])=>`<path fill="url(#sa)" d="M${x} 300V0h${l}v300z"/><path stroke="#fff" stroke-opacity=".05" d="M${x+l*.3} 300V60M${x+l*.65} 300V60"/>`).join('')}<path fill="none" stroke="url(#sa)" stroke-width="7" d="M96 300V130Q96 40 215 8 334 40 334 130v170"/><path fill="none" stroke="#e9d49b" stroke-opacity=".12" d="M101 300V131Q101 45 215 14 329 45 329 131v169"/></svg><i></i><i></i><i></i><u></u><u></u>${[[12,3,9,14],[24,2,12,-18],[35,3,10,22],[47,2,8,-12],[56,3,11,16],[67,2,9,-20],[78,3,13,12],[89,2,10,-14]].map(([x,d,t,y],i)=>`<b style="--x:${x}%;--b:${24+i*53%130}px;--d:${d}px;--t:${t*2+i}s;--r:${-i*5.3}s;--y:${y}px"></b>`).join('')}</div>`;
+const salle=`<div class="sal" aria-hidden="true"><svg viewBox="0 0 430 300"><defs><linearGradient id="sa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2e36" stop-opacity="0"/><stop offset=".45" stop-color="#2c2e36" stop-opacity=".75"/><stop offset="1" stop-color="#17181c"/></linearGradient><radialGradient id="sb" cx=".5" cy="1" r=".75"><stop offset="0" stop-color="#6b5426" stop-opacity=".75"/><stop offset="1" stop-color="#6b5426" stop-opacity="0"/></radialGradient></defs><path fill="url(#sb)" d="M0 0h430v300H0z"/>${[[0,46],[62,34],[334,34],[384,46]].map(([x,l])=>`<path fill="url(#sa)" d="M${x} 300V0h${l}v300z"/><path stroke="#fff" stroke-opacity=".05" d="M${x+l*.3} 300V60M${x+l*.65} 300V60"/>`).join('')}<path fill="none" stroke="url(#sa)" stroke-width="7" d="M96 300V130Q96 40 215 8 334 40 334 130v170"/><path fill="none" stroke="#e9d49b" stroke-opacity=".12" d="M101 300V131Q101 45 215 14 329 45 329 131v169"/></svg><i></i><i></i><i></i><u></u><u></u></div>`;
 // Les jours défilent jusqu'à leur chiffre, au rythme des marches
 function defileJ(){const t=Date.now()-entC,z=document.querySelectorAll('.pod [data-j]');if(!z.length||calme.matches)return;let fini=true;z.forEach(x=>{const n=+x.dataset.j,p=Math.max(0,Math.min(1,(t-x.dataset.q*1000)/440));if(p<1)fini=false;x.textContent=Math.round(n*(1-(1-p)**3))});if(!fini)requestAnimationFrame(defileJ)}
-const podium=L=>`<div class="pod">${[1,0,2].map(i=>{const x=L[i],n=x?gagnesM(x):0,r=` data-r="${i+1}"`;return n?`<button class="po p${i+1}${x.moi?' moi':''}" ${versLui(x)} aria-label="${i+1}${i?'e':'er'}, ${esc(x.n)}, ${pl(n,'jour')}">${avatar(x,r)}<b>${esc(x.n)}</b><span class="so"><strong data-j="${n}" data-q="${[.14,.07,0][i]}">${n}</strong>${n>1?'jours':'jour'}</span></button>`:`<div class="po p${i+1} vide"><span class="av"${r}></span><b>&nbsp;</b><span class="so"></span></div>`}).join('')}</div><div class="soust"></div>`;
+const podium=L=>`<div class="pod">${[1,0,2].map(i=>{const x=L[i],n=x?gagnesP(x):0,r=` data-r="${i+1}"`;return n?`<button class="po p${i+1}${x.moi?' moi':''}" ${versLui(x)} aria-label="${i+1}${i?'e':'er'}, ${esc(x.n)}, ${pl(n,'jour')}">${avatar(x,r)}<b>${esc(x.n)}</b><span class="so"><strong data-j="${n}" data-q="${[.14,.07,0][i]}">${n}</strong>${n>1?'jours':'jour'}</span></button>`:`<div class="po p${i+1} vide"><span class="av"${r}></span><b>&nbsp;</b><span class="so"></span></div>`}).join('')}</div><div class="soust"></div>`;
 // La ville du groupe : une fenêtre s'allume à chaque jour sans rechute de n'importe quel membre, et ne s'éteint plus. Les siennes en bleu
 let allume=false,tourV=0;
 const villeN=()=>{const j=x=>Math.max(+x.t||0,joursC(x)),L=tousC(),m=fant()?0:Math.max(total(),j(L.find(x=>x.moi))),a=L.reduce((s,x)=>s+(x.moi?0:j(x)),0);return[Math.max(a+m,moi.v||0),m]};
@@ -1645,15 +1646,15 @@ const ligneN=([,x,t])=>`<div class="nw"><button ${versLui(x)}>${avatar(x)}<span>
 // L'escalier : une marche par palier, le nombre d'hommes dessus. Aussi lisible à 300 qu'à 10
 const surMarche=(L,p)=>L.filter(x=>(MARCHES.filter(q=>q<=joursC(x)).pop()||0)===p),nomP=p=>p?p+' jours':'Moins de 7 jours';
 const escalier=L=>`<div class="ou"><h2>Où en est le groupe</h2><span>jours d'affilée</span></div><div class="esc">${[0,...MARCHES].map((p,i)=>{const l=surMarche(L,p),m=l.find(x=>x.moi),x=m||[...l].sort((a,b)=>a.d-b.d)[0];return`<button data-a="marche" data-v="${p}" aria-pressed="${surM===p}" style="--i:${i}" class="mt${gradeN(p)}${m?' ici':''}"${x?'':' disabled'} aria-label="${nomP(p)} : ${pl(l.length,'homme')}">${x?avatar(x):''}<i>${l.length||''}</i><u>${p||'Départ'}</u></button>`}).join('')}</div>`;
-const ligneR=(x,n)=>{const j=joursC(x),r=x.M===ceMois()?+x.r:0;return`<button class="rg mt${matiere(x)}${x.moi?' moi':''}" style="--w:${Math.min(n,9)}" ${versLui(x)}><span class="no">${n}</span>${avatar(x)}<span>${nomF(x)}<small>${j?`${pl(j,'jour')} d'affilée`:'Il repart aujourd\'hui'}${r&&j?`, ${pl(r,'rechute')}`:''}</small></span><strong>${gagnesM(x)}</strong></button>`};
+const ligneR=(x,n)=>{const j=joursC(x),r=per==='m'&&x.M===ceMois()?+x.r:0;return`<button class="rg mt${matiere(x)}${x.moi?' moi':''}" style="--w:${Math.min(n,9)}" ${versLui(x)}><span class="no">${n}</span>${avatar(x)}<span>${nomF(x)}<small>${j?`${pl(j,'jour')} d'affilée`:'Il repart aujourd\'hui'}${r&&j?`, ${pl(r,'rechute')}`:''}</small></span><strong>${gagnesP(x)}</strong></button>`};
 function classement(){
   if(!moi)return floueV();
-  const L=tousC(),ici=L.find(x=>x.moi),m=occupe,F=force(vu0),M=ceMois(),reste=nbJours(M)-+auj().slice(8),nouv=nouvelles(L.filter(x=>!x.moi)).find(x=>!x[0]),T=surM===''?L:surMarche(L,surM),court=!toutL&&T.length>15,l=court?T.filter((x,i)=>i<10||x.moi):T;occupe=false;allume=m;
+  const an=per==='a',L=an?parAn(tousC()):tousC(),bientotA=an&&cetAn()<AN0,ici=L.find(x=>x.moi),m=occupe,F=force(vu0),M=ceMois(),reste=an?Math.round((midi(anC()+'-12-31')-midi(auj()))/864e5):nbJours(M)-+auj().slice(8),nouv=nouvelles(L.filter(x=>!x.moi)).find(x=>!x[0]),T=surM===''?L:surMarche(L,surM),court=!toutL&&T.length>15,l=court?T.filter((x,i)=>i<10||x.moi):T;occupe=false;allume=m;
   if(force().length)garderCl({...moi,vf:Math.max(...moi.fr.map(x=>x[1]))});if(moi.vn!==auj())garderCl({...moi,vn:auj()});
   const te=Date.now()-entC,en=te<620;if(en)requestAnimationFrame(defileJ);
-  return`<div class="${en?'entre':m?'monte':''}" style="--av:${-Math.min(te,620)}ms"><div class="salle">${salle}<div class="ecg"><h1>${maj(nomMois(M))}</h1><p>${reste?`Encore ${pl(reste,'jour')}`:'Dernier jour'}</p></div>${F.length?`<p class="recu" style="margin:12px 0 0">${EC}<span>${esc(direForce(F))}</span></p>`:''}
+  return`<div class="${en?'entre':m?'monte':''}" style="--av:${-Math.min(te,620)}ms"><div class="salle">${salle}<div class="ecg"><div class="per" role="group" aria-label="Classement du mois ou de l'année">${[['m',maj(nomMois(M))],['a',anC()]].map(([v,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v}">${n}</button>`).join('')}</div><p>${bientotA?'Départ le 1er janvier':reste?`Encore ${pl(reste,'jour')}`:'Dernier jour'}</p></div>${F.length?`<p class="recu" style="margin:12px 0 0">${EC}<span>${esc(direForce(F))}</span></p>`:''}
   ${podium(L)}</div>${escalier(L)}${!ici||aChoisi(ici)?nouv?ligneN(nouv):'':ligneA(ici)}
-  <div class="rl"><div class="ou">${surM===''?'<h2>Les membres</h2><span>jours gagnés ce mois</span>':`<h2>${nomP(surM)}</h2><button class="lien" data-a="marche" data-v="">Tout le monde</button>`}</div>${l.map(x=>ligneR(x,1+L.indexOf(x))).join('')}${court?`<button class="b" data-a="toutL" style="width:100%;margin-top:10px">Voir les ${T.length} membres</button>`:''}</div></div>${villeL()}${accordJ()}
+  ${bientotA&&surM===''?'':`<div class="rl"><div class="ou">${surM===''?`<h2>Les membres</h2><span>jours gagnés ${an?'cette année':'ce mois'}</span>`:`<h2>${nomP(surM)}</h2><button class="lien" data-a="marche" data-v="">Tout le monde</button>`}</div>${l.map(x=>ligneR(x,1+L.indexOf(x))).join('')}${court?`<button class="b" data-a="toutL" style="width:100%;margin-top:10px">Voir les ${T.length} membres</button>`:''}</div>`}</div>${villeL()}${accordJ()}
   ${coupe?`<p class="g s" style="margin:14px 0 0;text-align:center">Pas de connexion. ${moi.a?`Les autres sont affichés comme à ${heure(moi.a)}.`:''}</p>`:''}`;
 }
 // Ce qu'il montre. Ce que c'était reste coupé tant qu'il ne l'allume pas lui-même
@@ -2048,9 +2049,28 @@ function voir(){
   $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':a==='classement'&&duNeuf()?' class="pt"':''}>${ic(i)}${t}</button>`).join('');
   if($('im'))dessiner();if($('ville'))peindre();app.querySelector('.sal,.cih')?.getAnimations({subtree:true}).forEach(a=>a.startTime=0);
   if(fait)passeFait();if(e==='accueil'&&force().length&&!document.getElementById('lance'))setTimeout(recevoir,500);document.body.toggleAttribute('data-vit',/^(accueil|connexion|compte|oubli|mail|adresse|reprise|choix|avatar|nom|depart|avance|record|poser|classement)$/.test(e));if(document.body.dataset.e!==e){clearTimeout(tN);document.body.dataset.neuf='';tN=setTimeout(()=>delete document.body.dataset.neuf,1500);if(e==='choix')setTimeout(defiler,900)}document.body.dataset.e=e;document.body.dataset.g=C.depart?gradeN(series().now):'';
-  if(actu&&e!=='classement')finTir();
+  if(actu&&e!=='classement')finTir();animer();
 }
 
+// Le Classement vit : chaque homme fait monter des lumières à la couleur de son grade, les faisceaux et les avatars du podium bougent. Tout naît au hasard : aucune boucle à voir. Ne tourne que sur cette page, affichée
+const animer=(()=>{
+  const hz=(a,b)=>a+Math.random()*(b-a),ond=(t,a,b,f)=>(Math.sin(t*6.283/a+f)+Math.sin(t*6.283/b+f*2.3))/2,taches={};
+  let z,x,P=[],t=0,avant=0,id=0,L=0,H=0,k=1;
+  const vit=()=>document.body.dataset.e==='classement'&&!!moi&&!document.hidden&&!calme.matches;
+  const tache=c=>{if(taches[c])return taches[c];const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),d=g.createRadialGradient(32,32,0,32,32,32);d.addColorStop(0,'#fff');d.addColorStop(.16,'#fff');d.addColorStop(.34,c+'b3');d.addColorStop(1,c+'00');g.fillStyle=d;g.fillRect(0,0,64,64);return taches[c]=s};
+  const naitre=(dt,R)=>[...app.querySelectorAll('.po .av[class*=mt],.esc button:not(:disabled) .av')].forEach((e,i)=>{
+    const p=e.closest('.po'),n=p?p.classList.contains('p1')?8.5:5:1.5,g=p?1:.62;if(Math.random()>=dt*n)return;
+    const r=R?R[i]||=e.getBoundingClientRect():e.getBoundingClientRect();if(r.bottom<0||r.top>H)return;
+    const a=hz(0,6.283),q=r.width/2;P.push({n:t,x:r.left+q+Math.cos(a)*q*1.02,y:scrollY+r.top+q+Math.abs(Math.sin(a))*q*.7,vy:-hz(26,64)*g,dx:hz(-13,13)*g,f:hz(0,6),d:hz(6,15)*g,v:hz(2,4.2)*g,o:hz(.7,1),c:getComputedStyle(e).getPropertyValue('--gl').trim()})});
+  const bouger=()=>{app.querySelectorAll('.sal i').forEach((e,i)=>{e.style.transform=`rotate(${[0,-12,12][i]+6*ond(t,[7.3,8.9,8.1][i],[11.9,13.7,12.7][i],[0,1.4,3.1][i])}deg)`;e.style.opacity=.9+.1*ond(t,5.3,7.9,i)});
+    app.querySelectorAll('.po .av[class*=mt]').forEach((e,i)=>e.style.translate=`0 ${-2+2.6*ond(t,4.1+i*.6,6.7+i*.5,i*2)}px`)};
+  const peint=()=>{if(L!==innerWidth||H!==innerHeight){L=innerWidth;H=innerHeight;k=Math.min(2,devicePixelRatio||1);z.width=L*k;z.height=H*k}
+    x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,L,H);x.globalCompositeOperation='lighter';P=P.filter(p=>t-p.n<p.v);
+    for(const p of P){const a=t-p.n,q=a/p.v;x.globalAlpha=p.o*Math.min(1,a/.6)*Math.min(1,(1-q)/.4);x.drawImage(tache(p.c),p.x+p.dx*a*.5+Math.sin(a*1.1+p.f)*7-p.d/2,p.y-scrollY+p.vy*a-p.d/2,p.d,p.d)}};
+  const pas=m=>{if(!vit()){id=0;P=[];x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,z.width,z.height);return}const dt=Math.min(.1,Math.max(0,(m-avant)/1e3));avant=m;t+=dt;naitre(dt);bouger();peint();id=requestAnimationFrame(pas)};
+  return()=>{if(!vit())return;if(!z){z=document.createElement('canvas');x=z.getContext('2d');$('amb').append(z);t=hz(0,60)}bouger();
+    if(!id){H=innerHeight;L=0;const R=[];for(let i=0;i<84;i++){t+=.05;naitre(.05,R)}avant=performance.now();peint();id=requestAnimationFrame(pas)}};
+})();
 addEventListener('resize',()=>{const z=$('ville');if(z&&z.clientWidth!==+z.dataset.w)peindre()});
 setInterval(()=>{
   if(document.hidden)return;
@@ -2107,8 +2127,9 @@ const actes={
   debjour(){const t=mot(ck?.t,140);if(pose||!ck?.w||t.length<3)return'rien';const o={...rit(ck.k),wm:ck.w,em:t};(C.rit||={})[ck.k]=o;pose=true;navigator.vibrate?.(18);setTimeout(()=>{if(!pose)return;pose=false;if(vue==='matin'){ck=null;vue='accueil';voir();scrollTo(0,0);ouvrir()}},1700);return'haut'},
   finjour(){const t=mot(ck?.t,140);if(!ck?.w||t.length<3)return'rien';(C.rit||={})[ck.k]={...rit(ck.k),ws:ck.w,es:t};ck=null;navigator.vibrate?.(18);vue='complet';compter=true;return'haut'},
   bas(b){bas=b.dataset.v;try{localStorage.setItem(CLE+'-bas',bas)}catch{}vue='accueil';sous=[];compter=true;return'haut'},
-  classement(){if(vue!=='profil')surM='';if(!/^(classement|profil)$/.test(vue)){vu0=moi?.vf||0;entC=moi?.vn===auj()?0:Date.now()}but=null;vue='classement';fait=null;coches=null;occupe=true;moi?poster():compter1();return'haut'},
+  classement(){if(vue!=='profil'){surM='';per='m'}if(!/^(classement|profil)$/.test(vue)){vu0=moi?.vf||0;entC=moi?.vn===auj()?0:Date.now()}but=null;vue='classement';fait=null;coches=null;occupe=true;moi?poster():compter1();return'haut'},
   toutL(){toutL=true},
+  periode(b){if(per===b.dataset.v)return'rien';per=b.dataset.v;surM='';entC=Date.now()},
   marche(b){const v=b.dataset.v;surM=v===''||surM===+v?'':+v},
   forcel(b){lui=b.dataset.v;forcer();return'rien'},
   gjeu(b){choisir({...moi.o,g:+b.dataset.v});return'haut'},
@@ -2236,7 +2257,7 @@ document.addEventListener('change',async e=>{
 });
 // Il revient dans l'outil : une envie en cours s'ouvre tout de suite sur son chrono
 const revenir=()=>{if(/^(bilan|palier|reprise|connexion|oubli|record)$/.test(vue)||REGL.test(vue)||but||$('rec')?.value)return;fait=null;coches=null;pose=false;if(vue==='complet'||/^(matin|soir)$/.test(vue)&&(vue!==moment()||ck?.k!==auj()))vue='accueil';if(vive(cours()))vue='envie';else if(auto());else if(ancienneDue());else if(aVoir()>vuMois())ouvrirMois(aVoir());else if(vue==='accueil')ouvreR();voir();ouvrir()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.activeElement?.matches('textarea,input')){revenir();aJour();poster();bientotC(1500,true);verifier();verifierRap()}else if(document.hidden&&K){clearTimeout(minC);copierC()}});
+document.addEventListener('visibilitychange',()=>{animer();if(!document.hidden&&!document.activeElement?.matches('textarea,input')){revenir();aJour();poster();bientotC(1500,true);verifier();verifierRap()}else if(document.hidden&&K){clearTimeout(minC);copierC()}});
 // Le téléphone garde la page ouverte des jours : si le site a une version plus récente, elle se charge toute seule. Une seule tentative par version, jamais au milieu d'une saisie. Ses chiffres sont déjà enregistrés
 const ver=t=>/<meta name="version" content="(\w+)">/.exec(t)?.[1];
 async function aJour(){
