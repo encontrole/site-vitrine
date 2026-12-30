@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="8174c7abc8">
+<meta name="version" content="d987ebff45">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -200,6 +200,14 @@ button.t.fcl{width:100%;text-align:left;color:inherit}
 @media(max-height:680px){.avec .arc{width:31vh!important}.avec .arc>p{display:none}.pendant+.pile .lien{margin-top:-8px}.dos{margin-top:8px}}
 @media(max-height:640px){.seul .av{--t:18vh}.dos{margin-top:7px;font-size:15.5px}.dos .ny{--n:54px}.avec .arc{width:25vh!important}.avec .arc>p{display:none}.pendant.avec #de{font-size:15px!important;letter-spacing:-.025em}.avec+.pile .b{min-height:48px!important}.avec .chrono{font-size:50px}}
 /* La force qui part : des éclairs quittent le bouton et rejoignent l'avatar */
+.rel{position:absolute;inset:0;pointer-events:none}.rel i{position:absolute;left:50%;top:50%;width:var(--t);height:var(--t);margin:calc(var(--t)/-2) 0 0 calc(var(--t)/-2);border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#a9d8ff 40%,rgb(88 180 255/.55) 60%,rgb(88 180 255/0) 72%);box-shadow:0 0 14px 2px rgb(88 180 255/.55);translate:var(--x) var(--y);animation:rela 2.6s var(--d) cubic-bezier(.16,.7,.2,1) backwards,relf var(--p) calc(var(--d) + 2.6s) ease-in-out infinite alternate}
+@keyframes rela{0%{opacity:0;translate:var(--x0) var(--y0);scale:.4}25%{opacity:1}}@keyframes relf{35%{transform:translate(var(--fx),-3px)}70%{transform:translate(-2px,var(--fy))}to{transform:translate(3px,4px);opacity:.78}}
+.hal{position:relative;width:fit-content;margin:10px auto 22px}.pendant .hal .av{margin:0!important}.arc .rel{inset:auto;left:22.5%;top:24.2%;width:55%;aspect-ratio:1}
+.dos.drl{margin-top:18px;justify-content:center;text-align:center;animation-delay:1.4s}
+.jour.don{display:block;padding:14px 16px 16px;text-align:center}.jour.don .b{width:100%;margin-top:10px}
+.carte.rela span{flex:1}.carte.rela{background:linear-gradient(100deg,#1d3a56,#17181b)}.carte.rela .ny{--n:58px;margin:-6px -4px -6px 0}
+.part-f{position:fixed;z-index:60;width:84px;margin:-42px 0 0 -42px;pointer-events:none}
+@media(max-height:680px){.hal{margin:0 auto 16px}.dos.drl{margin-top:9px}.jour.don{padding:9px 10px 10px}.jour.don b{font-size:17px}body:has(.jour.don) .coeur .defile{display:none}.carte.rela{font-size:15px;line-height:1.25;min-height:52px;margin-top:6px;padding:5px 10px 5px 16px}.carte.rela .ny{--n:44px}.jour.don .b{margin-top:7px;min-height:46px}}@media(prefers-reduced-motion:reduce){.rel i{animation:none}}
 .vol{position:fixed;z-index:60;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;fill:#8fd0ff;filter:drop-shadow(0 0 7px #58b4ff)}
 .onde{position:fixed;z-index:59;border-radius:50%;pointer-events:none;box-shadow:0 0 0 3px #58b4ff,0 0 34px 6px rgb(88 180 255/.65),inset 0 0 26px rgb(88 180 255/.5)}
 .carte#force{background:linear-gradient(100deg,#1d3a56,#17181b)}
@@ -498,8 +506,8 @@ body[data-e=bilan],body[data-e=palier]{background:radial-gradient(90% 60% at 50%
 .w6 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:clamp(96px,17.5vh,152px);padding:9px 8px;border-radius:20px;background:linear-gradient(#1f2126,#15161a);box-shadow:inset 0 1px rgb(255 255 255/.08);color:#fff;transition:transform .12s}
 .w6 button:active{transform:scale(.97)}.w6 [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--bleu)}
 .w6 .met{width:clamp(40px,7.4vh,60px)}.w6 b{font-size:17px;font-weight:650;line-height:1.2}.w6 small{color:#b4b7be;font-size:13.500px;line-height:1.25;text-wrap:balance}
-.sais{display:grid;padding-top:14px}.sais h1{margin-top:2px}.sais textarea{margin:0;min-height:84px;padding:14px 16px;border:1.500px solid rgb(var(--lueur)/.5);border-radius:18px;background:#1b1e24;font-size:19px;line-height:1.35;text-align:left}
-.sais textarea:focus{outline:3px solid rgb(var(--lueur)/.3);border-color:var(--bleu)}.sais textarea::placeholder{color:#7b7f88}.sais .b:disabled{opacity:.38}
+.sais{display:grid;padding-top:14px}.sais h1{margin-top:2px}.sais textarea{margin:0;min-height:110px;max-height:max(150px,34vh);overflow-y:auto;resize:none;padding:14px 16px;border:1.500px solid rgb(var(--lueur)/.5);border-radius:18px;background:#1b1e24;font-size:19px;line-height:1.35;text-align:left}
+.sais textarea:focus{outline:3px solid rgb(var(--lueur)/.3);border-color:var(--bleu)}.sais .b:disabled{opacity:.38}
 .metc{display:flex;align-items:center;gap:10px;justify-self:center;min-height:52px;padding:4px 18px 4px 9px;border-radius:18px;background:#1c1e23;color:#fff;font-size:17px;font-weight:650;line-height:1.2;text-align:left}.metc small{display:block;color:#b4b7be;font-size:13.500px;font-weight:400}
 .ciel{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;width:min(100%,300px);margin:6px auto 0}
 .ciel>*{display:grid;place-content:center;justify-items:center;min-height:0;padding:0;aspect-ratio:1;border-radius:10px;background:#1b1d21;font-style:normal}
@@ -960,7 +968,7 @@ function propre(d){
   const K=/^\d{4}-\d\d-\d\d$/,j=d.jours&&typeof d.jours==='object'?d.jours:{},a=auj(),jours=Object.fromEntries(Object.keys(j).filter(k=>K.test(k)&&k<a&&j[k]&&Number.isFinite(+midi(k))).map(k=>[k,1]));
   const t=[...Object.keys(jours),...e.map(x=>cle(x.t))].sort()[0],depart=K.test(d.depart)&&Number.isFinite(+midi(d.depart))?d.depart:Object.keys(jours).length?t:'';
   const rit={};for(const[k,x]of Object.entries(d.rit&&typeof d.rit==='object'?d.rit:{}))if(K.test(k)&&k<=a&&x&&typeof x==='object'){const o={};if(/^[tma]$/.test(x.p))o.p=x.p;if(x.s)o.s=1;if(x.f)o.f=1;if(/^[snbvpo]$/.test(x.wm))o.wm=x.wm;
-    const w=x.ws||({c:'s',f:'n',t:'v',s:'p',k:'o',n:'n'})[x.h];if(/^[snbvpo]$/.test(w))o.ws=w;for(const[c,n]of[['em',140],['d',100],['es',140],['g',140]]){const t=mot(x[c],n);if(t)o[c]=t}if(o.p||o.wm||o.ws)rit[k]=o}
+    const w=x.ws||({c:'s',f:'n',t:'v',s:'p',k:'o',n:'n'})[x.h];if(/^[snbvpo]$/.test(w))o.ws=w;for(const[c,n]of[['em'],['d',100],['es'],['g',140]]){const t=mot(x[c],n);if(t)o[c]=t}if(o.p||o.wm||o.ws)rit[k]=o}
   const suite=(l,o)=>{const x=(Array.isArray(l)?l:[]).filter(x=>x&&Number.isFinite(x.t)).map(x=>({id:/^[a-z0-9]{4,30}$/.test(x.id)?x.id:uid(),t:x.t,...o(x)}));return x.length?x:undefined};
   const tro=Object.fromEntries(Object.entries(d.tro||{}).filter(([k,v])=>/^20\d\d-(0[1-9]|1[0-2])$/.test(k)&&/^[0-3]{4}$/.test(v)));
   const fs=Object.fromEntries(Object.entries(d.fs&&typeof d.fs==='object'?d.fs:{}).filter(([k,n])=>K.test(k)&&Number.isInteger(n)&&n>0&&n<7));
@@ -1159,6 +1167,7 @@ function revenu(){
 }
 function bandeau(){
   if(coches){const a=attente().slice(-14);return`<div class="jour long"><h2>Quels jours as-tu rechuté&nbsp;?</h2><div class="puces">${a.map(k=>`<button data-a="puce" data-v="${k}" aria-pressed="${coches.has(k)}">${date(k,{weekday:'short',day:'numeric'})}</button>`).join('')}</div><div class="deux"><button class="b" data-a="retour">Retour</button><button class="b fort" data-a="valider"${coches.size?'':' disabled'}>Valider</button></div></div>`}
+  if(fait?.don)return`<div class="jour don"><p><b>${esc(fait.dit)}</b></p><button class="b fort" data-a="laisser">Laisser une force au prochain</button></div>`;
   if(fait)return`<div class="jour"><p><b>${esc(fait.dit)}</b></p></div>`;
   const l=aDire();if(l.length)return`<div class="jour"><h2>${titreDire(l)}&nbsp;?</h2><button class="b fort" data-a="repondre">Répondre</button></div>`;
   const c=cours();if(c&&!vive(c))return`<div class="jour"><h2>Ton envie ${ecart(cle(c.t))?'d\'hier':'de'} ${ecart(cle(c.t))?'à ':''}${heure(c.t)} est passée&nbsp;?</h2><button class="b fort" data-a="passee">Oui</button><button class="b" data-a="rechute">Non</button></div>`;
@@ -1256,14 +1265,16 @@ function commence(q){const r=rit(),m=q==='matin';if(ck?.q!==q||ck.k!==auj())ck={
 // La première ouverture du matin et celle du soir tombent directement dessus. Une croix pour passer, et ça ne revient pas tout seul
 function ouvreR(){const q=ritDu();if(!q||q==='matin'&&new Date().getHours()>11)return false;try{const k=CLE+'-checkin',v=auj()+q;if(localStorage.getItem(k)===v)return false;localStorage.setItem(k,v)}catch{return false}commence(q);return true}
 const teteR=(i,n)=>`<div class="hdr"><button class="rond" data-a="recule" aria-label="Revenir à la question d'avant"${i?'':' style="visibility:hidden"'}>${ic('g')}</button><div class="pas" role="img" aria-label="Étape ${i+1} sur ${n}">${Array.from({length:n},(_,j)=>`<i${j<=i?' class="x"':''}></i>`).join('')}</div><button class="rond" data-a="accueil" aria-label="Passer et revenir à l'accueil">${ic('croix')}</button></div>`;
-const champR=(c,ex,n,l)=>`<textarea id="mots" data-foc data-r="${c}" rows="2" maxlength="${n}" enterkeyhint="${l?'done':'next'}" aria-label="Ta réponse" placeholder="${ex}">${esc(ck[c])}</textarea>`;
+// 30/12 : ni limite de longueur, ni phrase d'exemple. La case grandit avec son texte, Entrée va à la ligne
+const champR=c=>`<textarea id="mots" data-foc data-r="${c}" rows="3" aria-label="Ta réponse">${esc(ck[c])}</textarea>`;
+const grandir=()=>{const z=$('mots');if(z){z.style.height='auto';z.style.height=z.scrollHeight+3+'px'}};
 const suiteR=(t,off)=>`<button class="b fort" id="suiteR" data-a="${ck.q==='matin'?'debjour':'finjour'}"${off?' disabled':''}>${t}</button>`;
 function checkin(){
   const L=['m','r'],i=ck.e=Math.min(ck.e,1),q=L[i],m=ck.q==='matin',hr=new Date().getHours();
   if(pose)return`<div class="pendant ritv fin parti"><div class="cent">${boucle(1,0,'m')}${met(ck.w)}</div><h1>Bonne journée</h1></div>`;
   return teteR(i,L.length)+({
     m:()=>`<div class="pendant ritv"><h1>Comment tu te sens${m?hr<12?' ce matin':'':' ce soir'}&nbsp;?</h1><div class="w6">${Object.entries(METEO).map(([k,[t,x]])=>`<button data-a="meteo" data-v="${k}" aria-pressed="${ck.w===k}">${met(k)}<b>${t}</b><small>${x}</small></button>`).join('')}</div></div>`,
-    r:()=>`<div class="ritv sais"><button class="metc" data-a="recule">${met(ck.w)}<span>${METEO[ck.w][0]}<small>${METEO[ck.w][1]}</small></span></button><h1>Qu'est-ce que tu ressens exactement&nbsp;?</h1>${champR('t',m?'J\'ai mal dormi, je suis à cran':'Vidé, mais content de ma journée',140,1)}${suiteR(m?'Commencer ma journée':'Terminer ma journée',mot(ck.t,140).length<3)}<p class="g s">Le groupe ne le voit pas.</p></div>`})[q]();
+    r:()=>`<div class="ritv sais"><button class="metc" data-a="recule">${met(ck.w)}<span>${METEO[ck.w][0]}<small>${METEO[ck.w][1]}</small></span></button><h1>Qu'est-ce que tu ressens exactement&nbsp;?</h1>${champR('t')}${suiteR(m?'Commencer ma journée':'Terminer ma journée',mot(ck.t).length<3)}<p class="g s">Le groupe ne le voit pas.</p></div>`})[q]();
 }
 // Le mois en jours complets : une moitié pour le matin, une moitié pour le soir
 const joursM=M=>Array.from({length:new Date(+M.slice(0,4),+M.slice(5),0).getDate()},(_,i)=>`${M}-${deux(i+1)}`);
@@ -1294,13 +1305,13 @@ function auto(){
   const e=nouveau(A,'st');if(e)fete(e);return!!e;
 }
 // Un message lu laisse la place à ce qui l'attend
-let tF=0;const passeFait=()=>{clearTimeout(tF);const f=fait;if(f&&vue==='accueil')tF=setTimeout(()=>{if(fait!==f||vue!=='accueil'||coches||!ritDu())return;if(doigt||$('lance'))return passeFait();fait=null;voir()},3500)};
+let tF=0;const passeFait=()=>{clearTimeout(tF);const f=fait;if(f&&!f.don&&vue==='accueil')tF=setTimeout(()=>{if(fait!==f||vue!=='accueil'||coches||!ritDu())return;if(doigt||$('lance'))return passeFait();fait=null;voir()},3500)};
 const carteMois=()=>{const M=+auj().slice(8)<8&&aVoir();return(M?`<button class="carte" data-a="mois1" data-v="${M}">Ton mois ${deMois(M)}${ic('d')}</button>`:'')};
 // Un seul écran figé. Sous le cadran, une seule chose à la fois : une question à répondre, son mois à voir, ou sa phrase du jour
 const partageable=()=>total()||debutH()>=0;
 function accueil(){
   const S=series(),R=rechutes(),X=calculs(R),c=cours(),n=notees();
-  return`<div class="bord">${partageable()?`<button class="rond part gch" data-a="partage" aria-label="Partager">${ic('partage')}</button>`:''}<button class="rond part roue${K&&!K.ko&&!K.nc?'':' pt'}" data-a="ouvre" data-v="parametres" aria-label="Paramètres${K?K.ko?', ton compte est à reconnecter':K.nc?', ton e-mail est à confirmer':'':', ton compte est à créer'}">${ic('roue')}</button><div class="gauche"><div class="scene">${cadran(R)}</div>${alerteB()?carteB():bandeau()||carteB()||carteForce()||carteRit()||carteMois()||carteMail()||`<p class="but">${lecture(S,R,X)}</p>`}${debutH()>=0&&n?`<p class="g s plus">${pl(n,'rechute')} depuis que tu as commencé</p>`:''}</div>${coches?'':`${tuiles(S,R,X)}
+  return`<div class="bord">${partageable()?`<button class="rond part gch" data-a="partage" aria-label="Partager">${ic('partage')}</button>`:''}<button class="rond part roue${K&&!K.ko&&!K.nc?'':' pt'}" data-a="ouvre" data-v="parametres" aria-label="Paramètres${K?K.ko?', ton compte est à reconnecter':K.nc?', ton e-mail est à confirmer':'':', ton compte est à créer'}">${ic('roue')}</button><div class="gauche"><div class="scene">${cadran(R)}</div>${alerteB()?carteB():bandeau()||carteB()||carteForce()||carteRel()||carteRit()||carteMois()||carteMail()||`<p class="but">${lecture(S,R,X)}</p>`}${debutH()>=0&&n?`<p class="g s plus">${pl(n,'rechute')} depuis que tu as commencé</p>`:''}</div>${coches?'':`${tuiles(S,R,X)}
   <div class="dock"><button class="b" data-a="rechute">J'ai rechuté</button><button class="b fort" data-a="envie">${vive(c)?`Envie en cours <span data-chrono="${c.t}">${horloge(Date.now()-c.t)}</span>`:'J\'ai une envie'}</button><button class="pens" data-a="pensee">J'ai eu une pensée</button></div>`}</div>`;
 }
 // À l'ouverture, les chiffres se calculent sous ses yeux, une seule fois
@@ -1317,7 +1328,7 @@ const lumiere=d=>{const M=reperes();return Math.min(1,d/6e4/Math.max(3,M.length?
 // Pendant l'envie : le temps qui passe, à côté du temps que ses envies prennent d'habitude
 function pendant(){
   const c=cours(),M=reperes(),d=Date.now()-c.t,z=`<div class="chrono${d>=H?' long':''}" data-chrono="${c.t}" role="timer">${horloge(d)}</div>`,lui=dessin(monAv(),maMatiere(),' envie',` data-lum="${c.t}" style="--q:${lumiere(d)}"`);
-  return`${fermer('Revenir à l\'accueil, le chrono continue')}<div class="pendant${M.length?' avec':' seul'}">${M.length?`<div class="cadran arc" data-arc="${c.t}" data-k="${cran(d,M)}">${arcEnvie(d,M)}${lui}<p class="g">${M.length>1?'Tes dernières envies':'Ta dernière envie'}, en min</p></div>`:lui}<p class="g" style="margin-top:10px">Ton envie dure depuis</p>${z}${M.length?`<p id="de" style="margin-top:10px;font-size:19px;color:#fff">${direEnvie(d,M)}</p>`:''}
+  return`${fermer('Revenir à l\'accueil, le chrono continue')}<div class="pendant${M.length?' avec':' seul'}">${M.length?`<div class="cadran arc" data-arc="${c.t}" data-k="${cran(d,M)}">${arcEnvie(d,M)}${lui}<p class="g">${M.length>1?'Tes dernières envies':'Ta dernière envie'}, en min</p></div>`:`<div class="hal">${lui}</div>`}<p class="g" style="margin-top:10px">Ton envie dure depuis</p>${z}${M.length?`<p id="de" style="margin-top:10px;font-size:19px;color:#fff">${direEnvie(d,M)}</p>`:''}
   <p class="g" style="margin-top:${M.length?6:16}px;font-size:18px">Pose ton téléphone et change de pièce.${M.length?'':' Le chrono continue sans toi.'}</p>${ligneB()}${derriere()}</div>
   <div class="pile"><button class="b fort" data-a="passee" style="min-height:66px">Elle est passée</button><button class="b" data-a="guide" data-v="e">Respirer 3 min</button><div class="lienz"><button class="lien" data-a="rechute">J'ai rechuté</button><button class="lien" data-a="erreur">Appuyé par erreur</button></div></div>${C.e.filter(x=>x.k==='envie').length<4&&!derriere()?`<p class="g s" style="margin-top:10px">Une pensée qui te traverse, tu la laisses passer. Si elle te pousse à regarder ou à te masturber, c'est une envie.</p>`:''}`;
 }
@@ -1725,7 +1736,7 @@ async function poster(){
   if(!BASE||!moi||demo||!C.depart)return;if(envoi){refaire=true;return}
   envoi=1;const k=moi.k;
   try{const r=await demander({q:'poser',k,n:moi.n,...mien()});
-    if(moi?.k===k){if(r.ok){coupe=false;const b0=JSON.stringify(moi.bi);garderCl({...moi,...recu(r)});majFs();garderT();if(JSON.stringify(moi.bi)!==b0)neufB=true}else if(r.non==='inconnu')garderCl(null);else coupe=true}}
+    if(moi?.k===k){if(r.ok){coupe=false;const b0=JSON.stringify(moi.bi);garderCl({...moi,...recu(r)});majFs();garderT();setTimeout(lireRel,400);if(JSON.stringify(moi.bi)!==b0)neufB=true}else if(r.non==='inconnu')garderCl(null);else coupe=true}}
   catch{coupe=true}
   envoi=0;if(refaire){refaire=false;poster()}
   if(neufB){neufB=false;if(montreB())return}
@@ -1797,7 +1808,7 @@ function maforceV(){
   const n=forceT(moiF()),k=nivF(n),a=annF(n),D={...gestesF()[auj()],e:Math.min(3,dejaE().length),l:recusF(auj())};
   return`${haut('Ma force')}<section class="mf" style="--k:${k}">${nyF(n)}<h2>${k?`Niveau ${k}`:'Pas encore allumée'}${a?`<small>${a} anneau${a>1?'x':''}</small>`:''}</h2><strong>${mil(n)}</strong><div class="jf"><i style="width:${n?partF(n):0}%"></i></div><p>${suiteF(n)}</p></section>
   <section class="t mfl"><header><b>Aujourd'hui</b><span>${Math.min(JOURF,sommeF(D))} sur ${JOURF}</span></header>${GRF.map(([q,t,p,m])=>`<div${(D[q]||0)>=m?' class="x"':''}><span>${t}</span>${pointsF(Math.min(m,D[q]||0),m)}<b>+${p}</b></div>`).join('')}</section>
-  <p class="s" style="text-align:center">Ta force ne redescend jamais.</p>`;
+  ${relOk()&&moi.rn?`<p class="s" style="text-align:center;color:#a9d8ff;font-size:16px">${direRel(moi.rn)}.</p>`:''}<p class="s" style="text-align:center">Ta force ne redescend jamais.</p>`;
 }
 // Ce qu'il vient de gagner : « +5 » en haut de l'écran, et la barre avance. C.fm garde le plus haut total déjà vu, donc un geste annulé puis refait ne rapporte rien
 let gnT=0,gnA=null;
@@ -1814,7 +1825,22 @@ function gainF(e){
 }
 // Pendant l'envie : son noyau s'allume, avec les derniers qui lui ont envoyé de la force
 const derriere=()=>{const x=!demo&&moi?.l?.find(x=>x.moi),n=[...new Set((moi?.fr||[]).map(z=>z[0]))];if(!x||!n.length)return'';const v=n.slice(0,2),r=n.length-v.length;return`<div class="dos">${nyF(forceT(x),1)}<span>${esc(r?`${v.join(', ')} et ${r===1?n[2]:r+' autres'}`:v.join(' et '))} ${n.length>1?'sont':'est'} derrière toi</span></div>`};
+// La force laissée pour le prochain. Après une envie passée, il en laisse une ; pendant une envie, celles des autres hommes viennent autour de son avatar ; le lendemain, il apprend qu'un homme a laissé passer son envie avec la sienne
+// Un jeton calculé à partir de sa clé tient lieu de nom : personne ne sait qui l'a laissée, ni qui a eu une envie, ni à quelle heure. rj : le dernier jour demandé, rn les envies passées avec sa force, rv ce qu'il a déjà vu, rd les forces laissées ce jour
+let relE='',relN=0,relH=0,donE='';
+async function relais(g){if(!BASE||!moi||demo||!window.crypto?.subtle)return{};const k=moi.k;try{const r=await demander({q:'relais',k,j:hex(await sha('relais'+k)).slice(0,32),g});return moi?.k===k?r:{}}catch{return{}}}
+const relOk=()=>!!moi?.rj&&!demo,dons=()=>{const[j,n]=(moi?.rd||'').split(':');return j===auj()?+n:0},peutDon=()=>relOk()&&!fant()&&dons()<2;
+async function lireRel(){if(!moi||moi.rj===auj())return;const r=await relais('lire');if(!r.ok)return;garderCl({...moi,rj:auj(),rn:r.n,rv:moi.rv??r.n});if(vue==='accueil'&&!fait&&!coches&&!sur&&moi.rn>moi.rv)doigt?attend=true:redire()}
+const direRel=n=>n>1?`On a laissé passer ${n} envies avec ta force`:'Un homme a laissé passer son envie avec ta force';
+const carteRel=()=>{const n=relOk()?(moi.rn||0)-(moi.rv||0):0;return n>0?`<button class="carte rela" data-a="relvu"><span>${direRel(n)}</span>${nyF(forceT(moiF()),1)}</button>`:''};
+// Les lumières : chacune vient du bord de l'écran et se pose autour de lui, jamais au même rythme
+const lumieres=n=>`<div class="rel" aria-hidden="true">${Array.from({length:n},(_,i)=>{const h=q=>{const z=Math.sin((i+1)*q)*1e4;return z-Math.floor(z)},w=-Math.PI/2+(i%2?-1:1)*Math.ceil(i/2)*Math.min(.27,.77/Math.max(1,Math.ceil((n-1)/2)))*Math.PI+(h(3.1)-.5)*.2,R=53+h(7.7)*4,px=q=>(q/100*relT()).toFixed(0)+'px';return`<i style="--x:${px(R*Math.cos(w))};--y:${px(R*Math.sin(w))};--x0:${px(230*Math.cos(w+.7))};--y0:${px(230*Math.sin(w+.7))};--t:${(17+h(5.3)*8).toFixed(0)}px;--d:${(.3+i*.32).toFixed(2)}s;--p:${(5+h(9.1)*5).toFixed(1)}s;--fx:${(3+h(2.2)*4).toFixed(1)}px;--fy:${(-6+h(4.4)*3).toFixed(1)}px"></i>`}).join('')}</div>`;
+const relT=()=>document.querySelector('.pendant .av')?.offsetWidth||180;
+const direLum=()=>`<div class="dos drl"><span>${relH>1?`${relH} hommes ont laissé passer leur envie et t'ont laissé leur force`:'Un homme a laissé passer son envie et t\'a laissé sa force'}</span></div>`;
+function poserLum(){const a=document.querySelector('.pendant .av');if(vue!=='envie'||!a||!relN||document.querySelector('.rel'))return;a.insertAdjacentHTML('afterend',lumieres(relN));document.querySelector('.pendant .dos')?.remove();document.querySelector('.pendant').insertAdjacentHTML('beforeend',direLum())}
+async function tirerRel(){const c=cours();if(!vive(c)||!relOk())return;if(relE===c.id)return poserLum();relE=c.id;relN=0;const r=await relais('tirer');if(relE!==c.id||!r.ok)return;relN=Math.min(12,r.n||0);relH=r.h||1;poserLum()}
 // La force reçue depuis sa dernière visite du classement
+
 const force=(d=moi?.vf||0)=>(moi?.fr||[]).filter(x=>x[1]>d);
 const direForce=l=>{const n=[...new Set(l.map(x=>x[0]))];return n.length>2?`${n[0]} et ${n.length-1} autres t'ont envoyé de la force`:`${n.join(' et ')} ${n.length>1?'t\'ont':'t\'a'} envoyé de la force`};
 const grandit=()=>{const J={};force().forEach(x=>J[cle(x[1])]=(J[cle(x[1])]||0)+1);const q=Object.values(J).reduce((s,x)=>s+Math.min(3,x),0),n=forceT(moi.l?.find(x=>x.moi));return n?`<small>${nivF(n)>nivF(n-q)?`Ton noyau passe au niveau ${nivF(n)}`:suiteF(n)}</small>`:''};
@@ -2106,7 +2132,7 @@ async function inscrire(b){
   if(vue===de){if(nouveau){sous=[];cleD=false;vue='classement';occupe=true}else reculer();voir();scrollTo(0,0)}
 }
 async function partirCl(){
-  let r;try{r=await demander({q:'quitter',k:moi.k})}catch{r={}}
+  await relais('partir');let r;try{r=await demander({q:'quitter',k:moi.k})}catch{r={}}
   if(r.ok){garderCl(null);bientotC();oublierRap()}return r.ok;
 }
 async function choisir(o){
@@ -2167,6 +2193,11 @@ function volForce(a,cible){
   }
   cible.animate([{transform:'scale(1)'},{transform:'scale(1.07)',offset:.35},{transform:'scale(1)'}],{duration:900,delay:640,easing:'ease-in-out'});
   setTimeout(()=>navigator.vibrate?.(35),760);
+}
+// Sa force quitte le bouton, monte en grandissant à peine et s'éloigne par le haut de l'écran
+function partirF(z){
+  if(calme.matches||!document.body.animate)return;const o=document.createElement('div');o.className='part-f';o.innerHTML=nyF(forceT(moiF()),2);o.querySelector('.ny').style.setProperty('--n','84px');Object.assign(o.style,{left:z.left+z.width/2+'px',top:z.top+z.height/2+'px'});document.body.append(o);
+  const h=z.top+z.height/2+90;o.animate([{opacity:0,transform:'translate(0,0) scale(.3)'},{opacity:1,transform:'translate(-6px,-34px) scale(1.15)',offset:.28},{opacity:1,transform:`translate(22px,${-h*.5}px) scale(.95)`,offset:.68},{opacity:0,transform:`translate(-8px,${-h}px) scale(.45)`}],{duration:2600,easing:'cubic-bezier(.4,0,.3,1)',fill:'both'}).onfinish=()=>o.remove();
 }
 let chargee='';
 function recevoir(){
@@ -2448,11 +2479,11 @@ function voir(){
   if(!demo&&C.depart)majF();const e=aide?'aide':!plusTard?'poser':!C.depart&&!/^(reprise|connexion|oubli|ancienne)$/.test(vue)?avOk(C.av)?'depart':'choix':vue,onglet=(/^(accueil|calendrier|recentrage|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=/^(calendrier|recentrage|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
   app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,ville:villeV,depart:departV,record:recordV,cause,accueil,envie:pendant,matin:checkin,soir:checkin,complet,calendrier,pensee:penseeV,recentrage:recentrageV,seance:seanceV,seancefin:seancefinV,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,rejoindre:rejoindreV,avance:avanceV,rappels:rappelsV,personne:personneV,binome:binomeV,engage:engageV,soutien:soutienV,maforce:maforceV,revenu,ancienne:ancienneV}[e]();
   app.className=/^(accueil|calendrier|recentrage|partage|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli|choix|ancienne)$/.test(e)||REGL.test(e)?'':'plein';
-  document.body.toggleAttribute('data-fige',!app.querySelector('[data-foc]')&&!/^(calendrier|recentrage|objectifs|classement|aide|affichage|reprise|connexion|oubli|choix|ancienne)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
+  grandir();document.body.toggleAttribute('data-fige',!app.querySelector('[data-foc]')&&!/^(calendrier|recentrage|objectifs|classement|aide|affichage|reprise|connexion|oubli|choix|ancienne)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
   $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['recentrage','souf','Recentrage'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':a==='classement'&&duNeuf()?' class="pt"':''}>${ic(i)}${t}</button>`).join('');
   if($('im'))dessiner();if($('ville'))peindre();app.querySelector('.sal,.cih')?.getAnimations({subtree:true}).forEach(a=>a.startTime=0);
   if(fait)passeFait();if(e==='accueil'&&force().length&&!document.getElementById('lance'))setTimeout(recevoir,500);document.body.toggleAttribute('data-vit',/^(accueil|connexion|compte|oubli|mail|adresse|reprise|choix|avatar|nom|depart|avance|record|poser|classement|recentrage|pensee|seance|seancefin|revenu)$/.test(e));if(document.body.dataset.e!==e){clearTimeout(tN);document.body.dataset.neuf='';tN=setTimeout(()=>delete document.body.dataset.neuf,1500);if(e==='choix')setTimeout(defiler,900)}document.body.dataset.e=e;document.body.dataset.g=C.depart?gradeN(series().now):'';
-  if(actu&&e!=='classement')finTir();animer();gainF(e);if(sea)scR=SCS[sea.s];scener();if(e==='seance')calerR(1);if(e==='envie')setTimeout(prepareS,900);
+  if(actu&&e!=='classement')finTir();animer();gainF(e);if(sea)scR=SCS[sea.s];scener();if(e==='seance')calerR(1);if(e==='envie'){tirerRel();setTimeout(prepareS,900)}
 }
 
 // Le Classement vit : quelques lumières discrètes montent des 3 hommes du podium, à la couleur de leur grade (jamais sur les grades du bas), les faisceaux et les avatars du podium bougent. Tout naît au hasard : aucune boucle à voir. Ne tourne que sur cette page, affichée
@@ -2531,14 +2562,14 @@ const actes={
   accueil(){if(vue==='pensee')return actes.penvu();
     if(vue==='cause'&&but)return fete(but);
     if(vue==='palier'&&frais())return'rien';
-    const p=/^pa/.test(vue)&&but;but=null;premier=false;if(demo){C=demo;demo=null}fait=null;coches=null;
+    const p=/^pa/.test(vue)&&but;but=null;premier=false;if(demo){C=demo;demo=null}fait=p&&p.neuf&&donE?{a:0,dit:donE,don:true}:null;donE='';coches=null;
     if(p&&!p.neuf){vue='objectifs';return p.y}
     if(/^(matin|soir)$/.test(vue))compter=true;vue='accueil';if(p){const M=aVoir();if(M>vuMois())ouvrirMois(M)}return'haut'},
   matin(){commence('matin');return'haut'},soir(){commence('soir');return'haut'},
   meteo(b){ck.w=b.dataset.v;ck.e=1;return'haut'},
   recule(){if(pose)return'rien';if(ck.e)ck.e--;if(ck.e===1&&!ck.w)ck.e=0;return'haut'},
-  debjour(){const t=mot(ck?.t,140);if(pose||!ck?.w||t.length<3)return'rien';const o={...rit(ck.k),wm:ck.w,em:t};(C.rit||={})[ck.k]=o;pose=true;navigator.vibrate?.(18);setTimeout(()=>{if(!pose)return;pose=false;if(vue==='matin'){ck=null;vue='accueil';voir();scrollTo(0,0);ouvrir()}},1700);return'haut'},
-  finjour(){const t=mot(ck?.t,140);if(!ck?.w||t.length<3)return'rien';(C.rit||={})[ck.k]={...rit(ck.k),ws:ck.w,es:t};ck=null;navigator.vibrate?.(18);vue='complet';compter=true;return'haut'},
+  debjour(){const t=mot(ck?.t);if(pose||!ck?.w||t.length<3)return'rien';const o={...rit(ck.k),wm:ck.w,em:t};(C.rit||={})[ck.k]=o;pose=true;navigator.vibrate?.(18);setTimeout(()=>{if(!pose)return;pose=false;if(vue==='matin'){ck=null;vue='accueil';voir();scrollTo(0,0);ouvrir()}},1700);return'haut'},
+  finjour(){const t=mot(ck?.t);if(!ck?.w||t.length<3)return'rien';(C.rit||={})[ck.k]={...rit(ck.k),ws:ck.w,es:t};ck=null;navigator.vibrate?.(18);vue='complet';compter=true;return'haut'},
   bas(b){bas=b.dataset.v;try{localStorage.setItem(CLE+'-bas',bas)}catch{}vue='accueil';sous=[];compter=true;return'haut'},
   classement(){if(vue!=='profil'){surM='';per='s'}if(!/^(classement|profil)$/.test(vue)){vu0=moi?.vf||0;entC=moi?.vn===auj()?0:Date.now()}but=null;vue='classement';fait=null;coches=null;occupe=true;moi?poster():compter1();return'haut'},
   toutL(){toutL=true},
@@ -2604,8 +2635,12 @@ const actes={
   resonner(){jouer(sea.s,true);eveil();setTimeout(()=>{if(vue==='seance')voir()},400)},
   arreter(){arr=true},continuer(){arr=false},stop(){const m=faitesR();if(m){terminer(m);return}const e=sea.e&&vive(cours());poserS(null);taire();vue=e?'envie':'recentrage';return'haut'},
   envie(){const c=cours();if(!vive(c)){if(c)c.s='oubli';C.e.push({id:uid(),t:Date.now(),k:'envie',s:'cours',note:''})}fait=null;coches=null;vue='envie';return'haut'},
-  passee(){const c=cours();if(!c)return;finA();const a=atteints(),v=vive(c);c.s='passee';if(v)c.f=Date.now();const d=v?c.f-c.t:0,n=C.e.filter(passe).length,e=nouveau(a,'v');if(e)return fete(e);
-    vue='accueil';fait={a:0,dit:`${d>=6e4&&d<=2*H?`Passée en ${Math.round(d/6e4)} min.`:'C\'est noté.'} ${n>1?`Tu as laissé passer ${n} envies.`:'C\'est la première que tu laisses passer ici.'}`};return'haut'},
+  passee(){const c=cours();if(!c)return;finA();const a=atteints(),v=vive(c);c.s='passee';if(v)c.f=Date.now();const d=v?c.f-c.t:0,n=C.e.filter(passe).length,e=nouveau(a,'v'),ok=v&&compte(c);if(ok&&relE===c.id&&relN)relais('servir');donE=ok&&peutDon()?n>1?`Tu as laissé passer ${n} envies.`:'Ta première envie passée ici.':'';if(e)return fete(e);
+    const tps=d>=6e4&&d<=2*H?`Passée en ${Math.round(d/6e4)} min.`:'';vue='accueil';fait={a:0,dit:donE&&tps?tps:`${tps||'C\'est noté.'} ${n>1?`Tu as laissé passer ${n} envies.`:'C\'est la première que tu laisses passer ici.'}`,don:!!donE};donE='';return'haut'},
+  relvu(){garderCl({...moi,rv:moi.rn});return actes.maf()},
+  laisser(b){
+    const z=b.getBoundingClientRect();garderCl({...moi,rd:auj()+':'+(dons()+1)});fait={a:0,dit:'Ta force attend le prochain.'};partirF(z);navigator.vibrate?.(35);
+    relais('laisser').then(r=>{if(r.ok||r.non==='assez')return;if(moi)garderCl({...moi,rd:auj()+':'+Math.max(0,dons()-1)});if(vue==='accueil'&&fait){fait={a:0,dit:'Pas de connexion. Ta force est restée ici.'};redire()}})},
   rechute(){if(fait?.r&&Date.now()-fait.a<2500)return'rien';but=null;const c=cours();sansS(cle(c?c.t:Date.now()));if(c){c.s='rechute';c.q=Date.now();if(vive(c))c.t2=Date.now()}else C.e.push({id:uid(),t:Date.now(),k:'rechute',s:'',note:'',q:Date.now()});
     vue='cause';gestes='';tranche=undefined;coches=null;fait={r:1,a:Date.now(),dit:'C\'est noté.'+restent()};return'haut'},
   // Un double appui sur « J'ai rechuté » ou « Non » ne répond pas à sa place
@@ -2679,8 +2714,7 @@ document.addEventListener('input',e=>{if(e.target.id==='nomc'){saisi=e.target.va
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const f=e.target.closest('#fcompte');if(f&&e.target.id!=='nomc')return;const s=e.target.id==='nomc'&&(f?$('mel'):$('bioc'));if(s){e.preventDefault();s.focus()}else if(/^(nomc|bioc)$/.test(e.target.id)){e.preventDefault();document.querySelector('button[data-a="rejoindre"]').click()}});
 document.addEventListener('input',e=>{if(e.target.id==='rec')app.querySelectorAll('.rec .tr').forEach((x,i)=>x.classList.toggle('o',i<(parseInt(e.target.value)||0)))});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rec')document.querySelector('[data-a="noterecord"]').click()});
-document.addEventListener('input',e=>{const c=e.target.dataset?.r;if(!c||!ck)return;ck[c]=e.target.value;if(c==='t')$('suiteR').disabled=mot(ck.t,140).length<3});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.dataset?.r){e.preventDefault();$('suiteR').click()}});
+document.addEventListener('input',e=>{const c=e.target.dataset?.r;if(!c||!ck)return;ck[c]=e.target.value;grandir();if(c==='t')$('suiteR').disabled=mot(ck.t).length<3});
 // Les formulaires partent d'ici, sans jamais quitter la page. Une clé collée d'un coup part toute seule
 document.addEventListener('submit',e=>{e.preventDefault();const b=e.target.querySelector('[data-a=envoi]');if(!b||b.disabled)return;({fcompte:b=>entrer(b,true),fconnexion:b=>entrer(b),foubli:oublie,fadresse:corriger,fsuppr:supprimerCompte,frep:reprendre})[e.target.id]?.(b)});
 let avantK=0;document.addEventListener('input',e=>{if(e.target.id!=='maclef')return;const n=nette(e.target.value).length,d=n-avantK;avantK=n;if(n===24&&d>12)setTimeout(()=>{const f=$('frep');if(f&&nette($('maclef').value).length===24)f.requestSubmit()},250)});
