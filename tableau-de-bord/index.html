@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="ced383a1b8">
+<meta name="version" content="12934e0150">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -523,11 +523,11 @@ body[data-e=bilan],body[data-e=palier]{background:radial-gradient(90% 60% at 50%
 .cal{row-gap:7px}
 .cal>*{position:relative;display:grid;grid-template-rows:40px 17px;place-items:center;min-height:0;padding:0;border-radius:0;background:none;color:var(--gris);font-size:16.5px;font-variant-numeric:tabular-nums}
 .cal>*>*{position:relative}
-.cal .f{color:#55585f}.cal>button:not(.o,.r,.auj)>b{color:#8b8e96;font-weight:500;line-height:40px}
+.cal .f{color:#a5a8b0}.cal .f::before,.cal .f>i{opacity:.3}.cal .f>b{line-height:40px;font-weight:500}.cal>button:not(.o,.r,.auj)>b{color:#8b8e96;font-weight:500;line-height:40px}
 .cal .o{color:#fff;font-weight:650}
-.cal .mt3,.cal .mt4,.cal .mt5{--mx:44%}.cal .o::before,.cal .o>i{content:"";position:absolute;inset:0 0 auto;height:40px;background:linear-gradient(var(--gl),var(--gl)) top/100% 2px no-repeat,linear-gradient(color-mix(in srgb,var(--gm) var(--mx,74%),#101114),color-mix(in srgb,var(--gd) 55%,#101114))}
-.cal .o.up:not(.deb)::before{left:50%}
-.cal .o>i{right:50%}
+.cal .mt3,.cal .mt4,.cal .mt5{--mx:44%}:is(.cal .o,.cal .f)::before,.cal .o>i,.cal .f>i{content:"";position:absolute;inset:0 0 auto;height:40px;background:linear-gradient(var(--gl),var(--gl)) top/100% 2px no-repeat,linear-gradient(color-mix(in srgb,var(--gm) var(--mx,74%),#101114),color-mix(in srgb,var(--gd) 55%,#101114))}
+.cal .up:not(.deb)::before{left:50%}
+.cal .o>i,.cal .f>i{right:50%}
 .cal .deb::before{border-top-left-radius:20px;border-bottom-left-radius:20px;left:2px}.cal .fin::before{border-top-right-radius:20px;border-bottom-right-radius:20px;right:2px}
 .cal .up .av{--t:46px;z-index:1;margin:-3px 0;--tr:1}
 .cal .up em{position:absolute;z-index:2;right:calc(50% - 27px);top:29px;min-width:20px;padding:0 4px;border-radius:10px;background:#0b0b0d;color:#fff;font-size:12px;font-style:normal;font-weight:650;line-height:18px;text-align:center}
@@ -546,7 +546,8 @@ body[data-e=bilan],body[data-e=palier]{background:radial-gradient(90% 60% at 50%
 .leg span::before{content:"";width:16px;height:9px;border-radius:5px;background:linear-gradient(var(--gl),var(--gm))}
 .leg .r::before{width:11px;height:11px;border-radius:50%;background:none;box-shadow:inset 0 0 0 2px #7d8088}
 #fj{scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom))}
-.fjt{display:flex;align-items:center;gap:13px}.fjt .av{--t:52px;--tr:1}.fjt p{margin:2px 0 0;color:var(--gl,var(--gris));font-size:15.5px;font-weight:600}
+.ven>div{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 4px;margin-top:12px}.ven button{display:block;min-width:0;min-height:0;padding:4px 0;background:none;color:var(--gris);font-size:13.5px;font-weight:500;line-height:1.3}.ven .av{--t:58px;--tr:1;margin:0 auto 7px}.ven b{display:block;color:var(--gl);font-size:15px;font-weight:650}.ven [aria-pressed=true]{color:#fff}.ven [aria-pressed=true] .av{outline:2px solid #fff;outline-offset:3px;border-radius:50%}.ret{display:block;margin:10px auto 0}.ev>.lien{flex:none;padding:0 2px}@media(max-width:359px){.ven .av{--t:50px}}
+.fjt{display:flex;align-items:center;gap:13px}.fjt>div{flex:1;min-width:0}.fjt>.lien{flex:none;min-height:44px;padding:0 2px}.fjt .av{--t:52px;--tr:1}.fjt p{margin:2px 0 0;color:var(--gl,var(--gris));font-size:15.5px;font-weight:600}
 .fiche{margin-top:18px;padding:16px;border-radius:20px;background:var(--plan)}
 .fiche h2::first-letter{text-transform:uppercase}
 .choix{display:flex;gap:8px;margin-top:12px}
@@ -883,7 +884,7 @@ const vide=()=>({v:1,debut:Date.now(),depart:'',jours:{},e:[]});
 function lire(){try{return propre(JSON.parse(localStorage.getItem(CLE)))}catch{return null}}
 let garde=true;try{localStorage.setItem(CLE+'-essai','1');localStorage.removeItem(CLE+'-essai')}catch{garde=false}
 let demo=null,pas=0,duMois='',compter=false;
-let C=lire()||vide(),vue='accueil',fait=null,coches=null,sur='',sel='',mois='',date0=false,info='',premier=false,but=null,aide=false;
+let C=lire()||vide(),vue='accueil',fait=null,coches=null,sur='',sel='',mois='',modif=0,date0=false,info='',premier=false,but=null,aide=false;
 // La dernière chose qu'il a faite reste annulable pendant 2 jours, même après avoir fermé l'outil
 const FAITS={partir:'C\'est parti',datee:'C\'est parti',oui:'Sans rechute, noté',non:'Rechute notée',valider:'Rechute notée',rechute:'Rechute notée',passee:'Envie passée, notée',met:'Jour corrigé',noterecord:'Record noté',sansrecord:'Record laissé vide',suppr:'C\'est supprimé',detail:'Détail changé',vider:'Tout est effacé',monplan:'Plan choisi',finjour:'Journée terminée',auto:'Sans rechute, noté'};
 let dernier=null;try{const x=JSON.parse(localStorage.getItem(CLE+'-annuler'));if(x&&Date.now()-x.a<48*H&&FAITS[x.q]&&propre(JSON.parse(x.avant)))dernier=x;else localStorage.removeItem(CLE+'-annuler')}catch{}
@@ -1304,24 +1305,30 @@ function rechutesDuMois(M){
 }
 // Combien de jours d'affilée il avait à la fin de chaque jour noté
 const affilee=R=>{const o={};let n=0;for(const k of[...new Set([...gagnes(R),...R])].sort())o[k]=n=R.has(k)?0:n+1;return o};
+// Les jours à venir si la série continue : b le nombre d'aujourd'hui une fois la journée finie, n(k) celui d'un jour, l les grades qui restent avec leur date
+function projection(){
+  const a=auj(),R=rechutes(),b=R.has(a)?0:series().now+attente().length+(C.jours[a]?0:1);
+  return{n:k=>b+Math.round((midi(k)-midi(a))/864e5),l:GROUPES.map((g,i)=>[i+1,plus(a,g-b),g]).filter(x=>x[1]>a),fin:b<365?plus(a,365-b).slice(0,7):a.slice(0,7)};
+}
 function calendrier(){
   const a=auj(),R=rechutes(),N=affilee(R);mois||=a.slice(0,7);sel||=a;
   const K=joursM(mois),dec=(midi(K[0]).getDay()+6)%7,av=monAv();
   const et=k=>R.has(k)?'r':C.jours[k]?'o':'',G=k=>gradeN(N[k]||0),o=K.filter(k=>et(k)==='o'),r=K.filter(k=>R.has(k)).length,c=pleins(mois);
-  const ici=mois===a.slice(0,7),haut=Math.max(0,ici?gradeN(series().now):0,...o.map(G)),L=[...new Set(o.map(G))].sort((x,y)=>x-y);
+  const ici=mois===a.slice(0,7),P=projection(),ven=mois>a.slice(0,7),pg=ven?P.l.filter(x=>x[1].startsWith(mois)).at(-1):null,nf=ven?pg?pg[2]:P.n(K.at(-1)):0,haut=ven?gradeN(nf):Math.max(0,ici?gradeN(series().now):0,...o.map(G)),L=[...new Set(o.map(G))].sort((x,y)=>x-y);
   const l=C.e.filter(x=>cle(x.t)===sel).sort((x,y)=>x.t-y.t);
   const quoi=x=>rech(x)?`Rechute${x.sh?'':' à '+heure(x.t)}`:x.s==='cours'?`Envie en cours depuis ${heure(x.t)}`:x.s==='oubli'?`Envie à ${heure(x.t)}`:`Envie à ${heure(x.t)}, passée${x.f&&x.f-x.t>=6e4&&x.f-x.t<=2*H?` en ${Math.round((x.f-x.t)/6e4)} min`:''}`;
   const jour=(k,i)=>{
-    const c=i+dec,s=` style="--i:${i}${i?'':`;grid-column:${dec+1}`}"`;if(k>a)return`<span class="f"${s}>${i+1}</span>`;
+    const c=i+dec,s=` style="--i:${i}${i?'':`;grid-column:${dec+1}`}"`;if(k>a){const n=P.n(k),g=gradeN(n),up=GROUPES.includes(n),d=c%7===0||!i||k===plus(a,1);return`<span class="f mt${g}${d?' deb':''}${c%7===6||k===K.at(-1)?' fin':''}${up?' up':''}"${s}>${up&&!d?`<i class="mt${g-1}"></i>`:''}${up?`${dessin(av,g)}<em>${i+1}</em>`:`<b>${i+1}</b>`}</span>`}
     const e=et(k),g=G(k),hier=plus(k,-1),bord=c%7===0||!i||et(hier)!=='o',bout=c%7===6||k===K.at(-1)||et(plus(k,1))!=='o',up=e==='o'&&GROUPES.includes(N[k]),w=rit(k);
     return`<button class="${e}${e==='o'?` mt${g}${bord?' deb':''}${bout?' fin':''}${up?' up':''}`:''}${k===a&&!e?' auj':''}"${s} data-a="sel" data-v="${k}" aria-pressed="${k===sel}" aria-label="${date(k,{day:'numeric',month:'long'})}, ${{r:'rechute',o:'sans rechute'}[e]||'vide'}${up?`, passé ${GRADES[g]}`:''}">${up&&!bord?`<i class="mt${g-1}"></i>`:''}${up?`${dessin(av,g)}<em>${i+1}</em>`:`<b>${i+1}</b>`}${met(w.ws||w.wm)}</button>`};
-  const S=sel.startsWith(mois)?sel:'',eS=S&&et(S),nS=S===a&&!eS?series().now:N[S]||0,gS=gradeN(nS);
+  const S=sel.startsWith(mois)?sel:'',eS=S&&et(S),nS=S===a&&!eS?series().now:N[S]||0,gS=gradeN(nS),ouv=modif||S<a&&!eS&&!l.length;
   return`<div class="cah mt${haut}"><div class="cih" aria-hidden="true"><i></i><i></i></div>
-  <div class="cat"><h1>${maj(nomMois(mois))}${mois.slice(0,4)===a.slice(0,4)?'':`<small>${mois.slice(0,4)}</small>`}</h1><button class="rond" data-a="mois" data-v="-1" aria-label="Mois d'avant">${ic('g')}</button><button class="rond" data-a="mois" data-v="1" aria-label="Mois d'après"${ici?' disabled style="opacity:.25"':''}>${ic('d')}</button></div>
-  ${o.length||r?`<div class="cam"><div><strong>${o.length}</strong><b>${o.length>1?'jours':'jour'} sans rechute</b><p>${[r&&pl(r,'rechute'),c&&`${pl(c,'jour')} noté${c>1?'s':''} matin et soir`].filter(Boolean).join(', ')||'Aucune rechute'}</p></div><div>${dessin(av,haut)}${nomG(haut)}</div></div>`:ici?`<div class="cam deb1"><b>Ton premier jour se remplit ce soir.</b><div>${dessin(av,haut)}${nomG(haut)}</div></div>`:'<p class="g" style="margin:14px 0 0">Rien de noté ce mois-ci.</p>'}
+  <div class="cat"><h1>${maj(nomMois(mois))}${mois.slice(0,4)===a.slice(0,4)?'':`<small>${mois.slice(0,4)}</small>`}</h1><button class="rond" data-a="mois" data-v="-1" aria-label="Mois d'avant">${ic('g')}</button><button class="rond" data-a="mois" data-v="1" aria-label="Mois d'après"${mois>=P.fin?' disabled style="opacity:.25"':''}>${ic('d')}</button></div>
+  ${ven?`<div class="cam"><div><strong>${nf}</strong><b>${nf>1?'jours':'jour'} ${pg?'le '+date(pg[1],{day:'numeric',month:'long'}):'fin '+nomMois(mois)}</b><p>Si tu continues</p></div><div>${dessin(av,haut)}${nomG(haut)}</div></div>`:o.length||r?`<div class="cam"><div><strong>${o.length}</strong><b>${o.length>1?'jours':'jour'} sans rechute</b><p>${[r&&pl(r,'rechute'),c&&`${pl(c,'jour')} noté${c>1?'s':''} matin et soir`].filter(Boolean).join(', ')||'Aucune rechute'}</p></div><div>${dessin(av,haut)}${nomG(haut)}</div></div>`:ici?`<div class="cam deb1"><b>Ton premier jour se remplit ce soir.</b><div>${dessin(av,haut)}${nomG(haut)}</div></div>`:'<p class="g" style="margin:14px 0 0">Rien de noté ce mois-ci.</p>'}
   <div class="sem" aria-hidden="true">${[...'LMMJVSD'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cal">${K.map(jour).join('')}</div></div>
-  ${L.length||r?`<div class="leg">${L.map(g=>`<span class="mt${g}">${GRADES[g]}</span>`).join('')}${r?'<span class="r">Rechute</span>':''}</div>`:''}${defaire()}<p class="g s" data-i="annule"></p>
-  ${S?`<div class="fiche" id="fj"><div class="fjt${eS==='o'||nS?` mt${gS}`:''}">${eS==='r'?'':eS||nS?dessin(av,gS):''}<div><h2>${date(S,{weekday:'long',day:'numeric',month:'long'})}</h2><p>${eS==='r'?'Rechute':eS||nS?`${pl(nS,'jour')} d'affilée`:'Rien de noté'}</p></div></div>${motsDe(S)}<div class="choix">${[['o','Sans rechute'],['r','Rechute'],['',S===a?'Pas de rechute':'Rien noté']].filter(x=>S<a||x[0]!=='o').map(([v,t])=>`<button data-a="met" data-v="${v}" aria-pressed="${eS===v}">${t}</button>`).join('')}</div>${l.map(x=>`<div class="ev"><span>${quoi(x)}${rech(x)&&x.sh?` <select data-heure="${x.id}" aria-label="Vers quelle heure"><option value="">Heure</option>${TRANCHES.map(h=>`<option value="${h}"${x.b===h?' selected':''}>${creneau(h)}</option>`).join('')}</select>`:''}${x.note?`<small>${esc(x.note)}</small>`:''}</span><button class="lien" data-a="suppr" data-v="${x.id}">${sur===x.id?'Confirmer':'Supprimer'}</button></div>${rech(x)?`<div class="choix quatre" role="group" aria-label="Ce qui s'est passé">${Object.entries(GESTES).map(([g,[t]])=>`<button data-a="detail" data-v="${x.id}:${g}" aria-pressed="${(x.g||'').includes(g)}">${t}</button>`).join('')}</div>`:''}`).join('')}</div>`:''}
+  ${L.length||r?`<div class="leg">${L.map(g=>`<span class="mt${g}">${GRADES[g]}</span>`).join('')}${r?'<span class="r">Rechute</span>':''}</div>`:''}
+  ${ven?`<div class="fiche ven"><h2>Tes prochains grades</h2><div>${P.l.map(([g,k])=>`<button data-a="mois" data-v="${k.slice(0,7)}" class="mt${g}" aria-pressed="${k.startsWith(mois)}">${dessin(av,g)}<b>${GRADES[g]}</b>${date(k,{day:'numeric',month:'short'})}</button>`).join('')}</div></div><button class="lien ret" data-a="mois" data-v="${a.slice(0,7)}">Revenir à aujourd'hui</button>`:''}
+  ${S?`<div class="fiche" id="fj"><div class="fjt${eS==='o'||nS?` mt${gS}`:''}">${eS==='r'?'':eS||nS?dessin(av,gS):''}<div><h2>${date(S,{weekday:'long',day:'numeric',month:'long'})}</h2><p>${eS==='r'?'Rechute':eS||nS?`${pl(nS,'jour')} d'affilée`:'Rien de noté'}</p></div>${eS||l.length?`<button class="lien" data-a="modif">${modif?'Terminé':'Modifier'}</button>`:''}</div>${motsDe(S)}${eS||S<a&&(modif||!l.length)?ouv?`<div class="choix">${[['o','Sans rechute'],['r','Rechute'],['',S===a?'Pas de rechute':'Rien noté']].filter(x=>S<a||x[0]!=='o').map(([v,t])=>`<button data-a="met" data-v="${v}" aria-pressed="${eS===v}">${t}</button>`).join('')}</div>`:'':''}${l.map(x=>`<div class="ev"><span>${quoi(x)}${ouv&&rech(x)&&x.sh?` <select data-heure="${x.id}" aria-label="Vers quelle heure"><option value="">Heure</option>${TRANCHES.map(h=>`<option value="${h}"${x.b===h?' selected':''}>${creneau(h)}</option>`).join('')}</select>`:''}${!ouv&&rech(x)&&x.g?`<small>${[...x.g].map(g=>GESTES[g]?.[0]).filter(Boolean).join(', ')}</small>`:''}${x.note?`<small>${esc(x.note)}</small>`:''}</span>${ouv?`<button class="lien" data-a="suppr" data-v="${x.id}">${sur===x.id?'Confirmer':'Supprimer'}</button>`:''}</div>${ouv&&rech(x)?`<div class="choix quatre" role="group" aria-label="Ce qui s'est passé">${Object.entries(GESTES).map(([g,[t]])=>`<button data-a="detail" data-v="${x.id}:${g}" aria-pressed="${(x.g||'').includes(g)}">${t}</button>`).join('')}</div>`:''}`).join('')}${modif&&dernier?.a>=modif?`<p class="defaire"><span>${dernier.q==='suppr'?'Supprimé':'Changé'}</span><button class="lien" data-a="annuler">Annuler</button></p>`:''}</div>`:''}
   ${racontable(mois,R)?`<button class="carte" data-a="mois1" data-v="${mois}">Revoir ton mois ${deMois(mois)}${ic('d')}</button>`:''}${rechutesDuMois(mois)}${rituels(mois)}`;
 }
 // Les paramètres : tout ce qui se change, rangé par sujet
@@ -2126,7 +2133,7 @@ const actes={
   rejoindre(b){inscrire(b);return'rien'},
   objectifs(){but=null;vue='objectifs';compter=true;fait=null;coches=null;return'haut'},
   palier(b){const[k,e]=b.dataset.v.split(':');but={k,e:+e,y:scrollY};vue='palier';compter=true;fait=null;return'haut'},
-  calendrier(){but=null;vue='calendrier';fait=null;coches=null;mois=sel='';return'haut'},
+  calendrier(){but=null;vue='calendrier';fait=null;coches=null;mois=sel='';modif=0;return'haut'},
   mois1(b){ouvrirMois(b.dataset.v);return'haut'},
   exemple(b){demo=C;C=exemple(b.dataset.v);ouvrirMois(avantM(auj().slice(0,7)));return'haut'},
   suite(){pas++;image=null;compter=true;return'haut'},
@@ -2160,8 +2167,9 @@ const actes={
   detail(b){const[i,k]=b.dataset.v.split(':'),x=C.e.find(x=>x.id===i);if(!x)return'rien';delete x.q;const g=x.g||'';x.g=range(g.includes(k)?g.replace(k,''):g+k)},
   erreur(){const c=cours();if(c)C.e=C.e.filter(x=>x!==c);vue='accueil';return'haut'},
   annuler(){if(!dernier)return'rien';C=propre(JSON.parse(dernier.avant));fait=null;info=['annule','C\'est annulé.']},
-  mois(b){const x=midi(mois+'-01');x.setMonth(x.getMonth()+ +b.dataset.v);mois=cle(+x).slice(0,7);sel=mois===auj().slice(0,7)?auj():' '},
-  sel(b){sel=b.dataset.v;requestAnimationFrame(()=>$('fj')?.scrollIntoView({block:'nearest',behavior:calme.matches?'auto':'smooth'}))},
+  modif(){modif=modif?0:Date.now()},
+  mois(b){const v=b.dataset.v,x=midi(mois+'-01');modif=0;if(v.length>2)mois=v;else{x.setMonth(x.getMonth()+ +v);mois=cle(+x).slice(0,7)}sel=mois===auj().slice(0,7)?auj():' '},
+  sel(b){sel=b.dataset.v;modif=0;requestAnimationFrame(()=>$('fj')?.scrollIntoView({block:'nearest',behavior:calme.matches?'auto':'smooth'}))},
   met(b){const v=b.dataset.v,R=rechutes();sansS(sel);if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee',g:undefined,q:undefined}]:[]);delete C.jours[sel];
     if(v==='o')C.jours[sel]=1;if(v==='r'&&!R.has(sel))C.e.push({id:uid(),t:+midi(sel),k:'rechute',s:'',note:'',sh:true,...(sel===auj()?{t2:Date.now()}:{})});if(v&&sel<C.depart)C.depart=sel},
   suppr(b){const i=b.dataset.v;if(sur!==i){sur=i;return'garde'}C.e=C.e.filter(x=>x.id!==i)},
