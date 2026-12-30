@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="f740d483c7">
+<meta name="version" content="efbea7c9f6">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -107,6 +107,7 @@ button:disabled{cursor:default}
 .cadran svg{display:block;width:100%;overflow:visible}
 .tr{stroke:#2a2c33;stroke-width:9;stroke-linecap:round}
 .tr.o{stroke:var(--bleu)}
+.mi rect{fill:#15171b;stroke:#4b4f59;stroke-width:1.5}.mi text{fill:#c9ccd3;font:650 13.5px Archivo,system-ui,sans-serif}.mi.x rect{fill:var(--bleu);stroke:none}.mi.x text{fill:#0b0b0d}
 .tr.r{stroke:#8b8e96;stroke-width:3}
 .tr.a{stroke:#e6e7ea;stroke-width:3}
 .coeur{position:absolute;inset:27% 0 auto;text-align:center;margin:0;font-size:17px;font-size:clamp(13px,5.2cqw,21px);line-height:1.25;font-weight:600;letter-spacing:0}
@@ -902,7 +903,7 @@ function attente(){
   return l;
 }
 // Les 3 mesures qui ont des objectifs : jours d'affilée, jours au total, envies laissées passer. Après la liste, un de plus à chaque pas
-const MES={s:[[1,3,7,14,21,30,60,90,180,365],365],t:[[3,10,25,50,75,100,150,200,300,365],100],v:[[1,10,25,50,100],100]};
+const MES={s:[[1,3,7,14,21,30,60,90,180,270,365],365],t:[[3,10,25,50,75,100,150,200,300,365],100],v:[[1,10,25,50,100],100]};
 const apres=(k,n)=>{const[l,p]=MES[k];return l.find(x=>x>n)||(Math.floor(n/p)+1)*p};
 // Le dernier palier passé, et la part du chemin faite jusqu'au suivant. La journée en cours compte heure par heure, pour que ça avance sous ses yeux
 const palierAvant=(k,n)=>{const[l,p]=MES[k],m=l.at(-1);return n<m?l.filter(x=>x<=n).pop()||0:Math.max(m,Math.floor(n/p)*p)};
@@ -980,7 +981,7 @@ const recordV=()=>`${premier?'':haut('')}<div class="rec"><h1>Et ton record, c'e
 // La phrase parle du même chiffre que le cadran : ses jours d'affilée, jusqu'au prochain grade
 function phrase(S,R){
   if(!S.now)return R.has(auj())?restent().trim()||'Ta nouvelle série a commencé.':'Une série commence. Aujourd\'hui est son premier jour.';
-  const n=S.now,b=borne(n)[1];return`Encore ${pl(b-n,'jour')} et ${b<366?`tu passes ${GRADES[gradeN(b)]}`:`tu es à ${jusqua('s',b)} d'affilée`}.`;
+  const n=S.now,b=borne(n)[1],m=miDe(n);if(n<m)return`Encore ${pl(m-n,'jour')} et tu es à mi-chemin de ${GRADES[gradeN(b)]}.`;return`Encore ${pl(b-n,'jour')} et ${b<366?`tu passes ${GRADES[gradeN(b)]}`:`tu es à ${jusqua('s',b)} d'affilée`}.`;
 }
 const moitie=l=>{const s=[...l].sort((a,b)=>a-b);return s[s.length>>1]};
 const fin=R=>R.has(auj())?auj():plus(auj(),-1);
@@ -1045,6 +1046,9 @@ function bandeau(){
   return garde?'':'<div class="jour"><p><b>Ce navigateur bloque l\'enregistrement.</b> Tu perdras tes chiffres en fermant la page.</p></div>';
 }
 const frais=()=>fait&&Date.now()-fait.a<900;
+// Entre Or et Platine, puis entre Diamant et Mythique, l'arc porte un repère à mi-chemin. Ce n'est pas un grade
+const MI={60:90,270:365},miDe=n=>n>=30&&n<90?60:n>=180&&n<365?270:0;
+const repere=(n,a,b)=>{const m=miDe(n);if(!m)return'';const w=(140+260*(m-a)/(b-a))*Math.PI/180;return`<g class="mi${n>=m?' x':''}" transform="translate(${(160+147*Math.cos(w)).toFixed(1)} ${(146+147*Math.sin(w)).toFixed(1)})"><rect x="${m>99?-19:-15}" y="-10.5" width="${m>99?38:30}" height="21" rx="10.5"/><text text-anchor="middle" y="5">${m}</text></g>`};
 // Le cadran : ses jours d'affilée au centre, toujours, avec le nom et la couleur de son grade. L'arc va d'un grade au suivant. Dessous, son total, qui ne redescend jamais
 const borne=n=>n>364?[Math.floor(n/365)*365,(Math.floor(n/365)+1)*365]:[GROUPES[gradeN(n)-1]||0,GROUPES[gradeN(n)]];
 const allumes=()=>{const n=series().now,[a,b]=borne(n);return Math.floor(30*Math.min(.99,(n+partJour()-a)/(b-a)))};
@@ -1053,7 +1057,7 @@ function cadran(R){
   const dh=heuresA();if(dh>=0)return cadranH(dh);
   const S=series(),n=S.now,g=gradeN(n),[a,b]=borne(n),q=allumes(),v=frais()&&fait.plus?Math.max(0,Math.floor(30*(n-fait.plus-a)/(b-a))):30,d=debutSerie(S),h=Math.min(7,g+1);
   const t=Array.from({length:30},(_,i)=>`<path class="tr${i<q?' o':i===q?' a':''}${i<q&&i>=v?' pop':''}" style="--i:${i};--p:${i-v}" d="M${pointC(116,i/29)}L${pointC(136,i/29)}"/>`).join('');
-  return`<div class="cadran" data-q="${auj()}:${q}"><svg viewBox="0 0 320 262" role="img" aria-label="${pl(n,'jour')} d'affilée, grade ${GRADES[g]}, prochain à ${jusqua('s',b)}">${trotte(d)}${t}</svg><h1 class="coeur"><span class="nivo">${GRADES[g]}</span><strong class="${n>999?'gros':''}${v<30?' monte':''}" data-n="${n}">${n}</strong>jour${n>1?'s':''} d'affilée<span class="defile" aria-hidden="true" data-vif="${d}">${duree(Date.now()-d,1)}</span></h1><div class="bouts">${maForce()?totG()+'<b></b>':`<span>${a?jusqua('s',a):'Départ'}</span>${auTotal()}`}<span><b class="k${h}">${GRADES[h]}</b>${jusqua('s',b)}</span></div>${maForce()}</div>`;
+  return`<div class="cadran" data-q="${auj()}:${q}"><svg viewBox="0 0 320 262" role="img" aria-label="${pl(n,'jour')} d'affilée, grade ${GRADES[g]}, prochain à ${jusqua('s',b)}${miDe(n)?`, mi-chemin à ${miDe(n)} jours${n>=miDe(n)?', passé':''}`:''}">${trotte(d)}${t}${repere(n,a,b)}</svg><h1 class="coeur"><span class="nivo">${GRADES[g]}</span><strong class="${n>999?'gros':''}${v<30?' monte':''}" data-n="${n}">${n}</strong>jour${n>1?'s':''} d'affilée<span class="defile" aria-hidden="true" data-vif="${d}">${duree(Date.now()-d,1)}</span></h1><div class="bouts">${maForce()?totG()+'<b></b>':`<span>${a?jusqua('s',a):'Départ'}</span>${auTotal()}`}<span><b class="k${h}">${GRADES[h]}</b>${jusqua('s',b)}</span></div>${maForce()}</div>`;
 }
 // Les 3 premiers jours, sa série s'affiche en heures : le chiffre monte dès la première.
 // Une rechute sans heure compte jusqu'à minuit : l'outil n'en annonce jamais plus que ce qui est vrai
@@ -1210,7 +1214,7 @@ function fete(b){but=b;vue='palier';compter=true;navigator.vibrate?.([30,70,30,7
 const sommet=(b,q=30)=>`<div class="sommet"><svg viewBox="0 0 320 262" aria-hidden="true">${Array.from({length:30},(_,i)=>{const w=(140+260*i/29)*Math.PI/180,x=r=>(160+r*Math.cos(w)).toFixed(1)+' '+(146+r*Math.sin(w)).toFixed(1);return`<path class="tr${i<q?' o':i===q?' a':''}" style="--i:${i}" d="M${x(116)}L${x(138)}"/>`}).join('')}</svg><h1><strong class="${b.e>999?'gros enorme':b.e>99?'gros':''}" data-n="${b.e}">${b.e}</strong><span>${unite(b)}</span></h1></div>`;
 function palier(){
   const{k,e,neuf}=but,g=k==='s'?GROUPES.indexOf(e)+1:0,A=atteints()[k].map(x=>x[0]).filter(x=>!neuf||k!=='s'||x<=e),p=apres(k,Math.max(e,...A));
-  return`${fermer(neuf?'Revenir à l\'accueil':'Revenir à tes objectifs')}<div class="but1"><p class="g">${g>0&&neuf?`Grade ${GRADES[g]}`:'Objectif atteint'}</p>${g>0&&neuf?`<div class="mue">${dessin(monAv(),g-1)+dessin(monAv(),g,' neuf')}</div><h1 class="cap"><strong data-n="${e}">${e}</strong>${unite(but)}</h1>`:sommet(but)+(g>0?dessin(monAv(),g):'')}<p class="dit">${ditBut()}</p>
+  return`${fermer(neuf?'Revenir à l\'accueil':'Revenir à tes objectifs')}<div class="but1"><p class="g"${k==='s'&&MI[e]?' style="color:var(--bleu);font-size:21px;font-weight:650"':''}>${g>0&&neuf?`Grade ${GRADES[g]}`:k==='s'&&MI[e]?`À mi-chemin de ${GRADES[gradeN(MI[e])]}`:'Objectif atteint'}</p>${g>0&&neuf?`<div class="mue">${dessin(monAv(),g-1)+dessin(monAv(),g,' neuf')}</div><h1 class="cap"><strong data-n="${e}">${e}</strong>${unite(but)}</h1>`:sommet(but)+(g>0?dessin(monAv(),g):'')}<p class="dit">${ditBut()}</p>
   <ol class="route" aria-label="Tes objectifs">${A.slice(-4).map(n=>`<li class="x${n===e?' ici':''}" aria-label="${jusqua(k,n)}, atteint">${nom(k,n)}</li>`).join('')}<li aria-label="${jusqua(k,p)}, le prochain">${nom(k,p)}</li></ol><p class="g s">Prochain objectif à ${jusqua(k,p)}</p></div>
   <div class="pile"><button class="b fort" data-a="partage">Voir l'image à partager</button><button class="b" data-a="accueil">${neuf?'Continuer':'Retour aux objectifs'}</button></div>`;
 }
