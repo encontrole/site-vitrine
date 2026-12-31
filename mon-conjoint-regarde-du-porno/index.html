@@ -95,6 +95,8 @@
   .ouverture .fond video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:90% 30%; opacity:0; transition:opacity 1.2s ease; }
   .ouverture .fond video.pret { opacity:1; }
   .ouverture .fond::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--noir) 0%, rgba(10,10,10,.75) 22%, rgba(10,10,10,.15) 50%, rgba(10,10,10,0) 100%), linear-gradient(180deg, rgba(10,10,10,0) 70%, var(--noir) 100%); }
+  /* Bord gauche de la photo fondu dans le fond : sinon une bande verticale se voit sur grand écran (31/12) */
+  @media (min-width:861px) { .ouverture .fond { -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 30%); mask-image:linear-gradient(90deg, transparent 0%, #000 30%); } }
   .ouverture .wrap { position:relative; width:100%; }
   .ouverture .moments { display:grid; }
   .ouverture .moments span { grid-area:1 / 1; opacity:0; transition:opacity .7s ease; }
@@ -151,7 +153,8 @@
     .scene { padding:22px 18px 24px; }
     .scene .num { font-size:30px; margin-bottom:14px; }
     .scene p { font-size:16px; }
-    .ressentis { grid-template-columns:1fr 1fr; gap:26px 18px; }
+    .ressentis { grid-template-columns:repeat(2, minmax(0,1fr)); gap:26px 18px; }
+    .ressenti .mot { font-size:clamp(26px, 8.5vw, 32px); }
     .essais li { font-size:15px; padding:10px 14px; }
     .grande { margin:44px 0 32px; }
   }

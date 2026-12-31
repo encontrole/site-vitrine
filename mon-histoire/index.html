@@ -92,7 +92,10 @@
   /* En-tête : lui en interview, une boucle muette fondue dans le noir */
   .ouverture { position:relative; overflow:hidden; border-top:0; min-height:min(94vh, 880px); display:flex; align-items:center; padding:140px 0 110px; background:radial-gradient(ellipse at 75% 45%, #191919 0%, #0A0A0A 55%, #000 100%); }
   .ouverture .portrait { position:absolute; top:0; right:0; bottom:0; width:min(48vw, 700px); }
-  .ouverture .portrait video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 20%; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 38%), linear-gradient(180deg, #000 70%, transparent 100%); -webkit-mask-composite:source-in; mask-image:linear-gradient(90deg, transparent 0%, #000 38%), linear-gradient(180deg, #000 70%, transparent 100%); mask-composite:intersect; animation:sortir 1.2s ease-out both; }
+  .ouverture .portrait video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 20%; -webkit-mask-image:linear-gradient(90deg, transparent 1%, #000 38%), linear-gradient(180deg, #000 70%, transparent 98%); -webkit-mask-composite:source-in; mask-image:linear-gradient(90deg, transparent 1%, #000 38%), linear-gradient(180deg, #000 70%, transparent 98%); mask-composite:intersect; animation:sortir 1.2s ease-out both; }
+  /* Bord coupé de 3 px, déjà invisible : sinon le navigateur laisse un trait clair d'un pixel au bout du fondu (31/12) */
+  .ouverture .portrait video { clip-path:inset(0 0 3px 0); }
+  @media (min-width:861px) { .ouverture .portrait video { clip-path:inset(0 0 3px 3px); } }
   .ouverture .portrait .credit { position:absolute; right:22px; bottom:20px; z-index:2; font-size:12px; letter-spacing:.04em; color:#7A7A7A; animation:sortir .7s .9s ease-out both; }
   .ouverture .wrap { position:relative; z-index:1; width:100%; }
   .ouverture .texte { max-width:660px; }
@@ -206,7 +209,7 @@
     .court { font-size:18px; }
     .ouverture { min-height:auto; padding:400px 0 110px; }
     .ouverture .portrait { left:0; width:auto; bottom:auto; height:470px; }
-    .ouverture .portrait video { object-position:50% 22%; -webkit-mask-image:linear-gradient(180deg, #000 55%, transparent 100%); mask-image:linear-gradient(180deg, #000 55%, transparent 100%); }
+    .ouverture .portrait video { object-position:50% 22%; -webkit-mask-image:linear-gradient(180deg, #000 55%, transparent 98%); mask-image:linear-gradient(180deg, #000 55%, transparent 98%); }
     .ouverture .portrait .credit { right:16px; bottom:auto; top:366px; font-size:11px; }
     .ouverture .promesse { font-size:18px; }
     .histoire { padding:80px 0 0; }
