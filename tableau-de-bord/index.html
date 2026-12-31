@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1fd5aafd21">
+<meta name="version" content="855c1753e8">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -340,24 +340,24 @@ button.t.fcl{width:100%;text-align:left;color:inherit}
 .souf .av{width:46%}.souf p{text-align:center;color:#c4c7ce;font-size:calc(var(--w)*.075);line-height:1.1}.souf strong{display:block;color:#fff;font:700 condensed calc(var(--w)*.26)/1 Archivo,system-ui,sans-serif}
 .penz,.sean{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%;text-align:center}
 .penz h1{font-size:24px;line-height:1.25;animation:venir 1.4s 3.2s ease-out backwards}@keyframes venir{from{opacity:0;transform:translateY(8px)}}
-/* Après une pensée : d'où elle vient, en une touche, puis 3 choses à trouver autour de lui. Une lumière s'allume à chaque touche */
+/* Après une pensée : d'où elle vient, en une touche, puis un chemin de lumière à refaire sur un cristal : 3 facettes, puis 4, puis 5 */
 .dou{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;width:100%}
 .dou h1{margin:0 0 clamp(8px,2.4vh,22px);text-align:center;font-size:clamp(25px,7.6vw,31px);line-height:1.15}.dou h1 small{display:block;margin-bottom:8px;color:var(--bleu);font-size:17px;font-weight:600}
 .dou .b{display:block;min-height:clamp(60px,9.6vh,78px);padding:8px 18px;text-align:left;font-size:19px}.dou .b small{display:block;margin-top:2px;color:var(--gris);font-size:15px;font-weight:400}
 .dou .lien{align-self:center;min-height:48px;padding:0 24px;font-size:17px}
 body[data-e=pensee] .dou>*{animation:venir .6s ease-out backwards}.dou>:nth-child(3){animation-delay:.05s}.dou>:nth-child(4){animation-delay:.1s}.dou>:nth-child(5){animation-delay:.15s}
-.tro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3.4vh,34px);width:100%;padding:0;background:none;border:0;color:#fff;text-align:center;-webkit-tap-highlight-color:transparent}
-.tro .sce{--w:min(74vw,37vh,310px);position:relative;display:grid;place-items:center;flex:none;width:var(--w);height:calc(var(--w)*.94);padding-top:calc(var(--w)*.3)}
-.tro .av{width:46%;transition:filter 1s}.tro .sce::before{content:"";position:absolute;left:50%;top:61%;width:92%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgb(var(--lueur)/.42),transparent);opacity:calc(.12 + var(--n)*.29);transition:opacity 1.1s}
-.tro .lu{position:absolute;left:50%;top:61%;width:21%;aspect-ratio:1;margin:-10.5%;transform:rotate(var(--a)) translateY(calc(var(--w)*-.46)) rotate(calc(var(--a)*-1))}
-.lu::before,.lu b{content:"";position:absolute;inset:0;border-radius:50%}.lu::before{box-shadow:inset 0 0 0 2px rgb(var(--lueur)/.5);animation:attend 3.6s var(--r) ease-in-out infinite}
-@keyframes attend{50%{opacity:.4;transform:scale(.92)}}@keyframes flotte{from{translate:-3% 4%}40%{translate:4% -2%}to{translate:1% -6%}}
-.lu b{inset:-45%;background:radial-gradient(closest-side,#fff 0 17%,rgb(255 255 255/.62) 25%,rgb(var(--lueur)/.5) 42%,rgb(var(--lueur)/.14) 68%,transparent);opacity:0;transform:scale(.25);transition:opacity .45s,transform .8s cubic-bezier(.2,.8,.3,1);animation:flotte var(--v) ease-in-out infinite alternate}
-.lu.ok b{opacity:1;transform:none}.lu.ok::before{animation:none;opacity:0}
-.tro .di{display:grid;width:100%;max-width:350px}.tro .di>span{grid-area:1/1;transition:opacity .6s,transform .6s}.tro .di b{display:block;text-wrap:balance;font-size:clamp(25px,7.7vw,31px);line-height:1.18}.tro .di small{display:block;margin-top:10px;color:#b9bcc4;font-size:17px;font-weight:400}
-.tro .di>:last-child{align-self:center;opacity:0;transform:translateY(10px)}.tro.fini .di>:first-child{opacity:0;transform:translateY(-10px)}.tro.fini .di>:last-child{opacity:1;transform:none;transition-delay:.45s}
-.fintr .fort{transition:opacity .6s .5s,visibility 0s .5s}.tro:not(.fini)+.fintr .fort{opacity:0;visibility:hidden;transition:none}
-@media(max-height:640px){.dou{gap:8px}.dou .b{min-height:56px;padding:6px 16px;font-size:18px}.dou .b small{font-size:14px;margin-top:0}.tro{gap:8px}.tro .di small{margin-top:6px;font-size:16px}}
+.che{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,30px);width:100%;text-align:center}
+.che h1{display:grid;width:100%;margin:0;font-size:clamp(26px,7.9vw,32px);line-height:1.18}.che h1 span{grid-area:1/1;align-self:center;text-wrap:balance;opacity:0;transition:opacity .16s}.che h1 span.la{opacity:1;transition:opacity .35s .16s}
+.che .cri{position:relative;flex:none;width:min(86vw,45vh,360px)}.cri::before{content:"";position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(closest-side,rgb(var(--lueur)/.36),transparent);opacity:.45;transition:opacity 1.2s}
+.cri svg{position:relative;display:block;width:100%;overflow:visible;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.fa{cursor:pointer;touch-action:manipulation;outline:0;fill:rgb(var(--lueur));stroke:#0e0f12;stroke-width:5;stroke-linejoin:round}.fa polygon{stroke-width:.6;stroke:rgb(var(--lueur)/.12)}
+.fa .fo{fill:#15171c;stroke:#0c0d10;stroke-width:6}.fa .al{fill:#fff;stroke:rgb(var(--lueur));stroke-width:5;opacity:0;transition:opacity .42s ease-out;pointer-events:none}.fa.on .al{opacity:.96;transition-duration:.12s}
+.fa:focus-visible .al{opacity:.3}.che[data-p=vu] .fa{cursor:default}.fa.ici .al{animation:ici 1.5s ease-in-out infinite}@keyframes ici{0%,to{opacity:.08}50%{opacity:.5}}
+.che .pts{display:flex;gap:12px;height:12px}.pts i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px rgb(var(--lueur)/.45);transition:background .5s,box-shadow .5s}.pts i.ok{background:var(--bleu);box-shadow:0 0 12px rgb(var(--lueur)/.6)}
+.che.fini .cri::before{opacity:1.2}.che.fini .al{fill:var(--bleu);stroke:#fff;stroke-width:1.5;opacity:.6;transition:opacity 1s calc(var(--i)*.09s)}.che.fini .fa{pointer-events:none}
+body[data-e=pensee] .che .cri{animation:venir .8s ease-out backwards}
+.fintr .fort{transition:opacity .6s .5s,visibility 0s .5s}.che:not(.fini)+.fintr .fort{opacity:0;visibility:hidden;transition:none}
+@media(max-height:640px){.dou{gap:8px}.dou .b{min-height:56px;padding:6px 16px;font-size:18px}.dou .b small{font-size:14px;margin-top:0}.che{gap:10px}}
 @keyframes naitre{from{opacity:0;transform:scale(.2)}}
 .sean h1{font-size:26px}.sean .g{max-width:320px;font-size:17px}
 .rece{display:grid;justify-items:center;gap:8px}.rece .choix{width:100%;margin-top:6px}.rece .choix button{min-height:48px;padding:6px 1px;font-size:min(16px,4.4vw)}.rece .choix button:disabled{opacity:.35}.rece .b{width:100%;margin-top:12px;min-height:58px}.rece .lien{min-height:40px}
@@ -1486,13 +1486,25 @@ let penI='',penA=null,penV=0,supP=false,toutP=false;
 const souffle=(w,z='')=>`<div class="souf" style="--w:${w}"><i></i><i></i><i></i>${z}</div>`;
 // D'où elle vient : 4 réponses, une seule touche, jamais ce qu'elle montre. Lui seul le voit, rien ne part au groupe
 const ORI={p:['Du porno','Quelque chose que j\'ai déjà regardé'],e:['D\'un écran','Réseaux, série, film, pub'],c:['D\'une personne croisée','Dans la rue, au travail, au sport'],t:['De ma tête','Un souvenir ou un scénario']};
-// Puis ses yeux travaillent ailleurs. La nuit, dans le noir, il écoute
-const TROU=['Trouve 3 choses bleues autour de toi','Trouve 3 choses en bois autour de toi','Trouve 3 choses carrées autour de toi','Trouve 3 choses vertes autour de toi','Trouve 3 choses en métal autour de toi','Trouve 3 choses blanches autour de toi','Trouve 3 choses rouges autour de toi','Trouve 3 choses en verre autour de toi'],TROUN=['Écoute 3 bruits autour de toi','Écoute 3 bruits loin de toi'];
-let penE=0,penN=0,penC='';
-const penseeV=()=>penE?trouveV():douV();
+// Puis un chemin de lumière à refaire. Pour le retenir, il lui faut la même place dans sa tête que l'image. Ni score, ni temps, ni échec : s'il se trompe, le chemin se rallume
+const FAC=[['148,17 247,40 205,108 151,92','<polygon points="148,17 247,40 205,108" fill-opacity="0.44"/><polygon points="148,17 205,108 151,92" fill-opacity="0.411"/>'],['247,40 298,128 222,160 205,108','<polygon points="247,40 298,128 222,160" fill-opacity="0.3"/><polygon points="247,40 222,160 205,108" fill-opacity="0.273"/>'],['298,128 274,232 196,207 222,160','<polygon points="298,128 274,232 196,207" fill-opacity="0.176"/><polygon points="298,128 196,207 222,160" fill-opacity="0.133"/>'],['274,232 186,289 147,217 196,207','<polygon points="274,232 186,289 147,217" fill-opacity="0.137"/><polygon points="274,232 147,217 196,207" fill-opacity="0.066"/>'],['186,289 76,268 101,190 147,217','<polygon points="186,289 76,268 101,190" fill-opacity="0.215"/><polygon points="186,289 101,190 147,217" fill-opacity="0.115"/>'],['76,268 14,176 90,139 101,190','<polygon points="76,268 14,176 90,139" fill-opacity="0.37"/><polygon points="76,268 90,139 101,190" fill-opacity="0.26"/>'],['14,176 43,64 110,103 90,139','<polygon points="14,176 43,64 110,103" fill-opacity="0.498"/><polygon points="14,176 110,103 90,139" fill-opacity="0.4"/>'],['43,64 148,17 151,92 110,103','<polygon points="43,64 148,17 151,92" fill-opacity="0.531"/><polygon points="43,64 151,92 110,103" fill-opacity="0.463"/>'],['151,92 205,108 222,160 196,207 147,217 101,190 90,139 110,103','<polygon points="151,92 205,108 153,151" fill-opacity="0.502"/><polygon points="205,108 222,160 153,151" fill-opacity="0.398"/><polygon points="222,160 196,207 153,151" fill-opacity="0.315"/><polygon points="196,207 147,217 153,151" fill-opacity="0.308"/><polygon points="147,217 101,190 153,151" fill-opacity="0.38"/><polygon points="101,190 90,139 153,151" fill-opacity="0.484"/><polygon points="90,139 110,103 153,151" fill-opacity="0.557"/><polygon points="110,103 151,92 153,151" fill-opacity="0.563"/>']];
+let penE=0,cheN=0,cheI=0,cheR=0,cheK=[],cheP='',cheT;
+const penseeV=()=>penE?cheminV():douV();
 const douV=()=>`${fermer('Revenir à l\'accueil')}<div class="dou"><h1><small>C'est noté</small>D'où elle vient ?</h1>${Object.entries(ORI).map(([k,[t,x]])=>`<button class="b" data-a="dou" data-v="${k}">${t}<small>${x}</small></button>`).join('')}<button class="lien" data-a="dou">Passer</button></div>`;
-const trouveV=()=>`${fermer('Revenir à l\'accueil')}<button class="tro${penN>2?' fini':''}" id="tro" data-a="trouve" style="--n:${penN}"><span class="sce">${dessin(monAv(),maMatiere())}${[-52,0,52].map((a,i)=>`<i class="lu${i<penN?' ok':''}" style="--a:${a}deg;--r:-${i*1.3}s;--v:${3.1+i*.7}s"><b></b></i>`).join('')}</span><span class="di" aria-live="polite"><span><b>${penC}</b><small>Touche l'écran à chacun${/bruits/.test(penC)?'':'e'}</small></span><span><b>Reviens à ce que tu faisais</b></span></span></button>
+const CHED={vu:'Regarde le chemin',toi:'À toi, refais-le',re:'Regarde encore',ok:'C\'est ça',fin:'Reviens à ce que tu faisais'};
+const cheminV=()=>`${fermer('Revenir à l\'accueil')}<div class="che${cheN>2?' fini':''}" id="che" data-p="${cheP}"><h1 aria-live="polite">${Object.entries(CHED).map(([k,x])=>`<span data-d="${k}"${k===cheP?' class="la"':' aria-hidden="true"'}>${x}</span>`).join('')}</h1><div class="cri"><svg viewBox="0 0 312 306">${FAC.map(([q,x],i)=>`<g class="fa" data-a="facette" data-v="${i}" role="button" tabindex="0" aria-label="Facette ${i+1}" style="--i:${i}"><polygon class="fo" points="${q}"/>${x}<polygon class="al" points="${q}"/></g>`).join('')}</svg></div><div class="pts" aria-hidden="true">${[0,1,2].map(i=>`<i${i<cheN?' class="ok"':''}></i>`).join('')}</div></div>
   <div class="pile fintr"><button class="b fort" data-a="penvu">C'est bon</button><button class="b" data-a="envie">J'ai une envie</button></div>`;
+const cheO=()=>vue==='pensee'&&penE&&$('che'),cheF=i=>$('che')?.querySelectorAll('.fa')[i];
+function cheD(p){const z=cheO();cheP=p;if(!z)return;z.dataset.p=/vu|re/.test(p)?'vu':p;z.querySelectorAll('h1 span').forEach(x=>{const o=x.dataset.d===p;x.classList.toggle('la',o);x.setAttribute('aria-hidden',!o)})}
+// Des facettes toutes différentes, jamais un simple tour du cristal dans l'ordre
+function cheTire(n){for(;;){const l=FAC.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,n),d=l.slice(1).map((x,i)=>(x-l[i]+8)%8);if(d.some(x=>x!==1)&&d.some(x=>x!==7)&&l.join()!==cheK.join())return l}}
+const cheA=(f,ms)=>{clearTimeout(cheT);cheT=setTimeout(()=>{if(cheO())f()},ms)};
+function cheEclat(i,ms=430){const x=cheF(i);if(!x)return;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),ms)}
+// Le chemin s'allume, une facette après l'autre, puis c'est à lui
+function cheMontre(d=900){cheI=0;cheO()?.querySelectorAll('.ici').forEach(x=>x.classList.remove('ici'));let i=0;const pas=()=>{if(i<cheK.length){cheEclat(cheK[i++],520);cheA(pas,i<cheK.length?800:680)}else{cheD('toi');cheAide()}};cheA(pas,d)}
+document.addEventListener('keydown',e=>{if(/^(Enter| )$/.test(e.key)&&e.target.matches?.('.fa')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+// Après 2 erreurs sur le même chemin, la facette suivante respire : il arrive toujours au bout
+function cheAide(){const z=cheO();if(!z)return;z.querySelectorAll('.ici').forEach(x=>x.classList.remove('ici'));if(cheR>1&&cheP==='toi')cheF(cheK[cheI])?.classList.add('ici')}
 // Le suivi, dans le calendrier. Mois en cours : 7 jours contre les 7 d'avant, puis les 30 derniers jours. Mois passé : tout le mois. À côté d'une origine, le chiffre de la période d'avant, dès qu'il la notait déjà
 const MOMP=[['Le matin',5,12],['L\'après-midi',12,18],['Le soir',18,23],['La nuit',23,29]];
 function penseesV(M){
@@ -2892,9 +2904,13 @@ const actes={
   sel(b){sel=b.dataset.v;modif=0;requestAnimationFrame(()=>$('fj')?.scrollIntoView({block:'nearest',behavior:calme.matches?'auto':'smooth'}))},
   met(b){const v=b.dataset.v,R=rechutes();sansS(sel);if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee',g:undefined,q:undefined}]:[]);delete C.jours[sel];
     if(v==='o')C.jours[sel]=1;if(v==='r'&&!R.has(sel))C.e.push({id:uid(),t:+midi(sel),k:'rechute',s:'',note:'',sh:true,...(sel===auj()?{t2:Date.now()}:{})});if(v&&sel<C.depart)C.depart=sel},
-  pensee(){penA=atteints();penI=uid();C.pen=[...C.pen||[],{id:penI,t:Date.now()}];penE=penN=0;fait=null;coches=null;vue='pensee';eveil();clearTimeout(penV);penV=setTimeout(()=>{if(!sea)veille?.release?.().catch?.(()=>{})},6e4);return'haut'},
-  dou(b){const x=(C.pen||[]).find(x=>x.id===penI),h=new Date().getHours(),T=h>21||h<6?TROUN:TROU;if(x&&ORI[b.dataset.v])x.o=b.dataset.v;penC=T[(C.pen||[]).length%T.length];penN=0;penE=1;return'haut'},
-  trouve(){const z=$('tro');if(!z||penN>2)return'rien';z.querySelectorAll('.lu')[penN].classList.add('ok');z.style.setProperty('--n',++penN);if(penN>2)z.classList.add('fini');return'rien'},
+  pensee(){penA=atteints();penI=uid();C.pen=[...C.pen||[],{id:penI,t:Date.now()}];penE=cheN=0;clearTimeout(cheT);fait=null;coches=null;vue='pensee';eveil();clearTimeout(penV);penV=setTimeout(()=>{if(!sea)veille?.release?.().catch?.(()=>{})},6e4);return'haut'},
+  dou(b){const x=(C.pen||[]).find(x=>x.id===penI);if(x&&ORI[b.dataset.v])x.o=b.dataset.v;penE=1;cheN=cheR=0;cheK=cheTire(3);cheP='vu';cheMontre(1300);return'haut'},
+  facette(b){if(cheP!=='toi'||cheN>2)return'rien';const v=+b.dataset.v;cheEclat(v,v===cheK[cheI]?300:160);
+    if(v!==cheK[cheI]){cheR++;cheD('re');cheMontre(1100);return'rien'}
+    navigator.vibrate?.(10);if(++cheI<cheK.length){cheAide();return'rien'}
+    cheO().querySelectorAll('.pts i')[cheN++].classList.add('ok');cheR=0;cheAide();if(cheN>2){cheD('fin');cheA(()=>$('che').classList.add('fini'),450);return'rien'}
+    cheD('ok');cheA(()=>{cheK=cheTire(3+cheN);cheD('vu');cheMontre(700)},900);return'rien'},
   penvu(){const e=penA&&nouveau(penA,'p');penA=null;if(e)return fete(e);vue='accueil';return'haut'},
   supprp(b){const i=b.dataset.v;if(sur!==i){sur=i;return'garde'}C.pen=C.pen.filter(x=>x.id!==i);if(!C.pen.length)delete C.pen},
   toutp(){toutP=!toutP},
