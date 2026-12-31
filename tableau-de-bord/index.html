@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="8b6a19a5c2">
+<meta name="version" content="1fd5aafd21">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -332,7 +332,7 @@ button.t.fcl{width:100%;text-align:left;color:inherit}
 .dock{flex:none;display:grid;grid-template-columns:2fr 3fr;gap:8px;margin:10px 0}
 .dock .b{min-height:clamp(50px,7.4vh,60px)}
 .pens{grid-column:1/-1;min-height:44px;border-radius:14px;color:#c4c7ce;font-size:16px;font-weight:500;box-shadow:inset 0 0 0 1px #2c2f36}
-/* Le souffle : 4 s pour inspirer, 6 s pour expirer. Il sert aux pensées et au recentrage */
+/* Le souffle : 4 s pour inspirer, 6 s pour expirer. Il sert au recentrage */
 .souf{position:relative;display:grid;place-items:center;flex:none;width:var(--w);aspect-ratio:1;margin:0 auto;isolation:isolate}
 .souf>i{position:absolute;z-index:-1;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgb(var(--lueur)/.05) 40%,rgb(var(--lueur)/.3) 97%,transparent);animation:souf 10s infinite}
 .souf>i:nth-child(2){inset:9%;animation-delay:.18s;opacity:.8}.souf>i:nth-child(3){inset:19%;animation-delay:.36s;opacity:.7}
@@ -340,15 +340,25 @@ button.t.fcl{width:100%;text-align:left;color:inherit}
 .souf .av{width:46%}.souf p{text-align:center;color:#c4c7ce;font-size:calc(var(--w)*.075);line-height:1.1}.souf strong{display:block;color:#fff;font:700 condensed calc(var(--w)*.26)/1 Archivo,system-ui,sans-serif}
 .penz,.sean{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%;text-align:center}
 .penz h1{font-size:24px;line-height:1.25;animation:venir 1.4s 3.2s ease-out backwards}@keyframes venir{from{opacity:0;transform:translateY(8px)}}
-/* Après une pensée : 3 respirations. Le point de lumière, c'est sa pensée : il s'éloigne à chaque expiration et disparaît à la dernière. --p : le temps déjà passé, pour reprendre au bon endroit si la page se redessine */
-.pen3{--d:calc(2.6s - var(--p,0ms))}.pen3 .souf>i{animation-delay:var(--d);animation-fill-mode:backwards}.pen3 .souf>i:nth-child(2){animation-delay:calc(var(--d) + .18s)}.pen3 .souf>i:nth-child(3){animation-delay:calc(var(--d) + .36s)}
-.pen3 .lum{position:absolute;z-index:2;left:50%;top:50%;width:calc(var(--w)*.46);aspect-ratio:1;margin:calc(var(--w)*-.23);opacity:0;pointer-events:none;animation:lum 30s var(--d) both}
-.pen3 .lum b{display:block;height:100%;border-radius:50%;background:radial-gradient(closest-side,#fff 0 15%,rgb(255 255 255/.6) 22%,rgb(var(--lueur)/.42) 40%,rgb(var(--lueur)/.13) 68%,transparent);animation:naitre 2.2s calc(var(--d) - 2.3s) cubic-bezier(.2,.7,.3,1) backwards,flotte 3.7s ease-in-out infinite alternate}
-@keyframes naitre{from{opacity:0;transform:scale(.2)}}@keyframes flotte{from{translate:-3% 4%}40%{translate:4% -2%}to{translate:1% -6%}}
-@keyframes lum{0%,13.3%{opacity:1;transform:translate(0,calc(var(--w)*-.25));animation-timing-function:cubic-bezier(.45,0,.35,1)}33.3%{opacity:.85;transform:translate(calc(var(--w)*.15),calc(var(--w)*-.4)) scale(.8);animation-timing-function:ease-in-out}46.6%{opacity:.85;transform:translate(calc(var(--w)*.12),calc(var(--w)*-.42)) scale(.8);animation-timing-function:cubic-bezier(.45,0,.35,1)}66.6%{opacity:.55;transform:translate(calc(var(--w)*-.09),calc(var(--w)*-.62)) scale(.52);animation-timing-function:ease-in-out}80%{opacity:.55;transform:translate(calc(var(--w)*-.07),calc(var(--w)*-.64)) scale(.52);animation-timing-function:cubic-bezier(.45,0,.35,1)}100%{opacity:0;transform:translate(calc(var(--w)*.06),calc(var(--w)*-.86)) scale(.2)}}
-.penz.pen3 h1{display:grid;place-items:center;width:100%;min-height:2.5em;margin-top:6px;font-size:27px;animation:none}.pen3 h1 span{grid-area:1/1;opacity:0;animation:3s calc(var(--d) - 2.6s) both mot1}.pen3 h1 .ins,.pen3 h1 .exp{animation:dit2 10s var(--d) 3 both}.pen3 h1 .exp{animation-name:dit3}.pen3 h1 span:last-child{font-size:25px;animation:mot4 1.4s calc(var(--d) + 30s) ease-out both}
-@keyframes mot1{0%,100%{opacity:0}14%,78%{opacity:1}}@keyframes mot4{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.pen3+.pile .fort{animation:clair 1s calc(2.6s - var(--p,0ms) + 30s) backwards}@keyframes clair{from{background:var(--plan2);color:#fff}}
+/* Après une pensée : d'où elle vient, en une touche, puis 3 choses à trouver autour de lui. Une lumière s'allume à chaque touche */
+.dou{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;width:100%}
+.dou h1{margin:0 0 clamp(8px,2.4vh,22px);text-align:center;font-size:clamp(25px,7.6vw,31px);line-height:1.15}.dou h1 small{display:block;margin-bottom:8px;color:var(--bleu);font-size:17px;font-weight:600}
+.dou .b{display:block;min-height:clamp(60px,9.6vh,78px);padding:8px 18px;text-align:left;font-size:19px}.dou .b small{display:block;margin-top:2px;color:var(--gris);font-size:15px;font-weight:400}
+.dou .lien{align-self:center;min-height:48px;padding:0 24px;font-size:17px}
+body[data-e=pensee] .dou>*{animation:venir .6s ease-out backwards}.dou>:nth-child(3){animation-delay:.05s}.dou>:nth-child(4){animation-delay:.1s}.dou>:nth-child(5){animation-delay:.15s}
+.tro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3.4vh,34px);width:100%;padding:0;background:none;border:0;color:#fff;text-align:center;-webkit-tap-highlight-color:transparent}
+.tro .sce{--w:min(74vw,37vh,310px);position:relative;display:grid;place-items:center;flex:none;width:var(--w);height:calc(var(--w)*.94);padding-top:calc(var(--w)*.3)}
+.tro .av{width:46%;transition:filter 1s}.tro .sce::before{content:"";position:absolute;left:50%;top:61%;width:92%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgb(var(--lueur)/.42),transparent);opacity:calc(.12 + var(--n)*.29);transition:opacity 1.1s}
+.tro .lu{position:absolute;left:50%;top:61%;width:21%;aspect-ratio:1;margin:-10.5%;transform:rotate(var(--a)) translateY(calc(var(--w)*-.46)) rotate(calc(var(--a)*-1))}
+.lu::before,.lu b{content:"";position:absolute;inset:0;border-radius:50%}.lu::before{box-shadow:inset 0 0 0 2px rgb(var(--lueur)/.5);animation:attend 3.6s var(--r) ease-in-out infinite}
+@keyframes attend{50%{opacity:.4;transform:scale(.92)}}@keyframes flotte{from{translate:-3% 4%}40%{translate:4% -2%}to{translate:1% -6%}}
+.lu b{inset:-45%;background:radial-gradient(closest-side,#fff 0 17%,rgb(255 255 255/.62) 25%,rgb(var(--lueur)/.5) 42%,rgb(var(--lueur)/.14) 68%,transparent);opacity:0;transform:scale(.25);transition:opacity .45s,transform .8s cubic-bezier(.2,.8,.3,1);animation:flotte var(--v) ease-in-out infinite alternate}
+.lu.ok b{opacity:1;transform:none}.lu.ok::before{animation:none;opacity:0}
+.tro .di{display:grid;width:100%;max-width:350px}.tro .di>span{grid-area:1/1;transition:opacity .6s,transform .6s}.tro .di b{display:block;text-wrap:balance;font-size:clamp(25px,7.7vw,31px);line-height:1.18}.tro .di small{display:block;margin-top:10px;color:#b9bcc4;font-size:17px;font-weight:400}
+.tro .di>:last-child{align-self:center;opacity:0;transform:translateY(10px)}.tro.fini .di>:first-child{opacity:0;transform:translateY(-10px)}.tro.fini .di>:last-child{opacity:1;transform:none;transition-delay:.45s}
+.fintr .fort{transition:opacity .6s .5s,visibility 0s .5s}.tro:not(.fini)+.fintr .fort{opacity:0;visibility:hidden;transition:none}
+@media(max-height:640px){.dou{gap:8px}.dou .b{min-height:56px;padding:6px 16px;font-size:18px}.dou .b small{font-size:14px;margin-top:0}.tro{gap:8px}.tro .di small{margin-top:6px;font-size:16px}}
+@keyframes naitre{from{opacity:0;transform:scale(.2)}}
 .sean h1{font-size:26px}.sean .g{max-width:320px;font-size:17px}
 .rece{display:grid;justify-items:center;gap:8px}.rece .choix{width:100%;margin-top:6px}.rece .choix button{min-height:48px;padding:6px 1px;font-size:min(16px,4.4vw)}.rece .choix button:disabled{opacity:.35}.rece .b{width:100%;margin-top:12px;min-height:58px}.rece .lien{min-height:40px}
 .semr{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;width:100%;margin:12px 0 0;padding:0;list-style:none}
@@ -629,6 +639,7 @@ body[data-e=bilan],body[data-e=palier]{background:radial-gradient(90% 60% at 50%
 .lim{display:grid;gap:8px;padding:13px 14px;border-radius:18px;background:#1c1e23;text-align:left;font-size:17.5px;font-weight:600}.lim .choix{margin:0}.lim .choix button{min-height:48px;font-size:17px}.duoL+.duoL{padding-top:14px;border-top:1px solid var(--trait)}.duoL small{grid-column:1/-1;color:var(--gris);font-size:14px}
 .gestes{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:11px;font-size:16px}
 .gestes li{display:grid;grid-template-columns:1fr auto;gap:5px 12px}
+.pse h3{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 0;color:#fff;font-size:16px;font-weight:700}.pse h3 small,.pse .gestes b small{color:var(--gris);font-size:14px;font-weight:400}.pse .gestes b small{display:inline-block;min-width:74px;text-align:right}.pse h3+.gestes{margin-top:10px}
 .gestes i{grid-column:1/-1;height:8px;border-radius:4px;background:#2a2c32}
 .gestes u{display:block;height:100%;min-width:6px;border-radius:4px;background:#a3a6ad}
 .ev{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding-top:8px;border-top:1px solid var(--trait);font-size:16px}
@@ -1047,7 +1058,7 @@ function propre(d){
   const tro=Object.fromEntries(Object.entries(d.tro||{}).filter(([k,v])=>/^20\d\d-(0[1-9]|1[0-2])$/.test(k)&&/^[0-3]{4}$/.test(v)));
   const fs=Object.fromEntries(Object.entries(d.fs&&typeof d.fs==='object'?d.fs:{}).filter(([k,n])=>K.test(k)&&Number.isInteger(n)&&n>0&&n<7));
   const ges=Object.fromEntries(Object.keys(LIEUX).map(k=>[k,lisG((Array.isArray(d.ges?.[k])?d.ges[k]:[]).map(x=>x==='@ecr'?'@app':x).filter(x=>GEV.has(x)||mot(x,60)[0]!=='@'),12)]).filter(x=>x[1]));
-  return{...d,ges:Object.keys(ges).length?ges:undefined,lim:lisG(d.lim,3),fm:Number.isInteger(d.fm)&&d.fm>=0&&d.fm<1e5?d.fm:undefined,fs:Object.keys(fs).length?fs:undefined,tro:Object.keys(tro).length?tro:undefined,pen:suite(d.pen,()=>({})),rec:suite(d.rec,x=>({d:Math.min(60,Math.max(1,Math.round(x.d)||1))})),rit:Object.keys(rit).length?rit:undefined,v:1,record:Number.isInteger(d.record)&&d.record>=0&&d.record<=7300?d.record:undefined,debut:Number.isFinite(d.debut)?d.debut:Date.now(),depart,jours,e};
+  return{...d,ges:Object.keys(ges).length?ges:undefined,lim:lisG(d.lim,3),fm:Number.isInteger(d.fm)&&d.fm>=0&&d.fm<1e5?d.fm:undefined,fs:Object.keys(fs).length?fs:undefined,tro:Object.keys(tro).length?tro:undefined,pen:suite(d.pen,x=>/^[pect]$/.test(x.o)?{o:x.o}:{}),rec:suite(d.rec,x=>({d:Math.min(60,Math.max(1,Math.round(x.d)||1))})),rit:Object.keys(rit).length?rit:undefined,v:1,record:Number.isInteger(d.record)&&d.record>=0&&d.record<=7300?d.record:undefined,debut:Number.isFinite(d.debut)?d.debut:Date.now(),depart,jours,e};
 }
 const vide=()=>({v:1,debut:Date.now(),depart:'',jours:{},e:[]});
 function lire(){try{return propre(JSON.parse(localStorage.getItem(CLE)))}catch{return null}}
@@ -1470,26 +1481,31 @@ const limitesV=()=>`${hautG('Mes limites','3 au plus. Le soir, tu touches oui ou
 function basculer(l,k,n=3){return(l.includes(k)?l.filter(x=>x!==k):[...l,k]).slice(0,n)}
 function poserG(l){const g={...C.ges};if(l.length)g[lieuG]=l;else delete g[lieuG];C.ges=Object.keys(g).length?g:undefined}
 
-// Une pensée lui est venue : dès qu'il touche, c'est noté, sans dire laquelle, et il revient à ce qu'il faisait
+// Une pensée lui est venue : dès qu'il touche, c'est noté. Il dit d'où elle vient s'il veut, puis il revient à ce qu'il faisait
 let penI='',penA=null,penV=0,supP=false,toutP=false;
 const souffle=(w,z='')=>`<div class="souf" style="--w:${w}"><i></i><i></i><i></i>${z}</div>`;
-const penseeV=()=>calme.matches?penseeC():pensee3();
-function pensee3(){
-  const p=`--p:${Math.max(0,Date.now()-((C.pen||[]).find(x=>x.id===penI)?.t||0))}ms`;
-  return`${fermer('Revenir à l\'accueil')}<div class="penz pen3" style="${p}">${souffle('min(66vw,32vh,276px)',dessin(monAv(),maMatiere())+'<span class="lum"><b></b></span>')}<h1 aria-label="C'est noté. Respire 3 fois, puis reviens à ce que tu faisais."><span>C'est noté.</span><span class="ins">Inspire</span><span class="exp">Expire</span><span>Reviens à ce que tu faisais.</span></h1></div>
-  <div class="pile" style="${p}"><button class="b fort" data-a="penvu">C'est bon</button><button class="b" data-a="envie">J'ai une envie</button></div>`;
-}
-// Réglage « réduire les animations » du téléphone : l'écran simple, sans respiration
-const penseeC=()=>`${fermer('Revenir à l\'accueil')}<div class="penz">${souffle('min(52vw,27vh,220px)',dessin(monAv(),maMatiere()))}<h1>C'est noté.<br>Reviens à ce que tu faisais.</h1></div>
-  <div class="pile"><button class="b fort" data-a="penvu">C'est bon</button><button class="b" data-a="envie">J'ai une envie</button></div>`;
-// Le suivi, dans le calendrier du mois en cours : 7 jours contre les 7 d'avant et le moment où elles viennent
+// D'où elle vient : 4 réponses, une seule touche, jamais ce qu'elle montre. Lui seul le voit, rien ne part au groupe
+const ORI={p:['Du porno','Quelque chose que j\'ai déjà regardé'],e:['D\'un écran','Réseaux, série, film, pub'],c:['D\'une personne croisée','Dans la rue, au travail, au sport'],t:['De ma tête','Un souvenir ou un scénario']};
+// Puis ses yeux travaillent ailleurs. La nuit, dans le noir, il écoute
+const TROU=['Trouve 3 choses bleues autour de toi','Trouve 3 choses en bois autour de toi','Trouve 3 choses carrées autour de toi','Trouve 3 choses vertes autour de toi','Trouve 3 choses en métal autour de toi','Trouve 3 choses blanches autour de toi','Trouve 3 choses rouges autour de toi','Trouve 3 choses en verre autour de toi'],TROUN=['Écoute 3 bruits autour de toi','Écoute 3 bruits loin de toi'];
+let penE=0,penN=0,penC='';
+const penseeV=()=>penE?trouveV():douV();
+const douV=()=>`${fermer('Revenir à l\'accueil')}<div class="dou"><h1><small>C'est noté</small>D'où elle vient ?</h1>${Object.entries(ORI).map(([k,[t,x]])=>`<button class="b" data-a="dou" data-v="${k}">${t}<small>${x}</small></button>`).join('')}<button class="lien" data-a="dou">Passer</button></div>`;
+const trouveV=()=>`${fermer('Revenir à l\'accueil')}<button class="tro${penN>2?' fini':''}" id="tro" data-a="trouve" style="--n:${penN}"><span class="sce">${dessin(monAv(),maMatiere())}${[-52,0,52].map((a,i)=>`<i class="lu${i<penN?' ok':''}" style="--a:${a}deg;--r:-${i*1.3}s;--v:${3.1+i*.7}s"><b></b></i>`).join('')}</span><span class="di" aria-live="polite"><span><b>${penC}</b><small>Touche l'écran à chacun${/bruits/.test(penC)?'':'e'}</small></span><span><b>Reviens à ce que tu faisais</b></span></span></button>
+  <div class="pile fintr"><button class="b fort" data-a="penvu">C'est bon</button><button class="b" data-a="envie">J'ai une envie</button></div>`;
+// Le suivi, dans le calendrier. Mois en cours : 7 jours contre les 7 d'avant, puis les 30 derniers jours. Mois passé : tout le mois. À côté d'une origine, le chiffre de la période d'avant, dès qu'il la notait déjà
 const MOMP=[['Le matin',5,12],['L\'après-midi',12,18],['Le soir',18,23],['La nuit',23,29]];
 function penseesV(M){
-  const L=[...C.pen||[]].sort((a,b)=>b.t-a.t);if(!L.length||M!==auj().slice(0,7))return'';
-  const j=7*24*H,n=Date.now(),a=L.filter(x=>n-x.t<j).length,b=L.filter(x=>n-x.t>=j&&n-x.t<2*j).length,l=L.filter(x=>n-x.t<30*24*H),
-    q=MOMP.map(([t,d,f])=>[t,l.filter(x=>{const h=(new Date(x.t).getHours()+19)%24+5;return h>=d&&h<f}).length]).filter(x=>x[1]),V=toutP?L.slice(0,100):L.slice(0,3);
-  return`<section class="t" style="margin-top:18px"><h2>Tes pensées repérées</h2><p class="n"><strong>${a}</strong>en 7 jours</p>${n-L.at(-1).t>=j?`<p class="p">${b} les 7 jours d'avant</p>`:''}${l.length>4?`<ul class="gestes">${q.map(([t,v])=>`<li><span>${t}</span><b>${v}</b><i><u style="width:${100*v/l.length}%"></u></i></li>`).join('')}</ul>`:''}
-  <div style="margin-top:${l.length>4?14:6}px">${V.map(x=>`<div class="ev"><span>${maj(date(cle(x.t),{weekday:'long',day:'numeric',month:'long'}))} à ${heure(x.t)}</span><button class="lien" data-a="supprp" data-v="${x.id}">${sur===x.id?'Confirmer':'Supprimer'}</button></div>`).join('')}</div>${L.length>3?`<button class="lien" data-a="toutp" style="margin-top:10px">${toutP?'En voir moins':'Tout voir'}</button>`:''}</section>`;
+  const L=[...C.pen||[]].sort((a,b)=>b.t-a.t),ici=M===auj().slice(0,7),j=7*24*H,n=Date.now();if(!L.length)return'';
+  const d0=m=>new Date(+m.slice(0,4),+m.slice(5)-1,1).getTime(),P=avantM(M),F=ici?[n-30*24*H,n+1]:[d0(M),d0(plus(M+'-28',9).slice(0,7))],G=ici?[n-60*24*H,F[0]]:[d0(P),F[0]],
+    dans=([x,y])=>L.filter(p=>p.t>=x&&p.t<y),l=dans(F),v=dans(G),lo=l.filter(x=>x.o),pr=L.filter(x=>x.o).at(-1)?.t,cmp=pr<=G[0]+j;if(!ici&&!l.length)return'';
+  const a=L.filter(x=>n-x.t<j).length,b=L.filter(x=>n-x.t>=j&&n-x.t<2*j).length,nb=(l,k)=>l.filter(x=>x.o===k).length,
+    o=Object.entries(ORI).map(([k,[t]])=>[t,nb(lo,k),nb(v,k)]).filter(x=>x[1]||cmp&&x[2]).sort((a,b)=>b[1]-a[1]),
+    q=MOMP.map(([t,d,f])=>[t,l.filter(x=>{const h=(new Date(x.t).getHours()+19)%24+5;return h>=d&&h<f}).length]).filter(x=>x[1]),
+    ba=(z,T,m)=>`<ul class="gestes">${z.map(([t,v,w])=>`<li><span>${t}</span><b>${v}${m?`<small>contre ${w}</small>`:''}</b><i><u style="width:${T?100*v/T:0}%${v?'':';min-width:0'}"></u></i></li>`).join('')}</ul>`,
+    V=!ici?[]:toutP?L.slice(0,100):L.slice(0,3);
+  return`<section class="t pse" style="margin-top:18px"><h2>Tes pensées repérées${ici?'':' en '+nomMois(M)}</h2>${ici?`<p class="n"><strong>${a}</strong>en 7 jours</p>${n-L.at(-1).t>=j?`<p class="p">${b} les 7 jours d'avant</p>`:''}`:`<p class="n"><strong>${l.length}</strong>${l.length>1?'pensées':'pensée'}</p>${L.at(-1).t<=G[0]+j?`<p class="p">${v.length} en ${nomMois(P)}</p>`:''}`}${lo.length>2?`<h3>D'où elles viennent${ici?'<small>en 30 jours</small>':''}</h3>${ba(o,lo.length,cmp)}`:''}${l.length>4?`<h3>Quand elles viennent${ici?'<small>en 30 jours</small>':''}</h3>${ba(q,l.length)}`:''}
+  ${V.length?`<div style="margin-top:${l.length>4?14:6}px">${V.map(x=>`<div class="ev"><span>${maj(date(cle(x.t),{weekday:'long',day:'numeric',month:'long'}))} à ${heure(x.t)}</span><button class="lien" data-a="supprp" data-v="${x.id}">${sur===x.id?'Confirmer':'Supprimer'}</button></div>`).join('')}</div>${L.length>3?`<button class="lien" data-a="toutp" style="margin-top:10px">${toutP?'En voir moins':'Tout voir'}</button>`:''}`:''}</section>`;
 }
 
 // Un objectif atteint : un seul écran, le chiffre en grand. but.neuf : il vient de l'atteindre, sinon il le rouvre depuis le calendrier
@@ -1649,7 +1665,7 @@ let lecteur=null,veille=null;
 const sonne=()=>!!lecteur&&!lecteur.paused&&lecteur.loop;
 function jouer(k,b){try{lecteur||=new Audio;lecteur.src=sonsF(k);lecteur.loop=b;lecteur.play().catch(()=>{});lecteur.ontimeupdate=finirS;if(navigator.mediaSession&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:'Recentrage',artist:'EC GAMES'})}catch{}}
 const taire=()=>{try{lecteur?.pause()}catch{}};
-// L'écran reste allumé pendant une séance, et le temps des 3 respirations
+// L'écran reste allumé pendant une séance, et après une pensée
 const eveil=async()=>{try{if((sea||vue==='pensee')&&!veille&&navigator.wakeLock&&!document.hidden){veille=await navigator.wakeLock.request('screen');veille.onrelease=()=>veille=null}}catch{}};
 const poserS=x=>{sea=x;arr=false;try{x?localStorage.setItem(SEAK,JSON.stringify(x)):localStorage.removeItem(SEAK)}catch{}if(!x){veille?.release?.().catch?.(()=>{})}};
 function lancerR(d,s,e,z){poserS({id:uid(),t:Date.now()+INS,d,s,...e?{e:1}:{},...z?{z:1}:{}});jouer(s==='s'?'g':s,s!=='s');eveil();vue='seance'}
@@ -2876,7 +2892,9 @@ const actes={
   sel(b){sel=b.dataset.v;modif=0;requestAnimationFrame(()=>$('fj')?.scrollIntoView({block:'nearest',behavior:calme.matches?'auto':'smooth'}))},
   met(b){const v=b.dataset.v,R=rechutes();sansS(sel);if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee',g:undefined,q:undefined}]:[]);delete C.jours[sel];
     if(v==='o')C.jours[sel]=1;if(v==='r'&&!R.has(sel))C.e.push({id:uid(),t:+midi(sel),k:'rechute',s:'',note:'',sh:true,...(sel===auj()?{t2:Date.now()}:{})});if(v&&sel<C.depart)C.depart=sel},
-  pensee(){penA=atteints();penI=uid();C.pen=[...C.pen||[],{id:penI,t:Date.now()}];fait=null;coches=null;vue='pensee';eveil();clearTimeout(penV);penV=setTimeout(()=>{if(!sea)veille?.release?.().catch?.(()=>{})},35e3);return'haut'},
+  pensee(){penA=atteints();penI=uid();C.pen=[...C.pen||[],{id:penI,t:Date.now()}];penE=penN=0;fait=null;coches=null;vue='pensee';eveil();clearTimeout(penV);penV=setTimeout(()=>{if(!sea)veille?.release?.().catch?.(()=>{})},6e4);return'haut'},
+  dou(b){const x=(C.pen||[]).find(x=>x.id===penI),h=new Date().getHours(),T=h>21||h<6?TROUN:TROU;if(x&&ORI[b.dataset.v])x.o=b.dataset.v;penC=T[(C.pen||[]).length%T.length];penN=0;penE=1;return'haut'},
+  trouve(){const z=$('tro');if(!z||penN>2)return'rien';z.querySelectorAll('.lu')[penN].classList.add('ok');z.style.setProperty('--n',++penN);if(penN>2)z.classList.add('fini');return'rien'},
   penvu(){const e=penA&&nouveau(penA,'p');penA=null;if(e)return fete(e);vue='accueil';return'haut'},
   supprp(b){const i=b.dataset.v;if(sur!==i){sur=i;return'garde'}C.pen=C.pen.filter(x=>x.id!==i);if(!C.pen.length)delete C.pen},
   toutp(){toutP=!toutP},
