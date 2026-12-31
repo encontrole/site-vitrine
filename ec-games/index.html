@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="855c1753e8">
+<meta name="version" content="572d99c8bf">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -467,6 +467,26 @@ body[data-g=""]{--bleu:#eef1f6;--bleu2:#6d747f;--lueur:200 214 236}
 .image{display:block;width:min(100%,45dvh,max(190px,100dvh - 440px));margin:0 auto;height:auto;aspect-ratio:1;border-radius:22px;background:var(--plan);box-shadow:0 0 0 1px var(--trait)}
 .choix button{padding:8px 4px;font-size:15px;line-height:1.25}
 
+/* Les saisons : la pièce du mois, un cran par jour. Elle s'allume une seule fois, à l'ouverture */
+.pi{display:block;flex:none;overflow:visible}.pi.nee .al{animation:allume .7s calc(var(--av) + .25s + var(--i)*48ms) ease-out backwards}@keyframes allume{from{opacity:0}}
+.fs .pi,.maP .pi{width:min(262px,33vh,70vw);filter:drop-shadow(0 0 calc(var(--n)*18px) rgb(190 215 255/calc(var(--n)*.4)))}.fs .ple,.maP .ple{filter:drop-shadow(0 0 5px rgb(255 255 255/.55)) drop-shadow(0 0 26px rgb(190 215 255/.55))}
+.fs{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(0px,2vh,20px)}.fs h1{margin:0;color:#fff;font-size:clamp(30px,9.6vw,38px);line-height:1.1}.fs .pi{margin:clamp(18px,4.8vh,44px) 0 clamp(14px,3.6vh,34px)}
+.fs p,.maP p{margin:0;color:#c4c7ce;font-size:19px}.fs p strong{display:block;margin-bottom:6px;color:#fff;font-size:clamp(50px,7.6vh,64px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}.fs .b{width:100%;margin-top:auto}.fs .lien{margin:clamp(6px,2vh,20px) 0 10px}
+.fs .pod{width:100%;margin:clamp(24px,7vh,64px) 0 0}.fs .soust{align-self:stretch}.fs .soust+p{margin-top:clamp(24px,6.6vh,60px)}
+.an12{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;width:100%;margin-top:clamp(16px,4vh,38px)}.an12 i{aspect-ratio:1;border-radius:50%;background:conic-gradient(#e3ebfa var(--p),#262931 0)}
+body[data-e=bilan]:has(.fs){background:radial-gradient(70% 38% at 50% 37%,rgb(190 212 255/.17),transparent) var(--fond)}
+.maP{display:flex;flex-direction:column;align-items:center;padding:14px 0 26px;text-align:center}.maP .pi{margin-bottom:20px}.maP p strong{margin-right:7px;color:#fff;font-size:27px;font-variant-numeric:tabular-nums}
+.p12{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;margin-top:6px}.p12 button{display:grid;justify-items:center;gap:7px;min-height:44px;padding:0;background:none;color:#c4c7ce;font-size:min(14.5px,3.9vw)}.p12 .pi{width:min(68px,100%)}.p12 [aria-pressed=true]{color:#fff;font-weight:650}.p12 :disabled{color:#8a8d95}
+.cam>:has(+.cpi){min-width:0}.cpi{flex:none;min-width:0;display:grid;justify-items:center;gap:8px;padding:0;background:none;color:#c4c7ce;font-size:16px;font-weight:600}.cpi .pi{width:min(112px,27vw)}.pi.vid{filter:brightness(1.55)}.fs .pi.vid,.maP .pi.vid{filter:brightness(1.35)}
+@media(prefers-reduced-motion:reduce){.pi.nee .al{animation:none}}
+
+/* Les 7 derniers jours du mois */
+.per.p3{flex:1}.per.p3 button{flex:1 1 auto;padding:0 8px;font-size:16px;white-space:nowrap}
+.c7{display:flex;gap:4px;height:19px;align-items:center}.c7 i{width:11px;height:11px;border-radius:3px;background:#2b2e36}.c7 i.ok{background:linear-gradient(135deg,var(--gl),var(--gm))}
+.t7{padding:26px 0 24px;text-align:center}.t7 b{display:block;font-size:20px;line-height:1.25}
+.g7{display:flex;justify-content:center;gap:min(8px,2vw);margin-bottom:20px}.g7 span{flex:0 1 44px;color:var(--gris);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.g7 i{display:block;aspect-ratio:1;margin-bottom:7px;border-radius:26%;background:#24272f;box-shadow:inset 0 1px rgb(255 255 255/.06)}
+.g7 .ok{color:#fff}.g7 .ok i{background:linear-gradient(140deg,var(--gl),var(--gm));box-shadow:0 0 18px rgb(var(--lueur)/.5);animation:venir .7s calc(var(--i)*.09s + .15s) ease-out backwards}.g7 .ici i{box-shadow:inset 0 0 0 2px rgb(var(--lueur)/.75)}.g7 .ici{color:#fff}
+.carte.q7 small{display:block;margin-top:2px;color:#c3c5ca;font-size:14.5px;font-weight:400}.carte.q7 span{text-align:left;line-height:1.2}
 /* Ton mois : un chiffre par écran */
 body[data-e=bilan],body[data-e=palier]{background:radial-gradient(90% 60% at 50% 34%,rgb(var(--lueur)/.17),transparent),radial-gradient(120% 420px at 50% 0,#202227,transparent) no-repeat var(--fond)}
 .pas{display:flex;gap:5px;margin:4px 0 2px}
@@ -633,14 +653,14 @@ body[data-e=bilan],body[data-e=palier]{background:radial-gradient(90% 60% at 50%
 .quatre{flex-wrap:wrap;margin-top:4px}
 .quatre button{flex:1 1 40%;min-height:44px;font-size:15.5px}
 .gst{padding:4px 0 10px}.gst .hal{margin:0 auto 10px}.seul.gst .av{--t:min(40vw,17vh)}.gst h1{margin:16px 0 12px;font-size:26px;text-align:center}.gst .b small{display:block;margin-top:2px;font-size:14px;font-weight:500;opacity:.72}.gst .pile{margin-top:10px}.lx{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ou1{align-self:center;min-height:44px;color:#fff;font-size:18px}
-.gs2 .dos{display:none}@media(max-height:680px){.gst .hal{margin:0 auto 4px}.seul.gst .av{--t:14vh}.gst h1{margin:8px 0;font-size:23px}.gst .b{min-height:50px}.gs2 .hal{display:none}.lx{gap:8px}}
+.gs2 .dos{display:none}@media(max-height:680px){.gst .hal{margin:0 auto 4px}.seul.gst .av{--t:14vh}.gst h1{margin:8px 0;font-size:23px}.gst .b{min-height:50px}.gs2 .hal{display:none}.lx{gap:8px}.gs2 .pile{gap:8px;margin-top:6px}.gs2 .pile+.pile,.gs2 .liens{margin-top:6px}}
 .noirg{flex:1;display:grid;align-content:center;justify-items:center;gap:18px;text-align:center}.noirg .chrono{margin:0;color:#8d9098;font-size:34px}.noirg h1{margin:0;font-size:clamp(38px,12vw,56px);line-height:1.08;overflow-wrap:anywhere}.noirg p{margin:0;color:#b4b7be;font-size:19px}.nuit .b{background:#15161a}body:has(.noirg){background:#000}body:has(.noirg) #amb{display:none}
 .cas .li>span{flex:0 1 auto;min-width:0}.cas .li>i{flex:0 0 26px;display:grid;place-items:center;width:26px;height:26px;margin-left:auto;border:2px solid #5a5d64;border-radius:50%}.cas .li[aria-pressed=true]>i{border-color:#fff;background:#fff;color:#0b0b0d}.cas .li>i .ic{width:15px;height:15px;color:inherit}.cas .li:disabled{opacity:.38}.cas{margin-top:14px}.aj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.aj input{margin:0}.lg{gap:6px}.lg button{padding:8px 2px;font-size:min(15px,4vw)}.lg small{display:block;font-size:12.5px;font-weight:500;opacity:.7}
 .lim{display:grid;gap:8px;padding:13px 14px;border-radius:18px;background:#1c1e23;text-align:left;font-size:17.5px;font-weight:600}.lim .choix{margin:0}.lim .choix button{min-height:48px;font-size:17px}.duoL+.duoL{padding-top:14px;border-top:1px solid var(--trait)}.duoL small{grid-column:1/-1;color:var(--gris);font-size:14px}
 .gestes{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:11px;font-size:16px}
 .gestes li{display:grid;grid-template-columns:1fr auto;gap:5px 12px}
 .pse h3{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 0;color:#fff;font-size:16px;font-weight:700}.pse h3 small,.pse .gestes b small{color:var(--gris);font-size:14px;font-weight:400}.pse .gestes b small{display:inline-block;min-width:74px;text-align:right}.pse h3+.gestes{margin-top:10px}
-.gestes i{grid-column:1/-1;height:8px;border-radius:4px;background:#2a2c32}
+.gestes.jty u{background:linear-gradient(90deg,var(--gm),var(--gl))}.gestes i{grid-column:1/-1;height:8px;border-radius:4px;background:#2a2c32}
 .gestes u{display:block;height:100%;min-width:6px;border-radius:4px;background:#a3a6ad}
 .ev{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding-top:8px;border-top:1px solid var(--trait);font-size:16px}
 .ev small{display:block;color:var(--gris);font-size:15px;overflow-wrap:anywhere;white-space:pre-line}
@@ -1039,7 +1059,7 @@ const range=g=>[...'pime'].filter(k=>g.includes(k)).join('')||undefined;
 const mot=(t,n)=>typeof t==='string'?t.trim().slice(0,n):'';
 // Ses actions quand l'envie arrive (C.ges, par endroit) et ses limites (C.lim, 3 au plus) : « @… » pour ceux déjà prêts, sinon ses mots. Restent dans ses notes, jamais dans le classement ni chez son binôme
 const LIEUX={lit:'Au lit',chez:'Chez moi',trav:'Au travail',dehors:'Dehors'};
-const GES={'@lev':['Je me lève et je sors de la chambre','Lève-toi et sors de la chambre.'],'@pie':['Je laisse mon téléphone dans une autre pièce','Va poser ton téléphone dans une autre pièce.'],'@mar':['Je sors marcher','Sors marcher.'],'@mon':['Je vais là où il y a du monde','Va là où il y a du monde.'],'@app':['J\'appelle ou j\'écris à quelqu\'un','Appelle ou écris à quelqu\'un.'],'@sor':['Je sors de la pièce','Sors de la pièce.'],'@col':['Je vais parler à quelqu\'un','Va parler à quelqu\'un.'],'@poc':['Je range mon téléphone','Range ton téléphone.'],'@res':['Je respire 3 min',''],'@dou':['Prendre une douche',''],'@eau':['Boire un verre d\'eau',''],'@pom':['Faire 20 pompes',''],'@ran':['Ranger une pièce',''],'@lir':['Lire quelques pages','']};
+const GES={'@lev':['Je me lève et je sors de la chambre','Lève-toi et sors de la chambre.'],'@pie':['Je laisse mon téléphone dans une autre pièce','Va poser ton téléphone dans une autre pièce.'],'@mar':['Je sors marcher','Sors marcher.'],'@mon':['Je vais là où il y a du monde','Va là où il y a du monde.'],'@app':['J\'appelle ou j\'écris à quelqu\'un','Appelle ou écris à quelqu\'un.'],'@sor':['Je sors de la pièce','Sors de la pièce.'],'@col':['Je vais parler à quelqu\'un','Va parler à quelqu\'un.'],'@poc':['Je range mon téléphone','Range ton téléphone.'],'@res':['Je respire 3 min',''],'@dou':['Prendre une douche',''],'@eau':['Boire un verre d\'eau',''],'@pom':['Faire 20 pompes',''],'@ran':['Ranger une pièce',''],'@lir':['Lire quelques pages',''],'@che':['Je refais le chemin','']};
 // Chaque action le sort de la pièce, de l'écran ou de la solitude. Les 5 dernières de GES ne se proposent plus : leur nom reste pour les envies déjà notées
 const GESL={lit:['@lev','@pie','@app'],chez:['@mar','@mon','@pie','@app'],trav:['@sor','@col','@mar','@app','@res'],dehors:['@poc','@mon','@app','@res']},GEV=new Set(Object.values(GESL).flat());
 // Chaque limite a son autre côté, pour comparer les deux
@@ -1370,8 +1390,8 @@ const SIGNES={gr:'<path class="a p" d="M24 40C11 31 6 24.500 6 17.500a9.300 9.30
 // Garde ce qu'il vient d'écrire. Sa météo est notée dès la 1re phase : s'il s'arrête ensuite, rien n'est perdu
 function noterR(){const o={...rit(ck.k)},m=ck.q==='matin';o[m?'wm':'ws']=ck.w;for(const[c,x]of[[m?'em':'es',ck.t]]){const t=mot(x);if(t)o[c]=t;else delete o[c]}for(const c of PHASES[ck.q]){const t=mot(ck[c]);if(t)o[c]=t;else delete o[c]}if(!m){if(Object.keys(ck.li||{}).length)o.li={...ck.li};else delete o.li}(C.rit||={})[ck.k]=o}
 function checkin(){
-  const D=dernR(),L=['m','r',...PHASES[ck.q],'li'],i=ck.e=Math.min(ck.e,D),q=L[i],m=ck.q==='matin',hr=new Date().getHours(),it=m?'':rit(ck.k).it;
-  const phase=(h,avant='')=>`<div class="ritv sais">${avant||`<svg class="met sgn" viewBox="0 0 48 48" aria-hidden="true">${SIGNES[q]}</svg>`}<h1>${h}&nbsp;?</h1>${champR(q)}${i<D?suiteR(mot(ck[q])?'Continuer':'Passer'):suiteR(m?'Commencer ma journée':'Terminer ma journée',false,m?'debjour':'finjour')}</div>`;
+  const D=dernR(),L=['m','r',...PHASES[ck.q],'li'],i=ck.e=Math.min(ck.e,D),q=L[i],m=ck.q==='matin',hr=new Date().getHours();
+  const phase=h=>`<div class="ritv sais"><svg class="met sgn" viewBox="0 0 48 48" aria-hidden="true">${SIGNES[q]}</svg><h1>${h}&nbsp;?</h1>${champR(q)}${i<D?suiteR(mot(ck[q])?'Continuer':'Passer'):suiteR(m?'Commencer ma journée':'Terminer ma journée',false,m?'debjour':'finjour')}</div>`;
   if(pose)return`<div class="pendant ritv fin parti"><div class="cent">${boucle(1,0,'m')}${met(ck.w)}</div><h1>Bonne journée</h1></div>`;
   return teteR(i,D)+({
     m:()=>`<div class="pendant ritv"><h1>Comment tu te sens${m?hr<12?' ce matin':'':' ce soir'}&nbsp;?</h1><div class="w6">${Object.entries(METEO).map(([k,[t,x]])=>`<button data-a="meteo" data-v="${k}" aria-pressed="${ck.w===k}">${met(k)}<b>${t}</b><small>${x}</small></button>`).join('')}</div></div>`,
@@ -1379,7 +1399,7 @@ function checkin(){
     gr:()=>phase(`De quoi tu es reconnaissant ${hr<12?'ce matin':'aujourd\'hui'}`),
     it:()=>phase('Quelle est ton intention pour aujourd\'hui'),
     di:()=>phase('Qu\'est-ce qui a été difficile aujourd\'hui'),
-    vi:()=>phase('Quelle est ta victoire du jour',it?`<p class="rapi"><small>Ton intention du jour</small><span>${esc(it)}</span></p>`:''),
+    vi:()=>phase('Quelle est ta victoire du jour'),
     li:()=>`<div class="ritv sais"><h1>Tes limites aujourd'hui</h1>${limS().map((k,n)=>`<div class="lim"><span>${esc(nomL(k))}</span><div class="choix" role="group" aria-label="${esc(nomL(k))}">${[[1,'Oui'],[0,'Non']].map(([v,t])=>`<button data-a="limite" data-v="${n}:${v}" aria-pressed="${ck.li[k]===v}">${t}</button>`).join('')}</div></div>`).join('')}${suiteR('Terminer ma journée',false,'finjour')}</div>`})[q]();
 }
 // Le mois en jours complets : une moitié pour le matin, une moitié pour le soir
@@ -1462,11 +1482,11 @@ function pendant(){
   if(C.ges&&c.en&&c.ge){const k=c.ge.at(-1),p=Object.hasOwn(GES,k);
     return`${x}<div class="noirg">${z}<h1>${p?GES[k][1]:esc(k)}</h1>${p&&!['@poc','@pie','@app'].includes(k)?`<p>${c.l==='dehors'?'Range ton téléphone.':'Laisse ton téléphone ici.'}</p>`:''}${ligneB()}</div><div class="pile nuit"><button class="b" data-a="passee">Elle est passée</button><button class="b" data-a="gfait">Encore là</button>${liens()}</div>`}
   if(C.ges){const l=c.l,g=l&&gesT(c);
-    return`${x}<div class="pendant seul gst${l?' gs2':''}"><div class="hal">${lui}</div><p class="g">Ton envie dure depuis</p>${z}${l?`<button class="lien ou1" data-a="lieu" data-v="" aria-label="${LIEUX[l]}, changer d'endroit">${LIEUX[l]}</button><div class="pile">${g.map(([k,s],i)=>`<button class="b${i?'':' fort'}" data-a="gestef" data-v="${C.ges[l]?C.ges[l].indexOf(k):-1}"><span>${esc(nomGe(k))}${s?.[1]>2?`<small>Passée ${s[0]} fois sur ${s[1]}</small>`:''}</span></button>`).join('')}</div>${ligneB()}`:`<h1>Tu es où&nbsp;?</h1><div class="lx">${lieuxT(c).map(k=>`<button class="b" data-a="lieu" data-v="${k}">${LIEUX[k]}</button>`).join('')}</div>${ligneB()}${derriere()}`}</div>
+    return`${x}<div class="pendant seul gst${l?' gs2':''}"><div class="hal">${lui}</div><p class="g">Ton envie dure depuis</p>${z}${l?`<button class="lien ou1" data-a="lieu" data-v="" aria-label="${LIEUX[l]}, changer d'endroit">${LIEUX[l]}</button><div class="pile">${g.map(([k,s],i)=>`<button class="b${i?'':' fort'}" data-a="gestef" data-v="${C.ges[l]?C.ges[l].indexOf(k):-1}"><span>${esc(nomGe(k))}${s?.[1]>2?`<small>Passée ${s[0]} fois sur ${s[1]}</small>`:''}</span></button>`).join('')}<button class="b" data-a="cheenv"><span>Refaire le chemin, 3 min<small>Si tu ne peux pas bouger</small></span></button></div>${ligneB()}`:`<h1>Tu es où&nbsp;?</h1><div class="lx">${lieuxT(c).map(k=>`<button class="b" data-a="lieu" data-v="${k}">${LIEUX[k]}</button>`).join('')}</div>${ligneB()}${derriere()}`}</div>
     <div class="pile"><button class="b" data-a="passee">Elle est passée</button>${liens(1)}</div>`}
   return`${x}<div class="pendant seul"><div class="hal">${lui}</div><p class="g" style="margin-top:10px">Ton envie dure depuis</p>${z}${M.length?`<p id="de" data-t="${c.t}" data-k="${cran(d,M)}" style="margin-top:10px;font-size:19px;color:#fff">${direEnvie(d,M)}</p>`:''}
   <p class="g" style="margin-top:${M.length?6:16}px;font-size:18px">Pose ton téléphone et change de pièce.${M.length?'':' Le chrono continue sans toi.'}</p>${ligneB()}${derriere()}</div>
-  <div class="pile"><button class="b fort" data-a="passee" style="min-height:66px">Elle est passée</button><button class="b" data-a="guide" data-v="e">Respirer 3 min</button>${liens(1)}</div>`;
+  <div class="pile"><button class="b fort" data-a="passee" style="min-height:66px">Elle est passée</button><div class="lx"><button class="b" data-a="guide" data-v="e">Respirer 3 min</button><button class="b" data-a="cheenv">Refaire le chemin</button></div>${liens(1)}</div>`;
 }
 // Il choisit ses gestes et ses limites une seule fois, au même endroit. Les siens restent proposés à tous les endroits
 const VUG=CLE+'-gesvu';let lieuG='lit';
@@ -1488,12 +1508,13 @@ const souffle=(w,z='')=>`<div class="souf" style="--w:${w}"><i></i><i></i><i></i
 const ORI={p:['Du porno','Quelque chose que j\'ai déjà regardé'],e:['D\'un écran','Réseaux, série, film, pub'],c:['D\'une personne croisée','Dans la rue, au travail, au sport'],t:['De ma tête','Un souvenir ou un scénario']};
 // Puis un chemin de lumière à refaire. Pour le retenir, il lui faut la même place dans sa tête que l'image. Ni score, ni temps, ni échec : s'il se trompe, le chemin se rallume
 const FAC=[['148,17 247,40 205,108 151,92','<polygon points="148,17 247,40 205,108" fill-opacity="0.44"/><polygon points="148,17 205,108 151,92" fill-opacity="0.411"/>'],['247,40 298,128 222,160 205,108','<polygon points="247,40 298,128 222,160" fill-opacity="0.3"/><polygon points="247,40 222,160 205,108" fill-opacity="0.273"/>'],['298,128 274,232 196,207 222,160','<polygon points="298,128 274,232 196,207" fill-opacity="0.176"/><polygon points="298,128 196,207 222,160" fill-opacity="0.133"/>'],['274,232 186,289 147,217 196,207','<polygon points="274,232 186,289 147,217" fill-opacity="0.137"/><polygon points="274,232 147,217 196,207" fill-opacity="0.066"/>'],['186,289 76,268 101,190 147,217','<polygon points="186,289 76,268 101,190" fill-opacity="0.215"/><polygon points="186,289 101,190 147,217" fill-opacity="0.115"/>'],['76,268 14,176 90,139 101,190','<polygon points="76,268 14,176 90,139" fill-opacity="0.37"/><polygon points="76,268 90,139 101,190" fill-opacity="0.26"/>'],['14,176 43,64 110,103 90,139','<polygon points="14,176 43,64 110,103" fill-opacity="0.498"/><polygon points="14,176 110,103 90,139" fill-opacity="0.4"/>'],['43,64 148,17 151,92 110,103','<polygon points="43,64 148,17 151,92" fill-opacity="0.531"/><polygon points="43,64 151,92 110,103" fill-opacity="0.463"/>'],['151,92 205,108 222,160 196,207 147,217 101,190 90,139 110,103','<polygon points="151,92 205,108 153,151" fill-opacity="0.502"/><polygon points="205,108 222,160 153,151" fill-opacity="0.398"/><polygon points="222,160 196,207 153,151" fill-opacity="0.315"/><polygon points="196,207 147,217 153,151" fill-opacity="0.308"/><polygon points="147,217 101,190 153,151" fill-opacity="0.38"/><polygon points="101,190 90,139 153,151" fill-opacity="0.484"/><polygon points="90,139 110,103 153,151" fill-opacity="0.557"/><polygon points="110,103 151,92 153,151" fill-opacity="0.563"/>']];
-let penE=0,cheN=0,cheI=0,cheR=0,cheK=[],cheP='',cheT;
+// Pendant une envie (cheE), le même chemin dure 3 min : de 3 à 6 facettes, un point par minute passée. Le chrono de l'envie continue sans s'afficher
+let cheE=0,cheS=0,cheM=0,penE=0,cheN=0,cheI=0,cheR=0,cheK=[],cheP='',cheT;
 const penseeV=()=>penE?cheminV():douV();
 const douV=()=>`${fermer('Revenir à l\'accueil')}<div class="dou"><h1><small>C'est noté</small>D'où elle vient ?</h1>${Object.entries(ORI).map(([k,[t,x]])=>`<button class="b" data-a="dou" data-v="${k}">${t}<small>${x}</small></button>`).join('')}<button class="lien" data-a="dou">Passer</button></div>`;
 const CHED={vu:'Regarde le chemin',toi:'À toi, refais-le',re:'Regarde encore',ok:'C\'est ça',fin:'Reviens à ce que tu faisais'};
-const cheminV=()=>`${fermer('Revenir à l\'accueil')}<div class="che${cheN>2?' fini':''}" id="che" data-p="${cheP}"><h1 aria-live="polite">${Object.entries(CHED).map(([k,x])=>`<span data-d="${k}"${k===cheP?' class="la"':' aria-hidden="true"'}>${x}</span>`).join('')}</h1><div class="cri"><svg viewBox="0 0 312 306">${FAC.map(([q,x],i)=>`<g class="fa" data-a="facette" data-v="${i}" role="button" tabindex="0" aria-label="Facette ${i+1}" style="--i:${i}"><polygon class="fo" points="${q}"/>${x}<polygon class="al" points="${q}"/></g>`).join('')}</svg></div><div class="pts" aria-hidden="true">${[0,1,2].map(i=>`<i${i<cheN?' class="ok"':''}></i>`).join('')}</div></div>
-  <div class="pile fintr"><button class="b fort" data-a="penvu">C'est bon</button><button class="b" data-a="envie">J'ai une envie</button></div>`;
+const cheminV=()=>`${fermer(cheE?'Revenir à ton envie':'Revenir à l\'accueil')}<div class="che${cheN>2?' fini':''}" id="che" data-p="${cheP}"><h1 aria-live="polite">${Object.entries({...CHED,...(cheE?{fin:'Et ton envie ?'}:{})}).map(([k,x])=>`<span data-d="${k}"${k===cheP?' class="la"':' aria-hidden="true"'}>${x}</span>`).join('')}</h1><div class="cri"><svg viewBox="0 0 312 306">${FAC.map(([q,x],i)=>`<g class="fa" data-a="facette" data-v="${i}" role="button" tabindex="0" aria-label="Facette ${i+1}" style="--i:${i}"><polygon class="fo" points="${q}"/>${x}<polygon class="al" points="${q}"/></g>`).join('')}</svg></div><div class="pts" aria-hidden="true">${[0,1,2].map(i=>`<i${i<cheN?' class="ok"':''}></i>`).join('')}</div></div>
+  ${cheE?`<div class="pile fintr"><button class="b fort" data-a="accueil">Encore là</button><button class="b" data-a="passee">Elle est passée</button></div>`:`<div class="pile fintr"><button class="b fort" data-a="penvu">C'est bon</button><button class="b" data-a="envie">J'ai une envie</button></div>`}`;
 const cheO=()=>vue==='pensee'&&penE&&$('che'),cheF=i=>$('che')?.querySelectorAll('.fa')[i];
 function cheD(p){const z=cheO();cheP=p;if(!z)return;z.dataset.p=/vu|re/.test(p)?'vu':p;z.querySelectorAll('h1 span').forEach(x=>{const o=x.dataset.d===p;x.classList.toggle('la',o);x.setAttribute('aria-hidden',!o)})}
 // Des facettes toutes différentes, jamais un simple tour du cristal dans l'ordre
@@ -1736,6 +1757,12 @@ function rechutesDuMois(M){
   const{t,n,rien,images}=detailMois(M);if(t===rien)return'';
   return`<section class="t" style="margin-top:18px"><h2>Tes rechutes en ${nomMois(M)}</h2><ul class="gestes">${[...Object.values(GESTES).map(([x],i)=>[n[i],x]),[rien,'Sans détail']].filter(x=>x[0]).map(([v,x])=>`<li><span>${x}</span><b>${pl(v,'jour')}</b><i><u style="width:${100*v/t}%"></u></i></li>`).join('')}</ul>${images&&images!==n[1]?`<p class="p">Dont ${pl(images,'jour')} avec seulement des images ou des profils.</p>`:''}${n.reduce((a,b)=>a+b,0)>t-rien?'<p class="p">Un même jour peut compter dans plusieurs lignes.</p>':''}</section>`;
 }
+// Ses jours depuis la dernière fois, un type à la fois. Seulement s'ils apprennent quelque chose de plus que le grand chiffre
+function joursType(){
+  const l=C.e.filter(rech),n=series().now,T=Object.entries(GESTES).map(([k,[t]])=>[t,Math.max(0,...l.filter(x=>x.g?.includes(k)).map(finR))]),S=Math.max(0,...l.filter(x=>!x.g).map(finR)),m=Math.max(...T.map(x=>x[1]));
+  if(S>m&&m)T.push(['Sans détail',S]);const V=T.filter(x=>x[1]).map(([t,d])=>[t,joursFinis(d)]),x=Math.max(1,...V.map(v=>v[1]));
+  return V.length<2||V.every(v=>v[1]===n)?'':`<section class="t" style="margin-top:18px"><h2>Tes jours depuis la dernière fois</h2><ul class="gestes jty mt${gradeN(n)}">${V.map(([t,v])=>`<li><span>${t}</span><b>${pl(v,'jour')}</b><i>${v?`<u style="width:${100*v/x}%"></u>`:''}</i></li>`).join('')}</ul></section>`;
+}
 // Combien de jours d'affilée il avait à la fin de chaque jour noté
 const affilee=R=>{const o={};let n=0;for(const k of[...new Set([...gagnes(R),...R])].sort())o[k]=n=R.has(k)?0:n+1;return o};
 // Les jours à venir si la série continue : b le nombre d'aujourd'hui une fois la journée finie, n(k) celui d'un jour, l les grades qui restent avec leur date
@@ -1762,16 +1789,17 @@ function calendrier(){
     const c=i+dec,s=` style="--i:${i}${i?'':`;grid-column:${dec+1}`}"`;if(k>a){const n=P.n(k),g=gradeN(n),up=GROUPES.includes(n),d=c%7===0||!i||k===plus(a,1);return`<span class="f mt${gradeN(series().now)}${d?' deb':''}${c%7===6||k===K.at(-1)?' fin':''}${up?' up':''}"${s}>${up&&!d?'<i></i>':''}${up?`${dessin(av,g)}<em>${i+1}</em>`:`<b>${i+1}</b>`}</span>`}
     const e=et(k),g=G(k),hier=plus(k,-1),bord=c%7===0||!i||et(hier)!=='o',bout=c%7===6||k===K.at(-1)||et(plus(k,1))!=='o',up=e==='o'&&GROUPES.includes(N[k]),w=rit(k);
     return`<button class="${e}${e==='o'?` mt${g}${bord?' deb':''}${bout?' fin':''}${up?' up':''}`:''}${k===a&&!e?' auj':''}"${s} data-a="sel" data-v="${k}" aria-pressed="${k===sel}" aria-label="${date(k,{day:'numeric',month:'long'})}, ${{r:'rechute',o:'sans rechute'}[e]||'vide'}${up?`, passé ${GRADES[g]}`:''}">${up&&!bord?`<i class="mt${g-1}"></i>`:''}${up?`${dessin(av,g)}<em>${i+1}</em>`:`<b>${i+1}</b>`}${met(w.ws||w.wm)}</button>`};
+  const droite=mois<SAI0?`<div>${dessin(av,haut)}${nomG(haut)}</div>`:`<button class="cpi" data-a="ouvre" data-v="saison">${piece(mois,o.length)}Ta pièce</button>`;
   const nV=mesV().length,S=sel.startsWith(mois)?sel:'',eS=S&&et(S),nS=S===a&&!eS?series().now:N[S]||0,gS=gradeN(nS),ouv=modif||S<a&&!eS&&!l.length;
   return`<div class="cah mt${ven?gradeN(series().now):haut}"><div class="cih" aria-hidden="true"><i></i><i></i></div>
   <div class="cat"><h1>${maj(nomMois(mois))}${mois.slice(0,4)===a.slice(0,4)?'':`<small>${mois.slice(0,4)}</small>`}</h1><button class="rond" data-a="mois" data-v="-1" aria-label="Mois d'avant">${ic('g')}</button><button class="rond" data-a="mois" data-v="1" aria-label="Mois d'après"${mois>=P.fin?' disabled style="opacity:.25"':''}>${ic('d')}</button></div>
-  ${ven?`<div class="cam"><div><strong>${nf}</strong><b>${nf>1?'jours':'jour'} ${pg?'le '+date(pg[1],{day:'numeric',month:'long'}):'fin '+nomMois(mois)}</b><p>Si tu continues</p></div><div>${dessin(av,haut)}${nomG(haut)}</div></div>`:o.length||r?`<div class="cam"><div><strong>${o.length}</strong><b>${o.length>1?'jours':'jour'} sans rechute</b><p>${[r&&pl(r,'rechute'),c&&`${pl(c,'jour')} noté${c>1?'s':''} matin et soir`].filter(Boolean).join(', ')||'Aucune rechute'}</p></div><div>${dessin(av,haut)}${nomG(haut)}</div></div>`:ici?`<div class="cam deb1"><b>Ton premier jour se remplit ce soir.</b><div>${dessin(av,haut)}${nomG(haut)}</div></div>`:'<p class="g" style="margin:14px 0 0">Rien de noté ce mois-ci.</p>'}
+  ${ven?`<div class="cam"><div><strong>${nf}</strong><b>${nf>1?'jours':'jour'} ${pg?'le '+date(pg[1],{day:'numeric',month:'long'}):'fin '+nomMois(mois)}</b><p>Si tu continues</p></div><div>${dessin(av,haut)}${nomG(haut)}</div></div>`:o.length||r?`<div class="cam"><div><strong>${o.length}</strong><b>${o.length>1?'jours':'jour'} sans rechute</b><p>${[r&&pl(r,'rechute'),c&&`${pl(c,'jour')} noté${c>1?'s':''} matin et soir`].filter(Boolean).join(', ')||'Aucune rechute'}</p></div>${droite}</div>`:ici?`<div class="cam deb1"><b>Ton premier jour se remplit ce soir.</b>${droite}</div>`:'<p class="g" style="margin:14px 0 0">Rien de noté ce mois-ci.</p>'}
   <div class="sem" aria-hidden="true">${[...'LMMJVSD'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cal">${K.map(jour).join('')}</div></div>
   ${L.length||r?`<div class="leg">${L.map(g=>`<span class="mt${g}">${GRADES[g]}</span>`).join('')}${r?'<span class="r">Rechute</span>':''}</div>`:''}
   ${nV&&!ven?`<button class="carte mvi mt${gradeN(series().now)}" data-a="ouvre" data-v="victoires"><span>Mes victoires</span><b>${nV}</b>${ic('d')}</button>`:''}
   ${ven?`<div class="fiche ven"><h2>Tes prochains grades</h2><div>${P.l.map(([g,k])=>`<button data-a="mois" data-v="${k.slice(0,7)}" class="mt${g}" aria-pressed="${k.startsWith(mois)}">${dessin(av,g)}<b>${GRADES[g]}</b>${date(k,{day:'numeric',month:'short'})}</button>`).join('')}</div></div><button class="lien ret" data-a="mois" data-v="${a.slice(0,7)}">Revenir à aujourd'hui</button>`:''}
   ${S?`<div class="fiche" id="fj"><div class="fjt${eS==='o'||nS?` mt${gS}`:''}">${eS==='r'?'':eS||nS?dessin(av,gS):''}<div><h2>${date(S,{weekday:'long',day:'numeric',month:'long'})}</h2>${eS==='r'?'<p>Rechute</p>':eS||nS?`<p>${pl(nS,'jour')} d'affilée</p>`:l.length||motsDe(S)?'':'<p>Rien de noté</p>'}</div>${eS||l.length?`<button class="lien" data-a="modif">${modif?'Terminé':'Modifier'}</button>`:''}</div>${motsDe(S)}${eS||S<a&&(modif||!l.length)?ouv?`<div class="choix">${[['o','Sans rechute'],['r','Rechute'],['',S===a?'Pas de rechute':'Rien noté']].filter(x=>S<a||x[0]!=='o').map(([v,t])=>`<button data-a="met" data-v="${v}" aria-pressed="${eS===v}">${t}</button>`).join('')}</div>`:'':''}${l.map(x=>`<div class="ev"><span>${quoi(x)}${ouv&&rech(x)&&x.sh?` <select data-heure="${x.id}" aria-label="Vers quelle heure"><option value="">Heure</option>${TRANCHES.map(h=>`<option value="${h}"${x.b===h?' selected':''}>${creneau(h)}</option>`).join('')}</select>`:''}${!ouv&&rech(x)&&x.g?`<small>${[...x.g].map(g=>GESTES[g]?.[0]).filter(Boolean).join(', ')}</small>`:''}${x.note?`<small>${esc(x.note)}</small>`:''}</span>${ouv?`<button class="lien" data-a="suppr" data-v="${x.id}">${sur===x.id?'Confirmer':'Supprimer'}</button>`:''}</div>${ouv&&rech(x)?`<div class="choix quatre" role="group" aria-label="Ce qui s'est passé">${Object.entries(GESTES).map(([g,[t]])=>`<button data-a="detail" data-v="${x.id}:${g}" aria-pressed="${(x.g||'').includes(g)}">${t}</button>`).join('')}</div>`:''}`).join('')}${modif&&dernier?.a>=modif?`<p class="defaire"><span>${dernier.q==='suppr'?'Supprimé':'Changé'}</span><button class="lien" data-a="annuler">Annuler</button></p>`:''}</div>`:''}
-  ${racontable(mois,R)?`<button class="carte" data-a="mois1" data-v="${mois}">Revoir ton mois ${deMois(mois)}${ic('d')}</button>`:''}${rechutesDuMois(mois)}${penseesV(mois)}${gestesM(mois)}${limitesM(mois)}${rituels(mois)}`;
+  ${racontable(mois,R)?`<button class="carte" data-a="mois1" data-v="${mois}">Revoir ton mois ${deMois(mois)}${ic('d')}</button>`:''}${ici?joursType():''}${rechutesDuMois(mois)}${penseesV(mois)}${gestesM(mois)}${limitesM(mois)}${rituels(mois)}`;
 }
 // Les paramètres : tout ce qui se change, rangé par sujet
 const li=(i,t,val,v,x,a='ouvre')=>`<button class="li" data-a="${a}" data-v="${v}">${ic(i)}<span>${t}</span><em${x?' class="x"':''}>${val}</em>${ic('d')}</button>`;
@@ -1811,12 +1839,12 @@ const avantM=M=>plus(M+'-01',-1).slice(0,7),nbJours=M=>new Date(+M.slice(0,4),+M
 const compteM=(M,R)=>({o:gagnes(R).filter(k=>k.startsWith(M)).length,r:[...R].filter(k=>k.startsWith(M)).length});
 // Un mois se raconte s'il est fini, s'il avait l'outil avant le 16 et s'il en a rempli la moitié
 function racontable(M,R=rechutes()){
-  if(M>=auj().slice(0,7)||cle(C.debut)>M+'-15'||attente().some(k=>k.startsWith(M)))return false;
-  const c=compteM(M,R);return c.o+c.r>14;
+  if(M>=auj().slice(0,7)||M<'2027-01'&&cle(C.debut)>M+'-15'||attente().some(k=>k.startsWith(M)))return false;
+  const c=compteM(M,R);return M>='2027-01'?c.o>0:c.o+c.r>14;
 }
 const vuMois=()=>{try{return localStorage.getItem(CLE+'-mois')||''}catch{return''}};
 const aVoir=()=>{const M=avantM(auj().slice(0,7));return C.depart&&racontable(M)?M:''};
-function ouvrirMois(M){duMois=M;pas=0;vue='bilan';image=null;caches=new Set;compter=true;if(!demo&&M>vuMois())try{localStorage.setItem(CLE+'-mois',M)}catch{}}
+function ouvrirMois(M){duMois=M;pieT=Date.now();pas=0;vue='bilan';image=null;caches=new Set;compter=true;if(!demo&&M>vuMois())try{localStorage.setItem(CLE+'-mois',M)}catch{}}
 function leMois(){
   const M=duMois,P=avantM(M),R=rechutes(),a=compteM(M,R),b=compteM(P,R),nb=nbJours(M),m=nomMois(M),mp=nomMois(P);
   const comp=a.o+a.r>24&&b.o+b.r>24,moins=comp&&a.o/(a.o+a.r)<b.o/(b.o+b.r),dif=comp?a.o-b.o:0;
@@ -1839,10 +1867,65 @@ function leMois(){
   if(creux)l[0]={n:tot,u:`jour${tot>1?'s':''} sans rechute depuis le début`,v:`<div class="palier"><u style="width:${100*tot/e}%"></u></div><p class="g s" style="margin-top:9px">Prochain palier à ${e} jours</p>`,p:`${a.o?`Tu en as ajouté ${a.o} en ${m}`:`Tu n'en as pas ajouté en ${m}`}. En ${mp}, c'était ${b.o}.`};
   return{M,creux,o:a.o,nb,dif,mp,serie,E,tot,l:moins?[...l.filter(x=>x.ok),...l.filter(x=>!x.ok)]:l};
 }
+// Les saisons : chaque mois a sa pièce. Un cran par jour du mois, allumé par un jour sans rechute. Ce qui est allumé ne s'éteint jamais
+const SAI0='2027-01';
+const EMB=(()=>{
+  const S=Math.sin,Q=Math.cos,q=Math.PI,lum=a=>S(a)*-.55+Q(a)*.83,pt=(r,a,c=[150,150])=>[c[0]+r*S(a),c[1]-r*Q(a)],mir=l=>[...l,...l.slice(1,-1).reverse().map(([x,y])=>[300-x,y])];
+  const mil=p=>p.reduce((a,x)=>[a[0]+x[0]/p.length,a[1]+x[1]/p.length],[0,0]),vers=(p,c)=>{const m=mil(p);return Math.atan2(m[0]-c[0],c[1]-m[1])};
+  // Un éventail de facettes autour d'un centre : la lumière vient d'en haut à gauche, une facette sur deux un peu plus sombre
+  const ev=(l,c)=>l.map((a,i)=>{const p=[c,a,l[(i+1)%l.length]];return[p,.5+.45*lum(vers(p,c))-(i%2)*.14]});
+  const et=(n,R,r,c=[150,150],d=0)=>Array.from({length:n},(_,i)=>{const a=2*q*i/n+d,b=q/n;return[[[c,pt(R,a,c),pt(r,a-b,c)],.55+.42*lum(a-.4)],[[c,pt(r,a+b,c),pt(R,a,c)],.2+.4*lum(a+.5)]]}).flat();
+  const tour=(l,g,c=[150,145])=>l.map(([p,t])=>[p.map(([x,y])=>{const a=g*q/180,u=x-c[0],v=y-c[1];return[c[0]+u*Q(a)-v*S(a),c[1]+u*S(a)+v*Q(a)]}),t]);
+  return[
+    ()=>Array.from({length:6},(_,i)=>{const a=i*q/3,b=a+q/6;return[[[pt(0,0),pt(40,a-.312),pt(94,a)],.55+.45*lum(a-.5)],[[pt(0,0),pt(94,a),pt(40,a+.312)],.12+.45*lum(a+.5)],[[pt(18,b),pt(46,b-.2),pt(62,b)],.5+.4*lum(a+.3)],[[pt(18,b),pt(62,b),pt(46,b+.2)],.15+.35*lum(a+.7)]]}).flat(),
+    ()=>[...ev([[150,62],[172,104],[196,136],[204,176],[186,214],[150,236],[114,214],[96,176],[108,142],[128,122]],[150,168]),[[[150,128],[168,168],[150,190]],.55],[[[150,128],[150,190],[132,168]],1]],
+    ()=>{const N=[[150,52],[150,96],[150,138],[150,180],[150,220]],B=[[180,84],[203,122],[200,166],[176,202]],l=[];for(let i=0;i<4;i++){l.push([[N[i],B[i],N[i+1]],.34-(i%2)*.06]);if(i<3)l.push([[N[i+1],B[i],B[i+1]],.16+(i%2)*.06])}const g=l.map(([p])=>p.map(([x,y])=>[300-x,y]));
+      return tour([...l,...g.map((p,i)=>[p,i%2?.72+i*.01:.98-i*.03]),[[[146,220],[154,220],[156,252],[147,252]],.5]],24)},
+    ()=>ev(mir([[150,50],[172,98],[196,140],[206,176],[192,214],[150,236]]),[150,176]),
+    ()=>{const T=[[112,84],[150,84],[188,84]],G=[[68,130],[116,130],[184,130],[232,130]],b=[150,236];return[[[T[0],G[0],G[1]],.95],[[T[0],G[1],T[1]],.7],[[T[1],G[1],G[2]],.88],[[T[1],G[2],T[2]],.5],[[T[2],G[2],G[3]],.3],[[G[0],b,G[1]],.72],[[G[1],b,[150,130]],.52],[[[150,130],b,G[2]],.34],[[G[2],b,G[3]],.12]]},
+    ()=>[...Array.from({length:8},(_,i)=>{const a=i*q/4,b=a+q/4;return[[[150,150],pt(46,a),pt(46,b)],.5+.45*lum(a+q/8)-(i%2)*.1]}),...Array.from({length:8},(_,i)=>{const a=i*q/4+q/8;return[[[pt(54,a-.3),pt(100,a),pt(54,a)],.6+.4*lum(a-.4)],[[pt(54,a),pt(100,a),pt(54,a+.3)],.22+.35*lum(a+.4)]]}).flat()],
+    ()=>et(5,102,42,[150,156]),
+    ()=>[...et(4,58,20,[150,150],q/4),...et(4,104,26)],
+    ()=>{const c=[150,150],h=[[100,82],[133,82],[167,82],[200,82]],b=h.map(([x])=>[x,218]);return[...h.slice(1).map((p,i)=>[[h[i],p,c],[.95,.6,.25][i]]),...b.slice(1).map((p,i)=>[[b[i],p,c],[.6,.38,.14][i]]),...[62,222].flatMap((y,k)=>[[[[94,y],[150,y],[150,y+16],[94,y+16]],.85-k*.25],[[[150,y],[206,y],[206,y+16],[150,y+16]],.45-k*.2]])]},
+    ()=>{const A=(c,r,a)=>[c[0]+r*Q(a),c[1]-r*S(a)],P=[178,66],Z=[222,186],an=(p,c)=>Math.atan2(c[1]-p[1],p[0]-c[0]),C1=[142,150],C2=[187,131.3],a0=an(P,C1),a1=an(Z,C1)+2*q,i0=an(P,C2),i1=an(Z,C2)+2*q,r1=90,r2=65.4,O=i=>i<1?P:i>7?Z:A(C1,r1,a0+(a1-a0)*i/8),J=i=>i<1?P:i>7?Z:A(C2,r2,i0+(i1-i0)*i/8),l=[];
+      for(let i=0;i<8;i++){const x=O(i),y=O(i+1),u=J(i),v=J(i+1),d=vers([x,y],C1);l.push([i<7?[x,y,v]:[x,y,u],.56+.42*lum(d)]);if(i>0&&i<7)l.push([[x,v,u],.3+.4*lum(d)])}return l},
+    ()=>ev(mir([[150,72],[206,58],[212,132],[192,190],[150,240]]),[150,140]),
+    ()=>{const b=[92,121,150,179,208].map(x=>[x,186]),t=[[76,102],[112,144],[150,76],[188,144],[224,102]];return[[[t[0],t[1],b[0]],.95],[[t[1],b[1],b[0]],.6],[[t[1],t[2],b[1]],.86],[[t[2],b[2],b[1]],.98],[[t[2],b[3],b[2]],.46],[[t[2],t[3],b[3]],.3],[[t[3],b[4],b[3]],.34],[[t[3],t[4],b[4]],.12],[[[92,193],[131,193],[131,220],[92,220]],.8],[[[131,193],[169,193],[169,220],[131,220]],.5],[[[169,193],[208,193],[208,220],[169,220]],.2]]}
+  ].map((f,i)=>{let l;return()=>l||=[0,5,6,7].includes(i)?f():f().sort((a,b)=>mil(b[0])[1]-mil(a[0])[1])});
+})();
+const piece=(M,n,cl='')=>{
+  const J=nbJours(M),q=2*Math.PI/J,E=EMB[+M.slice(5)-1](),N=E.length,k=n>=J?N:n?Math.max(1,Math.min(N-1,Math.round(n/J*N))):0,mix=(a,b,t)=>`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t))})`,b=t=>Math.max(0,Math.min(1,t)),pt=(r,a)=>[150+r*Math.sin(a),150-r*Math.cos(a)];
+  const po=(p,c)=>`<path d="M${p.map(z=>z.map(v=>+v.toFixed(1)).join(' ')).join('L')}Z" fill="${c}"/>`,ete=t=>mix([26,28,34],[52,55,64],b(t)),alu=t=>(t=b(t))>.5?mix([176,190,212],[250,253,255],t*2-1):mix([74,86,112],[176,190,212],t*2);
+  const cr=i=>{const a=i*q,z=a+q*.86,m=(a+z)/2;return[[pt(136,a),pt(136,z),pt(114,z),pt(114,a)],.6+.4*(Math.sin(m)*-.55+Math.cos(m)*.83)]},g=(l,f,s,o)=>l.length?`<g stroke="${s}">${l.map((x,i)=>`<g${o?` class="al" style="--i:${(o===2?J*i/N:i).toFixed(1)}"`:''}>${po(x[0],f(x[1]))}</g>`).join('')}</g>`:'';
+  const T=Array.from({length:J},(_,i)=>cr(i)),fo=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,m=a+Math.PI/12;return[[[150,150],pt(106,a),pt(106,a+Math.PI/6)],(.5+.5*(Math.sin(m)*-.55+Math.cos(m)*.83))*(.35+.65*n/J)]});
+  return`<svg class="pi${cl}${n?'':' vid'}${n>=J?' ple':''}" viewBox="0 0 300 300" style="--n:${(n/J).toFixed(2)}" aria-hidden="true"><g stroke-width="1.6" stroke-linejoin="round">${g(T,ete,'#0e0f13')}${g(fo,t=>mix([20,22,28],[50,56,70],b(t)),'#0e0f13')}${g(E,ete,'#0e0f13')}${g(T.slice(0,n),alu,'#0b0d12',1)}${g(E.slice(0,k),alu,'#0b0d12',2)}</g></svg>`;
+};
+// Ses jours gagnés d'un mois, et l'année en 12 pièces. saiM : la pièce regardée ; pieT : quand elle s'est ouverte, pour qu'elle ne se rallume pas à chaque rafraîchissement
+let saiM='',pieT=0;
+// Un mois d'avant son arrivée ne s'allume pas : une pièce se gagne pendant son mois
+const gagneM=M=>M<cle(C.debut).slice(0,7)?0:gagnes().filter(k=>k.startsWith(M)).length,pieA=(M,n)=>{const t=Date.now()-pieT;return piece(M,n,t<3200?` nee" data-t="${pieT}`:'').replace('style="',`style="--av:${-t}ms;`)};
+const saisonV=()=>{const M=saiM||ceMois(),n=gagneM(M),A=[];for(let y=+cetAn();y>=2027;y--)A.push(y);
+  return`${haut(maj(nomMois(M))+(M.slice(0,4)===cetAn()?'':' '+M.slice(0,4)))}<div class="maP">${pieA(M,n)}<p><strong>${n}</strong>${n>1?'jours allumés':'jour allumé'} sur ${nbJours(M)}</p></div>
+  ${A.map(y=>`<section class="t"><h2>${y===+cetAn()?'Tes pièces de ':''}${y}</h2><div class="p12">${Array.from({length:12},(_,i)=>{const m=`${y}-${deux(i+1)}`,k=gagneM(m),v=m>ceMois();return`<button data-a="piece" data-v="${m}"${v?' disabled':''} aria-pressed="${m===M}" aria-label="${maj(nomMois(m))}${v?'':`, ${pl(k,'jour')} sur ${nbJours(m)}`}">${piece(m,k)}${maj(nomMois(m))}</button>`}).join('')}</div></section>`).join('')}`};
+// La fin d'un mois : sa pièce, le podium et le total du groupe, puis la pièce suivante
+const podM=M=>{if(!moi||fant())return[];const l=tousC().map(x=>[x,x.moi?[0,gagneM(M)]:moisP(x,M)]).filter(a=>a[1]?.[1]).sort((a,b)=>b[1][1]-a[1][1]||b[1][0]-a[1][0]||a[0].d-b[0].d);return l.length>1?l:[]};
+const apresM=M=>plus(`${M}-${nbJours(M)}`,1).slice(0,7),neuveM=M=>avantM(ceMois())===M;
+const neuveV=M=>{const N=apresM(M),n=gagneM(N),r=nbJours(N)-n;return`<div class="fs"><h1>${maj(nomMois(N))}</h1>${pieA(N,n)}<p><strong>${r}</strong>${r>1?'jours':'jour'} à allumer</p><button class="b fort" data-a="accueil">Je commence ${nomMois(N)}</button></div>`};
+function bilanS(){
+  const M=duMois,L=podM(M),E=['p',...(L.length?['g']:[]),...(neuveM(M)?['n']:[])],n=gagneM(M);
+  const tete=(i,N=E.length)=>`<div class="pas" role="img" aria-label="Écran ${i+1} sur ${N}">${Array.from({length:N},(_,j)=>`<i${j<=i?' class="x"':''}></i>`).join('')}</div><div class="marque"><p class="nom"></p><button class="rond" data-a="accueil" aria-label="Fermer et revenir à l'accueil">${ic('croix')}</button></div>`;
+  if(pas===9)return`${tete(0)}<div style="flex:1"><h1 style="margin:10px 0 16px">Montre ton mois au groupe</h1>${corpsImage()}</div><button class="b" data-a="avant" style="margin-top:18px">Retour</button>`;
+  pas=Math.max(0,Math.min(pas,E.length-1));const x=E[pas],fin=pas===E.length-1,b=`<button class="b fort" data-a="${fin?'accueil':'suite'}">${fin?'Aller à l\'accueil':'Continuer'}</button>`;
+  if(x==='n')return tete(pas)+neuveV(M);
+  if(x==='g'){const t=L.reduce((s,a)=>s+a[1][1],0);return`${tete(pas)}<div class="fs"><h1>Le podium ${deMois(M)}</h1>${podium(L.map(a=>a[0]),y=>L.find(a=>a[0]===y)[1][1],1)}<p><strong>${t.toLocaleString('fr-FR')}</strong>jours sans rechute, tous ensemble</p>${b}</div>`}
+  return`${tete(pas)}<div class="fs"><h1>${maj(nomMois(M))}</h1>${pieA(M,n)}<p><strong>${n}</strong>${n>1?'jours':'jour'} sans rechute</p><div class="an12" role="img" aria-label="Tes 12 mois ${M.slice(0,4)}">${Array.from({length:12},(_,i)=>{const m=`${M.slice(0,4)}-${deux(i+1)}`;return`<i style="--p:${m>M?0:Math.round(100*gagneM(m)/nbJours(m))}%"></i>`}).join('')}</div><button class="lien" data-a="partM">Partager</button>${b}</div>`;
+}
 function bilan(){
-  const B=leMois(),N=B.l.length;pas=Math.min(pas,N);const x=B.l[pas];
-  const haut=`<div class="pas" role="img" aria-label="Écran ${pas+1} sur ${N+1}">${Array.from({length:N+1},(_,i)=>`<i${i<=pas?' class="x"':''}></i>`).join('')}</div><div class="marque"><p class="nom">Ton mois ${deMois(B.M)}${demo?'<small>Chiffres d\'exemple</small>':''}</p><button class="rond" data-a="accueil" aria-label="Fermer et revenir à l'accueil">${ic('croix')}</button></div>`;
-  if(!x)return`${haut}<div style="flex:1"><h1 style="margin:10px 0 16px">Montre ton mois au groupe</h1>${corpsImage()}</div><div class="deux" style="margin-top:18px"><button class="b" data-a="avant">Retour</button><button class="b" data-a="accueil">Aller à l'accueil</button></div>`;
+  if(duMois>=SAI0)return bilanS();
+  const B=leMois(),N=B.l.length,nv=!demo&&apresM(duMois)===SAI0&&neuveM(duMois);pas=Math.min(pas,N+nv);const x=B.l[pas];
+  const haut=`<div class="pas" role="img" aria-label="Écran ${pas+1} sur ${N+1+nv}">${Array.from({length:N+1+nv},(_,i)=>`<i${i<=pas?' class="x"':''}></i>`).join('')}</div><div class="marque"><p class="nom">Ton mois ${deMois(B.M)}${demo?'<small>Chiffres d\'exemple</small>':''}</p><button class="rond" data-a="accueil" aria-label="Fermer et revenir à l'accueil">${ic('croix')}</button></div>`;
+  if(pas>N)return haut.replace(/<p class="nom">.*?<\/p>/,'<p class="nom"></p>')+neuveV(duMois);
+  if(!x)return`${haut}<div style="flex:1"><h1 style="margin:10px 0 16px">Montre ton mois au groupe</h1>${corpsImage()}</div><div class="deux" style="margin-top:18px"><button class="b" data-a="avant">Retour</button>${nv?'<button class="b fort" data-a="suite">Suite</button>':'<button class="b" data-a="accueil">Aller à l\'accueil</button>'}</div>`;
   return`${haut}<div class="ecran" data-a="suite">${x.v?`<div class="vue" aria-hidden="true">${x.v}</div>`:''}<h1><strong class="${x.n>99?'gros':''}" data-n="${x.n}">${x.n}</strong>${x.u}</h1><p class="dit">${x.p}</p></div>
   <div class="${pas?'rang':'pile'}">${pas?`<button class="rond" data-a="avant" aria-label="Écran d'avant">${ic('g')}</button>`:''}<button class="b fort" data-a="suite">Suite</button></div>`;
 }
@@ -2186,7 +2269,16 @@ const gagnesM=x=>auMoins(x,x.M===ceMois()?+x.m||0:0,ceMois()+'-01'),medsM=x=>[..
 // Le classement de l'année : les jours gagnés depuis le 1er janvier, le premier en 2027. a : « année:jours ». Tant qu'un membre ne l'a pas envoyé, ses jours du mois comptent
 const AN0='2027',anC=()=>cetAn()<AN0?AN0:cetAn(),gagnesA=x=>{const[y,n]=String(x.a||'').split(':');return auMoins(x,y===anC()?+n||0:x.M?.startsWith(anC())?+x.m||0:0,anC()+'-01-01')};
 const CLA=[['s','flamme','D\'affilée'],['m','cal','Jours'],['r','souf','Recentrage'],['w','soleil','Routine']],rcL=x=>String(x.rc||'').split(',').map(s=>s.split(':')),rcN=(x,i)=>+(rcL(x).find(a=>a.length===3&&a[0]===ceMois())?.[i]||0);
-let per='s';const gagnesP=x=>per==='s'?joursC(x):per==='a'?gagnesA(x):per==='m'?gagnesM(x):rcN(x,per==='r'?1:2),triP=l=>per==='a'?parAn(l):per==='m'?enOrdre(l):[...l].sort((a,b)=>gagnesP(b)-gagnesP(a)||a.d-b.d),
+// Les 7 derniers jours du mois : tout le monde repart à 0. Mêmes jours d'affilée que partout, comptés depuis le premier de ces 7 jours. Le 1er du mois montre encore le résultat
+const fen7=()=>{const a=auj(),j=+a.slice(8),M=j===1?avantM(a.slice(0,7)):a.slice(0,7),n=nbJours(M);return M<SAI0||j!==1&&j<n-6?null:{M,d:M+'-'+(n-6),fini:j===1}};
+const jours7=x=>{const f=fen7();return f?Math.max(0,Math.min(joursC(x),Math.round((midi(absent(x)?x.vj:auj())-midi(f.d))/864e5))):0};
+const cases7=x=>{const n=jours7(x),f=fen7(),e=Math.round((midi(absent(x)?x.vj:auj())-midi(f.d))/864e5);return`<span class="c7" aria-hidden="true">${[0,1,2,3,4,5,6].map(i=>`<i${i<e&&i>=e-n?' class="ok"':''}></i>`).join('')}</span>`};
+function tete7(L){
+  const f=fen7(),x=L.find(x=>x.moi),n=x?jours7(x):0,e=Math.round((midi(auj())-midi(f.d))/864e5),T=e?L.filter(y=>jours7(y)===e).length:0;
+  return`<div class="t7">${x?`<div class="g7 mt${matiere(x)}">${[0,1,2,3,4,5,6].map(i=>`<span class="${i<e&&i>=e-n?'ok':i===e?'ici':''}" style="--i:${i}"><i></i>${+f.d.slice(8)+i}</span>`).join('')}</div>`:''}<b>${!e?'Tout le monde repart à 0':T>1?`${T} hommes ont tout allumé`:T?'1 homme a tout allumé':'La suite s\'allume demain'}</b></div>`;
+}
+const carte7=()=>{const f=fen7(),e=f&&Math.round((midi(auj())-midi(f.d))/864e5);return!f||f.fini?'':`<button class="carte q7" data-a="periode" data-v="q"><span>Les 7 derniers jours ${deMois(f.M)}<small>${e?pl(7-e,'jour')+' à allumer':'Tout le monde repart à 0'}</small></span>${ic('d')}</button>`};
+let per='s';const gagnesP=x=>per==='q'?jours7(x):per==='s'?joursC(x):per==='a'?gagnesA(x):per==='m'?gagnesM(x):rcN(x,per==='r'?1:2),triP=l=>per==='a'?parAn(l):per==='m'?enOrdre(l):[...l].sort((a,b)=>gagnesP(b)-gagnesP(a)||a.d-b.d),
   uniP=n=>per==='r'?'min':(per==='w'?'routine':'jour')+(n>1?'s':''),parAn=l=>[...l].sort((a,b)=>gagnesA(b)-gagnesA(a)||a.d-b.d);
 const enOrdre=l=>[...l].sort((a,b)=>gagnesM(b)-gagnesM(a)||medsM(b)-medsM(a)||a.d-b.d);
 // Un fantôme voit le classement sans y être : la feuille le décide, jamais l'outil
@@ -2237,10 +2329,13 @@ let entC=0;
 const salle=`<div class="sal" aria-hidden="true"><svg viewBox="0 0 430 300"><defs><linearGradient id="sa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2e36" stop-opacity="0"/><stop offset=".45" stop-color="#2c2e36" stop-opacity=".75"/><stop offset="1" stop-color="#17181c"/></linearGradient><radialGradient id="sb" cx=".5" cy="1" r=".75"><stop offset="0" stop-color="#6b5426" stop-opacity=".75"/><stop offset="1" stop-color="#6b5426" stop-opacity="0"/></radialGradient></defs><path fill="url(#sb)" d="M0 0h430v300H0z"/>${[[0,46],[62,34],[334,34],[384,46]].map(([x,l])=>`<path fill="url(#sa)" d="M${x} 300V0h${l}v300z"/><path stroke="#fff" stroke-opacity=".05" d="M${x+l*.3} 300V60M${x+l*.65} 300V60"/>`).join('')}<path fill="none" stroke="url(#sa)" stroke-width="7" d="M96 300V130Q96 40 215 8 334 40 334 130v170"/><path fill="none" stroke="#e9d49b" stroke-opacity=".12" d="M101 300V131Q101 45 215 14 329 45 329 131v169"/></svg><i></i><i></i><i></i><u></u><u></u></div>`;
 // Les jours défilent jusqu'à leur chiffre, au rythme des marches
 function defileJ(){const t=Date.now()-entC,z=document.querySelectorAll('.pod [data-j]');if(!z.length||calme.matches)return;let fini=true;z.forEach(x=>{const n=+x.dataset.j,p=Math.max(0,Math.min(1,(t-x.dataset.q*1000)/440));if(p<1)fini=false;x.textContent=Math.round(n*(1-(1-p)**3))});if(!fini)requestAnimationFrame(defileJ)}
-const podium=L=>`<div class="pod">${[1,0,2].map(i=>{const x=L[i],n=x?gagnesP(x):0,r=` data-r="${i+1}"`;return n?`<button class="po p${i+1}${x.moi?' moi':''}" ${versLui(x)} aria-label="${i+1}${i?'e':'er'}, ${esc(x.n)}, ${n} ${uniP(n)}">${avatar(x,r)}<b>${esc(x.n)}</b><span class="so"><strong data-j="${n}" data-q="${[.14,.07,0][i]}">${n}</strong>${uniP(n)}</span></button>`:`<div class="po p${i+1} vide"><span class="av"${r}></span><b>&nbsp;</b><span class="so"></span></div>`}).join('')}</div><div class="soust"></div>`;
+const podium=(L,v=gagnesP,fixe)=>`<div class="pod">${[1,0,2].map(i=>{const x=L[i],n=x?v(x):0,u=fixe?n>1?'jours':'jour':uniP(n),r=` data-r="${i+1}"`;return n?`<${fixe?'div':'button'} class="po p${i+1}${x.moi?' moi':''}" ${fixe?'role="img"':versLui(x)} aria-label="${i+1}${i?'e':'er'}, ${esc(x.n)}, ${n} ${u}">${avatar(x,r)}<b>${esc(x.n)}</b><span class="so"><strong data-j="${n}" data-q="${[.14,.07,0][i]}">${n}</strong>${u}</span></${fixe?'div':'button'}>`:`<div class="po p${i+1} vide"><span class="av"${r}></span><b>&nbsp;</b><span class="so"></span></div>`}).join('')}</div><div class="soust"></div>`;
 // Au Recentrage, les minutes de tout le groupe avancent vers l'objectif du mois. À l'objectif, le palier suivant prend la suite
 const PALG=[60,150,300,600,1000,2000,3500,5000,7500,10000],minG=()=>{const L=tousC(),t=L.reduce((s,x)=>s+rcN(x,1),0),x=L.find(x=>x.moi);return[t,x?rcN(x,1):0,PALG.find(p=>p>t)||(Math.floor(t/5000)+1)*5000]};
 const minutesG=()=>{const[t,m,o]=minG(),f=n=>n.toLocaleString('fr-FR');return`<div class="ou"><h2>${f(t)} min ensemble</h2><span>Objectif ${f(o)}</span></div><div class="mng" role="img" aria-label="${f(t)} minutes sur ${f(o)}"><i style="width:${Math.min(100,100*t/o)}%"></i></div>`};
+// Les jours sans rechute de tout le groupe, dans le mois : ils ne font que monter
+const PALJ=[50,100,200,300,500,750,1000,1500,2000,3000,5000];
+const joursG=L=>{const t=L.reduce((s,x)=>s+gagnesM(x),0),o=PALJ.find(p=>p>t)||(Math.floor(t/2500)+1)*2500,f=n=>n.toLocaleString('fr-FR');return`<div class="ou"><h2>${f(t)} ${t>1?'jours':'jour'} ensemble</h2><span>Objectif ${f(o)}</span></div><div class="mng" role="img" aria-label="${f(t)} jours sur ${f(o)}"><i style="width:${Math.min(100,100*t/o)}%"></i></div>`};
 // Le lien à envoyer à un ami : celui de la page Skool, jamais celui de l'outil
 const LIENSK='https://www.encontrole.fr/ec-games/',MOTAMI=`Salut je voulais te montrer un truc que j'utilise pour arrêter le porno\n\nTu suis tes jours et tu vois ta progression\n\n${LIENSK}`;let texA='';
 const inviterV=()=>`${haut('Envoyer le lien')}<textarea id="ami" rows="8" aria-label="Le message pour ton ami" style="margin-top:4px;line-height:1.4">${esc(texA||MOTAMI)}</textarea>${navigator.share?'<button class="b fort" data-a="envoyerA" style="width:100%;margin-top:14px">Envoyer</button>':''}<button class="b${navigator.share?'':' fort'}" data-a="copierA" style="width:100%;margin-top:10px">Copier</button><p class="s" data-i="ami" style="margin-top:12px;text-align:center"></p>`;
@@ -2253,7 +2348,7 @@ const vientG=x=>`Vient de passer ${GRADES[matiere(x)]}`,ligneG=G=>{const n=G.len
 let plA={},plV={},gl=null,versC=false;
 const placesA=()=>{const x=moi?.pl||{};return x.M===ceMois()?{...x}:{s:x.s}};
 function glisse(){
-  if(!moi||fant()||per==='a'||surM!=='')return;const L=triP(tousC()),i=L.findIndex(x=>x.moi);if(i<0)return;
+  if(!moi||fant()||/[aq]/.test(per)||surM!=='')return;const L=triP(tousC()),i=L.findIndex(x=>x.moi);if(i<0)return;
   const v=gagnesP(L[i])?i+1:0,a=plV[per],vif=gl&&gl.per===per&&gl.v===v&&Date.now()-gl.t<2200;plV[per]=v;
   if(moi.pl?.[per]!==v||moi.pl.M!==ceMois())garderCl({...moi,pl:{...placesA(),M:ceMois(),[per]:v}});
   if(!vif){if(!a||!v||a===v)return void(gl=null);gl={per,a,v,t:Date.now()}}
@@ -2274,17 +2369,17 @@ function devant(L){
 // L'escalier : une marche par palier, le nombre d'hommes dessus. Aussi lisible à 300 qu'à 10
 const surMarche=(L,p)=>L.filter(x=>(MARCHES.filter(q=>q<=joursC(x)).pop()||0)===p),nomP=p=>p?p+' jours':'Moins de 3 jours';
 const escalier=L=>`<div class="ou"><h2>Les grades du groupe</h2><span>jours d'affilée</span></div><div class="esc">${[0,...MARCHES].map((p,i)=>{const l=surMarche(L,p),m=l.find(x=>x.moi),x=m||[...l].sort((a,b)=>a.d-b.d)[0];return`<button data-a="marche" data-v="${p}" aria-pressed="${surM===p}" style="--i:${i}" class="mt${gradeN(p)}${m?' ici':''}"${x?'':' disabled'} aria-label="${nomP(p)} : ${pl(l.length,'homme')}">${x?avatar(x):''}<i>${l.length||''}</i><u>${p||'Départ'}</u></button>`}).join('')}</div>`;
-const ligneR=(x,n,dv='')=>{const j=joursC(x),r=per==='m'&&x.M===ceMois()?+x.r:0,g=x.moi&&per!=='a'&&gagnesP(x)&&plA[per]?plA[per]-n:0,z=`<button class="rg mt${matiere(x)}${x.moi?' moi':''}"${dv?'':` data-n="${n}"`} style="--w:${Math.min(n,9)}" ${versLui(x)}><span class="no">${per==='s'||gagnesP(x)?n:'–'}${g?`<i class="mv${g<0?' ds':''}" aria-label="${pl(Math.abs(g),'place')} ${g>0?'gagnée':'perdue'}${Math.abs(g)>1?'s':''} depuis ta visite">${Math.abs(g)}</i>`:''}</span>${avatar(x)}<span>${nomF(x)}<small>${per==='s'?`${pl(Math.max(+x.t||0,j),'jour')} au total`:j?`${pl(j,'jour')} d'affilée`:'Nouveau départ'}${r&&j?`, ${pl(r,'rechute')}`:''}</small></span><strong>${gagnesP(x)}</strong></button>`;return dv?`<div class="rgd" data-n="${n}">${z}${dv}</div>`:z};
+const ligneR=(x,n,dv='')=>{if(per==='q')n=1+tousC().filter(y=>jours7(y)>jours7(x)).length;const j=joursC(x),r=per==='m'&&x.M===ceMois()?+x.r:0,g=x.moi&&per!=='a'&&gagnesP(x)&&plA[per]?plA[per]-n:0,z=`<button class="rg mt${matiere(x)}${x.moi?' moi':''}"${dv?'':` data-n="${n}"`} style="--w:${Math.min(n,9)}" ${versLui(x)}><span class="no">${per==='s'||gagnesP(x)?n:'–'}${g?`<i class="mv${g<0?' ds':''}" aria-label="${pl(Math.abs(g),'place')} ${g>0?'gagnée':'perdue'}${Math.abs(g)>1?'s':''} depuis ta visite">${Math.abs(g)}</i>`:''}</span>${avatar(x)}<span>${nomF(x)}<small>${per==='q'?cases7(x):per==='s'?`${pl(Math.max(+x.t||0,j),'jour')} au total`:j?`${pl(j,'jour')} d'affilée`:'Nouveau départ'}${r&&j?`, ${pl(r,'rechute')}`:''}</small></span><strong>${gagnesP(x)}</strong></button>`;return dv?`<div class="rgd" data-n="${n}">${z}${dv}</div>`:z};
 function classement(){
-  if(!moi)return floueV();
+  if(!moi)return floueV();if(per==='q'&&!fen7())per='m';
   if(moi.vn!==auj())garderCl({...moi,va:moi.vn,vn:auj()});
-  const an=per==='a',L=triP(tousC()),mine=/[rw]/.test(per),gT=+auj().slice(8)<8&&L.find(x=>x.moi)?trophees(L.find(x=>x.moi)).filter(x=>x[0]===avantM(ceMois())):[],bientotA=an&&cetAn()<AN0,ici=L.find(x=>x.moi),m=occupe,F=force(vu0).sort((a,b)=>!!b[2]-!!a[2]),M=ceMois(),reste=an?Math.round((midi(anC()+'-12-31')-midi(auj()))/864e5):nbJours(M)-+auj().slice(8),nouv=nouvelles(L.filter(x=>!x.moi)).find(x=>!x[0]),T=surM===''?mine?L.filter(x=>x.moi||gagnesP(x)):L:surMarche(L,surM),court=!toutL&&T.length>15,l=court?T.filter((x,i)=>i<10||x.moi):T;occupe=false;const bp=moi.bi?.b?.p,G=passG(L,moi.va).filter(x=>x.p!==bp);
+  const an=per==='a',q7=per==='q',f7=fen7(),L=triP(tousC()),mine=/[rw]/.test(per),gT=+auj().slice(8)<8&&L.find(x=>x.moi)?trophees(L.find(x=>x.moi)).filter(x=>x[0]===avantM(ceMois())):[],bientotA=an&&cetAn()<AN0,ici=L.find(x=>x.moi),m=occupe,F=force(vu0).sort((a,b)=>!!b[2]-!!a[2]),M=ceMois(),reste=an?Math.round((midi(anC()+'-12-31')-midi(auj()))/864e5):nbJours(M)-+auj().slice(8),nouv=nouvelles(L.filter(x=>!x.moi)).find(x=>!x[0]),T=surM===''?mine?L.filter(x=>x.moi||gagnesP(x)):L:surMarche(L,surM),court=!toutL&&T.length>15,l=court?T.filter((x,i)=>i<10||x.moi):T;occupe=false;const bp=moi.bi?.b?.p,G=passG(L,moi.va).filter(x=>x.p!==bp);
   if(force().length)garderCl({...moi,vf:Math.max(...moi.fr.map(x=>x[1]))});
   const te=Date.now()-entC,en=te<620;if(en)requestAnimationFrame(defileJ);
-  return`<div class="${en?'entre':m?'monte':''}" style="--av:${-Math.min(te,620)}ms"><div class="salle">${salle}<div class="cla" role="group" aria-label="Les 4 classements">${CLA.map(([v,i,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v||an&&v==='m'}">${ic(i)}${n}</button>`).join('')}</div>
-  <div class="ecg">${/[ma]/.test(per)?`<div class="per" role="group" aria-label="Le mois ou l'année">${[['m',maj(nomMois(M))],['a',anC()]].map(([v,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v}">${n}</button>`).join('')}</div>`:`<p class="mo">${maj(nomMois(M))}</p>`}<p>${bientotA?'Départ le 1er janvier':reste?`Encore ${pl(reste,'jour')}`:'Dernier jour'}</p></div>${F.length?`<p class="recu" style="margin:12px 0 0">${EC}<span>${esc(direForce(F))}</span></p>`:''}
-  ${podium(L)}</div>${gT.length?`<button class="gt" data-a="lui" data-v="${esc(ici.p)}"><span>${gT.map(x=>coupeT(x[1],x[2])).join('')}</span><b>${gT.length>1?'Tes trophées':'Ton trophée'} ${deMois(avantM(M))}</b></button>`:''}${per==='s'?escalier(L):per==='r'?minutesG():''}${ici&&!coa()&&!aChoisi(ici)?ligneA(ici):''}${per==='s'?repartent(L)+(coa()?aFeter(L):!ici||aChoisi(ici)?bandB()+(G.length?ligneG(G):nouv&&nouv[1].p!==bp?ligneN(nouv):''):''):''}
-  ${bientotA&&surM===''?'':`<div class="rl"><div class="ou">${surM===''?`<h2>Les membres</h2><span>${{s:'jours d\'affilée',m:'jours gagnés ce mois',a:'jours gagnés cette année',r:'minutes ce mois',w:'routines ce mois'}[per]}</span>`:`<h2>${nomP(surM)}</h2><button class="lien" data-a="marche" data-v="">Tout le monde</button>`}</div>${l.map(x=>ligneR(x,1+L.indexOf(x),x.moi?devant(L):'')).join('')}${court?`<button class="b" data-a="toutL" style="width:100%;margin-top:10px">Voir les ${T.length} membres</button>`:''}</div>`}</div>${accordJ()}
+  return`<div class="${en?'entre':m?'monte':''}" style="--av:${-Math.min(te,620)}ms"><div class="salle">${salle}<div class="cla" role="group" aria-label="Les 4 classements">${CLA.map(([v,i,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v||(an||q7)&&v==='m'}">${ic(i)}${n}</button>`).join('')}</div>
+  <div class="ecg">${/[maq]/.test(per)?`<div class="per${f7?' p3':''}" role="group" aria-label="La période">${[...(f7?[['q','7 derniers jours']]:[]),['m',maj(nomMois(M))],['a',anC()]].map(([v,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v}">${n}</button>`).join('')}</div>`:`<p class="mo">${maj(nomMois(M))}</p>`}${q7||f7&&/[ma]/.test(per)?'':`<p>${bientotA?'Départ le 1er janvier':reste?`Encore ${pl(reste,'jour')}`:'Dernier jour'}</p>`}</div>${F.length?`<p class="recu" style="margin:12px 0 0">${EC}<span>${esc(direForce(F))}</span></p>`:''}
+  ${q7?tete7(L):podium(L)}</div>${gT.length?`<button class="gt" data-a="lui" data-v="${esc(ici.p)}"><span>${gT.map(x=>coupeT(x[1],x[2])).join('')}</span><b>${gT.length>1?'Tes trophées':'Ton trophée'} ${deMois(avantM(M))}</b></button>`:''}${per==='s'?carte7()+escalier(L):per==='r'?minutesG():per==='m'?joursG(L):''}${ici&&!coa()&&!aChoisi(ici)?ligneA(ici):''}${per==='s'?repartent(L)+(coa()?aFeter(L):!ici||aChoisi(ici)?bandB()+(G.length?ligneG(G):nouv&&nouv[1].p!==bp?ligneN(nouv):''):''):''}
+  ${bientotA&&surM===''?'':`<div class="rl"><div class="ou">${surM===''?`<h2>Les membres</h2><span>${{s:'jours d\'affilée',m:'jours gagnés ce mois',a:'jours gagnés cette année',q:f7&&'depuis le '+date(f7.d,{day:'numeric',month:'long'}),r:'minutes ce mois',w:'routines ce mois'}[per]}</span>`:`<h2>${nomP(surM)}</h2><button class="lien" data-a="marche" data-v="">Tout le monde</button>`}</div>${l.map(x=>ligneR(x,1+L.indexOf(x),x.moi?devant(L):'')).join('')}${court?`<button class="b" data-a="toutL" style="width:100%;margin-top:10px">Voir les ${T.length} membres</button>`:''}</div>`}</div>${accordJ()}
   ${coupe?`<p class="g s" style="margin:14px 0 0;text-align:center">Pas de connexion. ${moi.a?`Les autres sont affichés comme à ${heure(moi.a)}.`:''}</p>`:''}`;
 }
 // Ce qu'il montre. Ce que c'était reste coupé tant qu'il ne l'allume pas lui-même
@@ -2695,14 +2790,14 @@ async function reprendre(b){
   retenir(null);premier=false;sous=[];vue='accueil';proposerCompte();voir();scrollTo(0,0);$('dit').textContent='Tes chiffres sont de retour.';poster();
 }
 
-const REGL=/^(parametres|compte|mail|adresse|suppression|fichier|avis|effacer|installer|nom|avatar|visible|rejoindre|avance|rappels|personne|binome|engage|maforce|gestes|limites|victoires|inviter)$/;
+const REGL=/^(parametres|compte|mail|adresse|suppression|fichier|avis|effacer|installer|nom|avatar|visible|rejoindre|avance|rappels|personne|binome|engage|maforce|gestes|limites|victoires|saison|inviter)$/;
 let tN=0;
 $('amb').innerHTML='<i></i><i></i>'+Array.from({length:16},(_,i)=>`<b style="--x:${(i*37+11)%100}%;--d:${[3,4,6,3,5][i%5]}px;--o:${[.5,.35,.6,.42][i%4]};--t:${13+i*7%11}s;--r:${-(i*5%19)}s;--y:${(i*23%60)-30}px"></b>`).join('');
 function voir(){
   if(/^(suppression|mail|adresse)$/.test(vue)&&(!K||K.ko))vue='compte';if(vue!=='revenu')jR=null;else if(!dueR())vue='accueil';if(vue!=='oubli')envoye=false;if(vue==='rappels'&&!rapOk())vue='parametres';
-  if(vue==='seance'&&!sea)vue='recentrage';if(vue==='binome'&&!binOk())vue='parametres';if(vue==='engage'&&!monB())vue=binOk()?'binome':'accueil';if(vue==='soutien'&&(!monB()?.al||monB().al.moi))vue='accueil';if(vue==='pensee'&&!(C.pen||[]).some(x=>x.id===penI))vue='accueil';if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='apres'&&!rechutes().has(auj()))vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';if(!moi&&/^(nom|visible)$/.test(vue)||moi&&/^(rejoindre|avance)$/.test(vue)){vue='classement';sous=[];cleD=false}
-  if(!demo&&C.depart)majF();const e=aide?'aide':!plusTard?'poser':!C.depart&&!/^(reprise|connexion|oubli|ancienne)$/.test(vue)?avOk(C.av)?'depart':'choix':vue,onglet=(/^(chiffres|accueil|calendrier|recentrage|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=e==='victoires'?'calendrier':/^(calendrier|recentrage|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
-  app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,victoires:victoiresV,chiffres:chiffresV,inviter:inviterV,depart:departV,record:recordV,cause,apres:apresV,accueil,envie:pendant,matin:checkin,soir:checkin,complet,calendrier,pensee:penseeV,recentrage:recentrageV,seance:seanceV,seancefin:seancefinV,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,rejoindre:rejoindreV,avance:avanceV,rappels:rappelsV,personne:personneV,binome:binomeV,engage:engageV,soutien:soutienV,maforce:maforceV,gestes:gestesV,limites:limitesV,hier:hierV,notifs:notifsV,revenu,ancienne:ancienneV}[e]();
+  if(vue==='seance'&&!sea)vue='recentrage';if(vue==='binome'&&!binOk())vue='parametres';if(vue==='engage'&&!monB())vue=binOk()?'binome':'accueil';if(vue==='soutien'&&(!monB()?.al||monB().al.moi))vue='accueil';if(vue==='pensee'&&(cheE?!vive(cours()):!(C.pen||[]).some(x=>x.id===penI)))vue='accueil';if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='apres'&&!rechutes().has(auj()))vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';if(!moi&&/^(nom|visible)$/.test(vue)||moi&&/^(rejoindre|avance)$/.test(vue)){vue='classement';sous=[];cleD=false}
+  if(!demo&&C.depart)majF();const e=aide?'aide':!plusTard?'poser':!C.depart&&!/^(reprise|connexion|oubli|ancienne)$/.test(vue)?avOk(C.av)?'depart':'choix':vue,onglet=(/^(chiffres|accueil|calendrier|recentrage|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=/^(victoires|saison)$/.test(e)?'calendrier':/^(calendrier|recentrage|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
+  app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,victoires:victoiresV,saison:saisonV,chiffres:chiffresV,inviter:inviterV,depart:departV,record:recordV,cause,apres:apresV,accueil,envie:pendant,matin:checkin,soir:checkin,complet,calendrier,pensee:penseeV,recentrage:recentrageV,seance:seanceV,seancefin:seancefinV,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,rejoindre:rejoindreV,avance:avanceV,rappels:rappelsV,personne:personneV,binome:binomeV,engage:engageV,soutien:soutienV,maforce:maforceV,gestes:gestesV,limites:limitesV,hier:hierV,notifs:notifsV,revenu,ancienne:ancienneV}[e]();
   app.className=/^(accueil|calendrier|recentrage|partage|objectifs|classement|aide|affichage|chiffres|profil|reprise|connexion|oubli|choix|ancienne)$/.test(e)||REGL.test(e)?'':'plein';
   grandir();document.body.toggleAttribute('data-fige',!app.querySelector('[data-foc]')&&!/^(calendrier|recentrage|objectifs|classement|aide|affichage|chiffres|reprise|connexion|oubli|choix|ancienne)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
   $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['recentrage','souf','Recentrage'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':a==='classement'&&duNeuf()?' class="pt"':''}>${ic(i)}${t}</button>`).join('');
@@ -2773,7 +2868,7 @@ const actes={
     if(!rap){if(occR||!cleR)return'rien';const a=hR;hR={m:0,s:0,[k]:hR[k]||derR[k]};activerRap().then(()=>{if(rap)return;const x=document.querySelector('[data-i=rappels]')?.textContent;hR=a;redireR();if(x&&vue==='rappels')dire('rappels',x)});return'rien'}
     hR[k]=hR[k]?0:derR[k];if(rap)changerRap()},
   rappeler(){activerRap();return'rien'},finnotif(){finN();return'rien'},couper(){couperRap();return'rien'},
-  ouvre(b){sous.push([vue,scrollY]);vue=b.dataset.v;maxV=60;if(vue==='nom'){saisi=moi.n;const s=moi.l.find(x=>x.moi)||{};bioS=s.b||'';avC=codeA(s)}if(vue==='avatar')avC=monAv();if(vue==='personne')wP=prv?prv.w:1;if(vue==='gestes'){lieuG='lit';try{localStorage.setItem(VUG,'1')}catch{}}premier=false;fait=null;coches=null;return'haut'},
+  ouvre(b){sous.push([vue,scrollY]);vue=b.dataset.v;if(vue==='saison'){saiM=mois||ceMois();pieT=Date.now()}maxV=60;if(vue==='nom'){saisi=moi.n;const s=moi.l.find(x=>x.moi)||{};bioS=s.b||'';avC=codeA(s)}if(vue==='avatar')avC=monAv();if(vue==='personne')wP=prv?prv.w:1;if(vue==='gestes'){lieuG='lit';try{localStorage.setItem(VUG,'1')}catch{}}premier=false;fait=null;coches=null;return'haut'},
   revient(){return reculer()},
   soutien(){vue='soutien';return'haut'},prevB(){binC('prevenir')},repB(b){binC('repondre',{r:+b.dataset.v})},
   demB(b){if(vue!=='binome'){sous.push([vue,scrollY]);vue='binome'}binC('demander',{p:b.dataset.v});return'haut'},
@@ -2791,7 +2886,7 @@ const actes={
   garde(){sous=[];cleD=false;vue='accueil';compter=true;return'haut'},
   fincl(){vuCl();cleD=false;sous=[];vue='accueil';compter=true;return'haut'},
   regle(){aide=true;return'haut'},finregle(){aide=false;return'haut'},
-  accueil(){if(vue==='pensee')return actes.penvu();
+  accueil(){if(vue==='pensee'){if(cheE&&vive(cours()))return actes.encore();return actes.penvu()}
     if(vue==='cause'&&but)return fete(but);
     if(vue==='palier'&&frais())return'rien';
     const p=/^pa/.test(vue)&&but;but=null;premier=false;if(demo){C=demo;demo=null}fait=p&&p.neuf&&donE?{a:0,dit:donE,don:true}:null;donE='';coches=null;
@@ -2837,8 +2932,9 @@ const actes={
   calendrier(){but=null;vue='calendrier';fait=null;coches=null;mois=sel='';modif=0;return'haut'},
   mois1(b){ouvrirMois(b.dataset.v);return'haut'},
   exemple(b){demo=C;C=exemple(b.dataset.v);ouvrirMois(avantM(auj().slice(0,7)));return'haut'},
-  suite(){pas++;image=null;compter=true;return'haut'},
-  avant(){pas--;image=null;compter=true;return'haut'},
+  piece(b){saiM=b.dataset.v;pieT=Date.now();return'haut'},partM(){pas=9;image=null;return'haut'},
+  suite(){pas++;pieT=Date.now();image=null;compter=true;return'haut'},
+  avant(){pas=pas===9?0:pas-1;image=null;compter=true;return'haut'},
   partage(){if(vue==='palier'&&frais())return'rien';vue='partage';fait=null;coches=null;image=null;return'haut'},
   cacher(b){const k=b.dataset.v;caches.has(k)?caches.delete(k):caches.add(k)},
   envoyer(){if(!image)return'rien';if(navigator.canShare?.({files:[image.f]}))navigator.share({files:[image.f]}).catch(e=>{if(e?.name!=='AbortError')dire('image','Appuie longtemps sur l\'image pour l\'enregistrer.')});else dire('image','Appuie longtemps sur l\'image pour l\'enregistrer.');return'rien'},
@@ -2904,13 +3000,14 @@ const actes={
   sel(b){sel=b.dataset.v;modif=0;requestAnimationFrame(()=>$('fj')?.scrollIntoView({block:'nearest',behavior:calme.matches?'auto':'smooth'}))},
   met(b){const v=b.dataset.v,R=rechutes();sansS(sel);if(v!=='r')C.e=C.e.flatMap(x=>cle(x.t)!==sel||!rech(x)?[x]:x.k==='envie'?[{...x,s:'passee',g:undefined,q:undefined}]:[]);delete C.jours[sel];
     if(v==='o')C.jours[sel]=1;if(v==='r'&&!R.has(sel))C.e.push({id:uid(),t:+midi(sel),k:'rechute',s:'',note:'',sh:true,...(sel===auj()?{t2:Date.now()}:{})});if(v&&sel<C.depart)C.depart=sel},
-  pensee(){penA=atteints();penI=uid();C.pen=[...C.pen||[],{id:penI,t:Date.now()}];penE=cheN=0;clearTimeout(cheT);fait=null;coches=null;vue='pensee';eveil();clearTimeout(penV);penV=setTimeout(()=>{if(!sea)veille?.release?.().catch?.(()=>{})},6e4);return'haut'},
+  pensee(){penA=atteints();penI=uid();C.pen=[...C.pen||[],{id:penI,t:Date.now()}];cheE=penE=cheN=0;clearTimeout(cheT);fait=null;coches=null;vue='pensee';eveil();clearTimeout(penV);penV=setTimeout(()=>{if(!sea)veille?.release?.().catch?.(()=>{})},6e4);return'haut'},
   dou(b){const x=(C.pen||[]).find(x=>x.id===penI);if(x&&ORI[b.dataset.v])x.o=b.dataset.v;penE=1;cheN=cheR=0;cheK=cheTire(3);cheP='vu';cheMontre(1300);return'haut'},
+  cheenv(){const c=cours();if(!vive(c))return'haut';c.ge=[...(c.ge||[]),'@che'].slice(-30);partB();cheE=penE=1;cheN=cheR=cheM=0;cheS=Date.now();cheK=cheTire(3);cheP='vu';vue='pensee';eveil();clearTimeout(penV);penV=setTimeout(()=>{if(!sea)veille?.release?.().catch?.(()=>{})},3e5);cheMontre(1300);return'haut'},
   facette(b){if(cheP!=='toi'||cheN>2)return'rien';const v=+b.dataset.v;cheEclat(v,v===cheK[cheI]?300:160);
     if(v!==cheK[cheI]){cheR++;cheD('re');cheMontre(1100);return'rien'}
     navigator.vibrate?.(10);if(++cheI<cheK.length){cheAide();return'rien'}
-    cheO().querySelectorAll('.pts i')[cheN++].classList.add('ok');cheR=0;cheAide();if(cheN>2){cheD('fin');cheA(()=>$('che').classList.add('fini'),450);return'rien'}
-    cheD('ok');cheA(()=>{cheK=cheTire(3+cheN);cheD('vu');cheMontre(700)},900);return'rien'},
+    cheM++;cheN=cheE?Math.min(3,Math.floor((Date.now()-cheS)/6e4)):cheN+1;cheO().querySelectorAll('.pts i').forEach((x,i)=>x.classList.toggle('ok',i<cheN));cheR=0;cheAide();if(cheN>2){cheD('fin');cheA(()=>$('che').classList.add('fini'),450);return'rien'}
+    cheD('ok');cheA(()=>{cheK=cheTire(cheE?Math.min(6,3+(cheM>>1)):3+cheN);cheD('vu');cheMontre(700)},900);return'rien'},
   penvu(){const e=penA&&nouveau(penA,'p');penA=null;if(e)return fete(e);vue='accueil';return'haut'},
   supprp(b){const i=b.dataset.v;if(sur!==i){sur=i;return'garde'}C.pen=C.pen.filter(x=>x.id!==i);if(!C.pen.length)delete C.pen},
   toutp(){toutP=!toutP},
