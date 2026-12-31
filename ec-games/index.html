@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="39fe547fc7">
+<meta name="version" content="3ad646ac63">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -772,7 +772,6 @@ html:has([data-e=classement]){overscroll-behavior-y:none}
 .vide .av{--f1:#1b1c20;--f2:#141518;box-shadow:0 0 0 4px var(--fond),0 0 0 6px #2b2e35}.vide .av::after{background:#2b2e35;color:#a3a6ad}.vide .so{background:#141518;box-shadow:inset 0 2px #2b2e35}
 .nw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:14px;padding:8px 10px 8px 8px;border-radius:17px;background:linear-gradient(#1b1d22,#131417);box-shadow:inset 0 1px rgb(255 255 255/.06)}
 .nw>:first-child{display:grid;grid-template-columns:44px minmax(0,1fr);gap:11px;align-items:center;min-height:44px;padding:0;background:none;text-align:left}.nw small{color:var(--gris);font-size:14px}.nw b{display:block;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16.5px}
-.coh{display:grid;grid-template-columns:44px auto minmax(0,1fr);gap:11px;align-items:center;margin-top:10px;padding:8px 14px 8px 8px;border-radius:17px;background:rgb(255 255 255/.07)}.coh b{display:block;font-size:16.5px;line-height:1.25;white-space:nowrap}.coh small{color:var(--gris);font-size:14px}.coh p{color:#d6d9df;font-size:14.5px;line-height:1.3;text-align:right;text-wrap:balance}.coh.rc{background:#183149}.coh.rc p{white-space:nowrap;display:flex;align-items:center;justify-content:flex-end;gap:7px;color:#fff;font-weight:600}.coh .ec{flex:none;width:21px;height:21px;fill:var(--force)}
 .mtc{--gl:#fff;--gm:#a9aeb8;--gd:#3b3e46;--dl:#fff;--dm:#8b9099;--dd:#2a2c32;--e:#fff}
 .soust{position:relative;height:1px;margin:0 -20px;background:linear-gradient(90deg,transparent,rgb(255 226 170/.55),transparent)}
 .ou{display:flex;justify-content:space-between;align-items:baseline;margin:24px 2px 0}.ou span{color:var(--gris);font-size:14.5px}
@@ -2101,12 +2100,8 @@ let per='s';const gagnesP=x=>per==='s'?joursC(x):per==='a'?gagnesA(x):per==='m'?
 const enOrdre=l=>[...l].sort((a,b)=>gagnesM(b)-gagnesM(a)||medsM(b)-medsM(a)||a.d-b.d);
 // Un fantôme voit le classement sans y être : la feuille le décide, jamais l'outil
 const fant=()=>!!moi?.l.find(x=>x.moi)?.fa;
-// Le coach est hors classement lui aussi, mais tout le monde le voit en haut : son nom, son avatar, et à combien d'hommes il a envoyé de la force aujourd'hui. Jamais ses jours ni un rang
-const coa=()=>moi?.l.find(x=>x.moi)?.fa===2,hommes=n=>pl(n,'homme'),avCo=x=>dessin(codeA(x),'c');
-function coachV(){
-  const c=moi.co;if(!c)return'';const m=coa(),n=m?dejaE().length:moi.eJ===new Date().toDateString()?+c.e||0:0,r=!m&&(moi.fr||[]).some(x=>x[2]&&(cle(x[1])===auj()||x[1]>vu0));
-  return`<div class="coh${r?' rc':''}">${avCo(c)}<span><b>${esc(m?moi.n:c.n)}</b><small>Coach</small></span><p>${r?`${EC}T'envoie de la force`:n?`${m?'Tu as':'A'} envoyé de la force à ${hommes(n)} aujourd'hui`:m?'Tu n\'as pas encore envoyé de force aujourd\'hui':''}</p></div>`;
-}
+// Le coach est hors classement lui aussi : personne ne l'y voit, il n'apparaît que chez celui à qui il envoie de la force
+const coa=()=>moi?.l.find(x=>x.moi)?.fa===2;
 // Ce que lui seul voit : ceux qui ont passé un grade aujourd'hui ou depuis sa visite, le plus haut grade d'abord, avec le bouton à côté de chacun
 function aFeter(L){
   const G=passG(L,moi.va),T=[...new Set([...nouvelles(L).filter(x=>!x[0]).map(x=>x[1]),...G])].sort((a,b)=>matiere(b)-matiere(a)||a.d-b.d),l=T.slice(0,12);
@@ -2203,11 +2198,11 @@ const ligneR=(x,n,dv='')=>{const j=joursC(x),r=per==='m'&&x.M===ceMois()?+x.r:0,
 function classement(){
   if(!moi)return floueV();
   if(moi.vn!==auj())garderCl({...moi,va:moi.vn,vn:auj()});
-  const an=per==='a',L=triP(tousC()),mine=/[rw]/.test(per),gT=+auj().slice(8)<8&&L.find(x=>x.moi)?trophees(L.find(x=>x.moi)).filter(x=>x[0]===avantM(ceMois())):[],bientotA=an&&cetAn()<AN0,ici=L.find(x=>x.moi),m=occupe,F=force(vu0).filter(x=>!x[2]),M=ceMois(),reste=an?Math.round((midi(anC()+'-12-31')-midi(auj()))/864e5):nbJours(M)-+auj().slice(8),nouv=nouvelles(L.filter(x=>!x.moi)).find(x=>!x[0]),T=surM===''?mine?L.filter(x=>x.moi||gagnesP(x)):L:surMarche(L,surM),court=!toutL&&T.length>15,l=court?T.filter((x,i)=>i<10||x.moi):T;occupe=false;allume=m||villeA;villeA=false;const bp=moi.bi?.b?.p,G=passG(L,moi.va).filter(x=>x.p!==bp);
+  const an=per==='a',L=triP(tousC()),mine=/[rw]/.test(per),gT=+auj().slice(8)<8&&L.find(x=>x.moi)?trophees(L.find(x=>x.moi)).filter(x=>x[0]===avantM(ceMois())):[],bientotA=an&&cetAn()<AN0,ici=L.find(x=>x.moi),m=occupe,F=force(vu0).sort((a,b)=>!!b[2]-!!a[2]),M=ceMois(),reste=an?Math.round((midi(anC()+'-12-31')-midi(auj()))/864e5):nbJours(M)-+auj().slice(8),nouv=nouvelles(L.filter(x=>!x.moi)).find(x=>!x[0]),T=surM===''?mine?L.filter(x=>x.moi||gagnesP(x)):L:surMarche(L,surM),court=!toutL&&T.length>15,l=court?T.filter((x,i)=>i<10||x.moi):T;occupe=false;allume=m||villeA;villeA=false;const bp=moi.bi?.b?.p,G=passG(L,moi.va).filter(x=>x.p!==bp);
   if(force().length)garderCl({...moi,vf:Math.max(...moi.fr.map(x=>x[1]))});
   const te=Date.now()-entC,en=te<620;if(en)requestAnimationFrame(defileJ);
   return`<div class="${en?'entre':m?'monte':''}" style="--av:${-Math.min(te,620)}ms"><div class="salle">${salle}<div class="cla" role="group" aria-label="Les 4 classements">${CLA.map(([v,i,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v||an&&v==='m'}">${ic(i)}${n}</button>`).join('')}</div>
-  <div class="ecg">${/[ma]/.test(per)?`<div class="per" role="group" aria-label="Le mois ou l'année">${[['m',maj(nomMois(M))],['a',anC()]].map(([v,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v}">${n}</button>`).join('')}</div>`:`<p class="mo">${maj(nomMois(M))}</p>`}<p>${bientotA?'Départ le 1er janvier':reste?`Encore ${pl(reste,'jour')}`:'Dernier jour'}</p></div>${coachV()}${F.length?`<p class="recu" style="margin:12px 0 0">${EC}<span>${esc(direForce(F))}</span></p>`:''}
+  <div class="ecg">${/[ma]/.test(per)?`<div class="per" role="group" aria-label="Le mois ou l'année">${[['m',maj(nomMois(M))],['a',anC()]].map(([v,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v}">${n}</button>`).join('')}</div>`:`<p class="mo">${maj(nomMois(M))}</p>`}<p>${bientotA?'Départ le 1er janvier':reste?`Encore ${pl(reste,'jour')}`:'Dernier jour'}</p></div>${F.length?`<p class="recu" style="margin:12px 0 0">${EC}<span>${esc(direForce(F))}</span></p>`:''}
   ${podium(L)}</div>${gT.length?`<button class="gt" data-a="lui" data-v="${esc(ici.p)}"><span>${gT.map(x=>coupeT(x[1],x[2])).join('')}</span><b>${gT.length>1?'Tes trophées':'Ton trophée'} ${deMois(avantM(M))}</b></button>`:''}${per==='s'?escalier(L):per==='r'?villeL():''}${coa()?aFeter(L):!ici||aChoisi(ici)?bandB()+(G.length?ligneG(G):nouv&&nouv[1].p!==bp?ligneN(nouv):''):ligneA(ici)}
   ${bientotA&&surM===''?'':`<div class="rl"><div class="ou">${surM===''?`<h2>Les membres</h2><span>${{s:'jours d\'affilée',m:'jours gagnés ce mois',a:'jours gagnés cette année',r:'minutes ce mois',w:'routines ce mois'}[per]}</span>`:`<h2>${nomP(surM)}</h2><button class="lien" data-a="marche" data-v="">Tout le monde</button>`}</div>${l.map(x=>ligneR(x,1+L.indexOf(x),x.moi?devant(L):'')).join('')}${court?`<button class="b" data-a="toutL" style="width:100%;margin-top:10px">Voir les ${T.length} membres</button>`:''}</div>`}</div>${per==='r'?'':villeL()}${accordJ()}
   ${coupe?`<p class="g s" style="margin:14px 0 0;text-align:center">Pas de connexion. ${moi.a?`Les autres sont affichés comme à ${heure(moi.a)}.`:''}</p>`:''}`;
