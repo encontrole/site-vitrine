@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="3ad646ac63">
+<meta name="version" content="7164a4d963">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -625,7 +625,7 @@ body[data-e=bilan],body[data-e=palier]{background:radial-gradient(90% 60% at 50%
 .gst{padding:4px 0 10px}.gst .hal{margin:0 auto 10px}.seul.gst .av{--t:min(40vw,17vh)}.gst h1{margin:16px 0 12px;font-size:26px;text-align:center}.gst .b small{display:block;margin-top:2px;font-size:14px;font-weight:500;opacity:.72}.gst .pile{margin-top:10px}.lx{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ou1{align-self:center;min-height:44px;color:#fff;font-size:18px}
 .gs2 .dos{display:none}@media(max-height:680px){.gst .hal{margin:0 auto 4px}.seul.gst .av{--t:14vh}.gst h1{margin:8px 0;font-size:23px}.gst .b{min-height:50px}.gs2 .hal{display:none}.lx{gap:8px}}
 .noirg{flex:1;display:grid;align-content:center;justify-items:center;gap:18px;text-align:center}.noirg .chrono{margin:0;color:#8d9098;font-size:34px}.noirg h1{margin:0;font-size:clamp(38px,12vw,56px);line-height:1.08;overflow-wrap:anywhere}.noirg p{margin:0;color:#b4b7be;font-size:19px}.nuit .b{background:#15161a}body:has(.noirg){background:#000}body:has(.noirg) #amb{display:none}
-.cas .li>i{flex:0 0 26px;display:grid;place-items:center;width:26px;height:26px;margin-left:auto;border:2px solid #5a5d64;border-radius:50%}.cas .li[aria-pressed=true]>i{border-color:#fff;background:#fff;color:#0b0b0d}.cas .li>i .ic{width:15px;height:15px;color:inherit}.cas .li:disabled{opacity:.38}.cas{margin-top:14px}.aj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.aj input{margin:0}.lg{gap:6px}.lg button{padding:8px 2px;font-size:min(15px,4vw)}.lg small{display:block;font-size:12.5px;font-weight:500;opacity:.7}
+.cas .li>span{flex:0 1 auto;min-width:0}.cas .li>i{flex:0 0 26px;display:grid;place-items:center;width:26px;height:26px;margin-left:auto;border:2px solid #5a5d64;border-radius:50%}.cas .li[aria-pressed=true]>i{border-color:#fff;background:#fff;color:#0b0b0d}.cas .li>i .ic{width:15px;height:15px;color:inherit}.cas .li:disabled{opacity:.38}.cas{margin-top:14px}.aj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.aj input{margin:0}.lg{gap:6px}.lg button{padding:8px 2px;font-size:min(15px,4vw)}.lg small{display:block;font-size:12.5px;font-weight:500;opacity:.7}
 .lim{display:grid;gap:8px;padding:13px 14px;border-radius:18px;background:#1c1e23;text-align:left;font-size:17.5px;font-weight:600}.lim .choix{margin:0}.lim .choix button{min-height:48px;font-size:17px}.duoL+.duoL{padding-top:14px;border-top:1px solid var(--trait)}.duoL small{grid-column:1/-1;color:var(--gris);font-size:14px}
 .gestes{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:11px;font-size:16px}
 .gestes li{display:grid;grid-template-columns:1fr auto;gap:5px 12px}
@@ -985,10 +985,11 @@ const GESTES={p:['Porno','Vidéos, OnlyFans, webcam, récits, audios'],i:['Image
 const range=g=>[...'pime'].filter(k=>g.includes(k)).join('')||undefined;
 // Les notes des versions d'avant restent gardées telles quelles, même si l'outil ne les demande plus
 const mot=(t,n)=>typeof t==='string'?t.trim().slice(0,n):'';
-// Ses gestes (C.ges, 3 au plus par endroit) et ses limites (C.lim, 3 au plus) : « @… » pour ceux déjà prêts, sinon ses mots. Restent dans ses notes, jamais dans le classement ni chez son binôme
+// Ses actions quand l'envie arrive (C.ges, par endroit) et ses limites (C.lim, 3 au plus) : « @… » pour ceux déjà prêts, sinon ses mots. Restent dans ses notes, jamais dans le classement ni chez son binôme
 const LIEUX={lit:'Au lit',chez:'Chez moi',trav:'Au travail',dehors:'Dehors'};
-const GES={'@lev':['Me lever','Lève-toi.'],'@dou':['Prendre une douche','Va prendre une douche.'],'@eau':['Boire un verre d\'eau','Va boire un verre d\'eau.'],'@mar':['Marcher','Va marcher.'],'@pom':['Faire 20 pompes','Fais 20 pompes.'],'@ran':['Ranger une pièce','Range une pièce.'],'@lir':['Lire quelques pages','Prends ton livre.'],'@sor':['Sortir de la pièce','Sors de la pièce.'],'@col':['Aller parler à quelqu\'un','Va parler à quelqu\'un.'],'@poc':['Ranger mon téléphone','Range ton téléphone.'],'@res':['Respirer 3 min',''],'@ecr':['Écrire à quelqu\'un','Écris à quelqu\'un.']};
-const GESL={lit:['@lev','@dou','@eau','@pom','@lir','@res','@ecr'],chez:['@mar','@dou','@pom','@ran','@sor','@res','@ecr'],trav:['@sor','@mar','@eau','@col','@res','@ecr'],dehors:['@poc','@mar','@col','@res','@ecr']};
+const GES={'@lev':['Je me lève et je sors de la chambre','Lève-toi et sors de la chambre.'],'@pie':['Je laisse mon téléphone dans une autre pièce','Va poser ton téléphone dans une autre pièce.'],'@mar':['Je sors marcher','Sors marcher.'],'@mon':['Je vais là où il y a du monde','Va là où il y a du monde.'],'@app':['J\'appelle quelqu\'un','Appelle quelqu\'un.'],'@ecr':['J\'écris à quelqu\'un','Écris à quelqu\'un.'],'@sor':['Je sors de la pièce','Sors de la pièce.'],'@col':['Je vais parler à quelqu\'un','Va parler à quelqu\'un.'],'@poc':['Je range mon téléphone','Range ton téléphone.'],'@res':['Je respire 3 min',''],'@dou':['Prendre une douche',''],'@eau':['Boire un verre d\'eau',''],'@pom':['Faire 20 pompes',''],'@ran':['Ranger une pièce',''],'@lir':['Lire quelques pages','']};
+// Chaque action le sort de la pièce, de l'écran ou de la solitude. Les 5 dernières de GES ne se proposent plus : leur nom reste pour les envies déjà notées
+const GESL={lit:['@lev','@pie','@app','@ecr'],chez:['@mar','@mon','@pie','@app','@ecr'],trav:['@sor','@col','@mar','@app','@res'],dehors:['@poc','@mon','@app','@ecr','@res']},GEV=new Set(Object.values(GESL).flat());
 // Chaque limite a son autre côté, pour comparer les deux
 const LIM={'@nui':['Téléphone hors de la chambre','Téléphone dans la chambre'],'@lit':['Instagram hors du lit','Instagram au lit'],'@toi':['Téléphone hors des toilettes','Téléphone aux toilettes'],'@rev':['Réveil sans téléphone','Réveil avec téléphone'],'@res':['Journée sans réseaux','Journée avec réseaux']};
 const lisG=(l,n)=>{const x=[...(Array.isArray(l)?l:[])].map(x=>mot(x,60)).filter(x=>x&&(x[0]!=='@'||Object.hasOwn(GES,x)||Object.hasOwn(LIM,x))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,n);return x.length?x:undefined};
@@ -1004,7 +1005,7 @@ function propre(d){
   const suite=(l,o)=>{const x=(Array.isArray(l)?l:[]).filter(x=>x&&Number.isFinite(x.t)).map(x=>({id:/^[a-z0-9]{4,30}$/.test(x.id)?x.id:uid(),t:x.t,...o(x)}));return x.length?x:undefined};
   const tro=Object.fromEntries(Object.entries(d.tro||{}).filter(([k,v])=>/^20\d\d-(0[1-9]|1[0-2])$/.test(k)&&/^[0-3]{4}$/.test(v)));
   const fs=Object.fromEntries(Object.entries(d.fs&&typeof d.fs==='object'?d.fs:{}).filter(([k,n])=>K.test(k)&&Number.isInteger(n)&&n>0&&n<7));
-  const ges=Object.fromEntries(Object.keys(LIEUX).map(k=>[k,lisG(d.ges?.[k],3)]).filter(x=>x[1]));
+  const ges=Object.fromEntries(Object.keys(LIEUX).map(k=>[k,lisG((Array.isArray(d.ges?.[k])?d.ges[k]:[]).filter(x=>GEV.has(x)||mot(x,60)[0]!=='@'),12)]).filter(x=>x[1]));
   return{...d,ges:Object.keys(ges).length?ges:undefined,lim:lisG(d.lim,3),fm:Number.isInteger(d.fm)&&d.fm>=0&&d.fm<1e5?d.fm:undefined,fs:Object.keys(fs).length?fs:undefined,tro:Object.keys(tro).length?tro:undefined,pen:suite(d.pen,()=>({})),rec:suite(d.rec,x=>({d:Math.min(60,Math.max(1,Math.round(x.d)||1))})),rit:Object.keys(rit).length?rit:undefined,v:1,record:Number.isInteger(d.record)&&d.record>=0&&d.record<=7300?d.record:undefined,debut:Number.isFinite(d.debut)?d.debut:Date.now(),depart,jours,e};
 }
 const vide=()=>({v:1,debut:Date.now(),depart:'',jours:{},e:[]});
@@ -1108,7 +1109,7 @@ const fermer=t=>tete(`<button class="rond" data-a="accueil" aria-label="${t}">${
 
 // Ce qui compte comme une rechute : la règle du jour 1 des 30 JOURS, en situations
 const OUI=[['Porno','Une vidéo, OnlyFans, une webcam, un dessin, un récit ou un audio érotique, même quelques secondes.'],['Images ou profils','Tu cherches de quoi t\'exciter sur Instagram ou ailleurs, dans des photos, un film, une appli de rencontre ou des messages, même avec une IA. Ouvrir le profil d\'une fille parce qu\'elle t\'attire compte, même pour une seule photo. Si une image apparaît et que tu restes dessus, ça compte aussi.'],['Masturbation','Tu te masturbes ou tu te caresses, même sans orgasme et sans écran.'],['Escort','Une escort, un massage érotique, un strip-tease ou tout autre service sexuel payé.']],
-NON=['Une image apparaît et tu passes.','Tu touches ton sexe sans chercher à t\'exciter, sous la douche par exemple.','Tu penses à du porno sans rien regarder ni te caresser. Si ça te pousse à aller regarder, note une envie et fais ton geste.','Tu regardes une femme dans la rue. Si ça te donne envie, note une envie.','Tu as une érection au réveil, ou tu éjacules en dormant.','Tu fais l\'amour avec ta partenaire, ou vous vous écrivez, parce que tu as envie d\'elle.','Tu couches avec quelqu\'un que tu as rencontré, sans payer.'];
+NON=['Une image apparaît et tu passes.','Tu touches ton sexe sans chercher à t\'exciter, sous la douche par exemple.','Tu penses à du porno sans rien regarder ni te caresser. Si ça te pousse à aller regarder, note une envie.','Tu regardes une femme dans la rue. Si ça te donne envie, note une envie.','Tu as une érection au réveil, ou tu éjacules en dormant.','Tu fais l\'amour avec ta partenaire, ou vous vous écrivez, parce que tu as envie d\'elle.','Tu couches avec quelqu\'un que tu as rencontré, sans payer.'];
 const texteRegle=()=>`<p>Demande-toi si tu as fait une de ces 4 choses pour t'exciter. Si c'est oui, c'est une rechute.</p><h2 class="cas">C'est une rechute</h2><ul class="cas">${OUI.map(([t,x])=>`<li><b>${t}</b><br>${x}</li>`).join('')}</ul><h2 class="cas">Ce n'est pas une rechute</h2><ul class="cas">${NON.map(x=>`<li>${x}</li>`).join('')}</ul><h2 class="cas">Tu as cherché, puis tu t'es arrêté&nbsp;?</h2><p>Ça compte comme une rechute, et tu as bien fait de t'arrêter. Aller jusqu'au bout parce que c'est déjà noté, c'est donner encore plus à ceux qui font ces sites.</p>`;
 const aideV=()=>`${tete(`<button class="rond" data-a="finregle" aria-label="Fermer">${ic('croix')}</button>`)}<h1 style="margin:14px 0 12px">C'est quoi, une rechute&nbsp;?</h1>${texteRegle()}<button class="b fort" data-a="finregle" style="width:100%;margin-top:22px">Retour</button>`;
 // Le décor du cadran : 2 fils fins. À l'arrivée, un éclat en fait le tour
@@ -1348,7 +1349,7 @@ function rituels(M){
 }
 // Ses gestes : le dernier essayé quand l'envie passe a réussi, ceux d'avant non. Une envie laissée sans réponse ne dit rien du dernier
 const statG=()=>{const S={};for(const x of C.e){if(!x.ge||x.s==='cours')continue;const z=x.ge.at(-1);for(const k of new Set(x.ge)){if(k===z&&x.s==='oubli')continue;const s=S[k]||=[0,0];s[1]++;if(k===z&&x.s==='passee')s[0]++}}return S};
-const gestesM=M=>{const l=Object.entries(statG()).filter(([,s])=>s[1]>2).sort(([,a],[,b])=>b[0]/b[1]-a[0]/a[1]||b[1]-a[1]).slice(0,6);return M!==auj().slice(0,7)||!l.length?'':`<section class="t" style="margin-top:10px"><h2>Tes envies passées, geste par geste</h2><ul class="gestes">${l.map(([k,[a,n]])=>`<li><span>${esc(nomGe(k))}</span><b>${a} fois sur ${n}</b><i>${a?`<u style="width:${100*a/n}%"></u>`:''}</i></li>`).join('')}</ul></section>`};
+const gestesM=M=>{const l=Object.entries(statG()).filter(([,s])=>s[1]>2).sort(([,a],[,b])=>b[0]/b[1]-a[0]/a[1]||b[1]-a[1]).slice(0,6);return M!==auj().slice(0,7)||!l.length?'':`<section class="t" style="margin-top:10px"><h2>Ce qui marche pour toi</h2><ul class="gestes">${l.map(([k,[a,n]])=>`<li><span>${esc(nomGe(k))}</span><b>${a} fois sur ${n}</b><i>${a?`<u style="width:${100*a/n}%"></u>`:''}</i></li>`).join('')}</ul></section>`};
 // Ses limites : les jours avec et les jours sans, côte à côte, sur 90 jours. Rien avant 5 jours de chaque côté. Un soir sans réponse ne compte pas
 function limitesM(M){
   if(M!==auj().slice(0,7))return'';const J=Object.keys(C.rit||{}).filter(k=>rit(k).li&&k>plus(auj(),-90)),E={},R={};
@@ -1391,12 +1392,12 @@ const lumiere=d=>{const M=reperes();return Math.min(1,d/6e4/Math.max(3,M.length?
 // Avec ses gestes : où il est, un geste, puis l'écran s'assombrit. Tout vit sur l'envie : l l'endroit, ge les gestes essayés, en le geste en cours
 const lieuxT=c=>{const h=heureDe(c.t),j=new Date(c.t).getDay(),n=k=>C.e.filter(x=>x.l===k&&x!==c&&(z=>Math.min(z,24-z)<3)(Math.abs(heureDe(x.t)-h))).length;
   return(h>21||h<7?['lit','chez','dehors','trav']:j%6&&h>8&&h<18?['trav','chez','dehors','lit']:['chez','lit','dehors','trav']).map(k=>[k,n(k)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
-const gesT=c=>{const S=statG(),q=k=>{const[a,n]=S[k]||[0,0];return(a+1)/(n+2)-(c.ge?.includes(k)?9:0)};return[...(C.ges[c.l]||['@res'])].sort((a,b)=>q(b)-q(a)).map(k=>[k,S[k]])};
+const gesT=c=>{const S=statG(),q=k=>{const[a,n]=S[k]||[0,0];return(a+1)/(n+2)-(c.ge?.includes(k)?9:0)};return[...(C.ges[c.l]||['@res'])].sort((a,b)=>q(b)-q(a)).slice(0,3).map(k=>[k,S[k]])};
 function pendant(){
   const c=cours(),M=reperes(),d=Date.now()-c.t,z=`<div class="chrono${d>=H?' long':''}" data-chrono="${c.t}" role="timer">${horloge(d)}</div>`,lui=dessin(monAv(),maMatiere(),' envie',` data-lum="${c.t}" style="--q:${lumiere(d)}"`),x=fermer('Revenir à l\'accueil, le chrono continue');
   const liens=e=>`<div class="lienz"><button class="lien" data-a="rechute">J'ai rechuté</button>${e?'<button class="lien" data-a="erreur">Appuyé par erreur</button>':''}</div>`;
   if(C.ges&&c.en&&c.ge){const k=c.ge.at(-1),p=Object.hasOwn(GES,k);
-    return`${x}<div class="noirg">${z}<h1>${p?GES[k][1]:esc(k)}</h1>${p&&k!=='@poc'&&k!=='@ecr'?`<p>${c.l==='dehors'?'Range ton téléphone.':'Laisse ton téléphone ici.'}</p>`:''}${ligneB()}</div><div class="pile nuit"><button class="b" data-a="passee">Elle est passée</button><button class="b" data-a="gfait">Encore là</button>${liens()}</div>`}
+    return`${x}<div class="noirg">${z}<h1>${p?GES[k][1]:esc(k)}</h1>${p&&!['@poc','@ecr','@pie','@app'].includes(k)?`<p>${c.l==='dehors'?'Range ton téléphone.':'Laisse ton téléphone ici.'}</p>`:''}${ligneB()}</div><div class="pile nuit"><button class="b" data-a="passee">Elle est passée</button><button class="b" data-a="gfait">Encore là</button>${liens()}</div>`}
   if(C.ges){const l=c.l,g=l&&gesT(c);
     return`${x}<div class="pendant seul gst${l?' gs2':''}"><div class="hal">${lui}</div><p class="g">Ton envie dure depuis</p>${z}${l?`<button class="lien ou1" data-a="lieu" data-v="" aria-label="${LIEUX[l]}, changer d'endroit">${LIEUX[l]}</button><div class="pile">${g.map(([k,s],i)=>`<button class="b${i?'':' fort'}" data-a="gestef" data-v="${C.ges[l]?C.ges[l].indexOf(k):-1}"><span>${esc(nomGe(k))}${s?.[1]>2?`<small>Passée ${s[0]} fois sur ${s[1]}</small>`:''}</span></button>`).join('')}</div>${ligneB()}`:`<h1>Tu es où&nbsp;?</h1><div class="lx">${lieuxT(c).map(k=>`<button class="b" data-a="lieu" data-v="${k}">${LIEUX[k]}</button>`).join('')}</div>${ligneB()}${derriere()}`}</div>
     <div class="pile"><button class="b" data-a="passee">Elle est passée</button>${liens(1)}</div>`}
@@ -1406,13 +1407,13 @@ function pendant(){
 }
 // Il choisit ses gestes et ses limites une seule fois, au même endroit. Les siens restent proposés à tous les endroits
 const VUG=CLE+'-gesvu';let lieuG='lit';
-const carteGes=()=>{if(C.ges||demo||!C.e.some(passe))return'';try{if(localStorage.getItem(VUG))return''}catch{}return`<button class="carte" data-a="ouvre" data-v="gestes">Choisis tes gestes d'avance${ic('d')}</button>`};
+const carteGes=()=>{if(C.ges||demo||!C.e.some(passe))return'';try{if(localStorage.getItem(VUG))return''}catch{}return`<button class="carte" data-a="ouvre" data-v="gestes">Quand l'envie arrive, tu fais quoi&nbsp;?${ic('d')}</button>`};
 const siens=l=>[...new Set(l)].filter(k=>k[0]!=='@');
 const optG=()=>[...GESL[lieuG],...siens(Object.values(C.ges||{}).flat())],optL=()=>[...Object.keys(LIM),...siens(limS())];
-const casesV=(o,p,nom,a)=>`<div class="liste cas">${o.map((k,i)=>{const x=p.includes(k);return`<button class="li" data-a="${a}" data-v="${i}" aria-pressed="${x}"${!x&&p.length>2?' disabled':''}><span>${esc(nom(k))}</span><i>${x?ic('coche'):''}</i></button>`}).join('')}</div>${p.length>2?'':`<label class="nomme" for="sien" style="margin-top:16px">Ajoute ${a==='cocheg'?'le tien':'la tienne'}</label><div class="aj"><input id="sien" maxlength="40" autocomplete="off" enterkeyhint="done"><button class="b" data-a="${a==='cocheg'?'ajg':'ajl'}">Ajouter</button></div>`}`;
-const gestesV=()=>`${haut('Mes gestes')}<p>3 au plus par endroit.</p><div class="choix lg" role="group" aria-label="L'endroit">${Object.entries(LIEUX).map(([k,t])=>`<button data-a="lieug" data-v="${k}" aria-pressed="${k===lieuG}">${t}${C.ges?.[k]?`<small>${C.ges[k].length} sur 3</small>`:'<small>À choisir</small>'}</button>`).join('')}</div>${casesV(optG(),C.ges?.[lieuG]||[],nomGe,'cocheg')}<div class="liste" style="margin-top:18px">${li('cloche','La personne à prévenir',monB()?esc(monB().n):prv?esc(prv.n):'À choisir',binOk()?'binome':'personne')}</div>`;
+const casesV=(o,p,nom,a)=>`<div class="liste cas">${o.map((k,i)=>{const x=p.includes(k);return`<button class="li" data-a="${a}" data-v="${i}" aria-pressed="${x}"${!x&&a==='cochel'&&p.length>2?' disabled':''}><span>${esc(nom(k))}</span><i>${x?ic('coche'):''}</i></button>`}).join('')}</div>${a==='cochel'&&p.length>2?'':`<label class="nomme" for="sien" style="margin-top:16px">Ajoute ${a==='cocheg'?'ton idée':'la tienne'}</label><div class="aj"><input id="sien" maxlength="40" autocomplete="off" enterkeyhint="done"><button class="b" data-a="${a==='cocheg'?'ajg':'ajl'}">Ajouter</button></div>`}`;
+const gestesV=()=>`${haut('Quand l\'envie arrive')}<p>Coche ce que tu feras.</p><div class="choix lg" role="group" aria-label="L'endroit">${Object.entries(LIEUX).map(([k,t])=>`<button data-a="lieug" data-v="${k}" aria-pressed="${k===lieuG}">${t}${C.ges?.[k]?`<small>${C.ges[k].length} coché${C.ges[k].length>1?'s':''}</small>`:'<small>À choisir</small>'}</button>`).join('')}</div>${casesV(optG(),C.ges?.[lieuG]||[],nomGe,'cocheg')}<div class="liste" style="margin-top:18px">${li('cloche','La personne à prévenir',monB()?esc(monB().n):prv?esc(prv.n):'À choisir',binOk()?'binome':'personne')}</div>`;
 const limitesV=()=>`${haut('Mes limites')}<p>3 au plus. Le soir, tu touches oui ou non.</p>${casesV(optL(),limS(),nomL,'cochel')}<p class="g s" style="margin-top:16px">Personne d'autre ne les voit.</p>`;
-function basculer(l,k){return(l.includes(k)?l.filter(x=>x!==k):[...l,k]).slice(0,3)}
+function basculer(l,k,n=3){return(l.includes(k)?l.filter(x=>x!==k):[...l,k]).slice(0,n)}
 function poserG(l){const g={...C.ges};if(l.length)g[lieuG]=l;else delete g[lieuG];C.ges=Object.keys(g).length?g:undefined}
 
 // Une pensée lui est venue : dès qu'il touche, c'est noté, sans dire laquelle, et il revient à ce qu'il faisait
@@ -1704,7 +1705,7 @@ const personneV=()=>`${haut('La personne à prévenir')}<p>Pendant une envie, tu
 const parametres=()=>haut('Paramètres')+grp('Mes données',[li('cle','Mon compte',K?K.ko?'À reconnecter':K.nc?'E-mail à confirmer':koC?'Copie en attente':K.a?`Copie ${nomJour(cle(K.a))}`:'':'À créer','compte',!K||K.ko||K.nc),li('fichier','Copie dans un fichier','','fichier'),li('record','Mon record d\'avant',C.record?C.record+' j':'À noter','record')])
   +grp('Classement',moi?[li('nom','Mon profil',esc(moi.n)+(coa()?', coach':fant()?', fantôme':''),'nom'),!fant()&&li('oeil','Ce que les autres voient',moi.o?'':'À choisir','visible',!moi.o)]:[li('rang','Rejoindre le classement','','rejoindre')])
   +grp('Affichage',[!moi&&li('nom','Mon avatar','','avatar'),li('bord','Accueil',BAS[bas],'affichage'),rapOk()&&li('cloche','Rappels',rap?ditH(litH(rap.h))||'Activés':'Coupés','rappels')])
-  +grp('Mes envies',[li('souf','Mes gestes',C.ges?'':'À choisir','gestes'),li('coche','Mes limites',limS().length||'À choisir','limites'),li('cloche','La personne à prévenir',monB()?esc(monB().n):prv?esc(prv.n):'À choisir',binOk()?'binome':'personne')])
+  +grp('Mes envies',[li('souf','Quand l\'envie arrive',C.ges?'':'À choisir','gestes'),li('coche','Mes limites',limS().length||'À choisir','limites'),li('cloche','La personne à prévenir',monB()?esc(monB().n):prv?esc(prv.n):'À choisir',binOk()?'binome':'personne')])
   +grp('Aide',[aPoser()&&li('tel','Mettre sur l\'écran d\'accueil','','installer'),li('aide','C\'est quoi, une rechute&nbsp;?','','','','regle'),li('avis','Écrire à Théo','','avis'),DANSCLAUDE&&li('cal','Un mois d\'exemple','','','','exemple')])
   +grp('',[li('efface','Tout réinitialiser','','effacer')])
   +`<p class="g s" style="margin:16px 4px 0">${K&&!K.ko?'Tes chiffres sont copiés dans ton compte.':'Tes chiffres restent sur cet appareil.'}${moi?' Le classement reçoit seulement ce que tu montres.':''}</p>`;
@@ -2775,9 +2776,9 @@ const actes={
   gestef(b){const c=cours();if(!vive(c))return'haut';const k=C.ges?.[c.l]?.[b.dataset.v]||'@res';c.ge=[...(c.ge||[]),k].slice(-30);partB();navigator.vibrate?.(12);if(k==='@res'){sauver();return actes.guide({dataset:{v:'e'}})}c.en=1;return'haut'},
   gfait(){const c=cours();if(c)delete c.en;return'haut'},
   lieug(b){lieuG=b.dataset.v},
-  cocheg(b){const k=optG()[b.dataset.v];if(k)poserG(basculer(C.ges?.[lieuG]||[],k))},
+  cocheg(b){const k=optG()[b.dataset.v];if(k)poserG(basculer(C.ges?.[lieuG]||[],k,12))},
   cochel(b){const k=optL()[b.dataset.v];if(k){const l=basculer(limS(),k);C.lim=l.length?l:undefined}},
-  ajg(){const k=mot($('sien').value,40).replace(/^@+/,''),l=C.ges?.[lieuG]||[];if(!k||l.includes(k)){$('sien').focus();return'rien'}poserG(basculer(l,k))},
+  ajg(){const k=mot($('sien').value,40).replace(/^@+/,''),l=C.ges?.[lieuG]||[];if(!k||l.includes(k)){$('sien').focus();return'rien'}poserG(basculer(l,k,12))},
   ajl(){const k=mot($('sien').value,40).replace(/^@+/,'');if(!k||limS().includes(k)){$('sien').focus();return'rien'}C.lim=basculer(limS(),k)},
   limite(b){const[n,v]=b.dataset.v.split(':'),k=limS()[n];if(!ck||!k)return'rien';if(ck.li[k]===+v)delete ck.li[k];else ck.li[k]=+v;navigator.vibrate?.(10)},
   encore(){bilR=null;vue='envie';return'haut'},
