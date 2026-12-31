@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="7164a4d963">
+<meta name="version" content="7b566b45e3">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -770,6 +770,11 @@ html:has([data-e=classement]){overscroll-behavior-y:none}
 .p1 .so{height:94px}.p2 .so{height:74px}.p3 .so{height:62px}
 .so strong{display:block;color:#fff;font-size:30px;line-height:1;font-weight:700;font-stretch:75%}.p1 .so strong{font-size:38px}
 .vide .av{--f1:#1b1c20;--f2:#141518;box-shadow:0 0 0 4px var(--fond),0 0 0 6px #2b2e35}.vide .av::after{background:#2b2e35;color:#a3a6ad}.vide .so{background:#141518;box-shadow:inset 0 2px #2b2e35}
+.apr{align-items:center;text-align:center;justify-content:center;gap:0}.apr .ny{--n:clamp(84px,30vh,250px);width:var(--n);height:var(--n);overflow:visible;margin:calc((var(--k,10) - 10)*1vh) 0}.apr h1{margin:clamp(10px,3vh,26px) 0 clamp(12px,2.6vh,22px)}
+.ap3{display:grid;grid-template-columns:repeat(3,1fr);width:100%;padding:clamp(10px,2vh,18px) 4px;border-radius:19px;background:linear-gradient(#1b1d22,#131417);box-shadow:inset 0 1px rgb(255 255 255/.06)}.ap3 div+div{border-left:1px solid #2a2d35}.ap3 b{display:block;font-size:34px;line-height:1.1;font-weight:700;font-stretch:75%;font-variant-numeric:tabular-nums}.ap3 small{color:var(--gris);font-size:14px}.ap3 .fb{color:#8fcbff}
+.aps{width:100%;margin:10px 0 0;padding:clamp(11px,2vh,18px) 18px;border-radius:19px;background:linear-gradient(#1b1d22,#131417);box-shadow:inset 0 1px rgb(255 255 255/.06);text-align:left;font-size:18px;line-height:1.32}.aps svg{display:block;height:28px;margin:0 0 9px;fill:#8f96a5}
+.b.dfo{display:flex;align-items:center;justify-content:center;gap:9px;background:#58b4ff;color:#07131f;opacity:1}.b.dfo .ec{width:21px;height:21px;fill:currentColor}.b.dfo[disabled]{background:#183149;color:#8fcbff}
+@media(max-height:660px){.apr .ny{--n:clamp(100px,24vh,150px)}.aps svg{display:none}.aps{font-size:17px}.apr.pendant{padding:0}}@media(max-width:374px){.b.dfo{font-size:16.5px;padding-inline:8px;white-space:nowrap}.b.dfo .ec{display:none}}
 .nw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:14px;padding:8px 10px 8px 8px;border-radius:17px;background:linear-gradient(#1b1d22,#131417);box-shadow:inset 0 1px rgb(255 255 255/.06)}
 .nw>:first-child{display:grid;grid-template-columns:44px minmax(0,1fr);gap:11px;align-items:center;min-height:44px;padding:0;background:none;text-align:left}.nw small{color:var(--gris);font-size:14px}.nw b{display:block;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16.5px}
 .mtc{--gl:#fff;--gm:#a9aeb8;--gd:#3b3e46;--dl:#fff;--dm:#8b9099;--dd:#2a2c32;--e:#fff}
@@ -1189,6 +1194,13 @@ const cause=()=>{const l=aDire();return`${fermer('Revenir à l\'accueil, répond
   ${l.length>1?'<p class="g s" style="margin-top:14px">Si c\'était différent selon les jours, change-le dans le calendrier.</p>':''}
   ${sansHeure(l)?`<h2 style="margin-top:24px">Vers quelle heure&nbsp;?</h2><div class="tranches">${TRANCHES.map(h=>`<button data-a="tranche" data-v="${h}" aria-pressed="${tranche===h}">${creneau(h)}</button>`).join('')}</div>`:''}</div>
   <div class="pile"><button class="b fort" data-a="cause"${gestes||tranche!==undefined?'':' disabled'}>Valider</button><button class="lien" data-a="passer">Passer</button></div>`};
+// Juste après une rechute du jour : ce qu'il garde, ceux qui sont passés par là, et la force des autres s'il la demande
+const ronde=n=>{const k=Math.min(8,n);return`<svg viewBox="0 0 ${k*24} 24" aria-hidden="true">${Array.from({length:k},(_,i)=>`<g transform="translate(${i*24} 0)"><circle cx="12" cy="8" r="4.6"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></g>`).join('')}</svg>`};
+function apresV(){
+  const t=total(),f=forceT(moiF()),[n,q]=moi?.rs||[],d=demande24();
+  return`${fermer('Revenir à l\'accueil')}<div class="pendant apr" style="--k:${Math.max(1,nivF(f))}">${nyF(f,1)}<h1>${t?'Tu gardes tout ça':'C\'est noté'}</h1>${t?`<div class="ap3">${[[t,t>1?'jours au total':'jour au total'],[montre({}).R,'ton record'],[mil(f),'ta force']].map(([a,b],i)=>`<div><b${i>1?' class="fb"':''}>${a}</b><small>${b}</small></div>`).join('')}</div>`:''}${n?`<div class="aps">${ronde(n)}${q==='s'?'Cette semaine':'Ce mois-ci'}, ${n} hommes ont rechuté et sont revenus.</div>`:''}</div>
+  <div class="pile">${luiC()&&!luiC().fa?`<button class="b dfo" data-a="demf"${d?' disabled':''}>${EC}${d?'Le groupe voit ta demande':'Demander de la force au groupe'}</button>`:''}<button class="b" data-a="accueil">Revenir à l'accueil</button></div>`;
+}
 // Il revient après 3 jours ou plus : une question avant tout le reste. Son chiffre attend sa réponse, chez lui comme chez les autres
 let jR=null;
 const dueR=()=>!demo&&attente().length>2,joursR=()=>[...attente().slice(-112),...rechutes().has(auj())?[]:[auj()]];
@@ -1821,11 +1833,13 @@ function montre(o){
   const J={};if(o.y)for(const x of C.e)if(rech(x)&&l.includes(cle(x.t)))J[cle(x.t)]=(J[cle(x.t)]||'')+(x.g||'');
   return{R:Math.max(0,S.now,...S.avant),Rd:dateRecord(),I:cle(C.debut),D,x:l.length,c,y:o.y?Object.keys(GESTES).map(g=>Object.values(J).filter(s=>s.includes(g)).length).join(','):'',...jeuEnvoi(o)};
 }
-const mien=()=>({...chiffres(),...(moi?.o?montre(moi.o):{})});
+// Il a demandé de la force après une rechute du jour : les autres le voient 24 h. Rechute annulée, demande effacée
+const demande24=()=>C.df&&Date.now()-C.df<24*H&&rechutes().has(cle(C.df))?C.df:'';
+const mien=()=>({...chiffres(),df:demande24(),...(moi?.o?montre(moi.o):{})});
 async function demander(x){const a=new AbortController,m=setTimeout(()=>a.abort(),25000),body=JSON.stringify(x);try{return await(await fetch(BASE,{method:'POST',credentials:'omit',body,signal:a.signal,keepalive:document.hidden&&body.length<6e4})).json()}finally{clearTimeout(m)}}
 const REFUS={nom:['nomc','Écris un prénom ou un pseudo, sans emoji ni signe spécial.'],pris:['nomc','Ce nom est déjà pris. Ajoute une lettre ou un chiffre.']},
   PAS=['cl','Ça n\'a pas marché. Vérifie ta connexion et réessaie dans une minute.'];
-const recu=r=>({l:r.l,a:Date.now(),g:r.g,v:r.v||0,M:ceMois(),e:r.e||[],eJ:new Date().toDateString(),fr:r.fr||[],co:r.co||null,bi:bq?moi?.bi:r.bi});
+const recu=r=>({l:r.l,a:Date.now(),g:r.g,v:r.v||0,rs:r.rs||null,M:ceMois(),e:r.e||[],eJ:new Date().toDateString(),fr:r.fr||[],co:r.co||null,bi:bq?moi?.bi:r.bi});
 // Ses chiffres partent à chaque changement et à chaque ouverture. Une seule demande à la fois, la dernière gagne
 async function poster(){
   if(!BASE||!moi||demo||!C.depart)return;if(envoi){refaire=true;return}
@@ -2108,6 +2122,8 @@ function aFeter(L){
   const G=passG(L,moi.va),T=[...new Set([...nouvelles(L).filter(x=>!x[0]).map(x=>x[1]),...G])].sort((a,b)=>matiere(b)-matiere(a)||a.d-b.d),l=T.slice(0,12);
   return`<div class="ou"><h2>Ils viennent de passer un grade</h2></div>${l.length?l.map(x=>ligneN([0,x,x.n,passeJ(x)&&joursC(x)>365?pl(joursC(x),'jour'):GRADES[matiere(x)]])).join('')+(T.length>12?`<p class="g s" style="margin:10px 2px 0">Et ${T.length-12} autres</p>`:''):'<p class="g" style="margin:10px 2px 0">Personne aujourd\'hui</p>'}`;
 }
+// Ceux qui ont demandé de la force après une rechute, pendant 24 h
+function repartent(L){const T=L.filter(x=>!x.moi&&Date.now()-x.df<24*H).sort((a,b)=>b.df-a.df);return T.length?`<div class="ou"><h2>Ils repartent aujourd'hui</h2></div>${T.slice(0,5).map(x=>ligneN([0,x,x.n,'Envoie-lui de la force'])).join('')}${T.length>5?`<p class="g s" style="margin:10px 2px 0">Et ${T.length-5} autre${T.length>6?'s':''}</p>`:''}`:''}
 const tousC=()=>{const s=moi.l.find(x=>x.moi);if(s?.fa)return enOrdre(moi.l.filter(x=>!x.moi));return enOrdre([...moi.l.filter(x=>!x.moi),{...s,n:moi.n,...chiffres(),...jeuPublic(),moi:1}])};
 // Les trophées d'un mois fini : les 3 premiers de chaque classement, à égalité tout le monde y a droit. Ils restent sur le profil
 const moisP=(x,M)=>{const z=rcL(x).find(a=>a[0]===M);if(z?.length===5)return z.slice(1).map(Number);if(!z&&x.M!==M)return null;return[Math.max(0,Math.floor((new Date(plus(M+'-01',nbJours(M))+'T04:00')-x.d)/864e5)),x.M===M?+x.m||0:0,+z?.[1]||0,+z?.[2]||0]};
@@ -2204,7 +2220,7 @@ function classement(){
   const te=Date.now()-entC,en=te<620;if(en)requestAnimationFrame(defileJ);
   return`<div class="${en?'entre':m?'monte':''}" style="--av:${-Math.min(te,620)}ms"><div class="salle">${salle}<div class="cla" role="group" aria-label="Les 4 classements">${CLA.map(([v,i,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v||an&&v==='m'}">${ic(i)}${n}</button>`).join('')}</div>
   <div class="ecg">${/[ma]/.test(per)?`<div class="per" role="group" aria-label="Le mois ou l'année">${[['m',maj(nomMois(M))],['a',anC()]].map(([v,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v}">${n}</button>`).join('')}</div>`:`<p class="mo">${maj(nomMois(M))}</p>`}<p>${bientotA?'Départ le 1er janvier':reste?`Encore ${pl(reste,'jour')}`:'Dernier jour'}</p></div>${F.length?`<p class="recu" style="margin:12px 0 0">${EC}<span>${esc(direForce(F))}</span></p>`:''}
-  ${podium(L)}</div>${gT.length?`<button class="gt" data-a="lui" data-v="${esc(ici.p)}"><span>${gT.map(x=>coupeT(x[1],x[2])).join('')}</span><b>${gT.length>1?'Tes trophées':'Ton trophée'} ${deMois(avantM(M))}</b></button>`:''}${per==='s'?escalier(L):per==='r'?villeL():''}${coa()?aFeter(L):!ici||aChoisi(ici)?bandB()+(G.length?ligneG(G):nouv&&nouv[1].p!==bp?ligneN(nouv):''):ligneA(ici)}
+  ${podium(L)}</div>${gT.length?`<button class="gt" data-a="lui" data-v="${esc(ici.p)}"><span>${gT.map(x=>coupeT(x[1],x[2])).join('')}</span><b>${gT.length>1?'Tes trophées':'Ton trophée'} ${deMois(avantM(M))}</b></button>`:''}${per==='s'?escalier(L):per==='r'?villeL():''}${repartent(L)}${coa()?aFeter(L):!ici||aChoisi(ici)?bandB()+(G.length?ligneG(G):nouv&&nouv[1].p!==bp?ligneN(nouv):''):ligneA(ici)}
   ${bientotA&&surM===''?'':`<div class="rl"><div class="ou">${surM===''?`<h2>Les membres</h2><span>${{s:'jours d\'affilée',m:'jours gagnés ce mois',a:'jours gagnés cette année',r:'minutes ce mois',w:'routines ce mois'}[per]}</span>`:`<h2>${nomP(surM)}</h2><button class="lien" data-a="marche" data-v="">Tout le monde</button>`}</div>${l.map(x=>ligneR(x,1+L.indexOf(x),x.moi?devant(L):'')).join('')}${court?`<button class="b" data-a="toutL" style="width:100%;margin-top:10px">Voir les ${T.length} membres</button>`:''}</div>`}</div>${per==='r'?'':villeL()}${accordJ()}
   ${coupe?`<p class="g s" style="margin:14px 0 0;text-align:center">Pas de connexion. ${moi.a?`Les autres sont affichés comme à ${heure(moi.a)}.`:''}</p>`:''}`;
 }
@@ -2611,9 +2627,9 @@ let tN=0;
 $('amb').innerHTML='<i></i><i></i>'+Array.from({length:16},(_,i)=>`<b style="--x:${(i*37+11)%100}%;--d:${[3,4,6,3,5][i%5]}px;--o:${[.5,.35,.6,.42][i%4]};--t:${13+i*7%11}s;--r:${-(i*5%19)}s;--y:${(i*23%60)-30}px"></b>`).join('');
 function voir(){
   if(/^(suppression|mail|adresse)$/.test(vue)&&(!K||K.ko))vue='compte';if(vue!=='revenu')jR=null;else if(!dueR())vue='accueil';if(vue!=='oubli')envoye=false;if(vue==='rappels'&&!rapOk())vue='parametres';
-  if(vue==='seance'&&!sea)vue='recentrage';if(vue==='binome'&&!binOk())vue='parametres';if(vue==='engage'&&!monB())vue=binOk()?'binome':'accueil';if(vue==='soutien'&&(!monB()?.al||monB().al.moi))vue='accueil';if(vue==='pensee'&&!(C.pen||[]).some(x=>x.id===penI))vue='accueil';if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';if(!moi&&/^(nom|visible|ville)$/.test(vue)||moi&&/^(rejoindre|avance)$/.test(vue)){vue='classement';sous=[];cleD=false}
+  if(vue==='seance'&&!sea)vue='recentrage';if(vue==='binome'&&!binOk())vue='parametres';if(vue==='engage'&&!monB())vue=binOk()?'binome':'accueil';if(vue==='soutien'&&(!monB()?.al||monB().al.moi))vue='accueil';if(vue==='pensee'&&!(C.pen||[]).some(x=>x.id===penI))vue='accueil';if(vue==='envie'&&!vive(cours())||vue==='cause'&&!aDire().length)vue='accueil';if(vue==='apres'&&!rechutes().has(auj()))vue='accueil';if(vue==='profil'&&!moi?.l.some(x=>x.p===lui))vue='classement';if(!moi&&/^(nom|visible|ville)$/.test(vue)||moi&&/^(rejoindre|avance)$/.test(vue)){vue='classement';sous=[];cleD=false}
   if(!demo&&C.depart)majF();const e=aide?'aide':!plusTard?'poser':!C.depart&&!/^(reprise|connexion|oubli|ancienne)$/.test(vue)?avOk(C.av)?'depart':'choix':vue,onglet=(/^(accueil|calendrier|recentrage|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=/^(calendrier|recentrage|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
-  app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,ville:villeV,depart:departV,record:recordV,cause,accueil,envie:pendant,matin:checkin,soir:checkin,complet,calendrier,pensee:penseeV,recentrage:recentrageV,seance:seanceV,seancefin:seancefinV,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,rejoindre:rejoindreV,avance:avanceV,rappels:rappelsV,personne:personneV,binome:binomeV,engage:engageV,soutien:soutienV,maforce:maforceV,gestes:gestesV,limites:limitesV,revenu,ancienne:ancienneV}[e]();
+  app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,ville:villeV,depart:departV,record:recordV,cause,apres:apresV,accueil,envie:pendant,matin:checkin,soir:checkin,complet,calendrier,pensee:penseeV,recentrage:recentrageV,seance:seanceV,seancefin:seancefinV,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,rejoindre:rejoindreV,avance:avanceV,rappels:rappelsV,personne:personneV,binome:binomeV,engage:engageV,soutien:soutienV,maforce:maforceV,gestes:gestesV,limites:limitesV,revenu,ancienne:ancienneV}[e]();
   app.className=/^(accueil|calendrier|recentrage|partage|objectifs|classement|aide|affichage|profil|reprise|connexion|oubli|choix|ancienne)$/.test(e)||REGL.test(e)?'':'plein';
   grandir();document.body.toggleAttribute('data-fige',!app.querySelector('[data-foc]')&&!/^(calendrier|recentrage|objectifs|classement|aide|affichage|reprise|connexion|oubli|choix|ancienne)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
   $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['recentrage','souf','Recentrage'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':a==='classement'&&duNeuf()?' class="pt"':''}>${ic(i)}${t}</button>`).join('');
@@ -2798,6 +2814,7 @@ const actes={
   tranche(b){if(frais())return'rien';const h=+b.dataset.v;tranche=tranche===h?undefined:h},
   cause(){return repondu(gestes,tranche)},
   passer(){return repondu()},
+  demf(){if(frais()||demande24())return'rien';C.df=Date.now();sauver();bientot();navigator.vibrate?.(25)},
   repondre(){fait=null;gestes='';tranche=undefined;vue='cause';return'haut'},
   detail(b){const[i,k]=b.dataset.v.split(':'),x=C.e.find(x=>x.id===i);if(!x)return'rien';delete x.q;const g=x.g||'';x.g=range(g.includes(k)?g.replace(k,''):g+k)},
   annP(){const c=cours();if(c)delete c.pv},autoB(){const b=monB();if(b)C.pa=autoB()?undefined:b.d},
@@ -2832,7 +2849,7 @@ const actes={
   fichier(){garderCopie();return'rien'},
   ouvrir(){$('copie').click();return'rien'}
 };
-function repondu(g,h){if(frais())return'rien';const l=aDire(),s=sansHeure(l);for(const x of l){delete x.q;if(g)x.g=g;if(s&&h!==undefined)x.b=h}if(but)return fete(but);vue='accueil';fait={a:0,dit:'C\'est noté.'+restent()};return'haut'}
+function repondu(g,h){if(frais())return'rien';const l=aDire(),s=sansHeure(l);for(const x of l){delete x.q;if(g)x.g=g;if(s&&h!==undefined)x.b=h}if(but)return fete(but);if(l.some(x=>cle(x.t)===auj())){vue='apres';fait=null;return'haut'}vue='accueil';fait={a:0,dit:'C\'est noté.'+restent()};return'haut'}
 function noterJours(l){gestes='';tranche=undefined;const q=Date.now();for(const k of l){sansS(k);C.e.push({id:uid(),t:+midi(k),k:'rechute',s:'',note:'',sh:true,q,...(k===auj()?{t2:q}:{})})}vue='cause';fait={a:Date.now(),dit:'C\'est noté.'+restent()}}
 // La copie part dans un fichier texte : partage du téléphone, sinon téléchargement
 async function garderCopie(){
