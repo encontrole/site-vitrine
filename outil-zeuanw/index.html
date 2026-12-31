@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="5caf9cb101">
+<meta name="version" content="8b6a19a5c2">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -722,7 +722,7 @@ ol.faire .ic{width:21px;height:21px;vertical-align:-4px}
 .carte.cb{justify-content:flex-start;gap:12px;padding-left:10px}.carte.cb .av{--t:42px;flex:0 0 42px;width:42px;height:42px}.carte.cb>span:last-child{flex:1;min-width:0}.sout .av{--t:min(46vw,24vh);margin:0 auto 18px;--tr:1}.sout h1{font-size:28px;line-height:1.2}.sout{text-align:center}.la{color:#fff;font-weight:600}.prvs{min-height:44px;display:flex;align-items:center;justify-content:center;margin-top:4px}button.prv:disabled{opacity:.6}
 .fz{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 13px 0 11px;border-radius:22px;background:#2a2d35;color:#fff;font-size:15px;font-weight:600}
 .fz .ec{width:20px;height:20px;fill:#fff}
-.fz:disabled{background:#183149}.fz:disabled .ec{fill:var(--force)}
+.fz:disabled,.coller .b.env:disabled,.binc .b.env:disabled{background:none;box-shadow:none;color:#b4b7be;opacity:1}.fz:disabled{padding:0 4px;gap:5px;font-weight:500}.fz .ic,.b.env .ic{width:20px;height:20px;color:var(--force);stroke-width:2.400}
 
 /* EC Games */
 .sj{margin:20px 2px 9px}.sj+.modeles>section:first-child{margin-top:0}
@@ -897,10 +897,7 @@ html:has([data-e=classement]){overscroll-behavior-y:none}
 .pendant .av{--lu:drop-shadow(0 0 3px var(--e))}.arc .av{--t:55%;position:absolute;left:22.5%;top:24.2%}.seul .av{--t:min(52vw,22vh);margin:10px auto 12px}
 .seul,.avec{text-align:center}.pendant .chrono{margin:2px 0 0;font-size:min(20vw,9.6vh,84px);line-height:1}
 @media(max-height:680px){.avec .arc{width:min(100%,38vh)}.seul .av{--t:20vh;margin:0 auto 8px}.pendant p.g{margin-top:4px!important;font-size:16px!important}.pendant #de{margin-top:6px!important;font-size:17px!important}.pendant+.pile .b{min-height:52px!important}}
-/* Le sommet du groupe */
-.mont{position:relative;margin-top:10px;overflow:hidden;border-radius:20px;background:#0d1624}.mont svg{display:block;width:100%;height:auto;aspect-ratio:358/430}.mont .pst{fill:none;stroke-linecap:round;stroke-linejoin:round}.mont [data-l]{transition:opacity .4s}
-.mont text{fill:#fff;font-weight:700;stroke:#0b0d12;stroke-linejoin:round;paint-order:stroke}.mont p{position:absolute;inset:auto 0 0;display:flex;align-items:baseline;gap:8px;max-width:none;margin:0;padding:56px 16px 13px;background:linear-gradient(transparent,rgb(5 8 13/.82));color:#d3d8e0;font-size:16px;line-height:1.2}.mont b{color:#fff;font:700 34px/1 Archivo,system-ui,sans-serif;font-stretch:88%;white-space:nowrap}
-.ritv.fin .bcl{width:clamp(90px,21vh,200px)}.ritv.fin:has(+.pile .b+.b) .bcl{width:clamp(64px,14.500vh,130px)}.ritv.fin:has(+.pile .b+.b){gap:clamp(6px,1.5vh,12px)}@media(max-height:620px){.ritv.fin:has(+.pile .b+.b) h1{font-size:23px}.ritv.fin:has(+.pile .b+.b) .bcl{width:50px}}@media(max-width:350px){.mont b{font-size:28px}.mont p{gap:6px;padding:44px 12px 11px;font-size:14px}.ou{gap:8px}.ou span{font-size:13px;white-space:nowrap}}
+.ritv.fin .bcl{width:clamp(90px,21vh,200px)}.ritv.fin:has(+.pile .b+.b) .bcl{width:clamp(64px,14.500vh,130px)}.ritv.fin:has(+.pile .b+.b){gap:clamp(6px,1.5vh,12px)}@media(max-height:620px){.ritv.fin:has(+.pile .b+.b) h1{font-size:23px}.ritv.fin:has(+.pile .b+.b) .bcl{width:50px}}@media(max-width:350px){.ou{gap:8px}.ou span{font-size:13px;white-space:nowrap}}
 .mng{height:10px;margin-top:10px;border-radius:5px;background:#22252c;overflow:hidden}.mng i{display:block;height:100%;border-radius:5px;background:var(--bleu);animation:large 1.1s cubic-bezier(.2,.7,.2,1);transform-origin:0}
 .rg:not(.moi){content-visibility:auto;contain-intrinsic-size:auto 60px}
 /* L'ouverture : le cadran se remplit, et les 3 objectifs passent au centre dans la couleur de leur grade, Or, Platine, Mythique. Puis il se fond dans l'accueil */
@@ -1890,7 +1887,7 @@ const mien=()=>({...chiffres(),df:demande24(),...(moi?.o?montre(moi.o):{})});
 async function demander(x){const a=new AbortController,m=setTimeout(()=>a.abort(),25000),body=JSON.stringify(x);try{return await(await fetch(BASE,{method:'POST',credentials:'omit',body,signal:a.signal,keepalive:document.hidden&&body.length<6e4})).json()}finally{clearTimeout(m)}}
 const REFUS={nom:['nomc','Écris un prénom ou un pseudo, sans emoji ni signe spécial.'],pris:['nomc','Ce nom est déjà pris. Ajoute une lettre ou un chiffre.']},
   PAS=['cl','Ça n\'a pas marché. Vérifie ta connexion et réessaie dans une minute.'];
-const recu=r=>({l:r.l,a:Date.now(),g:r.g,v:r.v||0,rs:r.rs||null,M:ceMois(),e:r.e||[],eJ:new Date().toDateString(),fr:r.fr||[],co:r.co||null,so:r.so||null,bi:bq?moi?.bi:r.bi});
+const recu=r=>({l:r.l,a:Date.now(),g:r.g,v:r.v||0,rs:r.rs||null,M:ceMois(),e:r.e||[],eJ:new Date().toDateString(),fr:r.fr||[],co:r.co||null,bi:bq?moi?.bi:r.bi});
 // Ses chiffres partent à chaque changement et à chaque ouverture. Une seule demande à la fois, la dernière gagne
 async function poster(){
   if(!BASE||!moi||demo||!C.depart)return;if(envoi){refaire=true;return}
@@ -2042,7 +2039,7 @@ function carteB(){
 }
 const direX=x=>x.e==='non'?`${esc(x.n)} n'est pas disponible`:`${esc(x.n)} a arrêté votre binôme`;
 const bandB=()=>{if(!binOk())return'';const{b,s,r}=moi.bi;
-  if(b)return`<div class="nw"><button data-a="ouvre" data-v="binome">${avB(b)}<span><b>${esc(b.n)}, ton binôme</b><small>${presB(b).slice(esc(b.n).length+5).replace(/^./,c=>c.toUpperCase())}</small></span></button><button class="fz" data-a="forcel" data-v="${esc(b.p)}" aria-label="Envoyer de la force à ${esc(b.n)}"${dejaE().includes(b.p)?' disabled':''}>${EC}Force</button></div>`;
+  if(b)return`<div class="nw"><button data-a="ouvre" data-v="binome">${avB(b)}<span><b>${esc(b.n)}, ton binôme</b><small>${presB(b).slice(esc(b.n).length+5).replace(/^./,c=>c.toUpperCase())}</small></span></button>${fzB(b)}</div>`;
   const x=r?.[0]||s,l=luiC();return x||l?`<div class="nw"><button data-a="ouvre" data-v="binome">${x?avB(x):avatar(l)}<span><b>${r?.length?`${esc(x.n)} veut être ton binôme`:s?`Demande envoyée à ${esc(s.n)}`:'Choisis ton binôme'}</b><small>${r?.length?'Voir sa demande':s?'En attente de sa réponse':'Avance à deux'}</small></span></button>${ic('d')}</div>`:''};
 const lienB=x=>{if(!binOk()||x.fa)return'';const{b,s,r}=moi.bi,p=esc(x.p),v=t=>`<button class="lien" data-a="ouvre" data-v="binome">${t}</button>`;
   return b?b.p===x.p?v('Voir votre page de binôme'):'':r?.some(y=>y.p===x.p)?v('Il veut être ton binôme'):s?s.p===x.p?v('Demande envoyée'):'':`<button class="lien" data-a="demB" data-v="${p}">Lui proposer d'être ton binôme</button>`};
@@ -2057,7 +2054,7 @@ function binomeV(){
   }
   const moiC=luiC(),e=litE(b.g),f=litE(b.gl),n=aNoter(),S=lunB(),E=dejaE().includes(b.p),j=absB(b),mien1=e&&(e.l===S||n);
   const rs=z=>z.r===undefined?'':z.r==='1'?ic('coche'):'<small>Pas cette fois</small>';
-  return`<div class="cah vih mt${gradeN(series().now)}"><div class="cih" aria-hidden="true"><i></i><i></i></div>${haut('Ton binôme')}<div class="binc"><div class="dd"><p>${avatar({...moiC,moi:1})}<b>${esc(moi.n)}</b><small>${pl(series().now,'jour')}</small></p><i></i><p>${avB(b)}<b>${esc(b.n)}</b><small>${joursB(b)}</small></p></div><p class="pres">${presB(b)}${j>=7?'. Tu peux en choisir un autre.':''}</p><button class="b bleu" data-a="forcel" data-v="${esc(b.p)}"${E||!membreB(b)?' disabled':''}>${EC}${E?'Force envoyée':'Envoyer de la force'}</button></div></div>
+  return`<div class="cah vih mt${gradeN(series().now)}"><div class="cih" aria-hidden="true"><i></i><i></i></div>${haut('Ton binôme')}<div class="binc"><div class="dd"><p>${avatar({...moiC,moi:1})}<b>${esc(moi.n)}</b><small>${pl(series().now,'jour')}</small></p><i></i><p>${avB(b)}<b>${esc(b.n)}</b><small>${joursB(b)}</small></p></div><p class="pres">${presB(b)}${j>=7?'. Tu peux en choisir un autre.':''}</p><button class="b ${E?'env':'bleu'}" data-a="forcel" data-v="${esc(b.p)}"${E||!membreB(b)?' disabled':''}>${E?ic('coche')+'Force envoyée':EC+'Envoyer de la force'}</button></div></div>
   <section class="t" style="margin-top:12px"><h2>${n&&n.l<S?'La semaine dernière':'Cette semaine'}</h2><div class="eng"><span><small>Toi</small>${mien1?ENG[e.n]:'Choisis une seule chose à faire'}</span>${mien1?rs(e):'<button class="lien" data-a="ouvre" data-v="engage">Choisir</button>'}${n?`<div class="deux"><button class="b fort" data-a="faitE" data-v="1"${off}>C'est fait</button><button class="b" data-a="faitE" data-v="0"${off}>Pas cette fois</button></div>`:''}</div><div class="eng"><span><small>${esc(b.n)}</small>${f&&(f.l===S||n&&f.l===n.l)?ENG[f.n]:'Rien de choisi pour l\'instant'}</span>${f&&(f.l===S||n&&f.l===n.l)?rs(f):''}</div></section>${err}
   <div class="rapl" style="margin-top:12px"><b>Prévenir ${esc(b.n)} dès que j'ai une envie</b><button class="to" role="switch" aria-checked="${autoB()}" aria-label="Prévenir ${esc(b.n)} dès que j'ai une envie" data-a="autoB"><i></i></button></div>
   <div class="liste" style="margin-top:12px">${rapOk()&&!rap?li('cloche',`Alertes de ${esc(b.n)}`,'À activer','rappels',1):''}${li('mail',`S'il ne répond pas`,prv?esc(prv.n):'Le groupe','personne')}</div>${b.no?'':`<p class="g s" style="margin-top:10px">${esc(b.n)} n'a pas activé ses rappels. Il verra ton message en ouvrant l'appli.</p>`}
@@ -2189,7 +2186,7 @@ app.addEventListener('pointerdown',()=>{attH=0});
 const hierV=()=>{
   const{G,R,F}=news(),h=G[0]||(F.length?null:R[0]),T=[...G.slice(1).map(x=>[x,'Grade '+GRADES[matiere(x)]]),...R.filter(x=>x!==h).map(x=>[x,'Il repart aujourd\'hui'])],n=innerHeight<620?2:3,r=R.filter(x=>x!==h).length,l=T.length>n?[...T.slice(0,T.length-r).slice(0,n-Math.min(r,1)),...T.slice(T.length-r)].slice(0,n):T,q=T.length-l.length;
   return`<div class="hie"><button class="rond" data-a="accueil" aria-label="Passer et revenir à l'accueil">${ic('croix')}</button><h1>${hV<plus(auj(),-1)?'Depuis ta dernière visite':'Hier dans le groupe'}</h1>
-  ${h?`<div class="hro nw0"><button ${versLui(h)}>${avatar(h)}<b>${esc(h.n)}</b><span>${G.length?'Grade '+GRADES[matiere(h)]:'Il repart aujourd\'hui'}</span></button><button class="fz" data-a="forcel" data-v="${esc(h.p)}" aria-label="Envoyer de la force à ${esc(h.n)}"${dejaE().includes(h.p)?' disabled':''}>${EC}Force</button></div>`:`<div class="hro">${nyF(forceT(moiF()),1)}<b>${esc(direForce(F))}</b></div>`}
+  ${h?`<div class="hro nw0"><button ${versLui(h)}>${avatar(h)}<b>${esc(h.n)}</b><span>${G.length?'Grade '+GRADES[matiere(h)]:'Il repart aujourd\'hui'}</span></button>${fzB(h)}</div>`:`<div class="hro">${nyF(forceT(moiF()),1)}<b>${esc(direForce(F))}</b></div>`}
   ${l.length?`<div class="hls">${l.map(([x,t])=>ligneN([0,x,x.n,t])).join('')}</div>`:''}${q>0?`<button class="lien" data-a="classement">Et ${q} autre${q>1?'s':''}</button>`:''}
   ${h&&F.length?`<p class="recu">${EC}<span>${esc(direForce(F))}</span></p>`:''}
   <button class="b fort" data-a="${ritDu()==='matin'?'matin':'accueil'}">${ritDu()==='matin'?'Commencer ma journée':'Continuer'}</button></div>`};
@@ -2198,7 +2195,7 @@ function aFeter(L){
   return`<div class="ou"><h2>Ils viennent de passer un grade</h2></div>${l.length?l.map(x=>ligneN([0,x,x.n,passeJ(x)&&joursC(x)>365?pl(joursC(x),'jour'):GRADES[matiere(x)]])).join('')+(T.length>12?`<p class="g s" style="margin:10px 2px 0">Et ${T.length-12} autres</p>`:''):'<p class="g" style="margin:10px 2px 0">Personne aujourd\'hui</p>'}`;
 }
 // Ceux qui ont demandé de la force après une rechute, pendant 24 h
-function repartent(L){const T=L.filter(x=>!x.moi&&Date.now()-x.df<24*H).sort((a,b)=>b.df-a.df);return T.length?`<div class="ou"><h2>Ils repartent aujourd'hui</h2></div>${T.slice(0,5).map(x=>ligneN([0,x,x.n,'Envoie-lui de la force'])).join('')}${T.length>5?`<p class="g s" style="margin:10px 2px 0">Et ${T.length-5} autre${T.length>6?'s':''}</p>`:''}`:''}
+function repartent(L){const T=L.filter(x=>!x.moi&&Date.now()-x.df<24*H).sort((a,b)=>b.df-a.df);return T.length?`<div class="ou"><h2>Ils repartent aujourd'hui</h2></div>${T.slice(0,5).map(x=>ligneN([0,x,x.n,dejaE().includes(x.p)?'Nouveau départ':'Envoie-lui de la force'])).join('')}${T.length>5?`<p class="g s" style="margin:10px 2px 0">Et ${T.length-5} autre${T.length>6?'s':''}</p>`:''}`:''}
 const tousC=()=>{const s=moi.l.find(x=>x.moi);if(s?.fa)return enOrdre(moi.l.filter(x=>!x.moi));return enOrdre([...moi.l.filter(x=>!x.moi),{...s,n:moi.n,...chiffres(),...jeuPublic(),moi:1}])};
 // Les trophées d'un mois fini : les 3 premiers de chaque classement, à égalité tout le monde y a droit. Ils restent sur le profil
 const moisP=(x,M)=>{const z=rcL(x).find(a=>a[0]===M);if(z?.length===5)return z.slice(1).map(Number);if(!z&&x.M!==M)return null;return[Math.max(0,Math.floor((new Date(plus(M+'-01',nbJours(M))+'T04:00')-x.d)/864e5)),x.M===M?+x.m||0:0,+z?.[1]||0,+z?.[2]||0]};
@@ -2216,32 +2213,13 @@ const podium=L=>`<div class="pod">${[1,0,2].map(i=>{const x=L[i],n=x?gagnesP(x):
 // Au Recentrage, les minutes de tout le groupe avancent vers l'objectif du mois. À l'objectif, le palier suivant prend la suite
 const PALG=[60,150,300,600,1000,2000,3500,5000,7500,10000],minG=()=>{const L=tousC(),t=L.reduce((s,x)=>s+rcN(x,1),0),x=L.find(x=>x.moi);return[t,x?rcN(x,1):0,PALG.find(p=>p>t)||(Math.floor(t/5000)+1)*5000]};
 const minutesG=()=>{const[t,m,o]=minG(),f=n=>n.toLocaleString('fr-FR');return`<div class="ou"><h2>${f(t)} min ensemble</h2><span>Objectif ${f(o)}</span></div><div class="mng" role="img" aria-label="${f(t)} minutes sur ${f(o)}"><i style="width:${Math.min(100,100*t/o)}%"></i></div>`};
-// Le sommet du groupe : 1 jour sans rechute = 1 mètre, une rechute ne fait jamais redescendre. La base compte les mètres et fixe les objectifs (moi.so), ici on dessine le chemin parcouru
-const SOMM=[[1885,'le puy de Sancy'],[4807,'le Mont Blanc'],[8849,'l\'Everest'],[21900,'Olympus Mons, sur Mars']],PISTE='M700 1330L590 1245L530 1195L435 1175L405 1120L355 1095L385 1065L480 1035L520 1010L600 995L625 950L680 905L690 865L655 825L580 805L520 775L480 740L450 705L395 685L430 650L455 618L560 590L610 560L620 530L600 485L540 462L500 435L460 405L480 375L540 335L555 300L535 260L538 205';
-// n mètres faits, o l'objectif, b le bout du chemin sur l'image (1 = le sommet), v la fenêtre sur l'image, p les sommets déjà passés
-const monte=()=>{const x=moi?.so;if(!x||!/[ma]/.test(per))return null;if(per==='m')return{n:+x.n||0,o:+x.o||60,b:0.4194,v:[300,690,580,697]};
-  const a=+x.a||0,s=x.A?SOMM.find(q=>q[0]>=(+x.s||0)&&q[0]>a)||SOMM[3]:null;return{n:a,o:s?s[0]:0,nom:s?s[1]:'',b:1,v:[0,90,1072,1287],p:s?SOMM.filter(q=>q[0]<s[0]&&a>=q[0]).map(q=>q[0]):[]}};
-let monA={};
-const sommetG=()=>{const q=monte();if(!q)return'';const f=n=>n.toLocaleString('fr-FR'),fini=per==='m'&&q.n>=q.o;
-  return`<div class="ou"><h2>Le sommet du groupe</h2><span>1 jour = 1 mètre</span></div><div class="mont" role="img" aria-label="${f(q.n)} mètres${q.o?` sur ${f(q.o)}`:''}"><svg id="mont" viewBox="${q.v.join(' ')}" aria-hidden="true"><defs><radialGradient id="lum"><stop stop-color="#ffd58c" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb347" stop-opacity=".5"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs><image href="montagne.jpg" width="1072" height="1430"/><g></g></svg><p><b>${f(q.n)} m</b><span>${fini?'Objectif atteint':per==='m'?'ensemble':q.nom?'vers '+q.nom.replace(/^le /,'le ').replace(/,.*/,''):''}</span></p></div>`};
-// Le chemin avance doucement, de l'endroit où il l'avait laissé jusqu'à aujourd'hui
-function gravir(){
-  const z=$('mont'),q=monte(),g=z?.querySelector('g');if(!g||!q)return;const u=q.v[2]/358,S=document.createElementNS('http://www.w3.org/2000/svg','path');S.setAttribute('d',PISTE);
-  const T=S.getTotalLength(),B=T*q.b,pt=l=>S.getPointAtLength(l),cle=per+(per==='m'?moi.so.M:moi.so.A),va=q.o?Math.min(1,q.n/q.o):0,ou=x=>{const k=Math.min(1,Math.max(0,performance.now()-x.t-250)/2200);return x.de+(x.va-x.de)*(k<.5?2*k*k:1-(2-2*k)**2/2)},e=pt(B),f=n=>n.toLocaleString('fr-FR');
-  const drap=(p,h,c)=>`<path d="M${p.x} ${p.y}v${-h*u}" stroke="#fff" stroke-width="${2*u}" stroke-linecap="round"/><path d="M${p.x+u} ${p.y-h*u}l${h*.72*u} ${h*.24*u}l${-h*.72*u} ${h*.25*u}z" fill="${c}"/>`;
-  let pts='';for(let l=B*.02;l<B-4*u;l+=9*u){const p=pt(l);pts+=`<circle data-l="${l}" cx="${p.x}" cy="${p.y}" r="${1.6*u}"/>`}
-  g.innerHTML=`<g fill="#fff" opacity=".8">${pts}</g>${[[11,.16],[7,.3]].map(([w,o])=>`<path class="pst" d="${PISTE}" stroke="#ff9d2e" stroke-width="${w*u}" opacity="${o}"/>`).join('')}<path class="pst" d="${PISTE}" stroke="#ffd98a" stroke-width="${2.8*u}"/>${(q.p||[]).map(a=>drap(pt(B*a/q.o),20,'#fff')).join('')}${q.o?drap(e,31,'#ffc04d')+`<text x="${e.x+28*u}" y="${e.y-19*u}" font-size="${15*u}" stroke-width="${3.4*u}">${f(q.o)} m</text>`:''}<circle class="lu" r="${17*u}" fill="url(#lum)"/><circle class="pi" r="${5*u}" fill="#fff8e6"/>`;
-  const tr=g.querySelectorAll('.pst'),ro=g.querySelectorAll('.lu,.pi'),cs=[...g.querySelectorAll('[data-l]')];
-  const pose=k=>{const l=B*k,p=pt(l);tr.forEach(x=>{x.style.opacity=l<1?0:'';x.setAttribute('stroke-dasharray',`${l} ${T*2}`)});ro.forEach(x=>{x.setAttribute('cx',p.x);x.setAttribute('cy',p.y)});cs.forEach(x=>x.style.opacity=+x.dataset.l<l+6*u?0:1)};
-  // L'écran se redessine chaque seconde : la montée garde son heure de départ et continue
-  let m=monA[cle];if(!m||m.va!==va){const d=m?ou(m):0;m=monA[cle]={de:calme.matches?va:Math.min(va,d),va,t:performance.now()}}
-  (function pas(){if(!z.isConnected)return;const p=ou(m);pose(p);if(p!==va)requestAnimationFrame(pas)})();
-}
 // Le lien à envoyer à un ami : celui de la page Skool, jamais celui de l'outil
 const LIENSK='https://www.encontrole.fr/ec-games/',MOTAMI=`Salut je voulais te montrer un truc que j'utilise pour arrêter le porno\n\nTu suis tes jours et tu vois ta progression\n\n${LIENSK}`;let texA='';
 const inviterV=()=>`${haut('Envoyer le lien')}<textarea id="ami" rows="8" aria-label="Le message pour ton ami" style="margin-top:4px;line-height:1.4">${esc(texA||MOTAMI)}</textarea>${navigator.share?'<button class="b fort" data-a="envoyerA" style="width:100%;margin-top:14px">Envoyer</button>':''}<button class="b${navigator.share?'':' fort'}" data-a="copierA" style="width:100%;margin-top:10px">Copier</button><p class="s" data-i="ami" style="margin-top:12px;text-align:center"></p>`;
 const ligneA=x=>`<div class="nw"><button data-a="ouvre" data-v="nom">${avatar(x)}<span><b>Choisis ton avatar</b><small>Il change à chaque grade</small></span></button>${ic('d')}</div>`;
-const ligneN=([,x,t,q])=>`<div class="nw"><button ${versLui(x)}>${avatar(x)}<span><b>${esc(t)}</b><small>${esc(q)}</small></span></button><button class="fz" data-a="forcel" data-v="${esc(x.p)}" aria-label="Envoyer de la force à ${esc(x.n)}"${dejaE().includes(x.p)?' disabled':''}>${EC}Force</button></div>`;
+// Le bouton Force. Une fois envoyée : une coche et un mot, plus rien à toucher
+const fzB=x=>dejaE().includes(x.p)?`<button class="fz" data-a="forcel" data-v="${esc(x.p)}" aria-label="Force envoyée à ${esc(x.n)}" disabled>${ic('coche')}Envoyée</button>`:`<button class="fz" data-a="forcel" data-v="${esc(x.p)}" aria-label="Envoyer de la force à ${esc(x.n)}">${EC}Force</button>`;
+const ligneN=([,x,t,q])=>`<div class="nw"><button ${versLui(x)}>${avatar(x)}<span><b>${esc(t)}</b><small>${esc(q)}</small></span></button>${fzB(x)}</div>`;
 const vientG=x=>`Vient de passer ${GRADES[matiere(x)]}`,ligneG=G=>{const n=G.length;return ligneN([0,G[0],G[0].n,vientG(G[0])+(n>2?`, et ${n-1} autres ont changé de grade`:n>1?`, et ${G[1].n} ${GRADES[matiere(G[1])]}`:'')])};
 // Sa place à sa dernière visite (plA), et la dernière montrée (plV). Quand elle a changé, sa ligne glisse de l'ancienne à la nouvelle
 let plA={},plV={},gl=null,versC=false;
@@ -2277,7 +2255,7 @@ function classement(){
   const te=Date.now()-entC,en=te<620;if(en)requestAnimationFrame(defileJ);
   return`<div class="${en?'entre':m?'monte':''}" style="--av:${-Math.min(te,620)}ms"><div class="salle">${salle}<div class="cla" role="group" aria-label="Les 4 classements">${CLA.map(([v,i,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v||an&&v==='m'}">${ic(i)}${n}</button>`).join('')}</div>
   <div class="ecg">${/[ma]/.test(per)?`<div class="per" role="group" aria-label="Le mois ou l'année">${[['m',maj(nomMois(M))],['a',anC()]].map(([v,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v}">${n}</button>`).join('')}</div>`:`<p class="mo">${maj(nomMois(M))}</p>`}<p>${bientotA?'Départ le 1er janvier':reste?`Encore ${pl(reste,'jour')}`:'Dernier jour'}</p></div>${F.length?`<p class="recu" style="margin:12px 0 0">${EC}<span>${esc(direForce(F))}</span></p>`:''}
-  ${podium(L)}</div>${gT.length?`<button class="gt" data-a="lui" data-v="${esc(ici.p)}"><span>${gT.map(x=>coupeT(x[1],x[2])).join('')}</span><b>${gT.length>1?'Tes trophées':'Ton trophée'} ${deMois(avantM(M))}</b></button>`:''}${per==='s'?escalier(L):per==='r'?minutesG():sommetG()}${ici&&!coa()&&!aChoisi(ici)?ligneA(ici):''}${per==='s'?repartent(L)+(coa()?aFeter(L):!ici||aChoisi(ici)?bandB()+(G.length?ligneG(G):nouv&&nouv[1].p!==bp?ligneN(nouv):''):''):''}
+  ${podium(L)}</div>${gT.length?`<button class="gt" data-a="lui" data-v="${esc(ici.p)}"><span>${gT.map(x=>coupeT(x[1],x[2])).join('')}</span><b>${gT.length>1?'Tes trophées':'Ton trophée'} ${deMois(avantM(M))}</b></button>`:''}${per==='s'?escalier(L):per==='r'?minutesG():''}${ici&&!coa()&&!aChoisi(ici)?ligneA(ici):''}${per==='s'?repartent(L)+(coa()?aFeter(L):!ici||aChoisi(ici)?bandB()+(G.length?ligneG(G):nouv&&nouv[1].p!==bp?ligneN(nouv):''):''):''}
   ${bientotA&&surM===''?'':`<div class="rl"><div class="ou">${surM===''?`<h2>Les membres</h2><span>${{s:'jours d\'affilée',m:'jours gagnés ce mois',a:'jours gagnés cette année',r:'minutes ce mois',w:'routines ce mois'}[per]}</span>`:`<h2>${nomP(surM)}</h2><button class="lien" data-a="marche" data-v="">Tout le monde</button>`}</div>${l.map(x=>ligneR(x,1+L.indexOf(x),x.moi?devant(L):'')).join('')}${court?`<button class="b" data-a="toutL" style="width:100%;margin-top:10px">Voir les ${T.length} membres</button>`:''}</div>`}</div>${accordJ()}
   ${coupe?`<p class="g s" style="margin:14px 0 0;text-align:center">Pas de connexion. ${moi.a?`Les autres sont affichés comme à ${heure(moi.a)}.`:''}</p>`:''}`;
 }
@@ -2377,7 +2355,7 @@ function profil(){
   <div class="ch" style="grid-template-columns:repeat(${stat.length+1},1fr)">${[[j||(h>0?h+' h':'0'),'D\'affilée'],...stat].map(([v,t])=>`<p><strong>${v}</strong>${t}</p>`).join('')}</div>
   ${carteF(x)}
   <section class="t pan">${O.length>1?`<div class="onp" role="group" aria-label="Sa fiche">${O.map(([k,t])=>`<button data-a="ongp" data-v="${k}" aria-pressed="${k===o[0]}">${t}</button>`).join('')}</div>`:`<h2>${son} grades</h2>`}<div class="pac k-${o[0]}">${o[2]}</div></section>
-  <div class="coller">${s.moi?'<button class="b" data-a="ouvre" data-v="nom">Modifier mon profil</button><button class="lien" data-a="ouvre" data-v="visible">Ce que les autres voient</button>':`<button class="b${E?'':' bleu'}" data-a="force"${E?' disabled':''}>${EC}${E?'Force envoyée':'Envoyer de la force'}</button>${lienB(x)}`}<p class="s" data-i="force"></p></div></div>`;
+  <div class="coller">${s.moi?'<button class="b" data-a="ouvre" data-v="nom">Modifier mon profil</button><button class="lien" data-a="ouvre" data-v="visible">Ce que les autres voient</button>':`<button class="b ${E?'env':'bleu'}" data-a="force"${E?' disabled':''}>${E?ic('coche')+'Force envoyée':EC+'Envoyer de la force'}</button>${lienB(x)}`}<p class="s" data-i="force"></p></div></div>`;
 }
 // 13 semaines, une colonne par semaine, du lundi au dimanche
 function troisMois(c,son){
@@ -2700,7 +2678,7 @@ function voir(){
   app.className=/^(accueil|calendrier|recentrage|partage|objectifs|classement|aide|affichage|chiffres|profil|reprise|connexion|oubli|choix|ancienne)$/.test(e)||REGL.test(e)?'':'plein';
   grandir();document.body.toggleAttribute('data-fige',!app.querySelector('[data-foc]')&&!/^(calendrier|recentrage|objectifs|classement|aide|affichage|chiffres|reprise|connexion|oubli|choix|ancienne)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
   $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['recentrage','souf','Recentrage'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':a==='classement'&&duNeuf()?' class="pt"':''}>${ic(i)}${t}</button>`).join('');
-  if($('im'))dessiner();if($('mont'))gravir();if(e==='classement')glisse();app.querySelector('.sal,.cih')?.getAnimations({subtree:true}).forEach(a=>a.startTime=0);
+  if($('im'))dessiner();if(e==='classement')glisse();app.querySelector('.sal,.cih')?.getAnimations({subtree:true}).forEach(a=>a.startTime=0);
   if(fait)passeFait();if(e==='accueil'&&force().length&&!document.getElementById('lance'))setTimeout(recevoir,500);document.body.toggleAttribute('data-vit',/^(accueil|connexion|compte|oubli|mail|adresse|reprise|choix|avatar|nom|depart|avance|record|poser|classement|recentrage|pensee|seance|seancefin|revenu|hier|notifs|gestes|limites|rappels|binome|personne|engage|avis|visible)$/.test(e));if(document.body.dataset.e!==e){clearTimeout(tN);document.body.dataset.neuf='';tN=setTimeout(()=>delete document.body.dataset.neuf,1500);if(e==='choix')setTimeout(defiler,900)}document.body.dataset.e=e;document.body.dataset.g=C.depart?gradeN(series().now):'';
   // Beaucoup de nouvelles sur un petit écran : le grand avatar rapetisse, puis se range à gauche de son nom, et la page défile si ça ne suffit pas
   if(e==='hier'){const h=app.firstElementChild,trop=()=>app.scrollHeight>app.clientHeight+1;if(trop()){h.classList.add('mi');if(trop())h.classList.add('serre')}if(trop())document.body.removeAttribute('data-fige')}
@@ -2719,11 +2697,10 @@ const animer=(()=>{
     const a=hz(0,6.283),q=r.width/2;P.push({n:t,x:r.left+q+Math.cos(a)*q*1.02,y:scrollY+r.top+q+Math.abs(Math.sin(a))*q*.7,vy:-hz(26,64)*g,dx:hz(-13,13)*g,f:hz(0,6),d:hz(6,15)*g,v:hz(2,4.2)*g,o:hz(.45,.8),c:getComputedStyle(e).getPropertyValue('--gl').trim()})});
   const bouger=()=>{app.querySelectorAll('.sal i').forEach((e,i)=>{e.style.transform=`rotate(${[0,-12,12][i]+6*ond(t,[7.3,8.9,8.1][i],[11.9,13.7,12.7][i],[0,1.4,3.1][i])}deg)`;e.style.opacity=.9+.1*ond(t,5.3,7.9,i)});
     app.querySelectorAll('.po .av[class*=mt]').forEach((e,i)=>e.style.translate=`0 ${-2+2.6*ond(t,4.1+i*.6,6.7+i*.5,i*2)}px`)};
-  const souf=()=>{const e=app.querySelector('.mont .lu');if(e)e.style.opacity=.72+.28*ond(t,3.7,6.1,2)};
   const peint=()=>{if(L!==innerWidth||H!==innerHeight){L=innerWidth;H=innerHeight;k=Math.min(2,devicePixelRatio||1);z.width=L*k;z.height=H*k}
     x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,L,H);x.globalCompositeOperation='lighter';P=P.filter(p=>t-p.n<p.v);
     for(const p of P){const a=t-p.n,q=a/p.v;x.globalAlpha=p.o*Math.min(1,a/.6)*Math.min(1,(1-q)/.4);x.drawImage(tache(p.c),p.x+p.dx*a*.5+Math.sin(a*1.1+p.f)*7-p.d/2,p.y-scrollY+p.vy*a-p.d/2,p.d,p.d)}};
-  const pas=m=>{if(!vit()){id=0;P=[];x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,z.width,z.height);return}const dt=Math.min(.1,Math.max(0,(m-avant)/1e3));avant=m;t+=dt;naitre(dt);bouger();souf();peint();id=requestAnimationFrame(pas)};
+  const pas=m=>{if(!vit()){id=0;P=[];x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,z.width,z.height);return}const dt=Math.min(.1,Math.max(0,(m-avant)/1e3));avant=m;t+=dt;naitre(dt);bouger();peint();id=requestAnimationFrame(pas)};
   return()=>{if(!vit())return;if(!z){z=document.createElement('canvas');x=z.getContext('2d');$('amb').append(z);t=hz(0,60)}bouger();
     if(!id){H=innerHeight;L=0;const R=[];for(let i=0;i<84;i++){t+=.05;naitre(.05,R)}avant=performance.now();peint();id=requestAnimationFrame(pas)}};
 })();
