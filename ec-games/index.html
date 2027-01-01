@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="8223fb5a04">
+<meta name="version" content="4a557c8bb8">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -922,7 +922,7 @@ html:has([data-e=classement]){overscroll-behavior-y:none}
 @media(max-height:680px){.avec .arc{width:min(100%,38vh)}.seul .av{--t:20vh;margin:0 auto 8px}.pendant p.g{margin-top:4px!important;font-size:16px!important}.pendant #de{margin-top:6px!important;font-size:17px!important}.pendant+.pile .b{min-height:52px!important}}
 .ritv.fin .bcl{width:clamp(90px,21vh,200px)}.ritv.fin:has(+.pile .b+.b) .bcl{width:clamp(64px,14.500vh,130px)}.ritv.fin:has(+.pile .b+.b){gap:clamp(6px,1.5vh,12px)}@media(max-height:620px){.ritv.fin:has(+.pile .b+.b) h1{font-size:23px}.ritv.fin:has(+.pile .b+.b) .bcl{width:50px}}@media(max-width:350px){.ou{gap:8px}.ou span{font-size:13px;white-space:nowrap}}
 .mng{height:10px;margin-top:10px;border-radius:5px;background:#22252c;overflow:hidden}.mng i{display:block;height:100%;border-radius:5px;background:var(--bleu);animation:large 1.1s cubic-bezier(.2,.7,.2,1);transform-origin:0}
-.rg:not(.moi){content-visibility:auto;contain-intrinsic-size:auto 60px}
+.rg:not(.moi):not(:has(.ail)){content-visibility:auto;contain-intrinsic-size:auto 74px}
 /* L'ouverture : le logo EC s'allume, devient son avatar, et l'avatar va se ranger en haut à gauche */
 #lance{position:fixed;inset:0;z-index:50;overflow:hidden;--z:min(250px,64vw)}
 #lance::before{content:"";position:absolute;inset:0;background:#07080a}
@@ -989,7 +989,7 @@ if(Date.now()-d<2e4||matchMedia('(prefers-reduced-motion:reduce)').matches)z.rem
 .av.cx,.av.tho{position:relative;overflow:visible}.av.cx{scale:.8;box-shadow:none}.po .av.cx{scale:.86}.po .av.cx::after{z-index:3}:is(.tetep,.mon,.hro) .av.cx{scale:.82}.tetep .av:is(.cx,.tho){position:absolute}.tetep .av.cx{scale:.74}.tetep .av.tho{scale:.88}
 :is(.esc,.eqp,.mav) .av>:is(svg.cadre,svg.ail){display:none}:is(.esc,.eqp,.mav) .av.cx{scale:1}
 :is(.tetep,.mon,.mue) .av:is(.cx,.tho):is(.cx,.tho):is(.cx,.tho)::after{content:none}:is(.tetep,.mon,.mue) .av.cx.cx.cx:not(.envol)::before{content:none}
-.av.envol.envol.envol.envol{isolation:isolate;background:none;box-shadow:none}.av.cx.envol{scale:.78}.po .av.cx.envol{scale:.72}.rg .av.cx.envol{scale:.7;translate:-4px}.gch.pav .av.cx.envol{scale:.72;translate:6px 6px}@media(max-width:350px){.po .av.cx.envol{scale:.61}}
+.av.envol.envol.envol.envol{isolation:isolate;background:none;box-shadow:none}.av.cx.envol{scale:.78}.po .av.cx.envol{scale:.72}.rg{min-height:74px;grid-template-columns:22px 78px minmax(0,1fr) auto;gap:0 6px}.rg .av{justify-self:center}.rg .av.av.av.av{scale:.864;translate:none}.rg .av.av.cx.envol{translate:0 3.5px}.rg .av.envol>svg.ail{background:radial-gradient(circle closest-side,color-mix(in srgb,var(--gm) 55%,transparent) 44%,transparent 80%)}.tetep.tetep .av.av.av.av.av{scale:.7}.fim .tetep{margin:12px 14px 0 2px}.fim .tetep .av.av.av.av:not(.cx):not(.tho){box-shadow:0 0 0 3px var(--gl)}.fim .tetep.tetep em{--dp:clamp(20px,calc(var(--w)*.23),26px);right:calc(19% - var(--dp)/2);bottom:calc(19% - var(--dp)/2);min-width:var(--dp);width:var(--dp);height:var(--dp);font-size:calc(var(--dp)*.55);line-height:var(--dp);box-shadow:0 0 0 3px var(--fond)}:is(.mon,.hro) .av.cx.cx.cx{scale:.78}.g4 .av.cx.cx.cx.cx{scale:.66}.cdr .av.av.av.av{scale:.78}.gch.pav .av.cx.envol{scale:.72;translate:6px 6px}@media(max-width:350px){.po .av.cx.envol{scale:.61}}
 .av.envol.envol.envol.envol::before,.av.tho.tho.tho.tho::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:radial-gradient(circle at 50% 32%,var(--f1,#2c2f37),var(--f2,#101115));opacity:1;animation:none;filter:none;transform:none;-webkit-mask:none;mask:none}
 .av>svg.ail,.av>svg.aura{position:absolute;left:-62%;top:-62%;width:224%;height:224%;max-width:none;z-index:-1;overflow:visible;clip-path:none;pointer-events:none}
 .av>svg.ail{z-index:-2;background:radial-gradient(circle closest-side,color-mix(in srgb,var(--gm) 55%,transparent) 44%,transparent 92%)}.w1{fill:var(--gd)}.w2{fill:var(--gm)}.w3{fill:var(--gl)}:is(.wg,.wd) path{stroke:#0b0c0f;stroke-width:1.1;stroke-linejoin:round}.pt path{stroke-width:2.4}
@@ -3061,7 +3061,7 @@ function voir(){
   if(!demo&&C.depart)majF();const e=aide?'aide':!plusTard?'poser':!C.depart&&!/^(reprise|connexion|oubli|ancienne)$/.test(vue)?avOk(C.av)?'depart':'choix':vue,onglet=(/^(chiffres|accueil|calendrier|recentrage|objectifs|classement)$/.test(e)||REGL.test(e)&&!cleD)&&!demo,ou=e==='gagnav'?'objectifs':/^(victoires|saison)$/.test(e)?'calendrier':/^(calendrier|recentrage|objectifs|classement)$/.test(e)?e:sous.some(x=>/^(classement|profil)$/.test(x[0]))||e==='rejoindre'&&!sous.length?'classement':'accueil';
   app.innerHTML={aide:aideV,poser,choix:premierV,avatar:avatarV,gagnav:gagnavV,victoires:victoiresV,saison:saisonV,chiffres:chiffresV,inviter:inviterV,depart:departV,record:recordV,cause,apres:apresV,accueil,envie:pendant,matin:checkin,soir:checkin,complet,calendrier,pensee:penseeV,recentrage:recentrageV,seance:seanceV,seancefin:seancefinV,partage,bilan,palier,objectifs,affichage,classement,profil,compte:compteV,mail:mailV,adresse:adresseV,connexion:connexionV,oubli:oubliV,suppression:suppressionV,reprise:repriseV,parametres,fichier:fichierV,avis:avisV,effacer:effacerV,installer:installerV,nom:nomV,visible:visibleV,rejoindre:rejoindreV,avance:avanceV,rappels:rappelsV,personne:personneV,binome:binomeV,defi:defiV,engage:engageV,soutien:soutienV,maforce:maforceV,gestes:gestesV,limites:limitesV,hier:hierV,notifs:notifsV,revenu,ancienne:ancienneV}[e]();
   app.className=/^(accueil|calendrier|recentrage|partage|objectifs|classement|aide|affichage|chiffres|profil|reprise|connexion|oubli|choix|ancienne)$/.test(e)||REGL.test(e)?'':'plein';
-  grandir();document.body.toggleAttribute('data-fige',!app.querySelector('[data-foc]')&&!/^(calendrier|objectifs|classement|aide|affichage|chiffres|reprise|connexion|oubli|choix|ancienne)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
+  app.querySelectorAll('.ail>g').forEach(x=>x.getAnimations().forEach(a=>a.startTime=0));grandir();document.body.toggleAttribute('data-fige',!app.querySelector('[data-foc]')&&!/^(calendrier|objectifs|classement|aide|affichage|chiffres|reprise|connexion|oubli|choix|ancienne)$/.test(e)&&!REGL.test(e));document.body.toggleAttribute('data-nav',onglet);$('nav').hidden=!onglet;
   $('nav').innerHTML=[['accueil','bord','Accueil'],['calendrier','cal','Calendrier'],['recentrage','souf','Recentrage'],['objectifs','but','Objectifs'],['classement','rang','Classement']].map(([a,i,t])=>`<button data-a="${a}"${a===ou?' aria-current="page"':a==='classement'&&duNeuf()?' class="pt"':''}>${ic(i)}${t}</button>`).join('');
   calO?.disconnect();if(e==='accueil'){caler();const s=app.querySelector('.bord .scene');if(s)calO?.observe(s)}
   if($('im'))dessiner();if(e==='classement')glisse();app.querySelector('.sal,.cih')?.getAnimations({subtree:true}).forEach(a=>a.startTime=0);
@@ -3100,7 +3100,7 @@ setInterval(()=>{
   const w=document.querySelector('[data-sec]');if(w){const s=sec(w.dataset.sec);if(s<+w.dataset.s){const k=w.closest('.cadran');k.classList.add('minute');setTimeout(()=>k.classList.remove('minute'),1900)}w.dataset.s=s;[...w.children].forEach((x,i)=>x.setAttribute('class',etatS(i,s)))}
   const v=document.querySelector('[data-vif]');if(v)v.textContent=duree(Date.now()-v.dataset.vif,1);
   document.querySelectorAll('[data-tps]').forEach(x=>x.textContent=tps(Date.now()-x.dataset.tps));
-  const g=document.querySelector('[data-q]');if(g&&g.dataset.q!==auj()+':'+allumes()&&!frais()){const f=auto();compter=false;voir();if(f)ouvrir();return}
+  const g=document.querySelector('.cadran[data-q]');if(g&&g.dataset.q!==auj()+':'+allumes()&&!frais()){const f=auto();compter=false;voir();if(f)ouvrir();return}
   const a=$('de');if(a){const M=reperes(),d=Date.now()-a.dataset.t;if(M.length&&cran(d,M)!==a.dataset.k){a.dataset.k=cran(d,M);a.textContent=direEnvie(d,M)}}
 },1000);
 const dire=(z,t)=>{$('dit').textContent=t;const p=document.querySelector(`[data-i="${z}"]`);if(!p)return;p.textContent=t;const r=p.getBoundingClientRect();if(t&&(r.top<0||r.bottom>innerHeight-70))p.scrollIntoView({block:'center'})};
