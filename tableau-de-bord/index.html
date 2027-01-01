@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="72ca7f5a85">
+<meta name="version" content="9d3b23c648">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -2450,7 +2450,7 @@ const monAv=()=>{const s=moi?.l.find(x=>x.moi),h=Math.floor(C.debut/1e3)%288;ret
 const maMatiere=()=>matiere({d:debutSerie(series()),moi:1});
 // Le niveau de force qui ouvre chaque avatar. Ceux qui n'y sont pas sont là dès le départ. C.avp garde ceux qu'il portait avant de les avoir gagnés
 const AVF={1:4,2:5,5:8,9:4,10:5,11:6,12:5,13:9,14:6,15:5,16:3,17:3,18:10,19:2,22:2,23:3,38:2,41:2,42:3,43:4,44:4,45:10,46:8,47:7,48:6,49:7,50:10,51:9,52:9,53:7,54:8,55:8,56:9,57:10,58:9,59:6,60:10,61:7},nivA=i=>AVF[i]||0,ouvertA=i=>!ANCIENS.includes(i)&&nivA(i)<=nivF(forceT(moiF())),
-  aLuiA=i=>ouvertA(i)||monAv()[0]===LETA[i]||(C.avp||'').includes(LETA[i]),
+  aLuiA=i=>ouvertA(i)||C.depart&&monAv()[0]===LETA[i]||(C.avp||'').includes(LETA[i]),
   gardeA=()=>{const c=monAv()[0],i=LETA.indexOf(c);if(i>=0&&c!==avC[0]&&!ouvertA(i)&&!(C.avp||'').includes(c))C.avp=(C.avp||'')+c};
 const ombreA=(i,n)=>`<span class="ver" role="img" aria-label="${DESSINS[i]}, au niveau ${nivA(i)} de ta force">${dessin(LETA[i]+'0',0)}${n?'Force '+nivA(i):DESSINS[i]}</span>`;
 const auNiveau=k=>GRILLE.filter(i=>nivA(i)===k);
