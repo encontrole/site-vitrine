@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="22e08d9334">
+<meta name="version" content="3c2ae4a640">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -938,6 +938,9 @@ html:has([data-e=classement]){overscroll-behavior-y:none}
 #lance.va polygon{animation:lf .5s var(--a) cubic-bezier(.3,0,.2,1) both,lb .62s var(--b) cubic-bezier(.55,0,.3,1) forwards}
 #lance.pose .lv{animation:lf .3s .18s both,lg 1.05s 1.1s cubic-bezier(.6,0,.2,1) both,lx .3s .22s forwards}
 #lance.fin{pointer-events:none;opacity:0;transition:opacity .45s cubic-bezier(.4,0,.3,1)}
+.part.gch.pav{--pd:72px;width:var(--pd);height:var(--pd);left:calc(var(--pd)/2 - 14px);top:calc(var(--pd)*.53 - 5px)}.gch.pav .av{--t:var(--pd)}.gch.pav .av.cx.cx.cx.cx.cx.cx{scale:1;translate:0 0}
+.scene:not(.arrivee) .cadran{translate:0 min(24px,(100cqh - min(100cqw,121cqh,430px)*.819)*.38)}
+@media(max-height:829px){.part.gch.pav{--pd:62px}}@media(max-height:769px){.part.gch.pav{--pd:52px}}@media(max-height:699px){.part.gch.pav{--pd:46px}}@media(max-height:699px) and (max-width:370px){.part.gch.pav{--pd:43px}}@media(max-height:610px),(max-width:350px){.part.gch.pav{--pd:40px}}
 body.lan .gch.pav{opacity:0}body.lar .gch.pav{animation:lf .25s both}
 @keyframes lf{from{opacity:0}}@keyframes lx{to{opacity:0}}@keyframes lh{0%{opacity:0;transform:scale(.55)}45%{opacity:.6;transform:scale(.88)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
 @keyframes ln{from{opacity:0;transform:scale(1.14)}}@keyframes lg{from{transform:translate(var(--cx),var(--cy))}to{transform:translate(var(--ax),var(--ay)) scale(var(--as))}}
