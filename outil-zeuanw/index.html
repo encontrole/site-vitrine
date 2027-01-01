@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="c6a1be1360">
+<meta name="version" content="6cd91bd438">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -2502,7 +2502,7 @@ const ombreA=(i,n)=>`<span class="ver" role="img" aria-label="${DESSINS[i]}, au 
 // Ses éclats : l'outil recompte dans ses notes, comme pour ses cadres
 const nT=()=>mesK().filter(x=>x.ok&&x.M.startsWith('2027')).length,codeT=()=>'o'+(nT()-1).toString(36);
 // Ce qu'il peut encore gagner cette année. Plus rien ne s'affiche quand 6 mois ne tiennent plus dans l'année
-const anneeG=()=>{const M=ceMois();if(M.slice(0,4)!=='2027'||coa())return'';const n=nT(),s=serM(M),ok=s.b>=CADN,pos=!ok&&CADN-s.v<=resteK(M);if(n+(12-+M.slice(5))+(pos?1:0)<6)return'';
+const anneeG=()=>{const M=ceMois();if(M.slice(0,4)!=='2027')return'';const n=nT(),s=serM(M),ok=s.b>=CADN,pos=!ok&&CADN-s.v<=resteK(M);if(n+(12-+M.slice(5))+(pos?1:0)<6)return'';
   const q=maj(nomMois(M));return`<section class="t aga a27"><h2>À gagner en 2027</h2>${dessin('o'+(n?n-1:'z'),maMatiere(),n>5?'':' pla')}<b>Titan</b><p>L'avatar de l'année 2027</p><strong>${n>11?'12 éclats sur 12':`${pl(n,'éclat')} sur ${n>5?12:6}`}</strong><small>${n>11?'Titan est à toi et sa couronne est entière.':n>5?'Titan est à toi. À 12 éclats, sa couronne est entière.':`Chaque mois où tu fais ${CADN} jours d'affilée, tu gagnes un éclat de sa couronne. Au 6e éclat, l'avatar est à toi.`}</small><span class="ec27">${ok?ic('coche')+`Éclat ${deMois(M)} gagné`:pos?`${q} : encore ${pl(CADN-s.v,'jour')}`:`Le prochain commence le 1er ${nomMois(apresM(M))}`}</span></section>`};
 // Au 6e éclat, l'accueil le lui dit pendant 7 jours. Une touche et il le porte
 const carteT=()=>{if(coa()||monAv()[0]==='o')return'';const K=mesK().filter(x=>x.ok&&x.M.startsWith('2027')).reverse();if(K.length<6)return'';const j=serM(K[5].M).j;return!j||auj()>plus(j,7)?'':`<button class="carte rit cb" data-a="porterT">${dessin(codeT(),gradeN(series().now))}<span>Titan est à toi<small>Touche pour le porter</small></span></button>`};
