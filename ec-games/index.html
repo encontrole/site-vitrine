@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="243d3a8cd4">
+<meta name="version" content="3597c06b7c">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -776,7 +776,7 @@ html:has([data-e=classement]){overscroll-behavior-y:none}
 .mt0{--gl:#a08f78;--gm:#6b5b47;--gd:#3f3427;--dl:#7f6f5a;--dm:#514434;--dd:#2c241a;--e:#b8a78e}
 .mt1{--gl:#a9b1bf;--gm:#747d8d;--gd:#3f4654;--dl:#8a93a2;--dm:#565e6d;--dd:#2b303b;--e:#e3e9f3}
 .mt2{--gl:#f5ae80;--gm:#b8643a;--gd:#63301a;--dl:#d5875a;--dm:#8c4727;--dd:#45200f;--e:#ffe0c8}
-.mt3{--gl:#ffffff;--gm:#dfe3ea;--gd:#a0a7b3;--dl:#eceff4;--dm:#b9bfca;--dd:#7d8593;--e:#58b4ff}
+.mt3{--gl:#ffffff;--gm:#dfe3ea;--gd:#a0a7b3;--dl:#eceff4;--dm:#b9bfca;--dd:#7d8593;--e:#fff}
 .mt4{--gl:#fff6b8;--gm:#f8ca3e;--gd:#b07a12;--dl:#ffe077;--dm:#d9a02a;--dd:#84560b;--e:#fff}
 .mt5{--gl:#b6fff0;--gm:#2ed3bd;--gd:#0f7168;--dl:#74efdd;--dm:#1fa595;--dd:#0a4d48;--e:#fff}
 .mt8{--gl:#ffb9b4;--gm:#e5283f;--gd:#7c0c20;--dl:#ff6a70;--dm:#b31a30;--dd:#560816;--e:#fff}
@@ -1009,7 +1009,7 @@ if(Date.now()-d<2e4||matchMedia('(prefers-reduced-motion:reduce)').matches)z.rem
 </style><style>
 @property --p{syntax:"<number>";inherits:true;initial-value:1}
 .av>svg.vid{opacity:.4;filter:grayscale(1) brightness(.62)}.av>svg.rem{-webkit-mask:conic-gradient(#000 calc(var(--p)*360deg),transparent calc(var(--p)*360deg + 5deg));mask:conic-gradient(#000 calc(var(--p)*360deg),transparent calc(var(--p)*360deg + 5deg))}
-.cdm{display:grid;place-items:center}.cdm .av{--tr:1;position:relative}
+.av.seulc{background:none}.cdm{display:grid;place-items:center}.cdm .av{--tr:1;position:relative}
 .maP .b{width:auto;padding:0 26px}.maP:has(>.b:only-child){padding:0 0 22px}.maP:empty{display:none}
 .fs .kok{display:flex;align-items:center;gap:7px;margin-top:10px;color:#fff;font-size:17px}.kok svg{width:19px;height:19px;flex:none}
 .gag{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 26px}.gag>*{display:grid;justify-items:center;align-content:start;min-width:0;padding:0;background:none;color:inherit;font:inherit;text-align:center;line-height:1.3}.gag .vz{display:grid;place-items:center;height:128px}.gag .av{--t:78px}.gag b{color:#fff;font-size:17px}.gag small{display:flex;align-items:center;justify-content:center;gap:4px;max-width:150px;margin-top:2px;color:#b9bdc6;font-size:15px}.gag small svg{width:16px;height:16px}
@@ -2073,7 +2073,7 @@ let saiM='',pieT=0;
 const gagneM=M=>M<cle(C.debut).slice(0,7)?0:gagnes().filter(k=>k.startsWith(M)).length,pieA=(M,n)=>{const t=Date.now()-pieT;return piece(M,n,t<3200?` nee" data-t="${pieT}`:'').replace('style="',`style="--av:${-t}ms;`)};
 // Son avatar dans le cadre du mois. p : la part remplie, de 0 à 1
 const cadP=(M,p)=>{const k=M.slice(2,4)+M.slice(5),u=c=>`<svg class="cadre ${c}" viewBox="0 0 200 200" aria-hidden="true"><use href="#k${+M.slice(5)-1}"/></svg>`;
-  return dessin(monAv(),gradeN(series().now),' cx',` style="--p:${p.toFixed(3)}"`,p>=1?cadre(k):u('vid')+(p?u('rem'):''))};
+  const g=gradeN(series().now);return p>=1?dessin(monAv(),g,' cx','',cadre(k)):`<span class="av mt${g} cx seulc" style="--p:${p.toFixed(3)}">${u('vid')}${p?u('rem'):''}</span>`};
 // Peut-il encore le gagner ce mois-ci ?
 const resteK=M=>{const a=auj();return nbJours(M)-a.slice(8)+(C.jours[a]||rechutes().has(a)?0:1)};
 const porteK=M=>C.cad!==M.slice(2,4)+M.slice(5)?`<button class="b" data-a="porter" data-v="${M.slice(2,4)+M.slice(5)}">Porter ce cadre</button>`:'';
