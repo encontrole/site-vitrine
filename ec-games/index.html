@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="7927d2a1ea">
+<meta name="version" content="da2f5ded5d">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -991,6 +991,11 @@ body.lan .gch.pav{opacity:0}body.lar .gch.pav{animation:lf .25s both}
 #fcompte{margin-top:18px}.exs{margin-top:14px}.exs h2{display:flex;justify-content:space-between;margin:0 0 10px}.exs h2 span{font-weight:400}.exs>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.exs button{display:grid;justify-items:center;gap:8px;min-width:0;padding:12px 6px 11px;border-radius:16px;background:var(--plan2);color:#fff;font-size:16px}.exs canvas{width:78%;aspect-ratio:1}.exs b{font-weight:600}
 .exo{flex:1;display:flex;flex-direction:column;min-height:0;user-select:none;-webkit-user-select:none}.exb{height:5px;border-radius:5px;background:rgb(255 255 255/.1);overflow:hidden}.exb i{display:block;height:100%;border-radius:5px;background:rgb(var(--lueur));transform:scaleX(0);transform-origin:0 50%}.exd{margin:16px 0 14px;text-align:center;font-size:18px;font-weight:600;color:#fff;min-height:1.35em}#exz{flex:1;min-height:0;width:calc(100% + 32px);margin:0 -16px;touch-action:none;-webkit-touch-callout:none}.exf canvas{width:min(74vw,290px);height:min(34vh,210px)}
 @media(max-height:640px){.exd{margin:8px 0;font-size:16px}.exs button{padding:9px 4px 8px;font-size:15px}}
+/* L'écran du coach */
+.sui>.per{margin:10px 0 0}.sui .dir{flex-direction:row;align-items:center;gap:13px;margin-top:12px;padding:15px 16px}.dir strong{font:700 condensed 54px/1 Archivo,system-ui,sans-serif;color:#fff}.dir p{margin:0;color:#fff;font-size:17px;line-height:1.25}.dir p small{display:block;color:var(--gris);font-size:15px}.dav{display:flex;margin-left:auto}.dav .av{--t:38px;margin-left:-9px}
+.dch{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.dch p{margin:0;padding:12px 14px;border-radius:18px;background:linear-gradient(#1c1d22,#131417);box-shadow:inset 0 1px rgb(255 255 255/.07);color:var(--gris);font-size:14.5px;line-height:1.25}.dch strong{display:block;margin-bottom:3px;font:700 condensed 32px/1.05 Archivo,system-ui,sans-serif;color:#fff}.dch strong i{color:var(--gris);font-style:normal;font-size:21px}
+.sui .rev{gap:12px}.rev p{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin:0;color:#fff;font-size:15.5px}.rev b{font-weight:600}.rev i{grid-column:1/-1;height:6px;border-radius:3px;background:#2a2d35;overflow:hidden}.rev u{display:block;height:100%;border-radius:3px;background:#fff}
+.sui .vis .vla{color:#4fd277}.vis .vt{margin:0;padding-right:5px;color:var(--gris);font-size:13.5px;line-height:1.2;text-align:right}.vis .vt b{display:block;color:#fff;font-size:18px}.v7{grid-area:c;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin:10px 5px 3px 8px}.v7>div{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.v7 span{display:grid;grid-template-rows:30px auto;align-items:end;justify-items:stretch}.v7 span i{min-height:2px;border-radius:3px 3px 0 0;background:#c9ced8}.v7 em{margin-top:4px;color:var(--gris);font-style:normal;font-size:11.5px;text-align:center}.v7 p{margin:0;color:var(--gris);font-size:13.5px;line-height:1.25;text-align:right}.v7 p b{display:block;color:#fff;font-size:15.5px}
 </style>
 </head>
 <body>
@@ -2202,7 +2207,7 @@ const mien=()=>({...chiffres(),df:demande24(),cd:monK(),...(!coa()&&monAv()[0]==
 async function demander(x){const a=new AbortController,m=setTimeout(()=>a.abort(),25000),body=JSON.stringify(x);try{return await(await fetch(BASE,{method:'POST',credentials:'omit',body,signal:a.signal,keepalive:document.hidden&&body.length<6e4})).json()}finally{clearTimeout(m)}}
 const REFUS={nom:['nomc','Écris un prénom ou un pseudo, sans emoji ni signe spécial.'],pris:['nomc','Ce nom est déjà pris. Ajoute une lettre ou un chiffre.']},
   PAS=['cl','Ça n\'a pas marché. Vérifie ta connexion et réessaie dans une minute.'];
-const recu=r=>({l:r.l,a:Date.now(),g:r.g,v:r.v||0,rs:r.rs||null,sv:r.sv?1:0,hs:r.hs||[],M:ceMois(),e:r.e||[],eJ:new Date().toDateString(),fr:r.fr||[],co:r.co||null,bi:bq?moi?.bi:r.bi,de:dq?moi?.de:r.de});
+const recu=r=>({l:r.l,a:Date.now(),g:r.g,v:r.v||0,rs:r.rs||null,sv:+r.sv||0,hs:r.hs||[],M:ceMois(),e:r.e||[],eJ:new Date().toDateString(),fr:r.fr||[],co:r.co||null,bi:bq?moi?.bi:r.bi,de:dq?moi?.de:r.de});
 // Ses chiffres partent à chaque changement et à chaque ouverture. Une seule demande à la fois, la dernière gagne
 async function poster(){
   if(!BASE||!moi||demo||!C.depart)return;if(envoi){refaire=true;return}
@@ -2656,7 +2661,7 @@ const vuIl=x=>/^\d{4}-\d\d-\d\d$/.test(x.vj||'')?Math.max(0,Math.round((midi(auj
 const jourS=J=>{const l=Object.keys(J).filter(k=>J[k]==='r'),T={};for(const k of l)T[midi(k).getDay()]=(T[midi(k).getDay()]||0)+1;const[d,n]=Object.entries(T).sort((a,b)=>b[1]-a[1])[0]||[];return l.length>2&&n/l.length>=.5?`, surtout le ${['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'][d]}`:''};
 const ligneS=x=>{const s=suiN(x),n=vuIl(x);return`<div class="nw"><button ${versLui(x)}>${avatar(x)}<span><b>${esc(x.n)}</b><small>${s.t}${s.J?jourS(s.J):''}</small><small>Ouvert ${n?n>1?`il y a ${n} jours`:'hier':'aujourd\'hui'}</small></span></button>${x.p?fzB(x):''}${s.J?`<div class="s30" aria-hidden="true">${Array.from({length:30},(_,i)=>`<i class="${{o:'o',r:'r'}[s.J[plus(auj(),i-29)]]||''}"></i>`).join('')}</div>`:''}</div>`};
 const suiL=()=>[...tousC().filter(x=>!x.moi&&!x.fa&&x.p),...moi.hs||[]],suiG=()=>{const L=suiL().sort((a,b)=>suiN(b).m-suiN(a).m||vuIl(b)-vuIl(a)||a.d-b.d),A=L.filter(x=>suiN(x).dur),B=L.filter(x=>!A.includes(x)&&vuIl(x)>3).sort((a,b)=>vuIl(b)-vuIl(a));return[['À soutenir en premier',A],['Pas ouvert depuis 4 jours ou plus',B],['Les autres',L.filter(x=>!A.includes(x)&&!B.includes(x))]]};
-const suiviV=()=>{const G=suiG();return`<div class="sui">${haut('Suivi')}<p class="g s" style="margin:0 2px 4px">Toi seul vois cette page.</p>${G.some(([,l])=>l.some(x=>suiD(x)))?'<div class="slg"><span><i></i>Sans rechute</span><span><i class="r"></i>Rechute</span><span>30 derniers jours</span></div>':''}${G.map(([t,l])=>l.length?`<h2 class="grp">${t}</h2>${l.map(ligneS).join('')}`:'').join('')}</div>`};
+const suiviV=()=>{const G=suiG();return`<div class="sui">${haut('Suivi')}<p class="g s" style="margin:0 2px 4px">Toi seul vois cette page.</p><div class="per" role="group" aria-label="Le suivi">${[['d','En direct'],['r','Les rechutes']].map(([v,n])=>`<button data-a="ongs" data-v="${v}" aria-pressed="${ongS===v}">${n}</button>`).join('')}</div>${ongS==='d'?enDirect()+'</div>':`${G.some(([,l])=>l.some(x=>suiD(x)))?'<div class="slg"><span><i></i>Sans rechute</span><span><i class="r"></i>Rechute</span><span>30 derniers jours</span></div>':''}${G.map(([t,l])=>l.length?`<h2 class="grp">${t}</h2>${l.map(ligneS).join('')}`:'').join('')}</div>`}`};
 const carteS=()=>{const A=suiG()[0][1];return`<button class="carte rit" data-a="ouvre" data-v="suivi" style="padding-left:18px"><span>Suivi<small>${!A.length?'Toi seul le vois':A.length>1?`${A.length} hommes à soutenir en premier`:`${esc(A[0].n)} à soutenir en premier`}</small></span>${ic('d')}</button>`};
 // Ceux qui ont demandé de la force après une rechute, pendant 24 h
 function repartent(L){const T=L.filter(x=>!x.moi&&Date.now()-x.df<24*H).sort((a,b)=>b.df-a.df);return T.length?`<div class="ou"><h2>Ils repartent aujourd'hui</h2></div>${T.slice(0,5).map(x=>ligneN([0,x,x.n,dejaE().includes(x.p)?'Nouveau départ':'Envoie-lui de la force'])).join('')}${T.length>5?`<p class="g s" style="margin:10px 2px 0">Et ${T.length-5} autre${T.length>6?'s':''}</p>`:''}`:''}
@@ -2726,12 +2731,12 @@ function classement(){
   const te=Date.now()-entC,en=te<620;if(en)requestAnimationFrame(defileJ);
   return`<div class="${en?'entre':m?'monte':''}" style="--av:${-Math.min(te,620)}ms"><div class="salle">${salle}<div class="cla" role="group" aria-label="Les 4 classements">${CLA.map(([v,i,n])=>`<button data-a="periode" data-v="${an&&ANP[v]||v}" aria-pressed="${baseP()===v}">${ic(i)}${n}</button>`).join('')}</div>
   <div class="ecg">${per!=='s'?`<div class="per" role="group" aria-label="La période">${[[baseP(),maj(nomMois(M))],[ANP[baseP()],anC()]].map(([v,n])=>`<button data-a="periode" data-v="${v}" aria-pressed="${per===v}">${n}</button>`).join('')}</div>`:`<p class="mo">En ce moment</p>`}</div>${F.length?`<p class="recu" style="margin:12px 0 0">${EC}<span>${esc(direForce(F))}</span></p>`:''}
-  ${podium(L)}</div>${coa()&&surM===''?carteS():''}${surM!==''||an?'':aGagner()}${gT.length?`<button class="gt" data-a="lui" data-v="${esc(ici.p)}"><span>${gT.map(x=>coupeT(x[1],x[2])).join('')}</span><b>${gT.length>1?'Tes trophées':'Ton trophée'} ${deMois(avantM(M))}</b></button>`:''}${per==='s'?escalier(L):per==='r'?minutesG():per==='m'?joursG(L):''}${ici&&!coa()&&!bonA(ici)?ligneA(ici):''}${per==='s'?(coa()?toutF(L):'')+(coa()?aFeter(L):!ici||bonA(ici)?bandB()+bandD()+(G.length?ligneG(G):nouv&&nouv[1].p!==bp?ligneN(nouv):''):'')+repartent(L):''}
+  ${podium(L)}</div>${coa()&&surM===''?carteS():accordV()}${surM!==''||an?'':aGagner()}${gT.length?`<button class="gt" data-a="lui" data-v="${esc(ici.p)}"><span>${gT.map(x=>coupeT(x[1],x[2])).join('')}</span><b>${gT.length>1?'Tes trophées':'Ton trophée'} ${deMois(avantM(M))}</b></button>`:''}${per==='s'?escalier(L):per==='r'?minutesG():per==='m'?joursG(L):''}${ici&&!coa()&&!bonA(ici)?ligneA(ici):''}${per==='s'?(coa()?toutF(L):'')+(coa()?aFeter(L):!ici||bonA(ici)?bandB()+bandD()+(G.length?ligneG(G):nouv&&nouv[1].p!==bp?ligneN(nouv):''):'')+repartent(L):''}
   ${bientotA&&surM===''?'':`<div class="rl"><div class="ou">${surM===''?`<h2>Les membres</h2><span>${{s:'jours d\'affilée',m:'jours gagnés ce mois',a:'jours gagnés cette année',r:'minutes ce mois',w:'routines ce mois',R:'minutes cette année',W:'routines cette année'}[per]}</span>`:`<h2>${nomP(surM)}</h2><button class="lien" data-a="marche" data-v="">Tout le monde</button>`}</div>${l.map(x=>ligneR(x,1+L.indexOf(x),x.moi?devant(L):'')).join('')}${court?`<button class="b" data-a="toutL" style="width:100%;margin-top:10px">Voir les ${T.length} membres</button>`:''}</div>`}</div>${accordJ()||accordS()}
   ${coupe?`<p class="g s" style="margin:14px 0 0;text-align:center">Pas de connexion. ${moi.a?`Les autres sont affichés comme à ${heure(moi.a)}.`:''}</p>`:''}`;
 }
 // Ce qu'il montre. Ce que c'était reste coupé tant qu'il ne l'allume pas lui-même
-const choixV=o=>`<div class="tv"><b>Toujours visible</b><ul>${['Ton nom, ton avatar et ta phrase','Tes jours et ton record','Tes minutes de recentrage','Tes pièces et tes trophées','Le nombre de tes routines'].map(x=>`<li>${ic('coche')}${x}</li>`).join('')}</ul></div><h2 class="grp">Tu choisis</h2>${[['g','Mes médailles des EC Games','Et mon résultat du mois, que Théo peut citer'],...moi?.sv&&!coa()?[['s','Mes jours de rechute, à Théo seul','Jamais l\'heure, mes envies ni ce que j\'écris']]:[]].map(([k,t,s])=>`<button class="to" role="switch" aria-checked="${!!o[k]}" data-a="montrer" data-v="${k}"><span><b>${t}</b><small>${s}</small></span><i></i></button>`).join('')}<p class="g s" style="margin:14px 0 20px">Tes rechutes, tes envies, tes pensées et ce que tu écris ne sont jamais montrés sur ton profil.</p>`;
+const choixV=o=>`<div class="tv"><b>Toujours visible</b><ul>${['Ton nom, ton avatar et ta phrase','Tes jours et ton record','Tes minutes de recentrage','Tes pièces et tes trophées','Le nombre de tes routines'].map(x=>`<li>${ic('coche')}${x}</li>`).join('')}</ul></div><h2 class="grp">Tu choisis</h2>${[['g','Mes médailles des EC Games','Et mon résultat du mois, que Théo peut citer'],...moi?.sv&&!coa()?[['s','Mes jours de rechute, à Théo seul','Jamais l\'heure, mes envies ni ce que j\'écris']]:[],...moi?.sv>1&&!coa()?[['v','Mon temps dans l\'appli, à Théo seul','Jamais mes envies ni ce que j\'écris']]:[]].map(([k,t,s])=>`<button class="to" role="switch" aria-checked="${!!o[k]}" data-a="montrer" data-v="${k}"><span><b>${t}</b><small>${s}</small></span><i></i></button>`).join('')}<p class="g s" style="margin:14px 0 20px">Tes rechutes, tes envies, tes pensées et ce que tu écris ne sont jamais montrés sur ton profil.</p>`;
 const visibleV=()=>`${haut('Ce que les autres voient')}${choixV(moi.o||choixN)}${moi.o?'<button class="b fort" data-a="revient" style="width:100%">C\'est bon</button>':'<button class="b fort" data-a="accepter" style="width:100%">J\'accepte de montrer ça</button><p style="text-align:center;margin-top:8px"><button class="lien" data-a="refuser">Pas maintenant</button></p>'}<p class="s" data-i="cl" style="margin-top:10px;text-align:center"></p>`;
 // Pas encore inscrit : il devine le classement, et un seul bouton l'y fait entrer
 function floueV(){
@@ -3239,6 +3244,46 @@ const exercer=(()=>{
     id=requestAnimationFrame(pas)};
 })();
 
+// ---- Le temps passé dans l'appli, seulement s'il a dit oui (moi.o.v). Une envie, une pensée ou une rechute compte comme « accueil » : Théo ne peut pas la deviner d'ici
+// Une visite : plus de 5 minutes après la précédente. Un écran laissé ouvert sans y toucher pendant 3 minutes ne compte plus, sauf pendant un recentrage
+const VISK='carnet-de-bord-v1-visites';let VI={j:{},d:0},tVi=Date.now(),touV=Date.now(),envV=0,iciV=false;
+try{const x=JSON.parse(localStorage.getItem(VISK));if(x&&x.j&&typeof x.j==='object')for(const[k,v]of Object.entries(x.j))if(/^\d{4}-\d\d-\d\d$/.test(k)&&Array.isArray(v)&&v[0]>=0&&v[1]>0&&/^a?c?r?o?g?$/.test(v[2]))VI.j[k]=v;VI.d=+x?.d||0}catch{}
+const mesureV=()=>!!moi&&!demo&&!fant()&&moi.sv>1&&!!moi.o?.v,rangerV=()=>{try{localStorage.setItem(VISK,JSON.stringify(VI))}catch{}};
+const pageVi=()=>sea||/^(recentrage|seance|seancefin|ecrits|avancer|avfin|exo|exofin)$/.test(vue)?'r':/^(calendrier|saison|victoires)$/.test(vue)?'c':/^(objectifs|gagnav)$/.test(vue)?'o':/^(classement|profil)$/.test(vue)?'g':'a';
+function envoyerV(o){if(!mesureV()||!Object.keys(VI.j).length)return;envV=Date.now();iciV=!!o;demander({q:'ici',k:moi.k,o,j:Object.keys(VI.j).sort().slice(-7).map(k=>[k,Math.min(86400,Math.round(VI.j[k][0])),Math.min(999,VI.j[k][1]),VI.j[k][2]].join(':')).join(',')}).catch(()=>{})}
+function tourV(){
+  const t=Date.now(),pas=Math.max(0,Math.min(t-tVi,1e4))/1e3;tVi=t;if(!moi&&Object.keys(VI.j).length)oublierV();if(document.hidden||!mesureV())return;
+  if(t-touV>18e4&&!sea){if(iciV)envoyerV('');return}
+  const k=auj(),e=VI.j[k]||=[0,0,''];if(!e[1]||t-VI.d>3e5)e[1]++;e[0]+=pas;const p=pageVi();if(!e[2].includes(p))e[2]=[...'acrog'].filter(l=>(e[2]+p).includes(l)).join('');VI.d=t;
+  for(const z of Object.keys(VI.j).sort().slice(0,-8))delete VI.j[z];rangerV();if(!iciV||t-envV>6e4)envoyerV(p);
+}
+setInterval(tourV,5e3);for(const e of['pointerdown','keydown','scroll'])addEventListener(e,()=>{touV=Date.now()},{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(iciV)envoyerV('')}else tVi=touV=Date.now()});
+const oublierV=()=>{VI={j:{},d:0};iciV=false;try{localStorage.removeItem(VISK)}catch{}};
+// Il change d'avis : tout s'efface, sur son téléphone et dans la base
+function montrerV(v){if(!v){oublierV();if(moi)demander({q:'ici',k:moi.k,x:1}).catch(()=>{})}else{tVi=touV=Date.now();setTimeout(tourV,1500)}}
+const accordV=()=>moi.non||fant()||!(moi.sv>1)||moi.o?.g===undefined||moi.o.v!==undefined||accordS()?'':`<section class="t" style="margin:12px 0 0"><h2>Montrer ton temps dans l'appli à Théo ?</h2><p class="g s" style="margin:8px 0 14px">Il verrait quand tu es dans l'appli, combien de temps et quelles pages tu ouvres. Ça l'aide à t'encourager et à garder ce qui te sert. Jamais tes envies ni ce que tu écris. Le groupe ne voit rien.</p><button class="b fort" data-a="gvis" data-v="1" style="width:100%">Je le montre à Théo</button><p style="text-align:center;margin-top:8px"><button class="lien" data-a="gvis" data-v="0">Je le garde pour moi</button></p></section>`;
+// ---- L'écran du coach : qui est dans l'appli, le temps de chacun, et si les hommes reviennent. Relu toutes les 20 secondes tant que la page est ouverte
+let SV=null,sviO=0,ongS='d',koS=false;const PAGV={a:'Accueil',c:'Calendrier',r:'Recentrage',o:'Objectifs',g:'Classement'};
+async function lireV(){if(sviO||!coa()||document.hidden)return;sviO=1;try{const r=await demander({q:'ici',k:moi.k});if(r.ok&&r.v){SV={v:r.v,t:r.t,l:Date.now()};koS=false}else koS=true}catch{koS=true}sviO=0;if(vue==='suivi'&&ongS==='d'&&!document.hidden)redire()}
+setInterval(()=>{if(vue==='suivi'&&ongS==='d'&&!document.hidden&&(!SV||Date.now()-SV.l>2e4))lireV()},5e3);
+const joursVi=x=>{const J={};for(const s of(x.j||'').split(',')){const[k,n,v,p]=s.split(':');if(k)J[k]={n:+n||0,v:+v||0,p:p||''}}return J},duV=s=>s<60?s?'1 min':'0 min':s<3600?`${Math.round(s/60)} min`:`${Math.floor(s/3600)} h${Math.round(s%3600/60)?' '+deux(Math.round(s%3600/60)):''}`;
+const ecartJ=(a,b)=>Math.round((midi(a)-midi(b))/864e5);
+function enDirect(){
+  if(!SV)return`<p class="g" style="margin:26px 2px;text-align:center">${koS?'Pas de connexion. Nouvel essai dans quelques secondes.':'Un instant…'}</p>`;
+  const now=SV.t+Date.now()-SV.l,a=auj(),S7=Array.from({length:7},(_,i)=>plus(a,i-6)),P=SV.v.map(x=>{const J=joursVi(x),W=S7.map(k=>J[k]?.n||0);return{...x,J,W,oui:x.t>0,la:!!x.o&&now-x.t<15e4,s7:W.reduce((s,n)=>s+n,0),nj:W.filter(Boolean).length,n0:J[a]?.n||0,v0:J[a]?.v||0}});
+  P.sort((x,y)=>y.la-x.la||y.vj.localeCompare(x.vj)||(y.t||0)-(x.t||0)||x.n.localeCompare(y.n));
+  const la=P.filter(x=>x.la),O=P.filter(x=>x.oui),au=P.filter(x=>x.vj>=a),q=O.filter(x=>x.n0),moy=q.length?q.reduce((s,x)=>s+x.n0,0)/q.length:0,r4=O.filter(x=>x.nj>3).length;
+  const ret=n=>{const L=P.filter(x=>/^\d{4}-/.test(x.I||'')&&ecartJ(a,x.I)>n+2);return L.length?[L.filter(x=>ecartJ(x.vj,x.I)>=n).length,L.length]:null},R=[['7 jours',ret(7)],['30 jours',ret(30)]].filter(x=>x[1]);
+  const pg=Object.keys(PAGV).map(k=>[PAGV[k],O.filter(x=>S7.some(j=>x.J[j]?.p.includes(k))).length]).sort((x,y)=>y[1]-x[1]),hi=Math.max(1,...P.flatMap(x=>x.W));
+  const quand=x=>{if(x.la)return`<small class="vla">${PAGV[x.o]}, en ce moment</small>`;if(!x.oui||x.vj>cle(x.t)){const n=Math.max(0,ecartJ(a,x.vj));return`<small>Ouvert ${n?n>1?`il y a ${n} jours`:'hier':'aujourd\'hui'}</small>`}const m=Math.max(1,Math.round((now-x.t)/6e4)),n=ecartJ(a,cle(x.t));return`<small>Sorti ${m<60?`il y a ${m} min`:n<1?`il y a ${Math.round(m/60)} h`:n>1?`il y a ${n} jours`:'hier'}</small>`};
+  return`<section class="t dir"><strong>${la.length}</strong><p>${la.length>1?'hommes dans l\'appli':'homme dans l\'appli'}<small>en ce moment</small></p>${la.length?`<span class="dav">${la.slice(0,5).map(avatar).join('')}</span>`:''}</section>
+  <div class="dch"><p><strong>${au.length}<i>/${P.length}</i></strong>ont ouvert aujourd'hui</p><p><strong>${q.length?duV(moy):'–'}</strong>par homme aujourd'hui</p></div>
+  <h2 class="grp">Est-ce qu'ils reviennent ?</h2><section class="t rev">${[['4 jours sur les 7 derniers',O.length?[r4,O.length]:null],...R.map(([t,x])=>[`Encore là après ${t}`,x])].map(([t,x])=>`<p><span>${t}</span><b>${x?`${x[0]} sur ${x[1]}`:'–'}</b><i><u style="width:${x?100*x[0]/x[1]:0}%"></u></i></p>`).join('')}</section>
+  <h2 class="grp">Les pages qu'ils ouvrent, sur 7 jours</h2><section class="t rev">${pg.map(([t,n])=>`<p><span>${t}</span><b>${O.length?`${n} sur ${O.length}`:'–'}</b><i><u style="width:${O.length?100*n/O.length:0}%"></u></i></p>`).join('')}</section>
+  <h2 class="grp">Chacun, sur 7 jours</h2>${P.map(x=>`<div class="nw vis"><button ${versLui(x)}>${avatar(x)}<span><b>${esc(x.n)}</b>${quand(x)}</span></button>${x.oui?`<p class="vt"><b>${duV(x.n0)}</b>aujourd'hui</p><div class="v7"><div aria-hidden="true">${x.W.map((n,i)=>`<span><i style="height:${n?Math.max(9,100*n/hi):0}%"></i><em>${'DLMMJVS'[midi(S7[i]).getDay()]}</em></span>`).join('')}</div><p><b>${duV(x.s7)}</b>${x.nj?`${x.nj} jour${x.nj>1?'s':''} sur 7`:'aucun jour sur 7'}</p></div>`:'<p class="vt non">Temps pas<br>partagé</p>'}</div>`).join('')}
+  <p class="g s" style="margin:14px 0 0;text-align:center">${koS?`Pas de connexion. Affiché comme à ${heure(SV.l)}.`:`Mis à jour à ${heure(SV.l)}`}</p>`;
+}
 const REGL=/^(parametres|compte|mail|adresse|suppression|fichier|avis|effacer|installer|nom|avatar|visible|rejoindre|avance|rappels|personne|binome|defi|engage|maforce|gestes|limites|victoires|saison|inviter|gagnav|objectif|suivi|note14)$/;
 let tN=0;
 $('amb').innerHTML='<i></i><i></i>'+Array.from({length:16},(_,i)=>`<b style="--x:${(i*37+11)%100}%;--d:${[3,4,6,3,5][i%5]}px;--o:${[.5,.35,.6,.42][i%4]};--t:${13+i*7%11}s;--r:${-(i*5%19)}s;--y:${(i*23%60)-30}px"></b>`).join('');
@@ -3318,7 +3363,7 @@ const actes={
     if(!rap){if(occR||!cleR)return'rien';const a=hR;hR={m:0,s:0,[k]:hR[k]||derR[k]};activerRap().then(()=>{if(rap)return;const x=document.querySelector('[data-i=rappels]')?.textContent;hR=a;redireR();if(x&&vue==='rappels')dire('rappels',x)});return'rien'}
     hR[k]=hR[k]?0:derR[k];if(rap)changerRap()},
   rappeler(){activerRap();return'rien'},finnotif(){finN();return'rien'},couper(){couperRap();return'rien'},
-  ouvre(b){sous.push([vue,scrollY]);vue=b.dataset.v;if(vue==='defi')defP='';if(vue==='saison'){saiM=mois||ceMois();pieT=Date.now()}maxV=60;if(vue==='nom'){saisi=moi.n;const s=moi.l.find(x=>x.moi)||{};bioS=s.b||'';avC=monAv()}if(vue==='avatar')avC=monAv();cadC=monK()?C.cad:'';if(vue==='personne')wP=prv?prv.w:1;if(vue==='gestes'){lieuG='lit';try{localStorage.setItem(VUG,'1')}catch{}}premier=false;fait=null;coches=null;return'haut'},
+  ouvre(b){sous.push([vue,scrollY]);vue=b.dataset.v;if(vue==='defi')defP='';if(vue==='suivi')setTimeout(lireV);if(vue==='saison'){saiM=mois||ceMois();pieT=Date.now()}maxV=60;if(vue==='nom'){saisi=moi.n;const s=moi.l.find(x=>x.moi)||{};bioS=s.b||'';avC=monAv()}if(vue==='avatar')avC=monAv();cadC=monK()?C.cad:'';if(vue==='personne')wP=prv?prv.w:1;if(vue==='gestes'){lieuG='lit';try{localStorage.setItem(VUG,'1')}catch{}}premier=false;fait=null;coches=null;return'haut'},
   revient(){return reculer()},
   soutien(){vue='soutien';return'haut'},prevB(){binC('prevenir')},repB(b){binC('repondre',{r:+b.dataset.v})},
   demB(b){if(vue!=='binome'){sous.push([vue,scrollY]);vue='binome'}binC('demander',{p:b.dataset.v});return'haut'},
@@ -3360,13 +3405,15 @@ const actes={
   envoyerA(){const t=$('ami').value.trim();texA=t;if(t)navigator.share({text:t}).catch(e=>{if(e?.name!=='AbortError')dire('ami','L\'envoi est bloqué ici. Touche Copier.')});return'rien'},
   copierA(){const z=$('ami'),t=z.value.trim();texA=t;navigator.clipboard.writeText(t).then(()=>dire('ami','Message copié. Colle-le où tu veux.')).catch(()=>{z.focus();z.select();dire('ami','La copie est bloquée ici. Copie le texte sélectionné à la main.')});return'rien'},
   gsui(b){choisir({...moi.o,s:+b.dataset.v});return'haut'},
+  gvis(b){const v=+b.dataset.v;choisir({...moi.o,v});montrerV(v);return'haut'},
+  ongs(b){ongS=b.dataset.v;if(ongS==='d')lireV();return'haut'},
   gjeu(b){choisir({...moi.o,g:+b.dataset.v});return'haut'},
   titan(){const t=actes.ouvre({dataset:{v:'gagnav'}});requestAnimationFrame(()=>requestAnimationFrame(()=>app.querySelector('.a27')?.scrollIntoView({block:'center'})));return t},
   maf(){sous.push([vue,scrollY]);vue='maforce';return'haut'},
   ongp(b){if(ongP===b.dataset.v)return'rien';ongP=b.dataset.v},
   lui(b){duB=false;ongP='p';lui=b.dataset.v;vue='profil';return'haut'},
   force(){forcer();return'rien'},
-  montrer(b){const k=b.dataset.v,v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);if(moi?.o)choisir({...moi.o,[k]:+v});else choixN[k]=+v;return'rien'},
+  montrer(b){const k=b.dataset.v,v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',v);if(moi?.o){choisir({...moi.o,[k]:+v});if(k==='v')montrerV(+v)}else choixN[k]=+v;return'rien'},
   accepter(){sous=[];vue='classement';occupe=true;choisir({...choixN});return'haut'},
   refuser(){garderCl({...moi,non:1});return reculer()},
   avatar(b){clearTimeout(tD);avC=b.dataset.v==='o'?codeT():b.dataset.v+(b.dataset.v!=='!'&&coa()?'b':'0');changer(document.body.dataset.e==='choix'?gVu:maMatiere());return'rien'},vgrade(b){clearTimeout(tD);gVu=+b.dataset.v;changer(gVu);return'rien'},prendre(){clearTimeout(tD);C.av=avC;return'haut'},gardeav(){C.av=avC;C.cad=cadC||undefined;return reculer()},cadre(b){clearTimeout(tD);cadC=b.dataset.v;changer(maMatiere(),0);return'rien'},porterT(){C.av=codeT();const s=moi?.l?.find(x=>x.moi);if(s)s.pv=C.av;if(moi&&!moi.non)setTimeout(poster,50)},porter(b){C.cad=b.dataset.v;try{localStorage.setItem(VUK,C.cad)}catch{}if(moi&&!moi.non)setTimeout(poster,50)},
