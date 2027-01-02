@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="da2f5ded5d">
+<meta name="version" content="1c087447d0">
 <title>EC GAMES</title>
 <script>if(location.hostname==='www.encontrole.fr'&&!location.pathname.startsWith('/ec-games/')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('/ec-games/'+location.search+location.hash)</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -3262,7 +3262,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(iciV)en
 const oublierV=()=>{VI={j:{},d:0};iciV=false;try{localStorage.removeItem(VISK)}catch{}};
 // Il change d'avis : tout s'efface, sur son téléphone et dans la base
 function montrerV(v){if(!v){oublierV();if(moi)demander({q:'ici',k:moi.k,x:1}).catch(()=>{})}else{tVi=touV=Date.now();setTimeout(tourV,1500)}}
-const accordV=()=>moi.non||fant()||!(moi.sv>1)||moi.o?.g===undefined||moi.o.v!==undefined||accordS()?'':`<section class="t" style="margin:12px 0 0"><h2>Montrer ton temps dans l'appli à Théo ?</h2><p class="g s" style="margin:8px 0 14px">Il verrait quand tu es dans l'appli, combien de temps et quelles pages tu ouvres. Ça l'aide à t'encourager et à garder ce qui te sert. Jamais tes envies ni ce que tu écris. Le groupe ne voit rien.</p><button class="b fort" data-a="gvis" data-v="1" style="width:100%">Je le montre à Théo</button><p style="text-align:center;margin-top:8px"><button class="lien" data-a="gvis" data-v="0">Je le garde pour moi</button></p></section>`;
+const accordV=()=>moi.non||fant()||!(moi.sv>1)||moi.o?.g===undefined||moi.o.v!==undefined||accordS()?'':`<section class="t" style="margin:12px 0 0"><h2>Montrer ton temps dans l'appli à Théo ?</h2><p class="g s" style="margin:8px 0 14px">Comme ça, il voit quand tu avances, quand tu décroches, et il peut mieux t'aider dans le groupe. Il verrait quand tu es dans l'appli, combien de temps et quelles pages tu ouvres. Jamais tes envies ni ce que tu écris. Le groupe ne voit rien.</p><button class="b fort" data-a="gvis" data-v="1" style="width:100%">Je le montre à Théo</button><p style="text-align:center;margin-top:8px"><button class="lien" data-a="gvis" data-v="0">Je le garde pour moi</button></p></section>`;
 // ---- L'écran du coach : qui est dans l'appli, le temps de chacun, et si les hommes reviennent. Relu toutes les 20 secondes tant que la page est ouverte
 let SV=null,sviO=0,ongS='d',koS=false;const PAGV={a:'Accueil',c:'Calendrier',r:'Recentrage',o:'Objectifs',g:'Classement'};
 async function lireV(){if(sviO||!coa()||document.hidden)return;sviO=1;try{const r=await demander({q:'ici',k:moi.k});if(r.ok&&r.v){SV={v:r.v,t:r.t,l:Date.now()};koS=false}else koS=true}catch{koS=true}sviO=0;if(vue==='suivi'&&ongS==='d'&&!document.hidden)redire()}
